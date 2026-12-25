@@ -97,6 +97,7 @@ public final class ArenaTemplateVerification {
                     && level.getBlockState(new BlockPos(-5,95,-45)).is(Blocks.CHAIN), "hanging moon star");
             check(!level.destroyBlock(CherryArena.MIRROR,true),"protected mirror");
             check(level.getChunk(15,15).getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE,0,0)<0,"void");
+            com.abyssredemption.absmod.garden.CourtOwnershipVerification.verify(level);
             System.out.println("ARENA_DEDICATED_TEMPLATE_PASS cells="+blocks.size()+" palette="+palette.size());
             server.halt(false);
         } catch (IOException e) { throw new IllegalStateException(e); }

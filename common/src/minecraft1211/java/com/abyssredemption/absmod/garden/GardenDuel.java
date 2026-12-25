@@ -11,22 +11,25 @@ import net.minecraft.world.Difficulty;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.monster.Husk;
-import net.minecraft.world.entity.npc.Villager;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.AABB;
 
 public final class GardenDuel {
     public static final BlockPos GUIDE = new BlockPos(4, CherryArena.FLOOR, 38);
     private static final UUID GUIDE_ID = UUID.fromString("42509c4a-2ab4-441d-a0f2-6c2fc24d7253");
-    private static final String OWNER = "absmod_duelist_owner";
+
     private static final BlockPos START = new BlockPos(0, CherryArena.FLOOR, 25);
 
     private GardenDuel() {}
 
     public static boolean guide(Entity entity) {
-        return entity instanceof Villager && GUIDE_ID.equals(entity.getUUID()) && entity.level().dimension() == CherryArena.DIMENSION;
+        return entity instanceof GardenGuide && GUIDE_ID.equals(entity.getUUID()) && entity.level().dimension() == CherryArena.DIMENSION;
+    }
+
+    /** Only the two markers written by 0.13.0 are eligible for retirement. */
+    public static boolean legacy(Entity entity) {
+        return entity.level().dimension() == CherryArena.DIMENSION
+                && ((entity.getType() == EntityType.VILLAGER && GUIDE_ID.equals(entity.getUUID()))
+                || (entity.getType() == EntityType.HUSK && entity.getPersistentData().hasUUID("absmod_duelist_owner")));
     }
 
     public static void ensureGuide(ServerLevel level) {
@@ -36,12 +39,11 @@ public final class GardenDuel {
             if (current.distanceToSqr(GUIDE.getCenter()) > 1) current.teleportTo(GUIDE.getX()+.5, GUIDE.getY(), GUIDE.getZ()+.5);
             return;
         }
-        var guide = new Villager(EntityType.VILLAGER, level);
+        var guide = new GardenGuide(GardenGuide.type(), level);
         guide.setUUID(GUIDE_ID);
         guide.setCustomName(Component.translatable("garden.absmod.guide"));
         guide.setCustomNameVisible(true);
         guide.setInvulnerable(true);
-        guide.setNoAi(true);
         guide.setSilent(true);
         guide.setPersistenceRequired();
         guide.moveTo(GUIDE.getX()+.5, GUIDE.getY(), GUIDE.getZ()+.5, 90, 0);
@@ -49,11 +51,11 @@ public final class GardenDuel {
     }
 
     public static boolean opponent(Entity entity) {
-        return entity instanceof Husk && entity.getPersistentData().hasUUID(OWNER);
+        return entity instanceof TrialGuard;
     }
 
     public static boolean belongsTo(Entity entity, Entity player) {
-        return opponent(entity) && player instanceof ServerPlayer && player.getUUID().equals(entity.getPersistentData().getUUID(OWNER));
+        return entity instanceof TrialGuard guard && guard.belongsTo(player);
     }
 
     public static boolean melee(DamageSource damage) {
@@ -65,46 +67,35 @@ public final class GardenDuel {
     public static void meet(ServerPlayer player) {
         var level = player.serverLevel();
         BladeAdvancements.award(player, "meet_guide");
-        if (GardenPath.unlocked(player) || GardenPath.done(player, "garden_duel")) {
+        boolean advanced = GardenPath.unlocked(player);
+        if (advanced) {
+            if (!player.isShiftKeyDown()) {
+                GardenPath.report(player);
+                return;
+            }
+            if (!GardenPath.done(player, "first_meditation")) {
+                GardenPath.message(player, "meditate");
+                return;
+            }
+        } else if (GardenPath.done(player, "garden_duel")) {
             GardenPath.reward(player);
             return;
-        }
-        if (!GardenPath.done(player, "cherry_harvest") || !GardenPath.done(player, "light_incense")) {
-            GardenPath.message(player, "errand");
+        } else if (!GardenPath.done(player, "cherry_harvest") || !GardenPath.done(player, "light_incense")) {
+            GardenPath.message(player, !GardenPath.done(player, "cherry_harvest") ? "need_wood" : "need_scent");
             return;
         }
         if (level.getDifficulty() == Difficulty.PEACEFUL || player.isCreative() || player.isSpectator()) {
             GardenPath.message(player, "difficulty");
             return;
         }
-        var rivals = level.getEntitiesOfClass(Husk.class, new AABB(START).inflate(90), mob -> belongsTo(mob, player));
+        var rivals = level.getEntitiesOfClass(TrialGuard.class, new AABB(START).inflate(95), mob -> mob.isAlive() && belongsTo(mob, player));
         if (!rivals.isEmpty()) {
             GardenPath.message(player, "ongoing");
             return;
         }
-        var guard = new Husk(EntityType.HUSK, level);
-        guard.getPersistentData().putUUID(OWNER, player.getUUID());
-        guard.setCustomName(Component.translatable("garden.absmod.rival", player.getName()));
-        guard.setCustomNameVisible(true);
+        var guard = new TrialGuard(TrialGuard.type(), level);
+        guard.challenge(player, advanced);
         guard.moveTo(START.getX()+.5, START.getY(), START.getZ()+.5, 0, 0);
-        guard.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.WOODEN_SWORD));
-        guard.setDropChance(EquipmentSlot.MAINHAND, 0);
-        guard.setCanPickUpLoot(false);
-        guard.setPersistenceRequired();
-        guard.setTarget(player);
-        if (level.addFreshEntity(guard)) GardenPath.message(player, "begin");
-    }
-
-    public static void maintain(Husk guard) {
-        if (!guard.isAlive()) return;
-        var owner = guard.level().getPlayerByUUID(guard.getPersistentData().getUUID(OWNER));
-        if (owner == null || !owner.isAlive() || owner.isSpectator() || owner.isCreative()
-                || guard.level().dimension() != CherryArena.DIMENSION || owner.distanceToSqr(0,CherryArena.FLOOR,0) > 44*44
-                || guard.tickCount >= 2400) {
-            if (owner instanceof ServerPlayer player && player.isAlive()) GardenPath.message(player, "retry");
-            guard.discard();
-            return;
-        }
-        if (guard.getTarget() != owner) guard.setTarget(owner);
+        if (level.addFreshEntity(guard)) GardenPath.message(player, advanced ? "spar" : "begin");
     }
 }

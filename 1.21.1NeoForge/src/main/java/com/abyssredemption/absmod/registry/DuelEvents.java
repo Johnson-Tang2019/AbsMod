@@ -9,7 +9,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.monster.Husk;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.*;
 import net.neoforged.bus.api.EventPriority;
@@ -29,9 +29,8 @@ public final class DuelEvents {
             if (event.getLevel() instanceof ServerLevel level && level.dimension() == CherryArena.DIMENSION
                     && level.getGameTime() % 20 == 0) GardenDuel.ensureGuide(level);
         });
-        bus.addListener((EntityTickEvent.Pre event) -> {
-            if (event.getEntity() instanceof Husk guard && !guard.level().isClientSide && GardenDuel.opponent(guard))
-                GardenDuel.maintain(guard);
+        bus.addListener((EntityJoinLevelEvent event) -> {
+            if (!event.getLevel().isClientSide && GardenDuel.legacy(event.getEntity())) event.setCanceled(true);
         });
         bus.addListener((PlayerInteractEvent.EntityInteract event) -> {
             if (!GardenDuel.guide(event.getTarget())) return;
@@ -110,8 +109,14 @@ public final class DuelEvents {
         if (victim.level().dimension() != CherryArena.DIMENSION || !GardenDuel.melee(event.getSource())
                 || !(event.getSource().getEntity() instanceof ServerPlayer player)) return;
         if (GardenDuel.belongsTo(victim, player)) {
-            BladeAdvancements.award(player, "garden_duel");
-            GardenPath.message(player, "victory");
+            if (((TrialGuard)victim).advanced()) {
+                boolean first = !GardenPath.done(player, "petal_mastery");
+                BladeAdvancements.award(player, "petal_mastery");
+                GardenPath.message(player, first ? "mastered" : "again");
+            } else {
+                BladeAdvancements.award(player, "garden_duel");
+                GardenPath.message(player, "victory");
+            }
         } else if (!CherryArena.isBoss(victim) && !(victim instanceof ServerPlayer)) return;
         PacketDistributor.sendToPlayersTrackingEntityAndSelf(player,
                 new FinisherPayload(player.getUUID(), victim.getBoundingBox().getCenter()));

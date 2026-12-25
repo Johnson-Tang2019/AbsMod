@@ -38,10 +38,14 @@ public final class AbsModNeoForge {
             net.neoforged.neoforge.registries.DeferredRegister.create(
                     net.minecraft.core.registries.Registries.ENTITY_TYPE, AbsMod.MOD_ID);
     static {
+        ENTITIES.register("garden_guide", com.abyssredemption.absmod.garden.GardenGuide::create);
+        ENTITIES.register("trial_guard", com.abyssredemption.absmod.garden.TrialGuard::create);
         ENTITIES.register("mirror_echo", com.abyssredemption.absmod.entity.MirrorEchoEntity::create);
         ENTITIES.register("blade_spirit", com.abyssredemption.absmod.entity.SpiritEntityType::create);
     }
     private static void attributes(net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent event) {
+        event.put(com.abyssredemption.absmod.garden.GardenGuide.type(), com.abyssredemption.absmod.garden.GardenGuide.attributes().build());
+        event.put(com.abyssredemption.absmod.garden.TrialGuard.type(), com.abyssredemption.absmod.garden.TrialGuard.attributes().build());
         event.put(com.abyssredemption.absmod.entity.MirrorEchoEntity.type(), com.abyssredemption.absmod.entity.MirrorEchoEntity.attributes().build());
         event.put(com.abyssredemption.absmod.entity.SpiritEntityType.get(),
                 com.abyssredemption.absmod.entity.BladeSpiritEntity.attributes().build());

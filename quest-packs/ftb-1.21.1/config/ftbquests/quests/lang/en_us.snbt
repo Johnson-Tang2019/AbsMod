@@ -67,5 +67,29 @@
   "task.2200000000000001.title": "Reach the Eternal Immortal Realm",
   "task.2400000000000001.title": "Prepare a Stack of End Stone",
   "task.2600000000000001.title": "Prepare Sixteen Ender Pearls",
-  "task.2800000000000001.title": "Return to the Overworld"
+  "task.2800000000000001.title": "Return to the Overworld",
+  "quest.71E0E638CC9A9008.title": "The lantern bearer",
+  "quest.71E0E638CC9A9008.quest_desc": [
+    "Face north from the gate. RMB wears flowers and carries a lantern on your right. Chop cherry wood with a cherry axe and use incense in the air. Talk in non-Peaceful Survival to begin."
+  ],
+  "quest.71E0E638CC9A9009.title": "The fox mask",
+  "quest.71E0E638CC9A9009.quest_desc": [
+    "Defeat your guard in melee within two minutes. Step aside from a line of petals and counter. Death, logging out or going 44 blocks from the center ends the trial."
+  ],
+  "quest.71E0E638CC9A900A.title": "Initiation",
+  "quest.71E0E638CC9A900A.quest_desc": [
+    "After victory, talk to RMB with two free slots for the DaoMod guide and cushion. Without DaoMod, your victory is saved until it is installed."
+  ],
+  "quest.71E0E638CC9A900B.title": "First meditation",
+  "quest.71E0E638CC9A900B.quest_desc": [
+    "Outside the court, place the cushion and sit on it. Wait for a progress gain. Sitting alone or using a pill does not count. Existing practitioners can meditate again."
+  ],
+  "quest.71E0E638CC9A900C.title": "Petal Warden",
+  "quest.71E0E638CC9A900C.quest_desc": [
+    "Sneak and interact with RMB empty-handed. Sidestep lines of petals. Back away four blocks from a fan of petals. Counter in melee within two minutes. Retry without losing progress."
+  ],
+  "quest.71E0E638CC9A900D.title": "A light to carry",
+  "quest.71E0E638CC9A900D.quest_desc": [
+    "After your first advanced victory, stand and talk to RMB with one free slot. Equip the lantern in your offhand or Curios belt. This gift is personal and awarded once. Continue with the Dao guide."
+  ]
 }

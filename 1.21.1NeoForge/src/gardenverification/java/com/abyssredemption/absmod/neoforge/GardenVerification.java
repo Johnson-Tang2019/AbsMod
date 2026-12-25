@@ -18,8 +18,6 @@ import net.minecraft.server.level.*;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.monster.Husk;
-import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.projectile.Arrow;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.crafting.*;
@@ -39,6 +37,10 @@ public final class GardenVerification {
     private final boolean reopen = Boolean.getBoolean("absmod.gardenReopen");
     private boolean opened, sawCut;
     private int frame, ticks, phase;
+    private TrialGuard rival;
+    private boolean avoidedDraw, avoidedSweep;
+    private float before;
+    private int strikes;
 
     public GardenVerification() {
         check(world.matches("absmod-arena-[0-9]+"), "disposable world required");
@@ -62,12 +64,16 @@ public final class GardenVerification {
         server.submit(() -> step(server.getPlayerList().getPlayers().getFirst())).join();
         if (phase == 3 && ticks == 65) photo(client,"tree");
         if (phase == 5 && ticks == 25) photo(client,"guide");
-        if (phase == 6) client.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
+        if (phase == 6 && ticks == 13) photo(client, "guard");
+        if (phase == 6 && ticks == 29) photo(client, "draw");
+        if (phase == 6 && ticks == 35) client.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
+        if (phase == 8) client.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+        if (phase == 12 && ticks == 14) photo(client, "sweep");
         if (phase == 7 && FinisherMotion.playing(client.player)) {
             sawCut = true;
             if (ticks == 4 || ticks == 8 || ticks == 12) photo(client,"cut-"+ticks);
         }
-        if (phase == 10) client.stop();
+        if (phase == 99) client.stop();
     }
 
     private void photo(Minecraft client, String name) {
@@ -91,7 +97,33 @@ public final class GardenVerification {
                 check(!GardenPath.unlocked(p), "legacy character prepared");
                 System.out.println("GARDEN_LEGACY_PREPARED");
             }
-            phase=10;
+            move(p,p.server.getLevel(CherryArena.DIMENSION),GardenDuel.GUIDE.south(3));
+            phase=90;
+            ticks=0;
+            return;
+        }
+        if (phase==90 && ticks>=55) {
+            var area=new AABB(GardenDuel.GUIDE).inflate(16);
+            check(level.getEntitiesOfClass(GardenGuide.class,area).size()==1,"exactly one migrated attendant");
+            check(level.getEntitiesOfClass(net.minecraft.world.entity.npc.Villager.class,area).isEmpty(),"no former guide");
+            var original=new net.minecraft.world.entity.npc.Villager(net.minecraft.world.entity.EntityType.VILLAGER,level);
+            original.moveTo(GardenDuel.GUIDE.west(2),0,0);
+            check(level.addFreshEntity(original),"unrelated villager preserved");
+            original.discard();
+            var old=new net.minecraft.world.entity.monster.Husk(net.minecraft.world.entity.EntityType.HUSK,level);
+            old.moveTo(GardenDuel.GUIDE.west(2),0,0);
+            old.getPersistentData().putUUID("absmod_duelist_owner",p.getUUID());
+            check(!level.addFreshEntity(old),"stale trial retired");
+            int previousLights=p.getInventory().countItem(item("cherry_blossom_lantern").getItem());
+            var cushion=BuiltInRegistries.ITEM.get(ResourceLocation.parse("abyssredemptiondaomod:putuan"));
+            int previous=p.getInventory().countItem(cushion);
+            p.interactOn(guide(level),InteractionHand.MAIN_HAND);
+            check(p.getInventory().countItem(cushion)==previous,"no duplicate Dao reward");
+            check(p.getInventory().countItem(item("cherry_blossom_lantern").getItem())==previousLights,"no duplicate lantern after reload");
+            System.out.println("COURT_MIGRATION_PASS");
+            move(p,p.server.overworld(),ROOT.west(2));
+            phase=16;
+            ticks=0;
             return;
         }
         if (phase == 0) {
@@ -106,7 +138,7 @@ public final class GardenVerification {
             ModEvent.increaseRealmProgress(p, 50);
             check(data.getRealmProgress()==0, "locked progress");
             var ftb=ServerQuestFile.INSTANCE;
-            check(ftb.getChapter(0x1C4E810187B7DDC2L).getQuests().size()==121, "garden chapter");
+            check(ftb.getChapter(0x1C4E810187B7DDC2L).getQuests().size()==124, "garden chapter");
             for (long id : new long[]{0x3C00000000000000L,0x3E00000000000000L,0x1100000000000001L})
                 check(ftb.getChapter(id)!=null, "DaoMod chapter " + id);
             for (int x=-6;x<=3;x++) for (int z=-4;z<=4;z++) level.setBlockAndUpdate(ROOT.offset(x,-1,z),Blocks.GRASS_BLOCK.defaultBlockState());
@@ -163,7 +195,7 @@ public final class GardenVerification {
             System.out.println("GARDEN_ORE_INCENSE_AXE_TREE_PASS");
             advance();
         } else if (phase==3 && ticks>80) {
-            move(p,p.server.getLevel(CherryArena.DIMENSION),GardenDuel.GUIDE.south(3));
+            p.teleportTo(p.server.getLevel(CherryArena.DIMENSION),4.5,70,41.3,Set.of(),180,14);
             advance();
         } else if (phase==4 && ticks>35) {
             p.setGameMode(GameType.SURVIVAL);
@@ -173,23 +205,34 @@ public final class GardenVerification {
             var guide=guide(level);
             p.interactOn(guide,InteractionHand.MAIN_HAND);
             p.interactOn(guide,InteractionHand.MAIN_HAND);
-            var guards=level.getEntitiesOfClass(Husk.class,new AABB(GardenDuel.GUIDE).inflate(40),g->GardenDuel.belongsTo(g,p));
+            var guards=level.getEntitiesOfClass(TrialGuard.class,new AABB(GardenDuel.GUIDE).inflate(40),g->GardenDuel.belongsTo(g,p));
             check(guards.size()==1,"one personalized guard");
             var guard=guards.getFirst();
-            guard.setNoAi(true);
+            check(guard.getType()==TrialGuard.type() && guide.getType()==GardenGuide.type(), "custom court types");
+            before=p.getHealth();
+            rival=guard;
             var arrow=new Arrow(level,p,new ItemStack(Items.ARROW),null);
             check(!guard.hurt(level.damageSources().arrow(arrow,p),4),"arrow rejected");
             hold(p,item("blossom_staff"));
             check(!p.gameMode.useItem(p,level,p.getMainHandItem(),InteractionHand.MAIN_HAND).consumesAction(),"staff blocked");
             hold(p,new ItemStack(Items.DIAMOND_SWORD));
             move(p,level,guard.blockPosition().south(2));
-            guard.setHealth(1);
+            p.teleportTo(level,guard.getX(),guard.getY(),guard.getZ()+2.6,Set.of(),180,14);
+            p.removeAllEffects();
+            before=p.getHealth();
             advance();
-        } else if (phase==6 && ticks>25) {
-            var guard=level.getEntitiesOfClass(Husk.class,p.getBoundingBox().inflate(4),g->GardenDuel.belongsTo(g,p)).getFirst();
-            p.attack(guard);
-            check(guard.isDeadOrDying() && GardenPath.done(p,"garden_duel"),"melee victory");
-            advance();
+        } else if (phase==6 && ticks>40) {
+            check(p.getHealth()<before || strikes>0,"real guard strike");
+            if (ticks%14==0) {
+                move(p,level,rival.blockPosition().south(2));
+                p.attack(rival);
+                strikes++;
+                if (rival.isDeadOrDying()) {
+                    check(GardenPath.done(p,"garden_duel"),"melee victory");
+                    System.out.println("COURT_FIRST_PASS strikes="+strikes);
+                    advance();
+                }
+            }
         } else if (phase==7 && ticks>30) {
             check(sawCut,"finisher packet and animation");
             move(p,level,GardenDuel.GUIDE.south(2));
@@ -216,9 +259,10 @@ public final class GardenVerification {
             hold(p,ItemStack.EMPTY);
             use(p,seat);
             check(p.isPassenger(),"DaoMod meditation seat");
+            check(!GardenPath.done(p,"first_meditation"), "sitting alone does not count");
             advance();
         } else if (phase==8 && ticks>=125) {
-            check(data.getRealmProgress()>0,"DaoMod meditation");
+            check(data.getRealmProgress()>0 && GardenPath.done(p,"first_meditation"),"DaoMod meditation");
             var file = ServerQuestFile.INSTANCE;
             var team = file.getTeamData(p).orElseThrow();
             for (long id = 0x71E0E638CC9A9001L; id <= 0x71E0E638CC9A900AL; id++)
@@ -231,7 +275,78 @@ public final class GardenVerification {
             check(level.getEntitiesOfClass(net.minecraft.world.entity.decoration.ArmorStand.class,
                     p.getBoundingBox().inflate(3), seat->seat.getTags().contains("daomod_seat")).isEmpty(),"seat cleanup");
             System.out.println("GARDEN_SEAT_CLEANUP_PASS");
-            phase=10;
+            move(p,p.server.getLevel(CherryArena.DIMENSION), GardenDuel.GUIDE.south(3));
+            advance();
+        } else if (phase==10 && ticks>40) {
+            p.setHealth(p.getMaxHealth());
+            hold(p,ItemStack.EMPTY);
+            p.setShiftKeyDown(true);
+            p.interactOn(guide(level),InteractionHand.MAIN_HAND);
+            p.setShiftKeyDown(false);
+            rival=level.getEntitiesOfClass(TrialGuard.class,new AABB(GardenDuel.GUIDE).inflate(40),
+                    g->g.belongsTo(p) && g.advanced()).getFirst();
+            before=p.getHealth();
+            hold(p,new ItemStack(Items.DIAMOND_SWORD));
+            move(p,level,rival.blockPosition().south(2));
+            advance();
+        } else if (phase==11) {
+            if (rival.stance()==TrialGuard.DRAW && !avoidedDraw) {
+                move(p,level,rival.blockPosition().east(2));
+                avoidedDraw=true;
+            } else if (rival.stance()==TrialGuard.CLEAVE) {
+                check(avoidedDraw && p.getHealth()==before,"dodge first cut");
+                p.teleportTo(level,rival.getX()+4.3,rival.getY(),rival.getZ()-1.25,Set.of(),74,9);
+                avoidedSweep=true;
+                advance();
+            }
+        } else if (phase==12 && ticks>23) {
+            check(avoidedSweep && p.getHealth()==before,"dodge sweep");
+            System.out.println("COURT_DODGE_PASS");
+            strikes=0;
+            advance();
+        } else if (phase==13 && ticks%14==0) {
+            move(p,level,rival.blockPosition().south(2));
+            p.attack(rival);
+            strikes++;
+            if (rival.isDeadOrDying()) {
+                check(GardenPath.done(p,"petal_mastery"),"advanced victory");
+                move(p,level,GardenDuel.GUIDE.south(3));
+                advance();
+            }
+        } else if (phase==14 && ticks>22) {
+            var lantern=item("cherry_blossom_lantern").getItem();
+            int previous=p.getInventory().countItem(lantern);
+            var storage = p.getInventory().items;
+            var filled = new ArrayList<Integer>();
+            for (int i=0; i<storage.size(); i++) {
+                if (!storage.get(i).isEmpty()) continue;
+                storage.set(i,new ItemStack(Items.STONE,64));
+                filled.add(i);
+            }
+            p.interactOn(guide(level),InteractionHand.MAIN_HAND);
+            check(!GardenPath.done(p,"return_lantern"),"lantern retained with full inventory");
+            for (int slot : filled) storage.set(slot,ItemStack.EMPTY);
+            p.interactOn(guide(level),InteractionHand.MAIN_HAND);
+            p.interactOn(guide(level),InteractionHand.MAIN_HAND);
+            check(p.getInventory().countItem(lantern)==previous+1 && GardenPath.done(p,"return_lantern"),"single lantern");
+            advance();
+        } else if (phase==15 && ticks>30) {
+            var file=ServerQuestFile.INSTANCE;
+            var team=file.getTeamData(p).orElseThrow();
+            for(long id=0x71E0E638CC9A900BL;id<=0x71E0E638CC9A900DL;id++)
+                check(team.isCompleted(file.getQuest(id)), "FTB court " + Long.toHexString(id));
+            hold(p,ItemStack.EMPTY);
+            p.setShiftKeyDown(true);
+            p.interactOn(guide(level),InteractionHand.MAIN_HAND);
+            p.setShiftKeyDown(false);
+            rival=level.getEntitiesOfClass(TrialGuard.class,new AABB(GardenDuel.GUIDE).inflate(40),
+                    g->g.belongsTo(p) && g.advanced() && g.isAlive()).getFirst();
+            System.out.println("COURT_MASTERY_LANTERN_FTB_PASS strikes="+strikes);
+            move(p,p.server.overworld(),ROOT.west(2));
+            advance();
+        } else if (phase==16 && ticks>30) {
+            check(rival==null || !rival.isAlive(), "abandoned sparring partner removed");
+            phase=99;
         }
     }
 
@@ -266,8 +381,8 @@ public final class GardenVerification {
             check(player.server.getRecipeManager().byKey(ResourceLocation.parse("absmod:"+name)).isPresent(),name);
     }
 
-    private static Villager guide(ServerLevel level) {
-        return level.getEntitiesOfClass(Villager.class,new AABB(GardenDuel.GUIDE).inflate(3),GardenDuel::guide).getFirst();
+    private static GardenGuide guide(ServerLevel level) {
+        return level.getEntitiesOfClass(GardenGuide.class,new AABB(GardenDuel.GUIDE).inflate(3),GardenDuel::guide).getFirst();
     }
     private static void use(ServerPlayer p, BlockPos pos) {
         p.gameMode.useItemOn(p,p.serverLevel(),p.getMainHandItem(),InteractionHand.MAIN_HAND,

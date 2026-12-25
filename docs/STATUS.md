@@ -1,5 +1,16 @@
 # Ab's Mod 当前状态、TODO 与下一批任务
 
+## 2026-12-25 · 花影剑卫 0.14.0（1.21.1 NeoForge）
+
+基线为本地 main 的 0ea036a。保留两份未跟踪美术目录、DaoMod 原包和历史版本。见[花庭玩法和五张客户端截图](CHERRY_GARDEN.md#客户端实拍)。
+
+- COURT-CAST。活动 common 新增 `GardenGuide`、`TrialGuard`、`CourtRenderer`，NeoForge 注册实体、属性和客户端渲染器。两种独立实体分别为 `absmod:garden_guide` 和 `absmod:trial_guard`。由 `tools/art/garden_cast.py` 生成两份 Bedrock 1.12.0 几何和独立 160×160 图集，132 与 127 个部件。实拍检查了花簪、提灯、白狐面甲、长刀、蓄势与收势。横扫首轮出现身体转向滞后，已同步锁定方向并复拍。
+- COURT-MIGRATE。仅替换花庭中旧固定 UUID 的引路人，清理带个人归属标记的旧试炼尸壳。读取 0.13.0 副本与升级后的实体区块，旧位置由一个村民变为一个引路人，UUID 未变。重开检查原修为、引路人唯一性、无重复发放、无关村民可生成和旧守卫清理。原存档没有参与测试。
+- COURT-DUEL / DAO-SPAR。更新 `GardenDuel`、`GardenPath`、`DuelEvents`、`DaoCultivationMixin`。玩家完成实际蒲团修炼后可参与进阶切磋。简体中文开发客户端与真实 DaoMod 1.0.0 联动，试炼与进阶守卫均保留 AI 和全生命。测试脚本以钻石剑分别攻击四次、六次，验证守卫命中、侧移躲直斩、后撤躲横扫、背包满时保留赠灯、重复交谈防重领、再次挑战和离场清理。攻击和走位由脚本控制，部分定位使用传送。未做从零生存平衡验收。
+- COURT-GUIDE。更新 `FieldGuideItem`、两种语言、三项进度、FTB 主章及配套规格。手册 88 页，主章 124 项，另有原 DaoMod 31 项。旧 121 项 ID、依赖、任务判定和奖励不变。四章实际加载 155 项，新增三项均按 FTB 队伍记录确认完成。
+- 运行记录。开发客户端 `GardenVerification`、旧版副本重开、花门、心镜、首领贴地、光照与保护测试通过。未装 DaoMod 的独立服校验 150907 个模板位置，`CourtOwnershipVerification` 用两个服务器模拟身份检查各自的攻击权限与跨场伤害拦截。未作两台真实客户端联机验收。第三方厨具可选条目缺失的既有标签日志仍存在。记录在本机 `build/spring/court3.log`、`court-migration.log`、`court-reopen.log`、`court-server.log`、`court-arena.log`。
+- 交付。根项目 build、活动项目工坊客户端回归及最终 build 均通过。正式包 996 个 JSON、CRC、旧资源、角色模型与图集、全部中英手册页面和测试类排除检查通过。PCL2 `1.21.1-NeoForge_21.1.265_miao` 实例的 JAR、任务主章与双语文件共四份已回读，旧版四份文件备份到实例 `absmod-backups/20261225-135938`。DaoMod 与三章道途任务的哈希保持原值。JAR SHA-256 为 `6009b11b17a8e0dc2462f5b86fa8a877f45dce97c369acdd021b4d3a6e5798e0`。未启动安装后的 PCL2 实例。
+
 ## 2026-12-25 · 花庭入道 0.13.0（1.21.1 NeoForge）
 
 基于本地 main 的 814930d，保留未跟踪的两份美术目录与历史构建。玩法、PROPOSED 数值、DaoMod 来源和五张实拍见[花庭入道](CHERRY_GARDEN.md)。

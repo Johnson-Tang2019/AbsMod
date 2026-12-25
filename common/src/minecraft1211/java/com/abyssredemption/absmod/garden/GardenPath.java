@@ -31,6 +31,28 @@ public final class GardenPath {
         BladeAdvancements.award(player, "cultivation");
     }
 
+    public static void meditation(ServerPlayer player) {
+        if (!unlocked(player) || done(player, "first_meditation")) return;
+        BladeAdvancements.award(player, "first_meditation");
+        message(player, "ready");
+    }
+
+    static void report(ServerPlayer player) {
+        var progress = player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
+        if (done(player, "petal_mastery") && !progress.getBoolean("absmod_lantern_awarded")) {
+            var lantern = BuiltInRegistries.ITEM.get(ResourceLocation.parse("absmod:cherry_blossom_lantern"));
+            if (!player.addItem(new ItemStack(lantern))) {
+                message(player, "one_space");
+                return;
+            }
+            progress.putBoolean("absmod_lantern_awarded", true);
+            BladeAdvancements.award(player, "return_lantern");
+            message(player, "lantern");
+            return;
+        }
+        message(player, done(player, "first_meditation") ? "practice" : "meditate");
+    }
+
     static void reward(ServerPlayer player) {
         if (unlocked(player)) {
             message(player, "welcome");

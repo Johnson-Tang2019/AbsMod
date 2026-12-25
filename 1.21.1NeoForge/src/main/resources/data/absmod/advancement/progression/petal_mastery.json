@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/first_meditation",
+  "display": {
+    "icon": {
+      "id": "absmod:cherry_axe"
+    },
+    "title": {
+      "translate": "advancement.absmod.petal_mastery.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.petal_mastery.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

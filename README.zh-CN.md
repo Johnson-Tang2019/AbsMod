@@ -1,6 +1,8 @@
 # Ab's Mod
 
-**Minecraft 1.21.1 NeoForge 是后续唯一开发版本。** 观察手册共 85 页，可选的 FTB 任务包包含 121 项本模组任务与 31 项道途任务。[安装说明](docs/PORT_1211.md)
+**Minecraft 1.21.1 NeoForge 是后续唯一开发版本。** 观察手册共 88 页，可选的 FTB 任务包包含 124 项本模组任务与 31 项道途任务。[安装说明](docs/PORT_1211.md)
+
+**0.14.0 · 花影剑卫。** 去南门找提灯的花庭引路人 RMB。对阵白面守卫时，看到直线花瓣就侧移。在场外用 DaoMod 蒲团打坐取得修为后，空手潜行右键 RMB 开启花影对练。看到扇形花瓣后撤四格。首次获胜再站立右键领取樱花提灯。[花庭攻略与实拍](docs/CHERRY_GARDEN.md)
 
 **0.13.0 · 花庭入道。** 在樱花树林采樱晶，或在老家就地合成。用樱花斧砍樱木，手持香薰对空气右键，再找竞技场南门右侧的引路人 RMB。近身击败自己的守卫后留两个空位，回去交任务开启《道途劫灭》。园艺支线还有六种香薰、香薰机、玫瑰金矿和罕见的樱花巨树苗。[配方、决斗与联动](docs/CHERRY_GARDEN.md)
 
@@ -63,7 +65,7 @@
 
 ## 构建与启动
 
-Gradle 使用 JDK 25，游戏使用 JDK 21。在 IDE 导入仓库根目录，默认生成 `1.21.1NeoForge/build/libs/absmod-neoforge-0.13.0+1.21.1.jar`。
+Gradle 使用 JDK 25，游戏使用 JDK 21。在 IDE 导入仓库根目录，默认生成 `1.21.1NeoForge/build/libs/absmod-neoforge-0.14.0+1.21.1.jar`。
 
 ```powershell
 ./gradlew.bat build

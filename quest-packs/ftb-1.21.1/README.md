@@ -1,5 +1,11 @@
 # Ab's Mod quest export / 任务导出
 
+## 0.14.0
+
+The 121 existing quest IDs remain unchanged. The main chapter now has 124 quests. First meditation, advanced melee practice and the one-time lantern bring the total to 155 with DaoMod. Update the main chapter and both translations together. The three DaoMod chapters are unchanged.
+
+主章保留前 121 项任务身份，补充引路人辨认与直斩提示。新增初次吐纳、花影剑卫、一灯同行三项。同步主章节和中英语言文件，不替换已有队伍记录。道途三章沿用上版。
+
 ## 0.13.0
 
 Merge the chapter and language files into the instance. Keep the existing team data. Ab's Mod now has 121 quests. With DaoMod 1.0.0, add cultivation_basics.snbt, sects.snbt and realms.snbt for 31 more. Their IDs and translation keys were normalized for FTB Quests 2101.1.37. Omit those three files without DaoMod. Avoid replacing existing custom DaoMod chapters or mixing two definitions for one chapter.

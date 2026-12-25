@@ -1,6 +1,8 @@
 # Ab's Mod
 
-**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 85 pages. The optional FTB pack has 121 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md)
+**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 88 pages. The optional FTB pack has 124 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md)
+
+**0.14.0 · The Petal Warden.** Follow the lantern bearer at the south gate. Watch the fox mask guard and step aside from the line of petals. After gaining progress on a DaoMod cushion, sneak and talk to RMB empty-handed to spar with the Warden. Back away from the fan of petals. Return standing to collect your first-win lantern. [Court guide and screenshots](docs/CHERRY_GARDEN.md)
 
 **0.13.0 · The path to cultivation.** Mine cherry crystals or craft them in an old settlement. Use a cherry axe on cherry wood, release a scent in the air, then meet RMB to the right of the south gate. Defeat your guard in melee and return with two free slots to start DaoMod. Six scents, a diffuser, rose gold veins and a rare giant sapling give you more reasons to tend the garden. [Recipes, duels and integration](docs/CHERRY_GARDEN.md)
 
@@ -63,7 +65,7 @@ The Milkshake Tray displays up to four drinks for anyone to take. Right-click a 
 
 ## Build and run
 
-Install JDK 25 for Gradle and JDK 21 for the game. Import the repository root in your IDE. The root build produces `1.21.1NeoForge/build/libs/absmod-neoforge-0.13.0+1.21.1.jar`.
+Install JDK 25 for Gradle and JDK 21 for the game. Import the repository root in your IDE. The root build produces `1.21.1NeoForge/build/libs/absmod-neoforge-0.14.0+1.21.1.jar`.
 
 ```powershell
 ./gradlew.bat build
