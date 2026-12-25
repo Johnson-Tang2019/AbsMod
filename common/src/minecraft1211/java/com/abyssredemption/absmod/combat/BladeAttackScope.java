@@ -32,6 +32,12 @@ public final class BladeAttackScope {
     public static void bindSource(Object player, Object source) {
         if (fullStrength(player)) { CURRENT.get().source = source; }
     }
+    public static boolean primaryHit(Object player, Object target, Object source) {
+        Frame frame = CURRENT.get();
+        return frame != null && frame.claimed && frame.depth == 1 && frame.player == player
+                && frame.target == target && frame.source == source;
+    }
+
     public static boolean claimPrimary(Object target, Object source) {
         Frame frame = CURRENT.get();
         if (frame == null || frame.depth != 1 || frame.claimed || frame.target != target || frame.source != source) { return false; }

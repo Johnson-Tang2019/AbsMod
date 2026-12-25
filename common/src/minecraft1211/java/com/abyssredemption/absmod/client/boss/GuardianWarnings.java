@@ -2,6 +2,7 @@ package com.abyssredemption.absmod.client.boss;
 
 import com.abyssredemption.absmod.boss.GuardianEncounter;
 import com.abyssredemption.absmod.boss.GuardianZone;
+import com.abyssredemption.absmod.client.EffectBuffers;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -29,7 +30,10 @@ public final class GuardianWarnings extends RenderStateShard {
         for (var entity : tracked) {
             if (entity.level() != level || !entity.isAlive() || entity.warnings().isEmpty()
                     || entity.distanceToSqr(eye) > 72 * 72) continue;
-            if (buffer == null) buffer = buffers.getBuffer(FLOOR);
+            if (buffer == null) {
+                buffers = EffectBuffers.immediate(buffers);
+                buffer = buffers.getBuffer(FLOOR);
+            }
             double progress = entity.progress(partial);
             int pigment = level.dimension() == Level.NETHER ? 0xff583f
                     : level.dimension() == Level.END ? 0xe553ff : 0xd32870;

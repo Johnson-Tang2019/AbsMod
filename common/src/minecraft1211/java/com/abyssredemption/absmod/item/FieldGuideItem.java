@@ -25,15 +25,19 @@ public final class FieldGuideItem extends WrittenBookItem {
                 && com.abyssredemption.absmod.boss.MoonveilRitual.isCrystal(player.getOffhandItem());
         var pages = new ArrayList<Filterable<Component>>();
         boolean landmarks = hand == InteractionHand.MAIN_HAND && player.getOffhandItem().is(Items.COMPASS);
-        if (landmarks) {
+        boolean expeditions = hand == InteractionHand.MAIN_HAND
+                && (player.getOffhandItem().is(Items.MAP) || player.getOffhandItem().is(Items.FILLED_MAP));
+        if (expeditions) {
+            pages.addAll(com.abyssredemption.absmod.expedition.ExpeditionJournal.pages(player));
+        } else if (landmarks) {
             pages.addAll(com.abyssredemption.absmod.landmark.LandmarkJournal.pages(player));
         } else if (guardians) {
             pages.addAll(com.abyssredemption.absmod.boss.GuardianJournal.pages(player));
         } else {
-            for (int i = 1; i <= 100; ++i)
+            for (int i = 1; i <= 106; ++i)
                 pages.add(Filterable.passThrough(Component.translatable("guide.absmod.page." + i)));
         }
-        var title = landmarks ? "六境拾珍" : guardians ? "樱境九守" : "猫咪观察手册";
+        var title = expeditions ? "异界远征" : landmarks ? "六境拾珍" : guardians ? "樱境九守" : "猫咪观察手册";
         player.getItemInHand(hand).set(DataComponents.WRITTEN_BOOK_CONTENT,
                 new WrittenBookContent(Filterable.passThrough(title), "Ab's Mod", 0, pages, true));
         // Synchronize generated pages before the client receives the open-book packet.

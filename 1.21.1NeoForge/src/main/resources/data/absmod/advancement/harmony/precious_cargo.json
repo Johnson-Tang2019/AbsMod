@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:harmony/light_landing",
+  "display": {
+    "icon": {
+      "id": "absmod:bloom_tea_house_keepsake"
+    },
+    "title": {
+      "translate": "advancement.absmod.harmony.precious_cargo.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.harmony.precious_cargo.description"
+    },
+    "frame": "challenge",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

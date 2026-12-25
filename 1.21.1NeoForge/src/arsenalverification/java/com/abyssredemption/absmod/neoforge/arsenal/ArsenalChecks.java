@@ -41,7 +41,7 @@ public final class ArsenalChecks {
 
     public static void prepare(ServerPlayer player) {
         var file = ServerQuestFile.INSTANCE;
-        check(file.getChapter(0x1C4E810187B7DDC2L).getQuests().size() == 175, "quest chapter");
+        check(file.getChapter(0x1C4E810187B7DDC2L).getQuests().size() == 191, "quest chapter");
         var bag = player.getInventory();
         bag.clearContent();
         bag.add(new ItemStack(Items.IRON_INGOT, 16));

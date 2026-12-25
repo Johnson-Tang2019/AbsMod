@@ -1,0 +1,70 @@
+# 1.21.1 光影兼容与回归
+
+适用 Minecraft Java 1.21.1、NeoForge 21.1.265、Java 21。Iris 和 Sodium 均为可选客户端模组。发布代码没有直接引用其类。下列测试只在独立开发目录运行，光影包由测试客户端自行提供。
+
+## 这次改了什么
+
+- **喵刀和地面预警**。在本机 Iris 1.8.12 中，世界绘制阶段会把 `RenderBuffers.bufferSource()` 替换为分批提交的缓冲。该实现的 `endBatch(RenderType)` 直接返回。刀光和预警原先在 `AFTER_PARTICLES` 仍调用这个方法，无法自行保证当帧显示。现在 [EffectBuffers](../common/src/minecraft1211/java/com/abyssredemption/absmod/client/EffectBuffers.java) 在遇到替代缓冲时复用专用的原版即时缓冲，只提交当前特效。原版直接使用原有缓冲。保留半透明、加亮、深度测试和预警范围，不提交其他模组的整批图元。
+- **第一人称**。Iris 会在副手玻璃等情形分开绘制实心和半透明手持物。双方原来都在 `renderArmWithItem` 入口可取消注入。喵刀现在使用优先级 900，先让 Iris 默认优先级的手部筛选执行，再绘制动作。退出时恢复矩阵栈。首领动作、伤害判定、武器贴图与挥斩节奏保持原值。
+- **剑灵面片**。场次 2026122504 的剑灵出现密集彩色噪点，场次 2026122505 关闭 Iris 与 Sodium 后恢复。1.21.1 的 Bedrock 加载器先构造 1×1 占位立方体，再填入实际面片。Sodium 0.6.13 的 `CubeMixin` 在构造时已缓存占位坐标，快速绘制时可能跳过后填的顶点和逐面 UV。[AuthoredCube](../common/src/minecraft1211/java/com/abyssredemption/absmod/bedrock/client/AuthoredCube.java) 沿用原版骨骼与姿态树，单独提交作者定义的顶点、法线和 UV。改动限于 1.21.1 客户端的 Bedrock 面片及旧剑灵几何读取器。共用读取器的引路人和试炼守卫仍需另测。
+- **提灯、瞄具与首领本体**。提灯沿用客户端方块光照，佩戴检查和光照包重算保持原有逻辑。TaCZ 1.2.0-hotfix2 本身提供 `IrisCompat`，负责手持缓冲、阴影阶段查询和整批提交。织霞铳沿用 TaCZ 的模型与第一人称瞄具通道，枪口闪光使用原版半透明粒子。九守材质沿用实体纹理和附加自发光层。没有为某款光影强制改写曝光、着色器或阴影参数。
+
+## 验证边界
+
+| 组合 | 覆盖范围 |
+| --- | --- |
+| Iris 1.8.12、Sodium 0.6.13、Complementary Reimagined r5.9.3、TaCZ 1.2.0-hotfix2 | RTX 5070 Ti 独立客户端。首轮 2026122501 的第三人称挥刀、暗黑重击和预警同屏可辨。初次截图使用 F1 隐藏了第一人称双手，修正测试夹具后另开 2026122503。复测中副手玻璃和主手刀同时出现，静止、挥刀、收招姿态不同，截图中未见双刀。重载后暗黑刀身、紫色刀光与最低粒子下露羽鹤的粉色冲刺预警同屏，预警底色仍能透出地板。 |
+| 未装 Iris 和 Sodium、已装 TaCZ 1.2.0-hotfix2 | 对照场次 2026122502 确认第三人称人物、喵刀、副手玻璃、粉色刀光和地面预警。面片修复后，场次 2026122507 使用原版缓冲，5 次动作确认及职业、灯光断言通过。第一人称挥刀时能看到副手玻璃，紫色暗黑刀光和粉色预警可同时辨认。剑灵在 1.7 格近景中脸、耳和服装细节清楚，4 格夜景中提灯照亮剑灵。 |
+| 两种组合的职业与提灯对照 | 场次 2026122504 和 2026122505 均通过动作、弓箭、两种权杖、剑灵数量和提灯断言。弓射出 1 箭，权杖各耗 1 耐久。客户端提灯中心 14、三格外 11、熄灭后 0，服务端保持 0。2026122504 虽通过这些检查，截图仍显示剑灵贴图异常。 |
+| 面片修复后，Complementary Reimagined r5.9.3 | 场次 2026122506 和 2026122508 各 5 次动作确认及职业、灯光断言通过。重载前后均为 `absmod:models/entity/nurse_wine_fox.geo.json`、`absmod:textures/entity/blade_spirit/nurse_wine_fox.png`，196 根骨骼，`fallback=false`。4 格正面可辨耳、脸、衣服和落地阴影，熄灯后地板与剑灵一起变暗。2026122508 的 1.7 格特写也未见彩色噪点，`staff-103` 可见普通权杖浅粉色粒子。 |
+| 面片修复后，Complementary Unbound r5.9.3 | 场次 2026122509 的 5 次动作确认及职业、灯光断言通过。副手玻璃、粉色刀光、重载后紫色刀光、剑灵近景和夜间提灯均可辨。露羽鹤预警截图看得到边线和刀身，所选帧没有拍到紫色刀光，后续左主手场次已补拍两者同屏。 |
+| 原版光照与上述 Iris、Sodium 搭配 MakeUp Ultra Fast 9.6a | [0.7.0 已有提灯测试](BLOSSOM_PATHS.md)记录了移动、切换、跨维度和区块光照更新，中心 14、三格外 11。历史记录与本次新场景分别计数。 |
+| 左主手，Reimagined r5.9.3 | 场次 2026122510 设置左主手和 45 帧上限。游戏保存的上限为 40，未测实际平均帧率。首轮共 208 个绘制帧，收到 5 次动作确认。玻璃在右侧，喵刀静止在左侧，横斩和收招姿态不同。重载后的紫色刀光与粉色冲刺预警同屏，弓、杖、剑灵及灯光断言通过。 |
+| 左主手，Unbound r5.9.3 | 场次 2026122511 使用 60 帧上限。5 次确认与职业、灯光断言通过。预警出现后从第 4 至第 9 刻分次取帧，第 5 和第 8 刻可同时辨认暗黑刀光与粉色预警。连续两刻有时读取同一渲染帧，不以截图数量推算帧率。 |
+| 其他组合 | 仍需核对联机旁观、其他八守、九守半血和跨维度、实战连续按键、不同帧率下枪口闪光、不同显卡和其他光影包。 |
+
+本机 Complementary Reimagined r5.9.3 配合 Iris 1.8.12 在 1.21.1 有未知变量警告，包括 `BIOME_PALE_GARDEN`、`BIOME_SULFUR_CAVES` 和 `endFlashIntensity`。这些日志与光影实际启用同时出现。涉及相应特性的画面仍需分别检查。另有 `rendertype_entity_translucent_emissive` 缺少 `Sampler2` 的警告，在场次 2026122506 与无光影的 2026122507 均出现。
+
+## 实机原帧
+
+下表 23 张归档与客户端原帧逐一核对，SHA-256 一致。其中 11 张来自场次 2026122506，5 张来自左主手场次 2026122510，另有 3 张来自场次 2026122511。
+
+| 场景 | 截图与观察 |
+| --- | --- |
+| 第一、第三人称 | [副手玻璃和主手静止刀](../art/validation/0.16/shader/absmod-shaders-2026122506-glass-ready.png)、[横斩](../art/validation/0.16/shader/absmod-shaders-2026122506-glass-swing-89.png)、[正面挥刀](../art/validation/0.16/shader/absmod-shaders-2026122506-front-122.png)。第一人称能同时看清双手所持物品，第三人称能看见玩家和粉色刀光。 |
+| 左主手对照 | [起手](../art/validation/0.16/shader/absmod-shaders-2026122510-glass-ready.png)、[横斩](../art/validation/0.16/shader/absmod-shaders-2026122510-glass-swing-86.png)、[第三人称](../art/validation/0.16/shader/absmod-shaders-2026122510-front-122.png)、[重载](../art/validation/0.16/shader/absmod-shaders-2026122510-reloaded-219.png)、[冲刺预警](../art/validation/0.16/shader/absmod-shaders-2026122510-crane-and-blade.png)。复测用独立的 prism-left 目录，在视频设置中限制帧率至 40，并在皮肤自定义中切换左主手。 |
+| Unbound 左主手 | [玻璃副手](../art/validation/0.16/shader/absmod-shaders-2026122511-glass-swing-86.png)、[预警第 5 刻](../art/validation/0.16/shader/absmod-shaders-2026122511-crane-overlap-5.png)、[预警第 8 刻](../art/validation/0.16/shader/absmod-shaders-2026122511-crane-overlap-8.png)。 |
+| 重载与首领 | [重载后暗黑挥刀](../art/validation/0.16/shader/absmod-shaders-2026122506-reloaded-219.png)、[刀光与露羽鹤冲刺预警](../art/validation/0.16/shader/absmod-shaders-2026122506-crane-and-blade.png)。粉色预警边线、地板和刀光同时可见。 |
+| 远程职业 | [九阶弓满弦](../art/validation/0.16/shader/absmod-shaders-2026122506-bow-full.png)、[普通权杖施法后](../art/validation/0.16/shader/absmod-shaders-2026122506-staff-103.png)、[暗樱权杖施法后](../art/validation/0.16/shader/absmod-shaders-2026122506-staff-143.png)。暗樱粒子可辨，普通权杖此帧只看到持物。 |
+| 剑灵和提灯 | [白天剑灵](../art/validation/0.16/shader/absmod-shaders-2026122506-spirit-day.png)、[夜间无灯](../art/validation/0.16/shader/absmod-shaders-2026122506-spirit-night.png)、[副手点灯](../art/validation/0.16/shader/absmod-shaders-2026122506-spirit-lit.png)。同一视角下地板和剑灵同时受光。 |
+
+后续场次以相同的 1.7 格距离对照[原版光照](../art/validation/0.16/shader/absmod-shaders-2026122507-spirit-close.png)、[Reimagined](../art/validation/0.16/shader/absmod-shaders-2026122508-spirit-close.png) 和 [Unbound](../art/validation/0.16/shader/absmod-shaders-2026122509-spirit-close.png)。另有[普通权杖的浅粉粒子](../art/validation/0.16/shader/absmod-shaders-2026122508-staff-103.png)。
+
+## 复测
+
+在独立的 `1.21.1NeoForge/build/trail-prism/` 中准备开发依赖、Iris 与 Sodium，放入所选光影包，用 Iris 启用它。以下命令从仓库根执行。每次换用新的纯数字尾号。
+
+```powershell
+.\gradlew.bat -p 1.21.1NeoForge runClient -PtrailProfile=prism-left -PshaderTest=absmod-shaders-2026122510 -PverifyShader
+.\gradlew.bat -p 1.21.1NeoForge runClient -PtrailProfile=unbound-left -PshaderTest=absmod-shaders-2026122511 -PverifyShader
+.\gradlew.bat -p 1.21.1NeoForge runClient -PtrailProfile=plain -PshaderTest=absmod-shaders-2026122512
+```
+
+[测试夹具](../1.21.1NeoForge/src/shaderverification/java/com/abyssredemption/absmod/neoforge/ShaderVerification.java)只随 `-PshaderTest` 编译，创建新的超平坦世界，同名目录已存在时停止。刀光通过本地表现确认包触发，用于检查动作和重复包过滤。露羽鹤通过集成服务器的祭坛逻辑召唤，客户端必须收到预警几何。检查 `SHADER_BUFFERS`、`SHADER_CRANE_WARNING`、`SHADER_BLADE_PASS` 三条控制台输出。带 `-PverifyShader` 时还要通过 Iris API 确认光影包在用。去掉该参数只取消断言，无光影对照应改用未安装 Iris 的独立目录。
+
+扩展场景在露羽鹤预警后移除测试首领，使用客户端道具操作拉满普通九阶弓、发射一箭，先后施放普通九阶和暗樱八阶权杖，随后显现剑灵、切为夜晚并开关副手提灯。测试中暂停剑灵跟随，固定相距 4 格，等待 90 刻并清除进度浮窗后开始拍摄。场次 2026122506 后增加相距 1.7 格的白天特写 `spirit-close`，随后回到 4 格测夜景。检查 `SHADER_ROLES_PASS` 和 `bow-*`、`staff-*`、`spirit-*` 截图。核对耳、脸、服饰的轮廓和花纹，比较夜晚地板、剑灵受光与熄灯后的变化。此场景不测剑灵跟随、箭矢命中伤害或术法控场强度。
+
+打开所选目录 `screenshots/` 下以测试世界名开头的连续画面。先检查玻璃、主手刀和收招位置，再对照前后视角、重击、重载前后和露羽鹤出现的位置。预警轮廓应贴地，透明区域应能看到地板，刀光不应遮掉预警边缘。仅凭控制台通过不能判断实际画面。
+
+提灯另用 `-PlanternVisualTest -PverifyLanternShader`。枪械与九守分别用 [1.21.1 开发入口](PORT_1211.md) 中的 `-ParsenalTest`、`-PguardianTest` 及各自存档副本。使用相同光影组合时要分别保存配置信息、日志和截图。TaCZ 可按下列命令单独启动。该夹具没有自动检查 Iris 启用状态，需从当次日志核实加载的光影包。重点查看 `arsenal-aim`、`arsenal-zoom`、`arsenal-shoot117` 到 `arsenal-shoot122`、`arsenal-reload` 和 `arsenal-after-reload`。
+
+```powershell
+.\gradlew.bat -p 1.21.1NeoForge runClient -PtrailProfile=prism -ParsenalTest=absmod-arsenal-2026122512
+```
+
+
+## TaCZ 1.2.0-hotfix2 · 0.16.0 单人实测
+
+2026-12-25 在同一独立的 Iris、Sodium、Complementary Reimagined r5.9.3 环境运行枪械夹具。日志确认启用光影，1.8 倍开镜后实际切换倍率，镜框内可看见目标。连射后木桩实扣约 38.50，弹量随射击减少。检视、装填、前视角和重载后的持枪画面均已保留。17 个模型资源重载后通过索引和节点数检查。首轮在实验性存档确认界面等待，第二轮相邻两刻发出按下与释放时没有通过近战伤害断言。测试程序现在分开四刻并检查瞄准射线。第三轮用原授权通道，普通刀首击扣 7，四种接力通过。没有改变玩家按键逻辑和基础射击参数。该组未做高速逐帧枪口闪光分析。
+
+[开镜变倍](../art/validation/0.16/shader/arsenal-zoom.png) · [开火](../art/validation/0.16/shader/arsenal-shoot119.png) · [换弹](../art/validation/0.16/shader/arsenal-reload.png) · [检视](../art/validation/0.16/shader/arsenal-inspect.png) · [第三人称](../art/validation/0.16/shader/arsenal-front.png) · [重载后](../art/validation/0.16/shader/arsenal-after-reload.png)

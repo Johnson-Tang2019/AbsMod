@@ -2,6 +2,6 @@
   "type": "absmod:landmark",
   "site": "snow_bell_lodge",
   "biomes": "#absmod:has_structure/snow_bell_lodge",
-  "step": "surface_structures",
+  "step": "top_layer_modification",
   "spawn_overrides": {}
 }

@@ -12,7 +12,7 @@
     "salt": 191300256,
     "exclusion_zone": {
       "other_set": "minecraft:villages",
-      "chunk_count": 2
+      "chunk_count": 6
     }
   }
 }

@@ -1,5 +1,11 @@
 # Ab's Mod quest export / 任务导出
 
+## 0.16.0 · 191 + 31
+
+The main chapter has 191 quests, plus 31 DaoMod entries. Preserve the chapter ID, team data and all previous quest IDs. Merge the chapter and both language files. Track a site with a compass offhand (176–177), craft travel enchantments (178–181), then check available expeditions with a map offhand (182–191). The last ten entries are optional and depend only on local advancement IDs. Missing external mods do not block the chapter.
+
+主章 191 项，加道途 31 项共 222 项。升级时只合并主章和中英语言文件，保留队伍和存档。寻踪 176–177，行旅附魔 178–181，远征 182–191。后十项均为选做，每场独立判定，缺少联动模组请跳过。主手手册搭配副手地图查个人击杀，FTB 可共享队伍进度。遇到任务文字有出入时先检查是否同时更新章节及语言表。[游玩顺序](../../docs/PLAYER_GUIDE.md)
+
 ## 0.15.0
 
 Quests 163–175 track six visits, six keepsakes and one collection reward. Hold a compass in the offhand and use the field guide. Chest rolls and the original advancement reward work without FTB. A traded item counts toward collection only.

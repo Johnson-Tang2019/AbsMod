@@ -14,6 +14,8 @@ public final class MeowSlashRenderer extends RenderStateShard {
     private static final RenderType BODY=layer("absmod_slash_body",TRANSLUCENT_TRANSPARENCY);
     private static final RenderType GLOW=layer("absmod_slash_glow",LIGHTNING_TRANSPARENCY);
     public static void render(List<MeowSlashGeometry.Slash> frame,Vec3 right,Vec3 up,PoseStack pose,MultiBufferSource.BufferSource buffers) {
+        if (frame.isEmpty()) return;
+        buffers = EffectBuffers.immediate(buffers);
         for(RenderType type:new RenderType[]{BODY,GLOW}) {
             var buffer=buffers.getBuffer(type);
             for(var slash:frame)MeowSlashGeometry.emit(slash,right,up,(x,y,z,color)-> {

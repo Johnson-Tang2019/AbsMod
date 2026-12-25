@@ -68,7 +68,7 @@ final class GuardianTrial {
         var file = ServerQuestFile.INSTANCE;
         var team = file.getTeamData(p).orElseThrow();
         var entries = file.getChapter(0x1C4E810187B7DDC2L);
-        check(entries != null && entries.getQuests().size() == 175, "FTB chapter load");
+        check(entries != null && entries.getQuests().size() == 191, "FTB chapter load");
         for (var g : GuardianKind.values()) {
             boolean expected = g.tier() <= count;
             var goal = p.server.getAdvancements().get(ResourceLocation.parse("absmod:progression/" + g.advancement()));

@@ -1,5 +1,29 @@
 # Ab's Mod 当前状态、TODO 与下一批任务
 
+## 2026-12-25 · 0.16.0 寻踪与异界远征
+
+从 main 的 57c0d4e 接续，仅在 1.21.1 NeoForge 21.1.265 开发，标准为 Java 21。保留原有未跟踪美术资料、存档和历史目标。用户指定的香草纪元仅供模组选择与任务编排参考。**没有使用该整合包的贴图。**新旧发布包 4,920 张图片的相对路径和 SHA-256 逐项相同。测试实拍来自临时世界。数值和任务编排属于 PROPOSED。
+
+### 实现范围
+
+- TRAIL。`common/src/minecraft1211/java` 下的 LandmarkSearch、LandmarkTrail、LandmarkJournal、LandmarkPiece 与 LandmarkStructure，以及平台端 LandmarkTrailClient、LandmarkTrailEvents 和 LandmarkTrailPayload。副手指南针打开六境，选择、换目标和停止使用受限选择包。只接受当前玩家和固定地名，服务端核对手持物并分批寻找。坐标与最近四处记录随玩家保存，指南针不被改写。生成改到植被之后，入口按真实路径偏移旋转，新增两项进度。[入口、18 处实测与复现](LANDMARKS.md)
+- HARMONY。TrailEnchantments、TrailEvents、两种附魔书配方、两种附魔和四项进度。头盔配指南针找未开宝箱，靴子配提灯和藏品缓冲落地，樱纹已有加一级生效。[配方与操作](ENCHANTMENT_LINKS.md)
+- EXPEDITION / GUIDE。Expedition、ExpeditionEvents、ExpeditionJournal 与 FieldGuideItem。副手地图开 11 页个人远征图鉴。外部四模组十种目标各有独立隐藏进度，生存或冒险本人最后一击。FTB 主章 191 项，第 176–177 寻踪、178–181 行旅附魔、182–191 选做远征。保留 175 个旧任务的 ID、条件、依赖、位置和奖励，道途 31 项不动。正文 106 页，前三种副手图鉴互不覆盖。[实机任务页](../art/validation/0.16/field/landmark-expedition-ftb.png) · [十场详细攻略](EXPEDITIONS.md)
+- BALANCE。BossPressure、BladeAttackScope、BladeComboAttributes、BlossomCombat、BlossomBowItem、BlossomStaffItem。调整首领直击倍率、满弦暗箭与单目标法术恢复，保留其他目标与枪包参数。没有额外伤害回调。[17 档数值与边界](BOSS_PRESSURE.md)
+- SHADER。AuthoredCube、BedrockGeometry、BedrockPolyMesh、BladeSpiritGeometry、EffectBuffers、BladeFirstPersonMixin、GuardianWarnings 与 MeowSlashRenderer。解决 Sodium 缓存临时 UV 造成的剑灵彩噪，处理 Iris 的延迟提交与双手渲染顺序。无硬性光影依赖。[实拍与限制](SHADER_COMPATIBILITY.md)
+
+### 本轮验证
+
+- **构建与静态**　根 build、独立 build、workshopTest 后不带参数重建成功。Gradle 的 test 为 NO-SOURCE。`tools/quests/check_trails.py` 校验 191 项、16 个新任务、10 个选做和中英文各 773 个覆盖键。`tools/check_boss_pressure.py` 对照 17 档。两组地标模板、54 条掉落与六个联合概率、14 份美术来源和 123 个可复现文件、29 页贴图目录全部检查通过。发布包不含测试夹具、外部首领模组或光影包。
+- **专服**　种子 314159、-8719、20261225 共 18 处结构的入口、地标箱及通路检查通过，第一种子重启后箱内物品相同，已结算战利品表保持清空。旧错误示例包括村屋覆盖潮汐宝箱、云杉树叶封闭雪屋入口，修复后用相同种子的全新世界复测。没有改写玩家旧区块。
+- **独立客户端**　中文界面和实际 FTB Quests 2101.1.37。测试角色逐处访问、开箱、分次获得六件测试藏品，检查原有 13 项与 250 经验。关闭聊天后在手册实点，确认方向、到达、换址和停止。真实合成、铁砧、听匣 12/16 格、灯羽 2/3/4 格、樱纹和进度均通过。露羽鹤对照灾厄兽，5 次刀击、4 次射箭、8 组权杖场景通过。无外部首领时识别 0/10，四款同时安装时识别 10/10。使用实实体受控死亡和归属检查，未逐场自然探索、召唤和通关。工作间、厨房、饰品、护甲、工具和 FTB 回归通过。
+- **光影**　无 Iris 对照、Iris 1.8.12 与 Sodium 0.6.13 加 Complementary Reimagined 或 Unbound r5.9.3。第一与第三人称、玻璃副手、重载、预警、弓杖、剑灵与提灯已在隔离客户端检查。Reimagined 和 Unbound 左主手分别在 40 和 60 帧上限下测挥刀、重载与预警，各 5 次确认，留存 8 张原帧。Reimagined 下另验 TaCZ 实射、开镜、换弹、检视、四种接力与 17 款重载。两组光影存在未知变量警告，原有第三方标签日志另见[接续记录](DEVELOPMENT_LOG.md)。
+- **待复验**　其他光影的左主手、多人旁观、多人争抢同箱和跨重登寻踪、不同世界生成模组组合、十场自然实战和四职业团队通关时间仍需后续。参见[路线图](ROADMAP_016.md)。
+
+### 交付状态
+
+已按 [RELEASE_1211.json](RELEASE_1211.json) 复核独立发布 JAR、任务包和 36 张实拍。外部首领模组及依赖仅存于本机可选目录，没有随本体安装。PCL miao 实例的更新已通过旧包和旧章节预检，Windows 目录写入等待 UAC，最后核对的实例仍为 0.15.0。安装与远端状态用[交接命令](DEVELOPMENT_LOG.md)分别回读。
+
 ## 2026-12-25 · 六境拾珍、樱境九守与织霞铳 0.15.0（1.21.1 NeoForge）
 
 本轮从 main 的 7acad2a 开始，保留原有两份未跟踪美术目录、九阶实剑原画、DaoMod 与 26.x。新内容只在活动工程。开发接续见[长期日志](DEVELOPMENT_LOG.md)，玩法见[玩家路线图](PLAYER_GUIDE.md)。九守维度与九阶对应、不同群系随机建筑、四职业分工为 CONFIRMED。伤害、节奏、掉落率、生成密度和收藏奖励数值为 PROPOSED。

@@ -127,6 +127,7 @@ public final class AbsModNeoForge {
         ModItems.ITEMS.register(modEventBus);
         TABS.register(modEventBus);
         modEventBus.addListener(AbsModNeoForge::addCreativeItems);
+        modEventBus.addListener(LandmarkTrailEvents::payloads);
         NeoForge.EVENT_BUS.addListener(AbsModNeoForge::registerCommands);
     }
 

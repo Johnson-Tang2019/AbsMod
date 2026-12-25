@@ -2,6 +2,6 @@
   "type": "absmod:landmark",
   "site": "bloom_tea_house",
   "biomes": "#absmod:has_structure/bloom_tea_house",
-  "step": "surface_structures",
+  "step": "top_layer_modification",
   "spawn_overrides": {}
 }

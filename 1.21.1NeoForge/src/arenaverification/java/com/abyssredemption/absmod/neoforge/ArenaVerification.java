@@ -278,7 +278,7 @@ public final class ArenaVerification {
         if (phase==3 && ticks>=6) {
             check(p.position().distanceTo(Vec3.atBottomCenterOf(CherryArena.SPAWN))<1 && p.fallDistance==0,"safe void rescue");
             var file=ServerQuestFile.INSTANCE;var team=file.getTeamData(p).orElseThrow();
-            check(file.getChapter(0x1C4E810187B7DDC2L).getQuests().size()==175,"quest count");
+            check(file.getChapter(0x1C4E810187B7DDC2L).getQuests().size()==191,"quest count");
             check(team.isCompleted(file.getQuest(0x71E0E638CC9A8001L)) && team.isCompleted(file.getQuest(0x71E0E638CC9A8002L)),"both arena quests");
             System.out.println("ARENA_PORTAL_VOID_PROTECTION_BOSSES_FTB_PASS");
             p.setGameMode(GameType.CREATIVE);

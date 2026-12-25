@@ -37,6 +37,8 @@ public final class BlossomBowItem extends BowItem {
         if (projectile instanceof AbstractArrow arrow) {
             arrow.setBaseDamage(arrow.getBaseDamage() + stage.arrowBonus(fullDraw));
             if (fullDraw && !level.isClientSide()) arrow.getPersistentData().putBoolean("absmod:full_draw", true);
+            if (fullDraw && stage.dark() && !level.isClientSide())
+                arrow.getPersistentData().putBoolean("absmod:dark_full_draw", true);
             if (fullDraw && stage.dark() && arrow.getPierceLevel() < 1) ((ArrowPiercingInvoker)arrow).absmod$setPierceLevel((byte)1);
             if (fullDraw && !stage.dark()) arrow.setGlowingTag(true);
         }

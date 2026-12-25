@@ -39,6 +39,7 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 public final class LandmarkClient {
     private static final long BASE = 0x56D0715C11000026L;
     private final String world = System.getProperty("absmod.landmarkWorld", "");
+    private final TrailChecks trails = Boolean.getBoolean("absmod.trailTest") ? new TrailChecks() : null;
     private List<String> lines;
     private int time, step, site, xp;
     private dev.ftb.mods.ftbquests.client.gui.quests.QuestScreen quests;
@@ -179,6 +180,11 @@ public final class LandmarkClient {
         }
         mc.getToasts().clear();
         mc.gui.getChat().clearMessages(false);
+        if (trails != null) {
+            step++;
+            trails.tick(mc, parse(lines.get(1).split("\t")[1]));
+            return;
+        }
         int t = ++step;
         if (site < 6) {
             // Keep a full loading interval before the first view of each distant site.
@@ -218,7 +224,7 @@ public final class LandmarkClient {
         if (t == 89) quests = ClientQuestFile.openGui();
         if (t == 93) {
             var chapter = ClientQuestFile.getInstance().getChapter(0x1C4E810187B7DDC2L);
-            check(chapter.getQuests().size() == 175, "chapter size");
+            check(chapter.getQuests().size() == 191, "chapter size");
             quests.selectChapter(chapter);
         }
         if (t == 96) quests.addZoom((16 - quests.getZoom()) / 4.0);
@@ -227,12 +233,12 @@ public final class LandmarkClient {
         if (t == 114) quests.viewQuest(ClientQuestFile.getInstance().getQuest(BASE + 6));
         if (t == 126) photo(mc, "quest-page");
         if (t == 131) {
-            System.out.println("LANDMARK_CLIENT_PASS sites=6 FTB=175");
+            System.out.println("LANDMARK_CLIENT_PASS sites=6 FTB=191");
             mc.stop();
         }
     }
 
-    private static void photo(Minecraft mc, String name) {
+    static void photo(Minecraft mc, String name) {
         Screenshot.grab(mc.gameDirectory, "landmark-" + name + ".png", mc.getMainRenderTarget(), ignored -> {});
     }
 
@@ -257,20 +263,22 @@ public final class LandmarkClient {
             var translations = com.google.gson.JsonParser.parseReader(reader).getAsJsonObject();
             int i = 0;
             var overflows = new java.util.ArrayList<String>();
-            for (var page : LandmarkJournal.pages(mc.player)) {
+            var library = new java.util.ArrayList<>(LandmarkJournal.pages(mc.player));
+            library.addAll(com.abyssredemption.absmod.expedition.ExpeditionJournal.pages(mc.player));
+            for (var page : library) {
                 String value = english(page.raw(), translations);
                 int lines = mc.font.split(Component.literal(value), 114).size();
                 if (lines > 14) overflows.add("journal-" + (i + 1) + "=" + lines);
                 i++;
             }
-            for (int page = 62; page <= 100; ++page) {
+            for (int page = 62; page <= 106; ++page) {
                 if (page > 66 && page < 89) continue;
                 String value = translations.get("guide.absmod.page." + page).getAsString();
                 int lines = mc.font.split(Component.literal(value), 114).size();
                 if (lines > 14) overflows.add("manual-" + page + "=" + lines);
             }
             check(overflows.isEmpty(), "English page overflows " + overflows);
-            System.out.println("LANDMARK_ENGLISH confirmed 8+17 text heights with the active game font");
+            System.out.println("LANDMARK_ENGLISH confirmed 19+23 text heights with the active game font");
         } catch (java.io.IOException failure) {
             throw new AssertionError("English language file unavailable", failure);
         }
@@ -279,13 +287,17 @@ public final class LandmarkClient {
     private static void checkPages(Minecraft mc) {
         checkEnglish(mc);
         int page = 0;
-        for (var entry : LandmarkJournal.pages(mc.player)) {
+        var library = new java.util.ArrayList<>(LandmarkJournal.pages(mc.player));
+        library.addAll(com.abyssredemption.absmod.expedition.ExpeditionJournal.pages(mc.player));
+        for (var entry : library) {
             var text = entry.raw();
             int height = mc.font.split(text, 114).size();
             System.out.println("LANDMARK_PAGE " + (++page) + " lines=" + height);
             check(!text.getString().startsWith("guide.") && height <= 14, "guide " + page + " " + text.getString());
         }
-        var tip = Component.translatable("guide.absmod.page.100");
-        check(!tip.getString().startsWith("guide.") && mc.font.split(tip, 114).size() <= 14, "guide page 100");
+        for (int i = 100; i <= 106; i++) {
+            var tip = Component.translatable("guide.absmod.page." + i);
+            check(!tip.getString().startsWith("guide.") && mc.font.split(tip, 114).size() <= 14, "guide page " + i);
+        }
     }
 }

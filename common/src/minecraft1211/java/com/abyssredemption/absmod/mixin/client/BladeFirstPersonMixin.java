@@ -15,7 +15,9 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(ItemInHandRenderer.class)
+// Let the default-priority Iris hand filter cancel the wrong pass first, especially
+// when glass in the off hand causes both the solid and translucent hand passes.
+@Mixin(value = ItemInHandRenderer.class, priority = 900)
 public abstract class BladeFirstPersonMixin {
     @Shadow public abstract void renderItem(LivingEntity entity,ItemStack item,ItemDisplayContext context,boolean left,PoseStack pose,MultiBufferSource collector,int light);
     @Inject(method="renderArmWithItem",at=@At("HEAD"),cancellable=true)
@@ -29,10 +31,13 @@ public abstract class BladeFirstPersonMixin {
         if(pose==null && !com.abyssredemption.absmod.client.BladeCombatClient.isAvailable()) { return; }
         stack.pushPose();
         // Preserve the equip transition instead of popping the blade into its resting grip.
-        stack.translate(0,-.6F*equip,0);
-        BladeGrip.firstPerson(stack,pose,player.getMainArm());
-        renderItem(player,item,ItemDisplayContext.NONE,false,stack,collector,light);
-        stack.popPose();
+        try {
+            stack.translate(0,-.6F*equip,0);
+            BladeGrip.firstPerson(stack,pose,player.getMainArm());
+            renderItem(player,item,ItemDisplayContext.NONE,false,stack,collector,light);
+        } finally {
+            stack.popPose();
+        }
         ci.cancel();
     }
 }

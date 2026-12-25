@@ -26,6 +26,12 @@ public final class BlossomCombat {
     public static void register() {
         var bus = NeoForge.EVENT_BUS;
         bus.addListener(BlossomCombat::tips);
+        bus.addListener((net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent event) -> {
+            float amount = event.getAmount();
+            float tuned = com.abyssredemption.absmod.combat.BossPressure.incoming(
+                    event.getEntity(), event.getSource(), amount);
+            if (tuned != amount) event.setAmount(tuned);
+        });
         bus.addListener((LivingDamageEvent.Post event) -> {
             if (event.getNewDamage() <= 0 || !(event.getEntity() instanceof Enemy)
                     || !(event.getSource().getEntity() instanceof ServerPlayer player)
@@ -49,6 +55,8 @@ public final class BlossomCombat {
         var item = event.getItemStack().getItem();
         if (item instanceof FieldGuideItem || MoonveilRitual.isCrystal(event.getItemStack())) {
             event.getToolTip().add(Component.translatable("guardian.absmod.journal_tip").withStyle(ChatFormatting.AQUA));
+            if (item instanceof FieldGuideItem) event.getToolTip().add(
+                    Component.translatable("guide.absmod.field_tip").withStyle(ChatFormatting.AQUA));
             return;
         }
         int tier;
@@ -66,6 +74,12 @@ public final class BlossomCombat {
             tip = Component.translatable(tier == 0 ? "arsenal.absmod.blade.dark" : "arsenal.absmod.blade");
         } else return;
         event.getToolTip().add(tip.copy().withStyle(ChatFormatting.LIGHT_PURPLE));
+        if (item instanceof BlossomStaffItem staff) {
+            float seconds = com.abyssredemption.absmod.combat.BossPressure.focusedRecovery(staff.stage()) / 20F;
+            event.getToolTip().add(Component.translatable("arsenal.absmod.focused", seconds).withStyle(ChatFormatting.GRAY));
+        } else if (item instanceof BlossomBowItem bow && bow.stage().dark()) {
+            event.getToolTip().add(Component.translatable("arsenal.absmod.dark_draw").withStyle(ChatFormatting.GRAY));
+        }
         if (tier != 0) event.getToolTip().add(GuardianJournal.challenge(tier));
     }
 }

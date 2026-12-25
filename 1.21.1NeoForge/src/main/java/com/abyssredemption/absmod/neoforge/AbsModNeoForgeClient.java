@@ -82,6 +82,7 @@ public final class AbsModNeoForgeClient {
         ClientPayloadBridge.probe=p->combat.setEnabled(Minecraft.getInstance(),p.enabled());
         ClientPayloadBridge.status = p -> combat.acceptStatus(Minecraft.getInstance(), p);
         ClientPayloadBridge.swing=p->effects.confirm(Minecraft.getInstance(),p);
+        NeoForge.EVENT_BUS.addListener(LandmarkTrailClient::onPress);
         NeoForge.EVENT_BUS.addListener(this::tick);
         // Only track guardians the client actually received. Do not search chunk sections each frame.
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, (EntityJoinLevelEvent event) -> {

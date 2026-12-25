@@ -1,5 +1,9 @@
 # Ab's Mod 文档入口
 
+[首领远征](EXPEDITIONS.md) · [行旅附魔](ENCHANTMENT_LINKS.md) · [职业曲线](BOSS_PRESSURE.md) · [光影对照实拍](SHADER_COMPATIBILITY.md)
+
+[0.16.0 · 寻踪、光影、附魔、外部 Boss 与四职业验收清单](ROADMAP_016.md)
+
 [玩家路线图 · 第一趟探索与任务目录](PLAYER_GUIDE.md)
 
 [六境拾珍与客户端实拍](LANDMARKS.md) · [宝箱概率](LANDMARK_LOOT.md) · [逐图重绘索引](TEXTURE_REPAINT.md) · [原稿和 UV](ART_WORKFLOW.md)

@@ -1,6 +1,11 @@
 # Ab's Mod
 
-**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 100 pages plus separate 13-page guardian and 8-page landmark journals. The optional FTB pack contains 175 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
+**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 106 pages plus three journals for guardians (13 pages), landmarks (8) and expeditions (11). The optional FTB pack contains 191 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
+
+**0.16.0 · Trails and Expeditions**
+Craft a field guide with a book and raw cod. Stand and use the guide with a compass offhand. Pick a landmark and press **Track**. With a map offhand, open a personal checklist for ten optional bosses from The Twilight Forest, Cataclysm, Ars Nouveau and Occultism. The external mods are separate. Missing encounters do not block the base game.
+
+Use Chest Whisper to locate unopened landmark chests and Lantern Feather to cushion a fall while carrying a cherry lantern. The four roles have a dedicated boss profile. This release also fixes scrambled spirit textures with Sodium. [Travel enchantments](docs/ENCHANTMENT_LINKS.md) · [Boss routes](docs/EXPEDITIONS.md) · [Class tuning](docs/BOSS_PRESSURE.md) · [Shader tests](docs/SHADER_COMPATIBILITY.md)
 
 **Six Keepsakes** · Use the field guide while standing with a compass in your offhand. Search new Overworld terrain for a tea house, mill, observatory, lodge, sundial and tide arch. Every chest supplies materials for one boss ritual. Each rolls a keepsake at 35% and a fragrance at 10% independently. Collect all six over time for 250 XP. [Sites and screenshots](docs/LANDMARKS.md) · [Loot tables](docs/LANDMARK_LOOT.md) · [Texture index](docs/TEXTURE_REPAINT.md)
 
@@ -8,7 +13,7 @@
 
 For your first fight, set cherry planks into the middle of a solid 3×3 floor. Clear four blocks of headroom and leave space to dodge. In non-Peaceful Overworld survival, sneak-use the top face with a Cherry Crystal in your main hand and a carrot in your offhand. Step out of the Bell Hare's landing circle. Watch for the second leap after half health. Any of the four paths can take part. The separate Blossom Court stays melee-only. [All nine encounters and in-game screenshots](docs/GUARDIANS.md) · [Victory journal](art/guardians/validation/journal.png)
 
-For the gunner, install [TaCZ 1.2.0-hotfix2](https://modrinth.com/mod/timeless-and-classics-zero/version/ynVt8gti) on both sides. Craft the rifle at the Gun Smith Table and its charges at the Ammo Workbench. Press **P** at the Gun Smith Table to improve the original weapon. Choose nine regular or eight dusk tiers. Use **H** to inspect, **R** to reload and **V** to switch zoom while aiming. See guide pages 62–66 and 89–100. [Four paths](docs/PETALWEAVER.md) · [In-game inspection](art/petalweaver/validation/inspect.png) · [Moonveil Hart](art/moonveil_hart/validation/quarter.png)
+For the gunner, install [TaCZ 1.2.0-hotfix2](https://modrinth.com/mod/timeless-and-classics-zero/version/ynVt8gti) on both sides. Craft the rifle at the Gun Smith Table and its charges at the Ammo Workbench. Press **P** at the Gun Smith Table to improve the original weapon. Choose nine regular or eight dusk tiers. Use **H** to inspect, **R** to reload and **V** to switch zoom while aiming. See guide pages 62–66 and 89–106. [Four paths](docs/PETALWEAVER.md) · [In-game inspection](art/petalweaver/validation/inspect.png) · [Moonveil Hart](art/moonveil_hart/validation/quarter.png)
 
 **0.14.0 · The Petal Warden.** Follow the lantern bearer at the south gate. Watch the fox mask guard and step aside from the line of petals. After gaining progress on a DaoMod cushion, sneak and talk to RMB empty-handed to spar with the Warden. Back away from the fan of petals. Return standing to collect your first-win lantern. [Court guide and screenshots](docs/CHERRY_GARDEN.md)
 

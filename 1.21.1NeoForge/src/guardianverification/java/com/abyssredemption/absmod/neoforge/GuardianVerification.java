@@ -101,7 +101,7 @@ public final class GuardianVerification {
         int tick = ++readingQuests;
         var file = dev.ftb.mods.ftbquests.client.ClientQuestFile.getInstance();
         var chapter = file.getChapter(0x1C4E810187B7DDC2L);
-        check(chapter != null && chapter.getQuests().size() == 175, "missing client quest chapter");
+        check(chapter != null && chapter.getQuests().size() == 191, "missing client quest chapter");
         var middle = file.getQuest(GuardianTrial.QUEST + 33);
         var dragon = file.getQuest(GuardianTrial.QUEST + 37);
         var victory = file.getQuest(GuardianTrial.QUEST + 38);

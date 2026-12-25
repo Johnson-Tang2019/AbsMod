@@ -1,5 +1,9 @@
 # Ab's Mod 开发规格（Source of Truth）
 
+## 0.16.0 · 旅行和首领战
+
+**CONFIRMED**　只在 1.21.1 NeoForge 开发。以香草纪元等常见整合包为玩法参照，禁止使用其任何贴图。手册、FTB 双语引导与光影实机验证同步。**PROPOSED**　[六境寻踪](LANDMARKS.md)的范围和避让、[行旅附魔](ENCHANTMENT_LINKS.md)的配方与数值、[十场远征](EXPEDITIONS.md)的名单和[职业曲线](BOSS_PRESSURE.md)为本次试玩方案。验收范围见[清单](ROADMAP_016.md)。
+
 0.15.0 · LANDMARK-WORLD / LANDMARK-LOOT / LANDMARK-GUIDE。主世界群系结构、原版战利品箱和收藏支线见[六境拾珍](LANDMARKS.md)。长期交接时先看[开发日志](DEVELOPMENT_LOG.md)与[贴图清单](TEXTURE_REPAINT.md)。
 
 ## 1.21.1 · 樱境九守与四职业

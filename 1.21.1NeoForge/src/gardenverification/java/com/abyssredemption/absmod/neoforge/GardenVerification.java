@@ -138,7 +138,7 @@ public final class GardenVerification {
             ModEvent.increaseRealmProgress(p, 50);
             check(data.getRealmProgress()==0, "locked progress");
             var ftb=ServerQuestFile.INSTANCE;
-            check(ftb.getChapter(0x1C4E810187B7DDC2L).getQuests().size()==175, "garden chapter");
+            check(ftb.getChapter(0x1C4E810187B7DDC2L).getQuests().size()==191, "garden chapter");
             for (long id : new long[]{0x3C00000000000000L,0x3E00000000000000L,0x1100000000000001L})
                 check(ftb.getChapter(id)!=null, "DaoMod chapter " + id);
             for (int x=-6;x<=3;x++) for (int z=-4;z<=4;z++) level.setBlockAndUpdate(ROOT.offset(x,-1,z),Blocks.GRASS_BLOCK.defaultBlockState());

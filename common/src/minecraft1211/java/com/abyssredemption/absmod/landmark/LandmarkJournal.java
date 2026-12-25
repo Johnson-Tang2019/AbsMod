@@ -42,12 +42,20 @@ public final class LandmarkJournal {
             result.add(page(name));
         }
         contents.append("\n").append(link(KEY + "help", result.size() + 1));
+        contents.append("  ").append(command("stop", "stop"));
         result.add(page("rules"));
         return result;
     }
 
     private static Filterable<Component> page(String key) {
-        return Filterable.passThrough(Component.translatable(KEY + key)
-                .append("\n").append(link("guide.absmod.guardians.return", 1)));
+        var body = Component.translatable(KEY + key).append("\n");
+        if (!key.equals("rules")) body.append(command("seek", key)).append("  ");
+        return Filterable.passThrough(body.append(link("guide.absmod.guardians.return", 1)));
+    }
+
+    private static MutableComponent command(String title, String action) {
+        return Component.translatable(KEY + title).withStyle(style -> style.withColor(0x126449)
+                .withUnderlined(true).withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,
+                        "/absmod-trail " + action)));
     }
 }

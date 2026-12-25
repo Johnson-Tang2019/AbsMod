@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/follow_the_compass",
+  "display": {
+    "icon": {
+      "id": "minecraft:oak_door"
+    },
+    "title": {
+      "translate": "advancement.absmod.at_the_threshold.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.at_the_threshold.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

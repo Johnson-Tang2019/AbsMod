@@ -146,6 +146,11 @@ public final class ArsenalTrials {
             BladeSoulService.initialize(BladeSoulStore.forInitialization(p.server), blade, p.getUUID());
             hp = center.getHealth();
         }
+        if (time == 168 || time == 286) {
+            var aim = com.abyssredemption.absmod.combat.BladeAttackExecutor.pick(p);
+            check(aim instanceof net.minecraft.world.phys.EntityHitResult entity && entity.getEntity() == center,
+                    "pre-swing aim " + p.getViewVector(1) + " target " + center.position());
+        }
         if (time == 184) {
             System.out.println("PETAL_CUT damage=" + dealt());
             check(dealt() > 0 && ArsenalChecks.has(p, "blossom_cut"), "authorized blade damage");

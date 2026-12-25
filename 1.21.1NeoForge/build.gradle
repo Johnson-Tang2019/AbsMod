@@ -3,7 +3,7 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.146'
 }
 group = 'com.abyssredemption.absmod'
-version = '0.15.0+1.21.1'
+version = '0.16.0+1.21.1'
 base.archivesName = 'absmod-neoforge'
 java {
     toolchain.languageVersion = JavaLanguageVersion.of(21)
@@ -181,13 +181,40 @@ if (providers.gradleProperty("orchardTest").isPresent()) {
     }
 }
 
+
+if (providers.gradleProperty("trailProfile").isPresent()) {
+    def profile = providers.gradleProperty("trailProfile").get()
+    if (!(profile ==~ /[a-z0-9-]+/)) throw new GradleException("Invalid trail profile name")
+    neoForge.runs.client.gameDirectory = layout.buildDirectory.dir("trail-" + profile)
+}
+if (providers.gradleProperty("shaderTest").isPresent()) {
+    sourceSets.main.java.srcDir "src/shaderverification/java"
+    neoForge.runs.client.systemProperty "absmod.shaderWorld", providers.gradleProperty("shaderTest").get()
+    neoForge.runs.client.systemProperty "absmod.verifyShader", providers.gradleProperty("verifyShader").isPresent().toString()
+}
+if (providers.gradleProperty("pressureTest").isPresent()) {
+    sourceSets.main.java.srcDir "src/pressureverification/java"
+    neoForge.runs.client.systemProperty "absmod.pressureTest", "true"
+}
+if (providers.gradleProperty("harmonyTest").isPresent()) {
+    sourceSets.main.java.srcDir "src/harmonyverification/java"
+    neoForge.runs.client.systemProperty "absmod.harmonyTest", "true"
+}
+if (providers.gradleProperty("expeditionTest").isPresent()) {
+    sourceSets.main.java.srcDir "src/expeditionverification/java"
+    neoForge.runs.client.systemProperty "absmod.expeditionTest", "true"
+}
+
 if (providers.gradleProperty("landmarkTest").isPresent()) {
     sourceSets.main.java.srcDir "src/landmarkverification/java"
-    neoForge.runs.server.gameDirectory = layout.buildDirectory.dir("landmark-server")
+    def survey = providers.gradleProperty("landmarkSurvey").orElse("server").get()
+    if (!(survey ==~ /[a-z0-9-]+/)) throw new GradleException("Invalid landmark survey name")
+    neoForge.runs.server.gameDirectory = layout.buildDirectory.dir("landmark-" + survey)
     neoForge.runs.server.systemProperty "absmod.reopenLandmarks", providers.gradleProperty("landmarkReopen").isPresent().toString()
 }
 if (providers.gradleProperty("landmarkClient").isPresent()) {
     sourceSets.main.java.srcDir "src/landmarkclient/java"
+    neoForge.runs.client.systemProperty "absmod.trailTest", providers.gradleProperty("trailTest").isPresent().toString()
     dependencies { compileOnly fileTree(dir: "run/mods", include: "*.jar") }
     neoForge.runs.client.systemProperty "absmod.landmarkWorld", providers.gradleProperty("landmarkClient").get()
 }

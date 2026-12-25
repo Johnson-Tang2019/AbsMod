@@ -58,6 +58,17 @@ public final class ArsenalVerification {
             mc.getWindow().setWindowed(1120,730);
             mc.createWorldOpenFlows().openWorld(world, () -> { throw new AssertionError("Missing copy"); });
         }
+        if (opened && mc.screen instanceof net.minecraft.client.gui.screens.BackupConfirmScreen warning
+                && warning.getTitle().equals(net.minecraft.network.chat.Component.translatable("selectWorld.backupQuestion.experimental"))) {
+            var proceed = net.minecraft.network.chat.Component.translatable("selectWorld.backupJoinSkipButton").getString();
+            for (var widget : java.util.List.copyOf(warning.children())) {
+                if (widget instanceof net.minecraft.client.gui.components.Button button
+                        && button.getMessage().getString().equals(proceed)) {
+                    button.onPress();
+                    return;
+                }
+            }
+        }
         check(++age < 2980, "timeout " + ticks + " " + mc.screen);
         var server = mc.getSingleplayerServer();
         if (!opened || mc.player == null || server == null || mc.level == null || mc.player.tickCount < 25) return;
@@ -167,7 +178,12 @@ public final class ArsenalVerification {
         }
         int trial = ticks - 290;
         if (trial >= 0) server.submit(() -> trials.tick(p, trial)).join();
-        if (trial == 169 || trial == 170 || trial == 287 || trial == 288) {
+        // Keep press and release apart across slower shader frames and integrated-server scheduling.
+        if (trial == 165 || trial == 283) {
+            mc.player.setYRot(0);
+            mc.player.setXRot(4);
+        }
+        if (trial == 169 || trial == 173 || trial == 287 || trial == 291) {
             PacketDistributor.sendToServer(new AttackIntentPayload(trial < 200 ? 2 : 3, trial,
                     trial == 169 || trial == 287, mc.player.getInventory().selected, mc.level.dimension().location()));
         }

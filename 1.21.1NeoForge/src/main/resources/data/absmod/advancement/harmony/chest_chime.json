@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:harmony/travel_bindery",
+  "display": {
+    "icon": {
+      "id": "minecraft:compass"
+    },
+    "title": {
+      "translate": "advancement.absmod.harmony.chest_chime.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.harmony.chest_chime.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

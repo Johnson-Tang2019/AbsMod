@@ -161,7 +161,7 @@ public final class BedrockGeometry {
             var a=vertices[0]; var b=vertices[1]; var c=vertices[2];
             var normal=new Vector3f(b.pos.x()-a.pos.x(),b.pos.y()-a.pos.y(),b.pos.z()-a.pos.z()).cross(c.pos.x()-a.pos.x(),c.pos.y()-a.pos.y(),c.pos.z()-a.pos.z());
             if (normal.lengthSquared()<1e-10F) { continue; }
-            var polygon=new ModelPart.Cube(0,0,x,y,z,dx,dy,dz,0,0,0,false,1,1,Set.of(Direction.NORTH));
+            var polygon=new AuthoredCube(x,y,z,dx,dy,dz,Set.of(Direction.NORTH));
             polygon.polygons[0]=com.abyssredemption.absmod.bedrock.client.BedrockPolygon.create(vertices,normal.normalize());
             output.add(polygon);
         }

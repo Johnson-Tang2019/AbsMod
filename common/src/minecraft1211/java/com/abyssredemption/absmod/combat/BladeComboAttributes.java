@@ -20,6 +20,12 @@ public final class BladeComboAttributes {
         set(player.getAttribute(Attributes.ATTACK_DAMAGE),DAMAGE,damage);
         set(player.getAttribute(Attributes.ATTACK_SPEED),SPEED,speed);
     }
+    static int activeStacks(ServerPlayer player, com.abyssredemption.absmod.item.BladeStage stage) {
+        var attribute = player.getAttribute(Attributes.ATTACK_DAMAGE);
+        var modifier = attribute == null ? null : attribute.getModifier(DAMAGE);
+        return modifier == null ? 0 : (int) Math.round(modifier.amount() / (.03 * stage.attackDamage()));
+    }
+
     private static void set(AttributeInstance attribute,ResourceLocation id,double value) {
         if(attribute==null)return;
         var old=attribute.getModifier(id);

@@ -293,7 +293,7 @@ final class MoonveilTrial {
 
     private static void verifyGoals(ServerPlayer player, int completed, boolean includeQuests) {
         var file = ServerQuestFile.INSTANCE;
-        check(file.getChapter(0x1C4E810187B7DDC2L).getQuests().size() == 175, "FTB chapter count");
+        check(file.getChapter(0x1C4E810187B7DDC2L).getQuests().size() == 191, "FTB chapter count");
         for (int i = 0; i < GOALS.size(); ++i) {
             var key = ResourceLocation.parse("absmod:progression/moonveil_" + GOALS.get(i));
             var advancement = player.server.getAdvancements().get(key);

@@ -1,8 +1,10 @@
 # Ab's Mod 长期开发大纲与接续日志
 
-## 恢复入口 · 0.15.0
+[0.16.0 · 寻踪、光影、附魔、外部 Boss 与四职业验收清单](ROADMAP_016.md)
 
-**0.15.0 已安装并通过发布包复核。**对应记录见文件尾部。
+## 恢复入口 · 0.16.0
+
+**0.16.0 已完成独立实机与发布包复核。** 当前本机安装有待 Windows 授权，以本页命令回读的实例为准。
 
 开新会话时先看本段，再按日期读最后一条结果。玩家用[路线图](PLAYER_GUIDE.md)，美术看[逐张清单](TEXTURE_REPAINT.md)和[重绘流程](ART_WORKFLOW.md)。发布文件的 SHA-256 存在 [RELEASE_1211.json](RELEASE_1211.json)。不要因一次对话压缩重建项目、重跑全部录像或退回此前远端基线。
 
@@ -18,7 +20,7 @@ python -B -X utf8 tools/check_handoff.py --instance "D:/Program Files/PCL2/.mine
 
 ## 每次恢复先读
 
-1. 在 D:\Ab'sMod 执行 `git status --short --branch`、`git log -1 --oneline`、`git diff --stat`。以实际工作树为准，保留本地修改。当前轮出发点为 main 的 7acad2a。两个未跟踪目录 `art/blade_spirit/model-options/` 与 `art/护士酒狐女仆包/` 属于原有资料，不自动提交。
+1. 在 D:\Ab'sMod 执行 `git status --short --branch`、`git log -1 --oneline`、`git diff --stat`。以实际工作树为准，保留本地修改。当前轮出发点为 main 的 57c0d4e。两个未跟踪目录 `art/blade_spirit/model-options/` 与 `art/护士酒狐女仆包/` 属于原有资料，不自动提交。
 2. 读 AGENTS.md、CONTRIBUTING.md、[文档目录](README.md)、[实际证据](STATUS.md)、[工作单](CURRENT_TASK.md)及相关专项规格。用户明确决定标 CONFIRMED，数值试行标 PROPOSED，待定项保持 TBD。先查代码和日志，勿用设计稿倒推验收。
 3. 仅开发 Minecraft 1.21.1 NeoForge 21.1.265。公共逻辑在 `common/src/minecraft1211/java`，平台事件、版本资源和集成测试在 `1.21.1NeoForge`。旧 26.x 保留原状。JDK 25 编译，Java 21 运行。路径含单引号，PowerShell 优先相对路径和 -LiteralPath。
 4. 每个功能及时补本页、STATUS、手册、FTB、中英 README。命名和代码注释用英文。每个里程碑写出已改范围、可复现命令、实际结果、剩余一步。构建、游戏内、多人、真实安装分开记。额度不足先保存证据和工作树，避免重复跑已留证且未受影响的长测试。
@@ -77,3 +79,46 @@ python -B -X utf8 tools/check_handoff.py --instance "D:/Program Files/PCL2/.mine
 本机实测证据在 `build/court15/isolated-walk-1798191125/qa.log` 与 `build/court15/isolated-live-1798191316/qa.log`，第九场复测保留 709 帧。本机 build 目录可被清理，游戏实拍已分别纳入 [六境](LANDMARKS.md)、[九守](GUARDIANS.md) 和 [职业](PETALWEAVER.md)。发布核对记录见 [STATUS](STATUS.md)。
 
 **下次接续**　先跑本页开头的一条命令。成功且只有已知两处美术资料未跟踪时，本轮无需重复安装、录制或提交。若推送遇到中断，先比较 HEAD 与 origin/main 的实际哈希，确认未同步后再推送当前分支。可选的后续工作为更多种子的入口与密度检查、不同职业及装备的生存平衡和多人高延迟测试，均不属于已通过的验收范围。
+
+## 2026-12-25 · 0.16.0 六境寻踪开工
+
+从 57c0d4e 接续，安装、依赖、FTB、GitHub 和两处未跟踪原稿均已核对。上批仅验证一种种子。优先复查错位入口、地基与箱子通路。LANDMARK-TRAIL 拟在手册中提供生存可用的分批寻路、方向距离与改选，保留指南针用途。参数为 PROPOSED。沿用现有指南针与书本界面，不改原画、战斗数值或修仙。
+
+## 2026-12-25 · 0.16.0 开发、复测与交接
+
+**本轮范围**　在 57c0d4e 上接续。开工时核对 0.15.0 的实际安装、模组依赖、旧 FTB 章和远端。开工后用户追加光影、联动附魔、外部首领、职业数值和 FTB 引导，见[需求与边界](ROADMAP_016.md)。主线负责六境、FTB 和集成，三个并行分支分别查光影、附魔与外部联动，职业调整和发布以合并后的 1.21.1 工程为准。26.x、DaoMod、历史原画、两处未跟踪资料均保留。
+
+### 从故障到修复
+
+1. **TRAIL**　以主世界六种结构的实际模板入口为准。旧生成顺序会让村屋盖住潮汐拱门的箱子，也会让云杉树叶堵住雪屋入口。把村庄候选避让距离从 2 调到 6 区块，改在植被装饰后放置。老地图不重铺。寻踪使用个人记录、分批候选、异步存盘检查，固定枚举包只传选择。服务器按玩家轮换，单刻共用最多 96 候选和约 2 毫秒软预算，超时 1,200 刻。已完成的手册点击、改选、停止和抵达详见[六境](LANDMARKS.md)。
+2. **SHADER**　先对照屏幕，第一轮因隐藏界面连手也隐藏，后续保留双手。Iris 的延迟缓冲和双手分次提交分别处理。再对照 Reimagined 场次 04 和无光影 05，定位剑灵花屏来自 Sodium 缓存的临时 1×1 面片。按原逐面 UV 提交后用 06、07、08、09 对照近景、夜间灯光、玻璃副手和预警。[实拍和复现步骤](SHADER_COMPATIBILITY.md)保留光影包版本及未知变量警告。第三方标签 carryon:block_blacklist、kaleidoscope_cookery:cookery_mod_items 的日志单列跟踪，未作为本模组通过条件。
+3. **HARMONY / EXPEDITION**　听匣检查仍有六境战利品表的箱子，灯羽要求副手真持灯，藏品可借用。外部首领用实体注册 ID 识别，缺少模组不影响主线。单人记录以生存或冒险玩家造成的致命伤为准，和 FTB 队伍进度分开。[附魔](ENCHANTMENT_LINKS.md)与[十场攻略](EXPEDITIONS.md)列出物品、结构、步骤、故障排查与验证界线。
+4. **BALANCE / GUIDE**　单独处理九守及十种外部目标，保留普通怪、成长和射速。普通线刀伤害连击每层按 1% 折算，暗弓满弦提升 12%，术士根据单目标命中缩短恢复期，枪手保留 TaCZ 频率、射程和装填。见[17 档试算](BOSS_PRESSURE.md)。双语手册扩充至 106 页，FTB 追加 2 项寻踪、4 项行旅附魔与 10 项选做远征，保留旧主章 175 项的任务标识、任务条件、依赖、奖励和坐标。31 项道途未改。
+
+### 验证索引
+
+本机临时日志位于 `build/trails16/`，清理 build 后可能消失。仓库保留[游戏原帧](../art/validation/0.16/)、复测代码与[汇总](STATUS.md)。
+
+| 文件或检查 | 结果与边界 |
+| --- | --- |
+| survey-brook、survey-ice | 旧版异常样本。不要只看 Gradle 退出码，检查游戏日志中的结构、入口和箱子断言。 |
+| survey-lake、survey-frost、survey-wood、survey-lake-reopen | 314159、-8719、20261225 每种子六处通过，共 18 处。首个种子重启后六处箱位、已结算状态和箱内物品保持。 |
+| field-plain18 | 进世界访问并开六箱。另分次发给测试角色六件藏品验证收藏，不声称从六个箱子自然抽齐。13 项旧任务与 250 点经验回归通过。 |
+| field-plain16、field-boss17 | 无外部模组和四款共存两种情况。关闭聊天仍可点寻踪，入口示例为 -270, 66, 852。停止、换目标、两书、四次铁砧、有效等级、箱子边界、灯羽、个人进度与 FTB 通过。露羽鹤和灾厄兽对照，刀 5 次、箭 4 次、杖 8 组。远征识别分别为 0/10 与 10/10，后者使用受控实体死亡事件。 |
+| shader-prism6、shader-plain7、shader-prism8、shader-unbound9 | 真实光影与原版对照，检查 SHADER_BLADE_PASS、SHADER_ROLES_PASS 和画面。 |
+| shader-prism-left10、release-left10 | 左主手，Reimagined，游戏写回帧率上限 40。5 次确认与职业灯光断言通过。已查看起手、横斩、收招、第三人称、弓、重载和预警帧。无夹具重建后 JAR 哈希保持。 |
+| shader-unbound-left11、release-unbound11 | 左主手，Unbound，60 帧上限。早期 Unbound 帧未捕捉到暗黑刀光和预警重叠。改为连续取帧后第 5 和 8 刻均可见，单人画面复核通过。 |
+| rifle-prism3 | 开镜、变倍、检视、换弹、重载、实射及四种接力。第一轮受实验性世界确认阻断，第二轮测试按键相邻两刻导致漏触发。修正夹具后刀首击 7，枪靶扣约 38.50，17 款重载成功。 |
+| root、workshop、final-no-flags | 根构建成功。实机工作间、樱纹饰品和玫瑰金厨房三条通过。夹具外另构建发布 JAR 并查入包内容。Gradle test 为 NO-SOURCE。 |
+| tools/quests/check_trails.py、tools/check_boss_pressure.py | 191 项主章、106 页、两种语言各 773 个覆盖键、17 档数值。与 0.15.0 比较 4,920 张 PNG 的路径和逐张 SHA-256 全部相同。 |
+| tools/landmarks 与 tools/art | 六套模板、54 个掉落概率及六个联合分布，14 份来源、123 个可复现文件、29 页图录通过。 |
+
+**材料限制**　香草纪元仅作只读玩法和模组列表参考，没有提取任何图片，贴图流程见[美术边界](ART_WORKFLOW.md)。外部模组单独验证，原版完整模组和依赖留在本机可选目录 `build/trails16/optional-expeditions/`，不收入 Git、不放入本体 JAR。四个世界生成模组只建议先在副本上体验。光影与截图均来自隔离开发实例。
+
+**继续开发**　按[下一批工作单](CURRENT_TASK.md)分别验证十场从寻址或召唤开始的完整战斗、四职业实战消耗与通关时间、多人和跨重登寻踪、更多光影组合。数值保持 PROPOSED。更新后先执行本页开头的交接检查，不用重新整理素材。
+
+### DELIVERY · 0.16.0
+
+- 活动 JAR 为 `absmod-neoforge-0.16.0+1.21.1.jar`。发布 SHA-256 为 `58cfd344db050e593dc7c820e897e8725f5ed5ab0a7a24e60ff0fe05eb18acc5`。36 张实机原帧与开发目录逐一核对，29 张光影对照和 7 张路线界面均在 art/validation/0.16 下。未使用香草纪元的贴图。
+- 本机 `build/trails16/absmod-0.16.0-1.21.1.zip` 为已校验的离线更新包。只含本体、主章、待合并的两份语言表、说明和校验值。不会把第三方模组带入玩家存档。实际安装必须备份旧包、主章和两份语言表，仅合并本项目条目，保留其他章节与玩家数据。
+- 安装预检通过，当前用户不能写入 miao 下的 mods、absmod-backups、FTB 章节和语言目录。Windows 提权待确认，上次读取仍是 0.15.0。若中途离开，先看本机 `build/trails16/installed.json` 并运行页首核对命令。未通过前不能宣称已安装。若仍是 0.15.0，检查游戏关闭后再用已验证的安装脚本，切勿覆盖后来版本或本地更改。

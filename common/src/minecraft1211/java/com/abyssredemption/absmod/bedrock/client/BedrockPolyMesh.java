@@ -9,7 +9,7 @@ import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.core.Direction;
 import org.joml.Vector3f;
 
-/** Indexed Bedrock polygon subset, baked into the existing 26.2 model submission path. */
+/** Indexed Bedrock polygon subset, including triangles expanded into a degenerate quad. */
 final class BedrockPolyMesh {
     private BedrockPolyMesh() {}
     static List<ModelPart.Cube> bake(JsonObject mesh, float[] pivot, int width, int height) {
@@ -50,7 +50,7 @@ final class BedrockPolyMesh {
             var geometric=new Vector3f(b.pos.x()-a.pos.x(),b.pos.y()-a.pos.y(),b.pos.z()-a.pos.z()).cross(c.pos.x()-a.pos.x(),c.pos.y()-a.pos.y(),c.pos.z()-a.pos.z());
             if (geometric.lengthSquared()<1e-10F || normal.lengthSquared()<1e-10F) { throw new IllegalArgumentException("Degenerate polygon or normal"); }
             if (geometric.dot(normal)<=0) { throw new IllegalArgumentException("Mesh winding disagrees with normals"); }
-            var cube=new ModelPart.Cube(0,0,minX,minY,minZ,maxX-minX,maxY-minY,maxZ-minZ,0,0,0,false,1,1,Set.of(Direction.NORTH));
+            var cube=new AuthoredCube(minX,minY,minZ,maxX-minX,maxY-minY,maxZ-minZ,Set.of(Direction.NORTH));
             cube.polygons[0]=com.abyssredemption.absmod.bedrock.client.BedrockPolygon.create(vertices,normal.normalize());
             output.add(cube);
         }

@@ -1,0 +1,36 @@
+{
+  "parent": "absmod:progression/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:enchanted_book"
+    },
+    "title": {
+      "translate": "advancement.absmod.harmony.travel_bindery.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.harmony.travel_bindery.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "chest_whisper": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "absmod:harmony/chest_whisper"
+      }
+    },
+    "lantern_feather": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "absmod:harmony/lantern_feather"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "chest_whisper",
+      "lantern_feather"
+    ]
+  ]
+}

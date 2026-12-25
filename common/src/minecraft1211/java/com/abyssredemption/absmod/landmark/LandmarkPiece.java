@@ -43,6 +43,11 @@ public final class LandmarkPiece extends TemplateStructurePiece {
         super(TYPE, tag, manager, id -> settings(manager, id, Rotation.valueOf(tag.getString("Rotation"))));
     }
 
+    public BlockPos entrance(Landmark site) {
+        var center = getBoundingBox().getCenter().atY(templatePosition.getY() + 2);
+        return site.entrance(center, template.getSize().getZ() / 2, getRotation());
+    }
+
     @Override
     protected void addAdditionalSaveData(StructurePieceSerializationContext context, CompoundTag tag) {
         super.addAdditionalSaveData(context, tag);

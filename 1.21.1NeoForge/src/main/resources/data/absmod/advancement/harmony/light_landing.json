@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:harmony/travel_bindery",
+  "display": {
+    "icon": {
+      "id": "absmod:cherry_blossom_lantern"
+    },
+    "title": {
+      "translate": "advancement.absmod.harmony.light_landing.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.harmony.light_landing.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

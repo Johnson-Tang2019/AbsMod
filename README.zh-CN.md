@@ -1,6 +1,11 @@
 # Ab's Mod
 
-**Minecraft 1.21.1 NeoForge 是后续唯一开发版本。** 观察手册共 100 页，另附 13 页九守图鉴与 8 页六境图鉴。可选的 FTB 任务包包含 175 项本模组任务与 31 项道途任务。[安装说明](docs/PORT_1211.md) · [玩家路线图](docs/PLAYER_GUIDE.md)
+**Minecraft 1.21.1 NeoForge 是后续唯一开发版本。** 观察手册共 106 页，另附九守图鉴 13 页、六境图鉴 8 页和远征图鉴 11 页。可选的 FTB 任务包包含 191 项本模组任务与 31 项道途任务。[安装说明](docs/PORT_1211.md) · [玩家路线图](docs/PLAYER_GUIDE.md)
+
+**0.16.0 · 寻踪与异界远征**
+书和生鳕鱼各一合成观察手册。站立时主手用手册，副手拿指南针，点地名再点**寻踪**。副手换成地图，可查暮色森林、灾变、新生魔艺和神秘学的十场首领挑战及个人战绩。外部模组单独安装，缺少的支线可跳过。
+
+戴听匣头盔找未开过的六境宝箱，穿灯羽靴配合樱花提灯缓冲落地。四职业加入专用首领战数值，并修复 Sodium 下剑灵贴图出现彩噪的问题。[行旅附魔](docs/ENCHANTMENT_LINKS.md) · [远征攻略](docs/EXPEDITIONS.md) · [职业平衡](docs/BOSS_PRESSURE.md) · [光影实测](docs/SHADER_COMPATIBILITY.md)
 
 **六境拾珍**　副手拿指南针，主手站立使用观察手册。在主世界新区域寻找茶亭、水磨、观星台、雪屋、日晷和潮汐拱门。每箱有首领召唤材料。地标藏品 35%，香薰 10%，独立抽取。分次集齐六件可得 250 点经验。[实拍和寻找方法](docs/LANDMARKS.md) · [掉落表](docs/LANDMARK_LOOT.md) · [贴图替换索引](docs/TEXTURE_REPAINT.md)
 
@@ -8,7 +13,7 @@
 
 初战先把樱花木板嵌在实心 3×3 平地中央，上方空四格，周围留出跑动空间。在主世界非和平生存模式下，主手樱晶，副手胡萝卜，潜行右键木板顶面。跑出铃芽灵兔的落点，半血后记得躲第二跳。四个职业都能参战。独立的樱花花庭仍限近战。[九场攻略与实拍](docs/GUARDIANS.md) · [战绩图鉴](art/guardians/validation/journal.png)
 
-枪手需要两端安装 [TaCZ 1.2.0-hotfix2](https://modrinth.com/mod/timeless-and-classics-zero/version/ynVt8gti)。在枪械工作台造枪，弹药装配台做晶弹。打开枪械工作台按 **P** 给原枪升阶，可走普通九阶或暗樱八阶。按 **H** 检视、**R** 换弹，开镜时按 **V** 变倍。见手册第 62–66、89–100 页。[四职业攻略](docs/PETALWEAVER.md) · [游戏内检视](art/petalweaver/validation/inspect.png) · [月绮灵鹿](art/moonveil_hart/validation/quarter.png)
+枪手需要两端安装 [TaCZ 1.2.0-hotfix2](https://modrinth.com/mod/timeless-and-classics-zero/version/ynVt8gti)。在枪械工作台造枪，弹药装配台做晶弹。打开枪械工作台按 **P** 给原枪升阶，可走普通九阶或暗樱八阶。按 **H** 检视、**R** 换弹，开镜时按 **V** 变倍。见手册第 62–66、89–106 页。[四职业攻略](docs/PETALWEAVER.md) · [游戏内检视](art/petalweaver/validation/inspect.png) · [月绮灵鹿](art/moonveil_hart/validation/quarter.png)
 
 **0.14.0 · 花影剑卫。** 去南门找提灯的花庭引路人 RMB。对阵白面守卫时，看到直线花瓣就侧移。在场外用 DaoMod 蒲团打坐取得修为后，空手潜行右键 RMB 开启花影对练。看到扇形花瓣后撤四格。首次获胜再站立右键领取樱花提灯。[花庭攻略与实拍](docs/CHERRY_GARDEN.md)
 

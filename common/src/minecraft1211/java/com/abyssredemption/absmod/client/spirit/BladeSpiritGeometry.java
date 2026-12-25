@@ -1,5 +1,6 @@
 package com.abyssredemption.absmod.client.spirit;
 
+import com.abyssredemption.absmod.bedrock.client.AuthoredCube;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -57,7 +58,7 @@ public final class BladeSpiritGeometry {
         float x = value(box, 0), y = value(box, 1), z = value(box, 2);
         float w = value(box, 3), h = value(box, 4), d = value(box, 5);
         if (w <= 0 || h <= 0 || d <= 0) { throw new IllegalArgumentException("Non-positive spirit cube size"); }
-        var cube = new ModelPart.Cube(0, 0, x, y, z, w, h, d, 0, 0, 0, false, 1, 1, Set.of(Direction.values()));
+        var cube = new AuthoredCube(x, y, z, w, h, d, Set.of(Direction.values()));
         var uv = json.getAsJsonArray("uv");
         var taper = json.getAsJsonArray("taper");
         for (int i = 0; i < cube.polygons.length; i++) {
@@ -103,8 +104,7 @@ public final class BladeSpiritGeometry {
         var normal = new Vector3f(b.pos.x()-a.pos.x(), b.pos.y()-a.pos.y(), b.pos.z()-a.pos.z())
                 .cross(c.pos.x()-a.pos.x(), c.pos.y()-a.pos.y(), c.pos.z()-a.pos.z());
         if (normal.lengthSquared() < 1.0e-10F) { throw new IllegalArgumentException("Degenerate mesh face"); }
-        var result = new ModelPart.Cube(0, 0, minX, minY, minZ, maxX-minX, maxY-minY, maxZ-minZ,
-                0, 0, 0, false, 1, 1, Set.of(Direction.NORTH));
+        var result = new AuthoredCube(minX, minY, minZ, maxX-minX, maxY-minY, maxZ-minZ, Set.of(Direction.NORTH));
         result.polygons[0] = com.abyssredemption.absmod.bedrock.client.BedrockPolygon.create(vertices, normal.normalize());
         return result;
     }

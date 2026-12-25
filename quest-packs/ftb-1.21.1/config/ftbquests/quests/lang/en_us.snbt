@@ -215,22 +215,26 @@
   "quest.56D0715C11000015.quest_desc": [
     "Damage a hostile with the Petalweaver.",
     "Outside the court, hold attack, aim with use, press V while aiming to zoom, and G to cycle auto and semi. Stay at close to medium range for full damage.",
-    "Use a full draw at distance and the blade in melee."
+    "Use a full draw at distance and the blade in melee.",
+    "For bosses stay within 18 blocks with the regular gun or 15 with dark. Strafe during warnings and press R in cover. Use a full-draw bow without TaCZ."
   ],
   "quest.56D0715C11000016.title": "Blade · Close In",
   "quest.56D0715C11000016.quest_desc": [
     "Hit a hostile with a Meow Blade.",
-    "Hold attack for continuous cuts. Build ordinary combos or press G with a dark blade for a heavy attack. The court is melee only."
+    "Hold attack for continuous cuts. Build ordinary combos or press G with a dark blade for a heavy attack. The court is melee only.",
+    "Guardians and expedition bosses use tier-scaled melee damage. Ordinary combos add 1% damage per stack here, with normal speed growth. Move out on telegraphs."
   ],
   "quest.56D0715C11000017.title": "Archer · Full Draw",
   "quest.56D0715C11000017.quest_desc": [
     "Damage a hostile with a fully drawn cherry or dusk bow.",
-    "Carry arrows. Hold use for one second before release to earn the precision bonus. Dusk pierces one extra target and needs half a second to recover."
+    "Carry arrows. Hold use for one second before release to earn the precision bonus. Dusk pierces one extra target and needs half a second to recover.",
+    "A fully drawn dark arrow gains 12% against guardians and expedition bosses. Short draws do not. Dodge, then release as the boss stops."
   ],
   "quest.56D0715C11000018.title": "Caster · Control",
   "quest.56D0715C11000018.quest_desc": [
     "Land a direct staff hit on a hostile.",
-    "Use to cast at the cost of durability. Ordinary magic slows the main target and up to three nearby visible foes. Dusk splashes 40% damage to up to three. Walls block both."
+    "Use to cast at the cost of durability. Ordinary magic slows the main target and up to three nearby visible foes. Dusk splashes 40% damage to up to three. Walls block both.",
+    "Damage one guardian or expedition boss with no splash targets. Normal recovery falls to 19–17 ticks by tier, dark to 22. A miss or nearby splash target keeps 20 or 36 ticks. 20 ticks is about one second."
   ],
   "quest.56D0715C11000019.title": "Petal Relay",
   "quest.56D0715C11000019.quest_desc": [
@@ -489,5 +493,200 @@
     "The two marks track visits and keepsakes.",
     "The personal advancement grants 250 XP.",
     "Team progress does not replace a personal collection."
+  ],
+  "quest.56D0715C11000034.title": "Set a Course",
+  "quest.56D0715C11000034.quest_desc": [
+    "Craft a field guide with a book and raw cod. Surround redstone dust with four iron ingots in a cross for a compass.",
+    "",
+    "Stand in the Overworld with the guide in your main hand and compass offhand. Use the guide in air, select Brook Mill or any other site, then press Track.",
+    "Wait for a distance in chat. Read the trail above your hotbar. The needle keeps its vanilla behavior.",
+    "",
+    "No result? Check structure generation and try from fresh terrain. Press Stop on the index to cancel a pending search."
+  ],
+  "quest.56D0715C11000035.title": "At the Threshold",
+  "quest.56D0715C11000035.quest_desc": [
+    "Hold the compass in either hand. Turn until the hint reads Straight ahead and watch the distance fall. Stow it to hide the hint.",
+    "",
+    "Walk into your tracked structure and pause for a second. Watch for the arrival message. A traded keepsake does not count.",
+    "If close, check elevation. Enter by the wheel and take the right stairs to the mill loft. Each site page has a chest clue.",
+    "",
+    "Shared chests do not refill. Track again to skip the last four sites of that type. Press Stop on the index to end a trail."
+  ],
+  "quest.56D0715C11000036.title": "Bound for Adventure",
+  "quest.56D0715C11000036.quest_desc": [
+    "Obtain a Cherry Crystal to unlock the recipes. Find one in a landmark chest, or combine 1 Amethyst Shard, 1 Fragrant Cherry Blossom and 2 Pink Petals.",
+    "At a crafting table, combine 1 Book and 1 Cherry Crystal with either 1 Amethyst Shard and 1 Redstone Dust for Chest Whisper, or 1 Feather and 1 Torch for Lantern Feather. The order is free.",
+    "Craft either book yourself. On an anvil put compatible armor on the left, the book on the right, then pay the displayed level cost. Books are level I. Rose armor raises the effective level to II."
+  ],
+  "quest.56D0715C11000037.title": "A Box with a Tune",
+  "quest.56D0715C11000037.quest_desc": [
+    "Combine a Book, Cherry Crystal, Amethyst Shard and Redstone Dust. Put a helmet and the Chest Whisper book on an anvil, then wear the result.",
+    "In the Overworld, approach a landmark. Sneak and right-click air with a normal compass in your main hand. Successfully hear a chest to complete this task. The cue tells you its bearing, direct distance and height difference.",
+    "The nearest loaded unopened landmark chest answers within 12 blocks, or 16 with a Rose Helmet. Each attempt takes 5 seconds to recharge. Listening leaves the contents untouched. A chest whose loot has rolled stays silent."
+  ],
+  "quest.56D0715C11000038.title": "A Lantern to Land On",
+  "quest.56D0715C11000038.quest_desc": [
+    "Combine a Book, Cherry Crystal, Feather and Torch. Apply the Lantern Feather book to boots on an anvil and wear them.",
+    "Craft a Cherry Blossom Lantern with a Chain at the top center, a Lantern between two Pink Petals in the middle row, and Cherry Planks at the bottom center. Hold it in your off hand. A worn lantern does not count.",
+    "Walk off a four-block ledge onto flat ground. Complete the task by cushioning an unsafe fall into the safe range. Level I subtracts 2 blocks, or 3 with Rose Boots. Longer falls can still hurt."
+  ],
+  "quest.56D0715C11000039.title": "Handle with Care",
+  "quest.56D0715C11000039.quest_desc": [
+    "Visit a landmark. Each chest has a 35% chance to hold its local keepsake. You can also borrow one.",
+    "Wear Lantern Feather boots. Hold a Cherry Blossom Lantern in your off hand and any of the six landmark keepsakes in your main hand. It adds 1 block of cushioning without being consumed, for 3 total or 4 with Rose Boots.",
+    "Walk off a six-block platform onto level ground without jumping. The recorded fall must exceed 5 blocks and land within the safe range after cushioning. Check both hands and boots first. Avoid hazards."
+  ],
+  "quest.56D0715C1100003A.title": "Expedition 01 · Naga",
+  "quest.56D0715C1100003A.quest_desc": [
+    "Optional · The Twilight Forest. Skip if absent. The nine guardians and other mods remain available.",
+    "Requires The Twilight Forest. Defeat Naga in Survival or Adventure. Land the killing blow yourself. Assists, spectating and loot do not count.",
+    "",
+    "The spirit finds a green scale etched with a walled courtyard.",
+    "",
+    "1. Fill a 2×2 pool one block deep in the Overworld, plant flowers all around the rim and toss in a diamond. Step through after lightning strikes.",
+    "2. Craft a Magic Map Focus with a Raven Feather, Torchberries and Glowstone Dust. Surround it with eight paper and use the blank map in the Twilight Forest.",
+    "3. Follow the serpent icon to a Naga Courtyard. Walk into the center, defeat the Naga and take its scales. Check your Twilight Forest advancement.",
+    "",
+    "Try a tier II bow. Sidestep the charge and release a full draw at its head as it turns.",
+    "",
+    "Stand and use your field guide with a map offhand. In the index, × means unavailable and + marks your own win.",
+    "Team credit is shared. Your journal records your own kills only."
+  ],
+  "quest.56D0715C1100003B.title": "Expedition 02 · Twilight Lich",
+  "quest.56D0715C1100003B.quest_desc": [
+    "Optional · The Twilight Forest. Skip if absent. The nine guardians and other mods remain available.",
+    "Requires The Twilight Forest. Defeat Twilight Lich in Survival or Adventure. Land the killing blow yourself. Assists, spectating and loot do not count.",
+    "",
+    "Three lords appear in the scale. Only one can leave a scepter behind.",
+    "",
+    "1. Clear the Twilight Forest Naga advancement first. Find a Lich Tower on the Magic Map and climb to its top chamber. If a golden ward persists, check your personal advancement.",
+    "2. Avoid explosive shots. Bat the pearl-like bolts back at the real Lich to strip the orbiting shields. Clear its minions, finish the real Lich and take its scepter.",
+    "",
+    "Try a tier III blade. Time individual melee strikes to reflect bolts. Shadow clones and minions do not count.",
+    "",
+    "Stand and use your field guide with a map offhand. In the index, × means unavailable and + marks your own win.",
+    "Team credit is shared. Your journal records your own kills only."
+  ],
+  "quest.56D0715C1100003C.title": "Expedition 03 · Minoshroom",
+  "quest.56D0715C1100003C.quest_desc": [
+    "Optional · The Twilight Forest. Skip if absent. The nine guardians and other mods remain available.",
+    "Requires The Twilight Forest. Defeat Minoshroom in Survival or Adventure. Land the killing blow yourself. Assists, spectating and loot do not count.",
+    "",
+    "The spirit catches the scent of mushrooms. Bring this supper out of the maze.",
+    "",
+    "1. Complete the Twilight Lich advancement. Search the Twilight Swamp for a low mound with a Labyrinth entrance. Mark your route with torches, carry milk for poison and descend to level one.",
+    "2. Find the shaft to level two. Look for a fenced chamber full of mushrooms, defeat the Minoshroom yourself and retrieve Meef Stroganoff.",
+    "",
+    "Try a tier IV staff. Leave room to dodge the charge and line up your cast afterward. Ordinary Minotaurs do not count.",
+    "",
+    "Stand and use your field guide with a map offhand. In the index, × means unavailable and + marks your own win.",
+    "Team credit is shared. Your journal records your own kills only."
+  ],
+  "quest.56D0715C1100003D.title": "Expedition 04 · Hydra",
+  "quest.56D0715C1100003D.quest_desc": [
+    "Optional · The Twilight Forest. Skip if absent. The nine guardians and other mods remain available.",
+    "Requires The Twilight Forest. Defeat Hydra in Survival or Adventure. Land the killing blow yourself. Assists, spectating and loot do not count.",
+    "",
+    "The stew eases the heat. Several breaths echo from a single hill.",
+    "",
+    "1. After the Lich, eat Meef Stroganoff from the Labyrinth yourself. Confirm Mighty Stroganoff in the Twilight Forest tab before entering the Fire Swamp.",
+    "2. Use the Magic Map to find a Hydra Lair, a hill open on one side. Approach its mouth with room to strafe in either direction.",
+    "",
+    "Try a tier V bow and Fire Resistance. Strafe close to the lair and aim for an open mouth. Severing one head does not finish the encounter.",
+    "",
+    "Stand and use your field guide with a map offhand. In the index, × means unavailable and + marks your own win.",
+    "Team credit is shared. Your journal records your own kills only."
+  ],
+  "quest.56D0715C1100003E.title": "Expedition 05 · Netherite Monstrosity",
+  "quest.56D0715C1100003E.quest_desc": [
+    "Optional · L_Ender's Cataclysm. Skip if absent. The nine guardians and other mods remain available.",
+    "Requires L_Ender's Cataclysm. Defeat Netherite Monstrosity in Survival or Adventure. Land the killing blow yourself. Assists, spectating and loot do not count.",
+    "",
+    "A cherry crystal grows hot in the Nether. Something heavier than an anvil starts to beat.",
+    "",
+    "1. Craft an Eye of Monstrous with an Eye of Ender in the center, Netherite Scrap above and below, Blackstone on each side and Lava Buckets in all four corners.",
+    "2. Use the eye in an open part of the Nether and follow it to the Soul Black Smith. Enter the main forge, approach the dormant monster and strike it.",
+    "",
+    "Try a tier VI rifle and Fire Resistance. Strafe along the rim and reload as it draws in lava. A bow works without TaCZ.",
+    "",
+    "Stand and use your field guide with a map offhand. In the index, × means unavailable and + marks your own win.",
+    "Team credit is shared. Your journal records your own kills only."
+  ],
+  "quest.56D0715C1100003F.title": "Expedition 06 · Ignis",
+  "quest.56D0715C1100003F.quest_desc": [
+    "Optional · L_Ender's Cataclysm. Skip if absent. The nine guardians and other mods remain available.",
+    "Requires L_Ender's Cataclysm. Defeat Ignis in Survival or Adventure. Land the killing blow yourself. Assists, spectating and loot do not count.",
+    "",
+    "A flame flickers over an empty altar. It needs a handful of ashes.",
+    "",
+    "1. Craft an Eye of Flame with three Blaze Powder across the top, Netherite Scrap, Eye of Ender and Netherite Scrap in the middle, then three Soul Sand along the bottom.",
+    "2. Follow the eye in the Nether to the Burning Arena. Defeat an Ignited Revenant for Burning Ashes or arrange four Dying Embers in a 2×2 square.",
+    "3. Use Burning Ashes on the Altar of Fire, step back into open space and wait for Ignis.",
+    "",
+    "Try a tier VII blade. Circle away from the shield, wait out the full combo and punish from the side. Keep off burning ground.",
+    "",
+    "Stand and use your field guide with a map offhand. In the index, × means unavailable and + marks your own win.",
+    "Team credit is shared. Your journal records your own kills only."
+  ],
+  "quest.56D0715C11000040.title": "Expedition 07 · The Leviathan",
+  "quest.56D0715C11000040.quest_desc": [
+    "Optional · L_Ender's Cataclysm. Skip if absent. The nine guardians and other mods remain available.",
+    "Requires L_Ender's Cataclysm. Defeat The Leviathan in Survival or Adventure. Land the killing blow yourself. Assists, spectating and loot do not count.",
+    "",
+    "The spirit hears a drowned city bell carried by the current.",
+    "",
+    "1. Center an Eye of Ender with Crying Obsidian in the corners and Obsidian on the four sides to make an Eye of Abyss. Follow it in the Overworld to the Sunken City. Pack Water Breathing and Night Vision.",
+    "2. Craft an Abyssal Sacrifice in any order with a Nautilus Shell, Athame, Crystallized Coral and Heart of the Sea, plus one block each of diamond, emerald, iron, amethyst and gold.",
+    "3. Find the Altar of Abyss in the submerged city and use the sacrifice on it. The Altar of Amethyst serves another purpose.",
+    "",
+    "Try a tier VIII staff. Stay in water, maintain line of sight and swim sideways to evade beams. The Leviathan is normally invulnerable on land.",
+    "",
+    "Stand and use your field guide with a map offhand. In the index, × means unavailable and + marks your own win.",
+    "Team credit is shared. Your journal records your own kills only."
+  ],
+  "quest.56D0715C11000041.title": "Expedition 08 · Ender Guardian",
+  "quest.56D0715C11000041.quest_desc": [
+    "Optional · L_Ender's Cataclysm. Skip if absent. The nine guardians and other mods remain available.",
+    "Requires L_Ender's Cataclysm. Defeat Ender Guardian in Survival or Adventure. Land the killing blow yourself. Assists, spectating and loot do not count.",
+    "",
+    "Black rubble falls into the void. A guardian waits beneath the fortress.",
+    "",
+    "1. Collect Shulker Shells on the outer End islands. Craft an Eye of Void with Purpur Pillar, Shulker Shell, Purpur Pillar on top, End Stone Bricks, Eye of Ender, End Stone Bricks in the middle and Purpur Block, Shulker Shell, Purpur Block below.",
+    "2. Use the eye in the End to locate a Ruined Citadel. Descend past traps and Ender Golems. Move within six blocks of an unused Altar of Void to trigger the guardian automatically.",
+    "",
+    "Try a tier IX blade. Sidestep the slam, leave the cracking floor and punish from the flank. Bring Slow Falling. Ender Golems are not the target.",
+    "",
+    "Stand and use your field guide with a map offhand. In the index, × means unavailable and + marks your own win.",
+    "Team credit is shared. Your journal records your own kills only."
+  ],
+  "quest.56D0715C11000042.title": "Expedition 09 · Wilden Chimera",
+  "quest.56D0715C11000042.quest_desc": [
+    "Optional · Ars Nouveau. Skip if absent. The nine guardians and other mods remain available.",
+    "Requires Ars Nouveau. Defeat Wilden Chimera in Survival or Adventure. Land the killing blow yourself. Assists, spectating and loot do not count.",
+    "",
+    "Spike, horn and wing meet over the brazier. A third roar answers.",
+    "",
+    "1. Place a Ritual Brazier away from buildings. Combine a Vexing Archwood Log, a Lapis Block and three Wilden drops for a Tablet of Summon Wilden. Reserve a separate Wilden Spike, Horn and Wing.",
+    "2. Use the tablet on the brazier. Toss one spike, horn and wing onto it and wait for all three to be absorbed. Activate with an empty hand. Missing augments give ordinary Wilden. The boss ritual breaks nearby blocks.",
+    "",
+    "Try a tier V rifle or bow. Keep both flanks clear and reload during transformations. Only the final defeat after all three phases counts.",
+    "",
+    "Stand and use your field guide with a map offhand. In the index, × means unavailable and + marks your own win.",
+    "Team credit is shared. Your journal records your own kills only."
+  ],
+  "quest.56D0715C11000043.title": "Expedition 10 · Possessed Warden",
+  "quest.56D0715C11000043.quest_desc": [
+    "Optional · Occultism. Skip if absent. The nine guardians and other mods remain available.",
+    "Requires Occultism. Defeat Possessed Warden in Survival or Adventure. Land the killing blow yourself. Assists, spectating and loot do not count.",
+    "",
+    "The spirit pockets an echo shard. The ground answers before the bag closes.",
+    "",
+    "1. Look up Posuc’s Convocation in the Dictionary of Spirits and follow its projection. Center a Golden Sacrificial Bowl. Put one Sculk block in each of six outer bowls and bring a cow close to the center.",
+    "2. Use a bound Book of Binding for an Afrit on the central bowl. Once the ritual starts, sacrifice the cow near the center and wait. The 1.224.5 recipe needs a cow. Check the loaded recipe in customized packs.",
+    "",
+    "Try a tier VIII bow. Move between full draws and watch for sonic booms through walls. Neither an ordinary Warden nor a burrowing escape counts.",
+    "",
+    "Stand and use your field guide with a map offhand. In the index, × means unavailable and + marks your own win.",
+    "Team credit is shared. Your journal records your own kills only."
   ]
 }

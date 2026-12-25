@@ -1,6 +1,7 @@
 package com.abyssredemption.absmod.item;
 
 import com.abyssredemption.absmod.combat.BlossomRelay;
+import com.abyssredemption.absmod.combat.BossPressure;
 import com.abyssredemption.absmod.spirit.BladeAdvancements;
 import java.util.Comparator;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -53,16 +54,17 @@ public final class BlossomStaffItem extends Item {
         var staff = player.getItemInHand(hand);
         if (player.isSpectator() || player.getCooldowns().isOnCooldown(this)) return InteractionResultHolder.fail(staff);
         if (level instanceof ServerLevel server && player instanceof ServerPlayer caster) {
-            cast(server, caster);
+            int recovery = cast(server, caster) ? BossPressure.focusedRecovery(stage) : stage.spellRecovery();
             level.registryAccess().registryOrThrow(Registries.ITEM).getTagOrEmpty(STAVES)
-                    .forEach(item -> player.getCooldowns().addCooldown(item.value(), stage.spellRecovery()));
+                    .forEach(item -> player.getCooldowns().addCooldown(item.value(), recovery));
             staff.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
             player.awardStat(Stats.ITEM_USED.get(this));
         }
         return InteractionResultHolder.sidedSuccess(staff, level.isClientSide());
     }
 
-    private void cast(ServerLevel level, ServerPlayer caster) {
+    private boolean cast(ServerLevel level, ServerPlayer caster) {
+        boolean focused = false;
         Vec3 start = caster.getEyePosition();
         Vec3 limit = start.add(caster.getLookAngle().scale(16 + stage.number()));
         Vec3 end = level.clip(new ClipContext(start, limit, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, caster)).getLocation();
@@ -79,7 +81,8 @@ public final class BlossomStaffItem extends Item {
                     BlossomRelay.hit(caster, target, BlossomRelay.Role.STAFF);
                     BladeAdvancements.award(caster, "blossom_cast");
                 }
-                if (stage.dark() || target instanceof Enemy) bloom(level, caster, target);
+                boolean crowd = (stage.dark() || target instanceof Enemy) && bloom(level, caster, target);
+                focused = !crowd && BossPressure.applies(target);
             }
         }
         var trail = stage.dark() ? DUSK : BLOSSOM;
@@ -92,6 +95,7 @@ public final class BlossomStaffItem extends Item {
         level.sendParticles(petals, end.x, end.y, end.z, 6, 0.18, 0.18, 0.18, 0);
         level.playSound(null, caster.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS,
                 0.85F, stage.dark() ? 0.65F : 1.35F);
+        return focused;
     }
 
     private boolean canHarm(ServerPlayer caster, LivingEntity target) {
@@ -100,23 +104,25 @@ public final class BlossomStaffItem extends Item {
         return !(target instanceof TamableAnimal pet && pet.isOwnedBy(caster));
     }
 
-    private void bloom(ServerLevel level, ServerPlayer caster, LivingEntity center) {
+    private boolean bloom(ServerLevel level, ServerPlayer caster, LivingEntity center) {
         if (!stage.dark()) slow(caster, center);
         Vec3 origin = center.getBoundingBox().getCenter();
-        level.getEntitiesOfClass(LivingEntity.class, center.getBoundingBox().inflate(2.5),
+        var neighbours = level.getEntitiesOfClass(LivingEntity.class, center.getBoundingBox().inflate(2.5),
                         mob -> mob != center && mob instanceof Enemy && mob.isAlive() && canHarm(caster, mob)
                                 && mob.distanceToSqr(center) <= 6.25)
                 .stream().sorted(Comparator.comparingDouble(center::distanceToSqr))
                 .filter(mob -> level.clip(new ClipContext(origin, mob.getBoundingBox().getCenter(),
                         ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, caster)).getType() == HitResult.Type.MISS)
-                .limit(3).forEach(mob -> {
-                    if (stage.dark()) {
-                        if (mob.hurt(level.damageSources().indirectMagic(caster, caster), stage.spellDamage() * 0.4F))
-                            level.sendParticles(DUSK, mob.getX(), mob.getY(0.5), mob.getZ(), 8, 0.25, 0.25, 0.25, 0);
-                    } else {
-                        slow(caster, mob);
-                    }
-                });
+                .limit(3).toList();
+        for (var mob : neighbours) {
+            if (stage.dark()) {
+                if (mob.hurt(level.damageSources().indirectMagic(caster, caster), stage.spellDamage() * 0.4F))
+                    level.sendParticles(DUSK, mob.getX(), mob.getY(0.5), mob.getZ(), 8, 0.25, 0.25, 0.25, 0);
+            } else {
+                slow(caster, mob);
+            }
+        }
+        return !neighbours.isEmpty();
     }
 
     private static void slow(ServerPlayer caster, LivingEntity target) {

@@ -73,9 +73,9 @@ public final class LandmarkStructure extends Structure {
         if (floor + size.getY() >= context.heightAccessor().getMaxBuildHeight()) return Optional.empty();
         // The local south entrance must open onto walkable terrain, not a sheer retaining wall.
         var front = rotation.rotate(net.minecraft.core.Direction.SOUTH);
-        int approach = model.getSize().getZ() / 2 + 1;
-        int outside = height(context, x + front.getStepX() * approach, z + front.getStepZ() * approach,
-                Heightmap.Types.WORLD_SURFACE_WG);
+        var path = site.entrance(new BlockPos(x, floor + 1, z), model.getSize().getZ() / 2, rotation);
+        var approach = path.relative(front);
+        int outside = height(context, approach.getX(), approach.getZ(), Heightmap.Types.WORLD_SURFACE_WG);
         if (Math.abs(floor + 1 - outside) > 1) return Optional.empty();
         var origin = new BlockPos(x - model.getSize().getX() / 2, floor - 1, z - model.getSize().getZ() / 2);
         return Optional.of(new GenerationStub(new BlockPos(x, center, z),
