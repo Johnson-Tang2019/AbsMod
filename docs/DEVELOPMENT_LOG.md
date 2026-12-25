@@ -122,6 +122,9 @@ python -B -X utf8 tools/check_handoff.py --instance "D:/Program Files/PCL2/.mine
 ### DELIVERY · 0.16.0
 
 - 6c26d53 已推送并回读 origin/main。随后增加的客户端联测与专服代码仅用于验证。
-- 活动 JAR 为 `absmod-neoforge-0.16.0+1.21.1.jar`。发布 SHA-256 为 `58cfd344db050e593dc7c820e897e8725f5ed5ab0a7a24e60ff0fe05eb18acc5`。44 张实机原帧与开发目录逐一核对，29 张单人光影对照、7 张路线界面和 8 张双端画面均在 art/validation/0.16 下。未使用香草纪元的贴图。
+- 双客户端联测 a978c39 已推送，回读远端主分支一致。
+- 活动 JAR 为 `absmod-neoforge-0.16.0+1.21.1.jar`。发布 SHA-256 为 `58cfd344db050e593dc7c820e897e8725f5ed5ab0a7a24e60ff0fe05eb18acc5`。45 张实机原帧与开发目录逐一核对，29 张单人光影对照、8 张路线及升级界面和 8 张双端画面均在 art/validation/0.16 下。未使用香草纪元的贴图。
 - 本机 `build/trails16/absmod-0.16.0-1.21.1.zip` 为已校验的离线更新包。只含本体、主章、待合并的两份语言表、说明和校验值。不会把第三方模组带入玩家存档。实际安装必须备份旧包、主章和两份语言表，仅合并本项目条目，保留其他章节与玩家数据。
+- **隔离回滚**　在 build/trails16/upgrade-rehearsal/instance 只复制 0.15.0 本体、已锁定的依赖和 FTB 配置。额外加入两条模拟本地翻译和一份合成的存档标记。分别在写完第 1、2、3、4 个文件后注入异常，四轮均恢复原文件哈希并移除新 JAR。正常升级后旧包及主章、双语文件的四份备份与原文件哈希一致，其他条目与标记保留。验证的是捕获异常后的恢复，不覆盖断电、磁盘损坏或强制结束进程。
+- **正式包进旧世界副本**　只复制先前开发环境 0.15.0 九守世界 absmod-guardians-1798188863。在 build/trails16/isolated-live-1798196019 由独立测试模组读取已升级副本的发布 JAR 和 FTB。核对 GUARDIAN_PACKED、GUARDIAN_REOPEN、GUARDIAN_FTB_SCREEN 与 PACKAGED_RUNTIME_PASS。九位守护者进度、各一份奖励和终章保留。FTB 共 4 章 222 项，客户端本体主章 191 项。[终章原帧](../art/validation/0.16/field/upgraded-guardian-finale.png)。临时目录的 live 表示读取安装布局，本次输入是隔离副本，玩家的实际存档未打开。
 - 安装预检通过，当前用户不能写入 miao 下的 mods、absmod-backups、FTB 章节和语言目录。Windows 提权待确认，上次读取仍是 0.15.0。若中途离开，先看本机 `build/trails16/installed.json` 并运行页首核对命令。未通过前不能宣称已安装。若仍是 0.15.0，检查游戏关闭后再用已验证的安装脚本，切勿覆盖后来版本或本地更改。
