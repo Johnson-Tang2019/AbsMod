@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/meet_guide",
+  "display": {
+    "icon": {
+      "id": "absmod:cherry_axe"
+    },
+    "title": {
+      "translate": "advancement.absmod.garden_duel.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.garden_duel.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

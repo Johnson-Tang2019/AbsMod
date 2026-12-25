@@ -1,5 +1,7 @@
 # Ab's Mod 文档入口
 
+[1.21.1 花庭入道、采矿、巨樱与六种香薰](CHERRY_GARDEN.md)
+
 [1.21.1 樱花传送门与虚空竞技场](CHERRY_ARENA.md)
 
 [1.21.1 樱花果园、食谱与温泉](CHERRY_ORCHARD.md)

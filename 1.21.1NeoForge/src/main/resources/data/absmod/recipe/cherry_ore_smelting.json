@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "blocks",
+  "ingredient": {
+    "item": "absmod:cherry_ore"
+  },
+  "result": {
+    "id": "absmod:cherry_crystal"
+  },
+  "experience": 0.7,
+  "cookingtime": 200
+}

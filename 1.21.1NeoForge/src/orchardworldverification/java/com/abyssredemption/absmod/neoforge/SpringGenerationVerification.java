@@ -21,6 +21,8 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 public final class SpringGenerationVerification {
     private final ArrayDeque<ChunkPos> candidates = new ArrayDeque<>();
     private int checked;
+    private int cherryOre, roseGold;
+    private BlockPos spring;
     public SpringGenerationVerification() {
         NeoForge.EVENT_BUS.addListener(this::start);
         NeoForge.EVENT_BUS.addListener(this::tick);
@@ -48,10 +50,18 @@ public final class SpringGenerationVerification {
     private void tick(ServerTickEvent.Post event) {
         var level=event.getServer().overworld();
         var candidate=candidates.poll();
-        if(candidate==null) throw new IllegalStateException("No natural hot spring among "+checked+" generated chunks");
+        if(candidate==null) throw new IllegalStateException("Missing cherry ore, rose gold or spring among "+checked+" generated chunks");
         checked++;
+        var chunk=level.getChunk(candidate.x,candidate.z);
+        var blocks=net.minecraft.core.registries.BuiltInRegistries.BLOCK;
+        var crystal=blocks.get(net.minecraft.resources.ResourceLocation.parse("absmod:cherry_ore"));
+        var gold=blocks.get(net.minecraft.resources.ResourceLocation.parse("absmod:rose_gold_ore"));
+        chunk.findBlocks(state->state.is(crystal) || state.is(gold), (pos,state)->{
+            if (state.is(crystal)) cherryOre++;
+            else roseGold++;
+        });
         var springs=new ArrayList<BlockPos>();
-        level.getChunk(candidate.x,candidate.z).findBlocks(state->state.getBlock() instanceof BlossomSpringBlock,
+        chunk.findBlocks(state->state.getBlock() instanceof BlossomSpringBlock,
                 (pos,state)->springs.add(pos.immutable()));
         for(var stone:springs) {
             if (!level.getBiome(stone.above()).is(Biomes.CHERRY_GROVE)) continue;
@@ -61,11 +71,13 @@ public final class SpringGenerationVerification {
                 if(level.getBlockState(p).is(Blocks.WATER) && level.getFluidState(p).isSource())sourceCount++;
             }
             if(sourceCount!=9)continue;
-            try{Files.writeString(Path.of("natural-spring.txt"),stone.getX()+" "+stone.getY()+" "+stone.getZ());}
-            catch(java.io.IOException ex){throw new IllegalStateException(ex);}
-            System.out.println("NATURAL_CHERRY_SPRING_PASS seed="+level.getSeed()+" stone="+stone+" checked="+checked);
-            event.getServer().halt(false);
-            return;
+            spring = stone;
         }
+        if (spring == null || cherryOre == 0 || roseGold == 0) return;
+        try { Files.writeString(Path.of("natural-spring.txt"),spring.getX()+" "+spring.getY()+" "+spring.getZ()); }
+        catch(java.io.IOException ex) { throw new IllegalStateException(ex); }
+        System.out.println("NATURAL_CHERRY_SPRING_PASS seed="+level.getSeed()+" stone="+spring+" checked="+checked);
+        System.out.println("GARDEN_ORES_PASS cherry="+cherryOre+" rose="+roseGold);
+        event.getServer().halt(false);
     }
 }

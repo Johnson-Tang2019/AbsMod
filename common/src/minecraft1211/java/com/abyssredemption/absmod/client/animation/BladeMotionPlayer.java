@@ -28,10 +28,11 @@ public final class BladeMotionPlayer {
         try { preset=BladeMotionPreset.load(resources); }
         catch(Exception e) { preset=null;com.mojang.logging.LogUtils.getLogger().error("Could not load slashblade_baseline; custom motion disabled",e); }
     }
-    public static void clear() { ACTIVE.clear();SEEN.clear(); }
+    public static void clear() { ACTIVE.clear();SEEN.clear();FinisherMotion.clear(); }
     public static void tick(Minecraft client) {
         if(level!=client.level) { level=client.level;clear(); }
         if(client.level==null) { return; }
+        FinisherMotion.tick(client);
         ACTIVE.entrySet().removeIf(entry->{var p=client.level.getPlayerByUUID(entry.getKey());return p==null || !eligible(p)
                 || p.getMainHandItem().getItem()!=entry.getValue().item || client.level.getGameTime()-entry.getValue().start>50;});
         if(client.player!=null && locallyBlocked(client.player)) { ACTIVE.remove(client.player.getUUID()); }
@@ -53,6 +54,8 @@ public final class BladeMotionPlayer {
     }
     public static BladeMotionPreset.Pose pose(Player player,float partial) {
         if(preset==null || !eligible(player) || locallyBlocked(player)) { return null; }
+        var finisher=FinisherMotion.pose(player,partial);
+        if (finisher!=null) return finisher;
         var active=ACTIVE.get(player.getUUID());
         if(active==null || active.item!=player.getMainHandItem().getItem()) { return null; }
         float elapsed=player.level().getGameTime()-active.start+partial;

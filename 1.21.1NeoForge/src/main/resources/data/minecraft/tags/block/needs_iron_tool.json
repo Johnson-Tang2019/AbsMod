@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "absmod:rose_gold_block"
+    "absmod:rose_gold_block",
+    "absmod:rose_gold_ore"
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/garden_duel",
+  "display": {
+    "icon": {
+      "id": "absmod:blossom_staff"
+    },
+    "title": {
+      "translate": "advancement.absmod.cultivation.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.cultivation.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

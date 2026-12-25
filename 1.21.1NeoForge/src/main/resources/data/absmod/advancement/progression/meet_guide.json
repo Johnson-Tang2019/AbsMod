@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/enter_cherry_arena",
+  "display": {
+    "icon": {
+      "id": "absmod:cherry_blossom_lantern"
+    },
+    "title": {
+      "translate": "advancement.absmod.meet_guide.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.meet_guide.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "absmod:block/incense_diffuser"
+    },
+    "lit=true": {
+      "model": "absmod:block/incense_diffuser_lit"
+    }
+  }
+}

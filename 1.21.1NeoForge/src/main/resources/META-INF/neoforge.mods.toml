@@ -46,3 +46,10 @@ type="optional"
 versionRange="[1.6.0-neoforge+mc1.21.1]"
 ordering="AFTER"
 side="BOTH"
+
+[[dependencies.absmod]]
+modId="abyssredemptiondaomod"
+type="optional"
+versionRange="[1.0.0,1.1)"
+ordering="AFTER"
+side="BOTH"

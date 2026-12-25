@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/giant_seed",
+  "display": {
+    "icon": {
+      "id": "absmod:giant_cherry_sapling"
+    },
+    "title": {
+      "translate": "advancement.absmod.giant_bloom.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.giant_bloom.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

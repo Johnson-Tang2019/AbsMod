@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/root",
+  "display": {
+    "icon": {
+      "id": "absmod:cherry_incense"
+    },
+    "title": {
+      "translate": "advancement.absmod.light_incense.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.light_incense.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

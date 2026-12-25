@@ -40,6 +40,13 @@ public final class HeavyBladeMotion {
         return new Pose(Map.copyOf(bones), weight, EFFECT_ROLL);
     }
 
+    static Pose crossCut(float swing, float weight) {
+        return new Pose(frame(
+                blade(-8 - 14*swing, 8 - 9*swing, 11, -14 - 38*swing, 38*swing, 25 - 66*swing),
+                bone(102 - 46*swing, -12 - 30*swing, 38*swing),
+                bone(27 + 10*swing, 16, -22*swing), bone(6, 31*swing, 7*swing)), weight, 52*swing);
+    }
+
     private static Map<String, Transform> frame(Transform blade, Transform rightArm, Transform leftArm, Transform torso) {
         return Map.of("blade", blade, "body", bone(0, 0, 0), "torso", torso, "head", bone(0, 0, 0),
                 "right arm", rightArm, "left arm", leftArm);

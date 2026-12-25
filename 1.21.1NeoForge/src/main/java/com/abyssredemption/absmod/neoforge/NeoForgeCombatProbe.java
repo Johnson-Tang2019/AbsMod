@@ -32,7 +32,10 @@ public final class NeoForgeCombatProbe {
     }
 
     private void payloads(RegisterPayloadHandlersEvent event) {
-        var registrar = event.registrar("5");
+        var registrar = event.registrar("6");
+        registrar.playToClient(com.abyssredemption.absmod.network.FinisherPayload.TYPE,
+                com.abyssredemption.absmod.network.FinisherPayload.CODEC,
+                (payload, context) -> com.abyssredemption.absmod.network.ClientPayloadBridge.finish.accept(payload));
         registrar.playToClient(BladeCombatStatusPayload.TYPE, BladeCombatStatusPayload.CODEC, (payload, context) -> com.abyssredemption.absmod.network.ClientPayloadBridge.status.accept(payload));
         registrar.playToServer(AttackIntentPayload.TYPE, AttackIntentPayload.CODEC,
                 (payload, context) -> probe.receive((ServerPlayer) context.player(), payload));

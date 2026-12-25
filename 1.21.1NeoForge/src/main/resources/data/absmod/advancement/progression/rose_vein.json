@@ -1,0 +1,28 @@
+{
+  "parent": "absmod:progression/root",
+  "display": {
+    "icon": {
+      "id": "absmod:raw_rose_gold"
+    },
+    "title": {
+      "translate": "advancement.absmod.rose_vein.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.rose_vein.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "absmod:raw_rose_gold"
+          }
+        ]
+      }
+    }
+  }
+}

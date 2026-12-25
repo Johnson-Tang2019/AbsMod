@@ -1,5 +1,11 @@
 # Ab's Mod quest export / 任务导出
 
+## 0.13.0
+
+Merge the chapter and language files into the instance. Keep the existing team data. Ab's Mod now has 121 quests. With DaoMod 1.0.0, add cultivation_basics.snbt, sects.snbt and realms.snbt for 31 more. Their IDs and translation keys were normalized for FTB Quests 2101.1.37. Omit those three files without DaoMod. Avoid replacing existing custom DaoMod chapters or mixing two definitions for one chapter.
+
+合并章节和语言，不覆盖队伍进度。原 111 项不变，新增采矿、采木、香薰、巨树、引路、近战与入道十项。装有《道途劫灭》1.0.0 时再合并上述三章，共 152 项。未安装时可记录决斗胜利，入道奖励需补装后领取。旧版导出脚本无法重建全部后续章节，以这里的文件为准。
+
 ## 0.12.0
 
 The arena entry quest follows the flat path to the heart mirror and explains the northern moon pool, pink brook and stepping stones and eastern grove. 手册第 76 页与入场任务均指向垂灯花门、心镜、弦月花池与粉色花溪与踏石。

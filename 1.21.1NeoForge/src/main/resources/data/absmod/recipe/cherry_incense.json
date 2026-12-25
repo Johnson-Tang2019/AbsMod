@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "absmod:incense_base"
+    },
+    {
+      "item": "minecraft:cherry_leaves"
+    },
+    {
+      "item": "minecraft:glass_bottle"
+    },
+    {
+      "item": "absmod:fragrant_cherry_blossom"
+    }
+  ],
+  "result": {
+    "id": "absmod:cherry_incense",
+    "count": 1
+  }
+}

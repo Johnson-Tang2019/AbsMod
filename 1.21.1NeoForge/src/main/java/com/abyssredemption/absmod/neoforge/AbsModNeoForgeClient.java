@@ -45,6 +45,7 @@ public final class AbsModNeoForgeClient {
             event.register(BladeKeys.COMBAT_HUD);
         });
         bus.addListener((EntityRenderersEvent.RegisterRenderers e)->e.registerEntityRenderer(com.abyssredemption.absmod.entity.SpiritEntityType.get(),com.abyssredemption.absmod.client.spirit.BladeSpiritRenderer::new));
+        ClientPayloadBridge.finish=com.abyssredemption.absmod.client.animation.FinisherMotion::begin;
         ClientPayloadBridge.probe=p->combat.setEnabled(Minecraft.getInstance(),p.enabled());
         ClientPayloadBridge.status = p -> combat.acceptStatus(Minecraft.getInstance(), p);
         ClientPayloadBridge.swing=p->effects.confirm(Minecraft.getInstance(),p);

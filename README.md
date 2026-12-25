@@ -1,6 +1,8 @@
 # Ab's Mod
 
-**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 76 pages. The optional FTB chapter has 111 quests. [Setup](docs/PORT_1211.md)
+**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 85 pages. The optional FTB pack has 121 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md)
+
+**0.13.0 · The path to cultivation.** Mine cherry crystals or craft them in an old settlement. Use a cherry axe on cherry wood, release a scent in the air, then meet RMB to the right of the south gate. Defeat your guard in melee and return with two free slots to start DaoMod. Six scents, a diffuser, rose gold veins and a rare giant sapling give you more reasons to tend the garden. [Recipes, duels and integration](docs/CHERRY_GARDEN.md)
 
 **0.12.0 · Moonlit Blossom Trial Garden.** Flowering boughs and warm lanterns frame the south gate. Follow the open cherry court to the heart mirror, with a crescent moon rising beside the northern pool. Two sculpted five-petal blossoms open toward the court. Stepping stones cross a pale pink brook, opposite three cherry trees. [Garden guide and in-game views](docs/CHERRY_ARENA.md)
 
@@ -61,7 +63,7 @@ The Milkshake Tray displays up to four drinks for anyone to take. Right-click a 
 
 ## Build and run
 
-Install JDK 25 for Gradle and JDK 21 for the game. Import the repository root in your IDE. The root build produces `1.21.1NeoForge/build/libs/absmod-neoforge-0.3.0+1.21.1.jar`.
+Install JDK 25 for Gradle and JDK 21 for the game. Import the repository root in your IDE. The root build produces `1.21.1NeoForge/build/libs/absmod-neoforge-0.13.0+1.21.1.jar`.
 
 ```powershell
 ./gradlew.bat build

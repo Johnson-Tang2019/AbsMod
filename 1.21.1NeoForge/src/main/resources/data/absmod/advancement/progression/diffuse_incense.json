@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/light_incense",
+  "display": {
+    "icon": {
+      "id": "absmod:incense_diffuser"
+    },
+    "title": {
+      "translate": "advancement.absmod.diffuse_incense.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.diffuse_incense.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

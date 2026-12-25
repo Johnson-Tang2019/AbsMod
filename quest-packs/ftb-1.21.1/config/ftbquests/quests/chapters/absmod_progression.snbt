@@ -2495,6 +2495,210 @@
       "dependencies": [
         "71E0E638CC9A8001"
       ]
+    },
+    {
+      "id": "71E0E638CC9A9001",
+      "title": "樱间寻晶",
+      "description": [
+        "新生成的樱花树林地下，Y 16～128，石镐以上采樱花矿。也可用紫水晶碎片、香樱花、两份粉红色花簇合一颗樱晶。三颗樱晶配两根木棍，按斧形合成。砍樱花原木、樱花木及树叶瞬间完成，免耗耐久。"
+      ],
+      "x": 0,
+      "y": 40,
+      "tasks": [
+        {
+          "id": "71E0E638CC9A9041",
+          "type": "advancement",
+          "advancement": "absmod:progression/cherry_crystal",
+          "criterion": ""
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "id": "71E0E638CC9A9002",
+      "title": "一斧落樱",
+      "description": [
+        "新生成的樱花树林地下，Y 16～128，石镐以上采樱花矿。也可用紫水晶碎片、香樱花、两份粉红色花簇合一颗樱晶。三颗樱晶配两根木棍，按斧形合成。砍樱花原木、樱花木及树叶瞬间完成，免耗耐久。"
+      ],
+      "x": 2,
+      "y": 40,
+      "tasks": [
+        {
+          "id": "71E0E638CC9A9042",
+          "type": "advancement",
+          "advancement": "absmod:progression/cherry_harvest",
+          "criterion": ""
+        }
+      ],
+      "rewards": [],
+      "dependencies": [
+        "71E0E638CC9A9001"
+      ]
+    },
+    {
+      "id": "71E0E638CC9A9003",
+      "title": "深层玫瑰金",
+      "description": [
+        "在主世界新区域 Y −48～16 用铁镐以上采集。粗玫瑰金可放进熔炉或高炉，每份炼一锭。两种矿都支持时运和精准采集。老矿区可沿用第 45 页合金配方。"
+      ],
+      "x": -2,
+      "y": 40,
+      "tasks": [
+        {
+          "id": "71E0E638CC9A9043",
+          "type": "advancement",
+          "advancement": "absmod:progression/rose_vein",
+          "criterion": ""
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "id": "71E0E638CC9A9004",
+      "title": "闻香识花",
+      "description": [
+        "蜜脾、木炭、糖合成三份香薰基。用一份基底、一个玻璃瓶、一份樱花树叶和一朵香樱花制香。对空气右键，自己和三格内的玩家获得 30 秒生命恢复 I，返还玻璃瓶。",
+        "基底与玻璃瓶各一，再加一种花。玫瑰丛给力量，蒲公英给速度，滨菊给急迫，矢车菊给夜视，兰花给水下呼吸。每款均为一级，手持右键散香。"
+      ],
+      "x": 0,
+      "y": 42,
+      "tasks": [
+        {
+          "id": "71E0E638CC9A9044",
+          "type": "advancement",
+          "advancement": "absmod:progression/light_incense",
+          "criterion": ""
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "id": "71E0E638CC9A9005",
+      "title": "满室生香",
+      "description": [
+        "上排中央放玻璃，中排为铜锭、樱晶、铜锭，底排三块樱花木板。放置后持香薰右键，十格内持续散香三分钟。空手右键看余时。燃尽再添香，中途拆除会损失余香。"
+      ],
+      "x": 2,
+      "y": 42,
+      "tasks": [
+        {
+          "id": "71E0E638CC9A9045",
+          "type": "advancement",
+          "advancement": "absmod:progression/diffuse_incense",
+          "criterion": ""
+        }
+      ],
+      "rewards": [],
+      "dependencies": [
+        "71E0E638CC9A9004"
+      ]
+    },
+    {
+      "id": "71E0E638CC9A9006",
+      "title": "五百二十分之一",
+      "description": [
+        "樱花树叶每实际掉落一棵普通树苗，有 1/520 机会额外获得巨树苗。种在平坦草地中央，向四面各留 12 格、向上留 21 格空气。1314 秒后开花成树。骨粉无效，空手右键查时。"
+      ],
+      "x": -2,
+      "y": 42,
+      "tasks": [
+        {
+          "id": "71E0E638CC9A9046",
+          "type": "advancement",
+          "advancement": "absmod:progression/giant_seed",
+          "criterion": ""
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "id": "71E0E638CC9A9007",
+      "title": "静候一千三百一十四秒",
+      "description": [
+        "樱花树叶每实际掉落一棵普通树苗，有 1/520 机会额外获得巨树苗。种在平坦草地中央，向四面各留 12 格、向上留 21 格空气。1314 秒后开花成树。骨粉无效，空手右键查时。",
+        "成树时站在树苗 32 格内。若空间不足，每十秒重试，树苗保留。"
+      ],
+      "x": -2,
+      "y": 44,
+      "tasks": [
+        {
+          "id": "71E0E638CC9A9047",
+          "type": "advancement",
+          "advancement": "absmod:progression/giant_bloom",
+          "criterion": ""
+        }
+      ],
+      "rewards": [],
+      "dependencies": [
+        "71E0E638CC9A9006"
+      ]
+    },
+    {
+      "id": "71E0E638CC9A9008",
+      "title": "南门问路",
+      "description": [
+        "从南门进入，面北看右侧的引路人 RMB。右键交谈。用樱花斧砍一次樱木，手持任一香薰对空气右键。备好近战武器，回去右键应战。巨树是收藏支线。",
+        "已完成两项准备的玩家首次交谈就会开始决斗。"
+      ],
+      "x": 4,
+      "y": 37,
+      "tasks": [
+        {
+          "id": "71E0E638CC9A9048",
+          "type": "advancement",
+          "advancement": "absmod:progression/meet_guide",
+          "criterion": ""
+        }
+      ],
+      "rewards": [],
+      "dependencies": [
+        "71E0E638CC9A8002"
+      ]
+    },
+    {
+      "id": "71E0E638CC9A9009",
+      "title": "落樱处决",
+      "description": [
+        "全场只接受近身直接攻击。请在非和平难度生存模式挑战自己的守卫。两分钟内击败它，最后一击会触发交叉斩与落樱收势。离场或死亡可重新挑战。心镜另需自己的普通八阶喵刀。",
+        "击败守卫后回南门与 RMB 交谈。"
+      ],
+      "x": 4,
+      "y": 40,
+      "tasks": [
+        {
+          "id": "71E0E638CC9A9049",
+          "type": "advancement",
+          "advancement": "absmod:progression/garden_duel",
+          "criterion": ""
+        }
+      ],
+      "rewards": [],
+      "dependencies": [
+        "71E0E638CC9A9002",
+        "71E0E638CC9A9004",
+        "71E0E638CC9A9008"
+      ]
+    },
+    {
+      "id": "71E0E638CC9A900A",
+      "title": "花庭入道",
+      "description": [
+        "胜利后留两个空位，右键 RMB 领取《道途指南》和蒲团。放下蒲团右键打坐，在灵植、灵矿旁修行。后续境界、丹药、宗门和四界沿用《道途劫灭》。未装该模组时保留胜利，装好后回来领取。"
+      ],
+      "x": 4,
+      "y": 42,
+      "tasks": [
+        {
+          "id": "71E0E638CC9A904A",
+          "type": "advancement",
+          "advancement": "absmod:progression/cultivation",
+          "criterion": ""
+        }
+      ],
+      "rewards": [],
+      "dependencies": [
+        "71E0E638CC9A9009"
+      ]
     }
   ]
 }

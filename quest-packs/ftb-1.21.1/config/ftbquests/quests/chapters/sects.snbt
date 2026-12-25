@@ -1,0 +1,21 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "sects"
+	group: ""
+	icon: {count: 1, id: "abyssredemptiondaomod:sword_attendant_spawn_egg"}
+	id: "3E00000000000000"
+	order_index: 2
+	quest_links: []
+	quests: [
+		{x:0.0d,y:0.0d,id:"3E10000000000000",icon:{count:1,id:"minecraft:written_book"},tasks:[{id:"3F10000000000000",type:"item",item:{count:1,id:"abyssredemptiondaomod:cultivation_guide_book"}}],rewards:[{id:"3911000000000000",type:"xp_levels",xp_levels:1}]}
+		{x:3.0d,y:-4.5d,id:"3E20000000000000",dependencies:["3E10000000000000"],icon:{count:1,id:"abyssredemptiondaomod:sword_attendant_spawn_egg"},tasks:[{id:"3F20000000000000",type:"item",item:{count:3,id:"abyssredemptiondaomod:jianyi_cao"}}],rewards:[{id:"3912000000000000",type:"xp_levels",xp_levels:1}]}
+		{x:3.0d,y:-1.5d,id:"3E30000000000000",dependencies:["3E10000000000000"],icon:{count:1,id:"abyssredemptiondaomod:creation_disciple_spawn_egg"},tasks:[{id:"3F30000000000000",type:"item",item:{count:3,id:"abyssredemptiondaomod:zuixian_tao"}}],rewards:[{id:"3913000000000000",type:"xp_levels",xp_levels:1}]}
+		{x:3.0d,y:1.5d,id:"3E40000000000000",dependencies:["3E10000000000000"],icon:{count:1,id:"abyssredemptiondaomod:thunder_monk_spawn_egg"},tasks:[{id:"3F40000000000000",type:"item",item:{count:3,id:"abyssredemptiondaomod:kurong_shen"}}],rewards:[{id:"3914000000000000",type:"xp_levels",xp_levels:1}]}
+		{x:3.0d,y:4.5d,id:"3E50000000000000",dependencies:["3E10000000000000"],icon:{count:1,id:"abyssredemptiondaomod:rakshasa_cultist_spawn_egg"},tasks:[{id:"3F50000000000000",type:"item",item:{count:3,id:"abyssredemptiondaomod:qianji_yin"}}],rewards:[{id:"3915000000000000",type:"xp_levels",xp_levels:1}]}
+		{x:6.0d,y:0.0d,id:"3E60000000000000",dependencies:["3E20000000000000","3E30000000000000","3E40000000000000","3E50000000000000"],dependency_requirement:"one_completed",icon:{count:1,id:"minecraft:name_tag"},tasks:[{id:"3F60000000000000",type:"advancement",advancement:"abyssredemptiondaomod:join_sect",criterion:"joined"}]}
+		{x:9.0d,y:-2.0d,id:"3E70000000000000",dependencies:["3E60000000000000"],icon:{count:1,id:"minecraft:iron_sword"},tasks:[{id:"3F70000000000000",type:"kill",entity:"abyssredemptiondaomod:rakshasa_cultist",value:1L}],rewards:[{id:"3917000000000000",type:"xp_levels",xp_levels:2}]}
+		{x:9.0d,y:2.0d,id:"3E80000000000000",dependencies:["3E60000000000000"],icon:{count:1,id:"minecraft:map"},tasks:[{id:"3F80000000000000",type:"item",item:{count:1,id:"abyssredemptiondaomod:gengjin_shenkuang"}}],rewards:[{id:"3918000000000000",type:"xp_levels",xp_levels:3}]}
+		{x:12.0d,y:0.0d,id:"3E90000000000000",dependencies:["3E70000000000000","3E80000000000000"],icon:{count:1,id:"minecraft:chest"},tasks:[{id:"3F90000000000000",type:"item",item:{count:4,id:"abyssredemptiondaomod:daoling_yu"}}],rewards:[{id:"3919000000000000",type:"xp_levels",xp_levels:4}]}
+	]
+}

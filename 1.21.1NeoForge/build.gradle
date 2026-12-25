@@ -3,7 +3,7 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.146'
 }
 group = 'com.abyssredemption.absmod'
-version = '0.12.0+1.21.1'
+version = '0.13.0+1.21.1'
 base.archivesName = 'absmod-neoforge'
 java {
     toolchain.languageVersion = JavaLanguageVersion.of(21)
@@ -48,6 +48,7 @@ processResources {
     from('../client-bedrock/src/main/resources')
     inputs.file '../common/src/main/resources/data/minecraft/tags/item/swords.json'
     inputs.dir 'src/main/language'
+    inputs.file 'src/main/compat/dao_faces.json'
     inputs.property 'version', project.version
     filesMatching('META-INF/neoforge.mods.toml') { expand version: project.version }
     doLast {
@@ -60,6 +61,13 @@ processResources {
             def target = new File(destinationDir, 'assets/absmod/lang/' + overlay.name)
             def parser = new groovy.json.JsonSlurper()
             target.setText(groovy.json.JsonOutput.toJson(parser.parse(target) + parser.parse(overlay)), 'UTF-8')
+        }
+        // FTB Library reads one slice per external entity ID from the active DaoMod textures.
+        def faces = new File(destinationDir, 'assets/ftblibrary/textures/faces/abyssredemptiondaomod')
+        faces.mkdirs()
+        parserForTags.parse(file('src/main/compat/dao_faces.json')).each { entity, slice ->
+            def settings = [default_enabled: false, use_mob_texture: true, slice: slice]
+            new File(faces, entity + '.json').setText(groovy.json.JsonOutput.toJson(settings), 'UTF-8')
         }
         def rootAdvancement = new File(destinationDir, 'data/absmod/advancement/progression/root.json')
         if(rootAdvancement.exists()) {
@@ -187,4 +195,12 @@ if (providers.gradleProperty("arenaTest").isPresent()) {
 if (providers.gradleProperty("arenaServerTest").isPresent()) {
     sourceSets.main.java.srcDir "src/arenaserververification/java"
     neoForge.runs.server.gameDirectory = layout.buildDirectory.dir("arena-server")
+}
+
+if (providers.gradleProperty("gardenTest").isPresent()) {
+    sourceSets.main.java.srcDir "src/gardenverification/java"
+    dependencies { compileOnly fileTree(dir: "run/mods", include: "*.jar") }
+    neoForge.runs.client.systemProperty "absmod.gardenWorld", providers.gradleProperty("gardenTest").get()
+    neoForge.runs.client.systemProperty "absmod.gardenPrepareLegacy", providers.gradleProperty("gardenPrepareLegacy").isPresent().toString()
+    neoForge.runs.client.systemProperty "absmod.gardenReopen", providers.gradleProperty("gardenReopen").isPresent().toString()
 }

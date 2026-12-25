@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CC ",
+    "CS ",
+    " S "
+  ],
+  "key": {
+    "C": {
+      "item": "absmod:cherry_crystal"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "absmod:cherry_axe"
+  }
+}

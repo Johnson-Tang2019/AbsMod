@@ -1,0 +1,28 @@
+{
+  "parent": "absmod:progression/root",
+  "display": {
+    "icon": {
+      "id": "absmod:giant_cherry_sapling"
+    },
+    "title": {
+      "translate": "advancement.absmod.giant_seed.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.giant_seed.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "absmod:giant_cherry_sapling"
+          }
+        ]
+      }
+    }
+  }
+}

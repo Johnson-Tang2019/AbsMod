@@ -29,7 +29,10 @@
     "WorldUpgradeMixin",
     "CherryLeafFruitingMixin",
     "ArenaLevelMixin",
-    "ArenaChunkMixin"
+    "ArenaChunkMixin",
+    "DaoProgressMixin",
+    "DaoCultivationMixin",
+    "DaoSeatMixin"
   ],
   "client": [
     "client.LanternBlockLightMixin",

@@ -1,0 +1,28 @@
+{
+  "parent": "absmod:progression/root",
+  "display": {
+    "icon": {
+      "id": "absmod:cherry_crystal"
+    },
+    "title": {
+      "translate": "advancement.absmod.cherry_crystal.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.cherry_crystal.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "absmod:cherry_crystal"
+          }
+        ]
+      }
+    }
+  }
+}

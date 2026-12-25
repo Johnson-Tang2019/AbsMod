@@ -76,6 +76,7 @@ public final class AbsModNeoForge {
     public AbsModNeoForge(IEventBus modEventBus) {
         RECIPES.register("rose_upgrade", () -> com.abyssredemption.absmod.item.RoseUpgradeRecipe.SERIALIZER);
         com.abyssredemption.absmod.registry.ArenaEvents.register();
+        com.abyssredemption.absmod.registry.DuelEvents.register();
         com.abyssredemption.absmod.registry.CherryOrchard.register(modEventBus);
         com.abyssredemption.absmod.registry.CherryInteriors.register(modEventBus);
         com.abyssredemption.absmod.registry.RoseGold.register(modEventBus);
@@ -85,6 +86,11 @@ public final class AbsModNeoForge {
         if (net.neoforged.fml.ModList.get().isLoaded("kaleidoscope_cookery")) {
             com.abyssredemption.absmod.compat.CookeryKitchen.register(modEventBus);
         }
+        com.abyssredemption.absmod.registry.CherryGarden.register(modEventBus);
+        BLOCK_ENTITIES.register("garden_timer", () -> net.minecraft.world.level.block.entity.BlockEntityType.Builder.of(
+                com.abyssredemption.absmod.garden.GardenTimer::new,
+                com.abyssredemption.absmod.registry.CherryGarden.SAPLING.get(),
+                com.abyssredemption.absmod.registry.CherryGarden.DIFFUSER.get()).build(null));
         BLOCK_ENTITIES.register(modEventBus);
         com.abyssredemption.absmod.registry.RoseEquipment.register(modEventBus);
         NeoForge.EVENT_BUS.addListener(com.abyssredemption.absmod.neoforge.RoseCharms::engrave);
