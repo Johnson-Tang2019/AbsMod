@@ -91,5 +91,403 @@
   "quest.71E0E638CC9A900D.title": "A light to carry",
   "quest.71E0E638CC9A900D.quest_desc": [
     "After your first advanced victory, stand and talk to RMB with one free slot. Equip the lantern in your offhand or Curios belt. This gift is personal and awarded once. Continue with the Dao guide."
+  ],
+  "quest.56D0715C11000001.title": "Gunsmith",
+  "quest.56D0715C11000001.quest_desc": [
+    "Open a TaCZ Gun Smith Table.",
+    "Use official TaCZ 1.2.0-hotfix2 on both sides. Craft with three logs in the top row, iron ingot, iron block, iron ingot in the middle, and an iron ingot in each bottom corner.",
+    "Place and use with an empty hand. The court only permits melee."
+  ],
+  "quest.56D0715C11000002.title": "Petal Charges",
+  "quest.56D0715C11000002.quest_desc": [
+    "Obtain Petal Charges for the Petalweaver.",
+    "Surround an empty square with planks and replace the top middle plank with iron for an ammo box. Craft an Ammo Workbench in a 2×2 grid with copper ingots across the top, iron and ammo box below.",
+    "In its Ammo tab, use 2 copper ingots, 1 pink petals and 1 amethyst shard for 64 charges. Keep them in your inventory and press R to reload."
+  ],
+  "quest.56D0715C11000003.title": "Cherry Petalweaver I",
+  "quest.56D0715C11000003.quest_desc": [
+    "Make a Cherry Petalweaver under Rifles at the Gun Smith Table.",
+    "Bring 8 iron ingots, 4 cherry planks, 2 amethyst shards and 4 pink petals.",
+    "Craft a second tier I gun for the dusk path. Only ordinary tier I can convert."
+  ],
+  "quest.56D0715C11000004.title": "Cherry Petalweaver II",
+  "quest.56D0715C11000004.quest_desc": [
+    "Upgrade Cherry Petalweaver I at the Gun Smith Table.",
+    "Keep one pink petals and one copper ingot in your inventory. Press P, select the original gun by slot and name, then click Upgrade.",
+    "Keeps the original name, rounds and fire mode."
+  ],
+  "quest.56D0715C11000005.title": "Cherry Petalweaver III",
+  "quest.56D0715C11000005.quest_desc": [
+    "Upgrade Cherry Petalweaver II at the Gun Smith Table.",
+    "Keep one pink petals and one amethyst block in your inventory. Press P, select the original gun by slot and name, then click Upgrade.",
+    "Keeps the original name, rounds and fire mode."
+  ],
+  "quest.56D0715C11000006.title": "Cherry Petalweaver IV",
+  "quest.56D0715C11000006.quest_desc": [
+    "Upgrade Cherry Petalweaver III at the Gun Smith Table.",
+    "Keep one pink petals and one gold ingot in your inventory. Press P, select the original gun by slot and name, then click Upgrade.",
+    "Keeps the original name, rounds and fire mode."
+  ],
+  "quest.56D0715C11000007.title": "Cherry Petalweaver V",
+  "quest.56D0715C11000007.quest_desc": [
+    "Upgrade Cherry Petalweaver IV at the Gun Smith Table.",
+    "Keep one pink petals and one diamond in your inventory. Press P, select the original gun by slot and name, then click Upgrade.",
+    "Keeps the original name, rounds and fire mode."
+  ],
+  "quest.56D0715C11000008.title": "Cherry Petalweaver VI",
+  "quest.56D0715C11000008.quest_desc": [
+    "Upgrade Cherry Petalweaver V at the Gun Smith Table.",
+    "Keep one pink petals and one blaze rod in your inventory. Press P, select the original gun by slot and name, then click Upgrade.",
+    "Keeps the original name, rounds and fire mode."
+  ],
+  "quest.56D0715C11000009.title": "Cherry Petalweaver VII",
+  "quest.56D0715C11000009.quest_desc": [
+    "Upgrade Cherry Petalweaver VI at the Gun Smith Table.",
+    "Keep one pink petals and one echo shard in your inventory. Press P, select the original gun by slot and name, then click Upgrade.",
+    "Keeps the original name, rounds and fire mode."
+  ],
+  "quest.56D0715C1100000A.title": "Cherry Petalweaver VIII",
+  "quest.56D0715C1100000A.quest_desc": [
+    "Upgrade Cherry Petalweaver VII at the Gun Smith Table.",
+    "Keep one pink petals and one netherite ingot in your inventory. Press P, select the original gun by slot and name, then click Upgrade.",
+    "Keeps the original name, rounds and fire mode."
+  ],
+  "quest.56D0715C1100000B.title": "Cherry Petalweaver IX",
+  "quest.56D0715C1100000B.quest_desc": [
+    "Upgrade Cherry Petalweaver VIII at the Gun Smith Table.",
+    "Keep one pink petals and one nether star in your inventory. Press P, select the original gun by slot and name, then click Upgrade.",
+    "Keeps the original name, rounds and fire mode."
+  ],
+  "quest.56D0715C1100000C.title": "Dusk Petalweaver I",
+  "quest.56D0715C1100000C.quest_desc": [
+    "Convert a second ordinary tier I Petalweaver to dusk.",
+    "Bring an echo shard and crying obsidian. Press P at the Gun Smith Table, choose the correct inventory slot, select Dusk path and confirm.",
+    "This is irreversible. Dusk fires harder, with a slower cadence and longer reload."
+  ],
+  "quest.56D0715C1100000D.title": "Dusk Petalweaver II",
+  "quest.56D0715C1100000D.quest_desc": [
+    "Upgrade Dusk Petalweaver I at the Gun Smith Table.",
+    "Keep one pink petals and one obsidian in your inventory. Press P, select the original gun by slot and name, then click Upgrade.",
+    "Keeps the original name, rounds and fire mode."
+  ],
+  "quest.56D0715C1100000E.title": "Dusk Petalweaver III",
+  "quest.56D0715C1100000E.quest_desc": [
+    "Upgrade Dusk Petalweaver II at the Gun Smith Table.",
+    "Keep one pink petals and one magma cream in your inventory. Press P, select the original gun by slot and name, then click Upgrade.",
+    "Keeps the original name, rounds and fire mode."
+  ],
+  "quest.56D0715C1100000F.title": "Dusk Petalweaver IV",
+  "quest.56D0715C1100000F.quest_desc": [
+    "Upgrade Dusk Petalweaver III at the Gun Smith Table.",
+    "Keep one pink petals and one wither skeleton skull in your inventory. Press P, select the original gun by slot and name, then click Upgrade.",
+    "Keeps the original name, rounds and fire mode."
+  ],
+  "quest.56D0715C11000010.title": "Dusk Petalweaver V",
+  "quest.56D0715C11000010.quest_desc": [
+    "Upgrade Dusk Petalweaver IV at the Gun Smith Table.",
+    "Keep one pink petals and one sculk catalyst in your inventory. Press P, select the original gun by slot and name, then click Upgrade.",
+    "Keeps the original name, rounds and fire mode."
+  ],
+  "quest.56D0715C11000011.title": "Dusk Petalweaver VI",
+  "quest.56D0715C11000011.quest_desc": [
+    "Upgrade Dusk Petalweaver V at the Gun Smith Table.",
+    "Keep one pink petals and one ancient debris in your inventory. Press P, select the original gun by slot and name, then click Upgrade.",
+    "Keeps the original name, rounds and fire mode."
+  ],
+  "quest.56D0715C11000012.title": "Dusk Petalweaver VII",
+  "quest.56D0715C11000012.quest_desc": [
+    "Upgrade Dusk Petalweaver VI at the Gun Smith Table.",
+    "Keep one pink petals and one netherite ingot in your inventory. Press P, select the original gun by slot and name, then click Upgrade.",
+    "Keeps the original name, rounds and fire mode."
+  ],
+  "quest.56D0715C11000013.title": "Dusk Petalweaver VIII",
+  "quest.56D0715C11000013.quest_desc": [
+    "Upgrade Dusk Petalweaver VII at the Gun Smith Table.",
+    "Keep one pink petals and one nether star in your inventory. Press P, select the original gun by slot and name, then click Upgrade.",
+    "Keeps the original name, rounds and fire mode."
+  ],
+  "quest.56D0715C11000014.title": "Ready to Fire",
+  "quest.56D0715C11000014.quest_desc": [
+    "Finish loading Petal Charges.",
+    "Hold the gun and press R with charges in your inventory. Finish before swapping. A partial reload is quicker. Press H to inspect. TaCZ bindings can be changed."
+  ],
+  "quest.56D0715C11000015.title": "Petal Stream",
+  "quest.56D0715C11000015.quest_desc": [
+    "Damage a hostile with the Petalweaver.",
+    "Outside the court, hold attack, aim with use, press V while aiming to zoom, and G to cycle auto and semi. Stay at close to medium range for full damage.",
+    "Use a full draw at distance and the blade in melee."
+  ],
+  "quest.56D0715C11000016.title": "Blade · Close In",
+  "quest.56D0715C11000016.quest_desc": [
+    "Hit a hostile with a Meow Blade.",
+    "Hold attack for continuous cuts. Build ordinary combos or press G with a dark blade for a heavy attack. The court is melee only."
+  ],
+  "quest.56D0715C11000017.title": "Archer · Full Draw",
+  "quest.56D0715C11000017.quest_desc": [
+    "Damage a hostile with a fully drawn cherry or dusk bow.",
+    "Carry arrows. Hold use for one second before release to earn the precision bonus. Dusk pierces one extra target and needs half a second to recover."
+  ],
+  "quest.56D0715C11000018.title": "Caster · Control",
+  "quest.56D0715C11000018.quest_desc": [
+    "Land a direct staff hit on a hostile.",
+    "Use to cast at the cost of durability. Ordinary magic slows the main target and up to three nearby visible foes. Dusk splashes 40% damage to up to three. Walls block both."
+  ],
+  "quest.56D0715C11000019.title": "Petal Relay",
+  "quest.56D0715C11000019.quest_desc": [
+    "Hit the same hostile with a second role within four seconds.",
+    "Try a staff then a full bow shot. The finisher grants resistance with a blade, marks and slows with a bow, heals one heart with a staff, or grants speed with a gun.",
+    "Personal five-second cooldown. Any two roles work outside the court."
+  ],
+  "quest.56D0715C1100001A.title": "Call of the Hart",
+  "quest.56D0715C1100001A.quest_desc": [
+    "Summon the Moonveil Hart or join by dealing damage.",
+    "Use survival mode in the Overworld at night on non-Peaceful difficulty. Embed a cherry log in a solid 3×3 floor, with four blocks of air and room to dodge.",
+    "Sneak-use its top with a Cherry Crystal in your main hand and a Fragrant Cherry Blossom in the other. Both are spent on success. Keep 48 blocks from other encounters.",
+    "In old worlds craft the crystal from an amethyst shard, a fragrant blossom and two pink petals."
+  ],
+  "quest.56D0715C1100001B.title": "Moonring and Starfall",
+  "quest.56D0715C1100001B.quest_desc": [
+    "Contribute to the battle and reach the half-health phase.",
+    "Sidestep the lowered antlers. When it rears, step inside the safe center or run beyond the moonring.",
+    "Below half health, leave the star marks underfoot. Strike during recovery."
+  ],
+  "quest.56D0715C1100001C.title": "IV · Moonveil Hart",
+  "quest.56D0715C1100001C.quest_desc": [
+    "Defeat the Moonveil Hart to earn a Moonveil Heart.",
+    "Every ally must deal damage and survive within 32 blocks. You have five minutes. Watch the countdown in the final minute. Spectators earn nothing. Free a slot to claim any stored reward.",
+    "Use blade, bow, staff or a TaCZ Petalweaver. All four work in this Overworld encounter. The trial may end if the party disconnects or leaves."
+  ],
+  "quest.56D0715C1100001D.title": "Moonlight in Hand",
+  "quest.56D0715C1100001D.quest_desc": [
+    "Hold the Moonveil Heart and use it in the air.",
+    "Grants Absorption II for 8 seconds, up to four extra hearts. Reusable after 30 seconds. Copies share the player cooldown.",
+    "Wait for any existing Absorption effect to end first."
+  ],
+  "quest.56D0715C1100001E.title": "I · Bell Hare",
+  "quest.56D0715C1100001E.quest_desc": [
+    "Overworld · regular tier I suggested",
+    "Non-Peaceful survival. Set cherry planks in the center of a solid 3×3 floor. Clear four blocks above.",
+    "Sneak-use the top with a Cherry Crystal in your main hand and carrot offhand. One of each is spent.",
+    "Combine a book with raw cod for the guide. Craft the crystal with an amethyst shard, a fragrant cherry blossom and two pink petals.",
+    "",
+    "Leave the landing circle. Back off for the pulse. After half health, dodge two leaps before striking.",
+    "Pause at half health. Keep a clear shot within two blocks of its height. Deal damage and survive within 32 blocks for the win. Five minutes, ends early if everyone leaves.",
+    "",
+    "Bunny Bell goes directly to your inventory. Free a slot if full. Use for Jump Boost II for 12s. All eight crests share a 30s recharge.",
+    "Hold a Cherry Crystal offhand and use the guide for your journal."
+  ],
+  "quest.56D0715C1100001F.title": "II · Dew Crane",
+  "quest.56D0715C1100001F.quest_desc": [
+    "Overworld · regular tier II suggested",
+    "Non-Peaceful survival. Set birch log in the center of a solid 3×3 floor. Clear four blocks above.",
+    "Sneak-use the top with a Cherry Crystal in your main hand and feather offhand. One of each is spent.",
+    "",
+    "Sidestep the dash. Find the gap between the wings. Rotate with the second sweep.",
+    "Pause at half health. Keep a clear shot within two blocks of its height. Deal damage and survive within 32 blocks for the win. Five minutes, ends early if everyone leaves.",
+    "",
+    "Dewfeather goes directly to your inventory. Free a slot if full. Use for Slow Falling for 15s. All eight crests share a 30s recharge.",
+    "Hold a Cherry Crystal offhand and use the guide for your journal."
+  ],
+  "quest.56D0715C11000020.title": "III · Spring Fox",
+  "quest.56D0715C11000020.quest_desc": [
+    "Overworld · regular tier III suggested",
+    "Non-Peaceful survival. Set moss block in the center of a solid 3×3 floor. Clear four blocks above.",
+    "Sneak-use the top with a Cherry Crystal in your main hand and glow ink sac offhand. One of each is spent.",
+    "",
+    "Stand between the three rays. Avoid both old and new pawprints. Expect rays after a dash.",
+    "Pause at half health. Keep a clear shot within two blocks of its height. Deal damage and survive within 32 blocks for the win. Five minutes, ends early if everyone leaves.",
+    "",
+    "Springtail goes directly to your inventory. Free a slot if full. Use for Water Breathing for 24s. All eight crests share a 30s recharge.",
+    "Hold a Cherry Crystal offhand and use the guide for your journal."
+  ],
+  "quest.56D0715C11000021.title": "V · Cinder Lion",
+  "quest.56D0715C11000021.quest_desc": [
+    "Nether · regular tier V suggested",
+    "Non-Peaceful survival. Set netherrack in the center of a solid 3×3 floor. Clear four blocks above.",
+    "Sneak-use the top with a Cherry Crystal in your main hand and blaze powder offhand. One of each is spent.",
+    "",
+    "Sidestep the rush. Get behind its roar. Save room for a second targeted dash.",
+    "Pause at half health. Keep a clear shot within two blocks of its height. Deal damage and survive within 32 blocks for the win. Five minutes, ends early if everyone leaves.",
+    "",
+    "Cinder Mane goes directly to your inventory. Free a slot if full. Use for Fire Resistance for 20s. All eight crests share a 30s recharge.",
+    "Hold a Cherry Crystal offhand and use the guide for your journal."
+  ],
+  "quest.56D0715C11000022.title": "VI · Magma Scorpion",
+  "quest.56D0715C11000022.quest_desc": [
+    "Nether · regular tier VI suggested",
+    "Non-Peaceful survival. Set basalt in the center of a solid 3×3 floor. Clear four blocks above.",
+    "Sneak-use the top with a Cherry Crystal in your main hand and magma cream offhand. One of each is spent.",
+    "",
+    "Stay between the claws. Dodge the sting, then return to the center for the outer ring.",
+    "Pause at half health. Keep a clear shot within two blocks of its height. Deal damage and survive within 32 blocks for the win. Five minutes, ends early if everyone leaves.",
+    "",
+    "Magma Claw goes directly to your inventory. Free a slot if full. Use for Haste II for 16s. All eight crests share a 30s recharge.",
+    "Hold a Cherry Crystal offhand and use the guide for your journal."
+  ],
+  "quest.56D0715C11000023.title": "VII · Ember Phoenix",
+  "quest.56D0715C11000023.quest_desc": [
+    "Nether · regular tier VII suggested",
+    "Non-Peaceful survival. Set crying obsidian in the center of a solid 3×3 floor. Clear four blocks above.",
+    "Sneak-use the top with a Cherry Crystal in your main hand and ghast tear offhand. One of each is spent.",
+    "",
+    "Stay off the dive path until it cools. Run out for the pulse, then in for the ring.",
+    "Pause at half health. Keep a clear shot within two blocks of its height. Deal damage and survive within 32 blocks for the win. Five minutes, ends early if everyone leaves.",
+    "",
+    "Ember Plume goes directly to your inventory. Free a slot if full. Use for Regeneration II for 6s. All eight crests share a 30s recharge.",
+    "Hold a Cherry Crystal offhand and use the guide for your journal."
+  ],
+  "quest.56D0715C11000024.title": "VIII · Astral Ray",
+  "quest.56D0715C11000024.quest_desc": [
+    "End · regular tier VIII suggested",
+    "Non-Peaceful survival. Set end stone in the center of a solid 3×3 floor. Clear four blocks above.",
+    "Sneak-use the top with a Cherry Crystal in your main hand and chorus fruit offhand. One of each is spent.",
+    "",
+    "Find a gap in the rails. Dodge diagonally, then move again as the cross turns 45 degrees.",
+    "Pause at half health. Keep a clear shot within two blocks of its height. Deal damage and survive within 32 blocks for the win. Five minutes, ends early if everyone leaves.",
+    "",
+    "Starlit Fin goes directly to your inventory. Free a slot if full. Use for Speed II for 12s. All eight crests share a 30s recharge.",
+    "Hold a Cherry Crystal offhand and use the guide for your journal."
+  ],
+  "quest.56D0715C11000025.title": "IX · Eclipse Drake",
+  "quest.56D0715C11000025.quest_desc": [
+    "End · regular tier IX suggested",
+    "Non-Peaceful survival. Set purpur block in the center of a solid 3×3 floor. Clear four blocks above.",
+    "Sneak-use the top with a Cherry Crystal in your main hand and dragon's breath offhand. One of each is spent.",
+    "",
+    "Flank its breath. Dodge both crosses, then the ring. Expect breath after a rush. Bottle returned.",
+    "Pause at half health. Keep a clear shot within two blocks of its height. Deal damage and survive within 32 blocks for the win. Five minutes, ends early if everyone leaves.",
+    "",
+    "Eclipse Scale goes directly to your inventory. Free a slot if full. Use for Resistance II for 8s. All eight crests share a 30s recharge.",
+    "Hold a Cherry Crystal offhand and use the guide for your journal."
+  ],
+  "quest.56D0715C11000026.title": "Nine Guardians",
+  "quest.56D0715C11000026.quest_desc": [
+    "Win all nine fights yourself, in any order. Four in the Overworld, three in the Nether, two in the End. Summon the hart at night.",
+    "",
+    "Use your Field Guide with a Cherry Crystal offhand. Green plus signs show personal victories. Shared quest progress cannot replace them.",
+    "",
+    "All eight crests now recharge in 24s instead of 30s. The heart still takes 30s. Weapon upgrades are unchanged."
+  ],
+  "quest.56D0715C11000027.title": "Blossom Tea House",
+  "quest.56D0715C11000027.quest_desc": [
+    "Explore fresh Overworld chunks in cherry groves.",
+    "Stand inside for a second.",
+    "Use the field guide with a compass in the off hand.",
+    "",
+    "Look behind the tea room.",
+    "Each chest has a crystal, food and one class supply.",
+    "Tier IV also needs cherry log + fragrant blossom.",
+    "Both come in the chest. Set up the altar separately."
+  ],
+  "quest.56D0715C11000028.title": "Brook Mill",
+  "quest.56D0715C11000028.quest_desc": [
+    "Explore fresh Overworld chunks in plains or sunflower plains.",
+    "Stand inside for a second.",
+    "Use the field guide with a compass in the off hand.",
+    "",
+    "Climb the right stairs to the loft.",
+    "Each chest has a crystal, food and one class supply.",
+    "Tier I also needs cherry planks + carrot.",
+    "Both come in the chest. Set up the altar separately."
+  ],
+  "quest.56D0715C11000029.title": "Dew Observatory",
+  "quest.56D0715C11000029.quest_desc": [
+    "Explore fresh Overworld chunks in flower or birch forests.",
+    "Stand inside for a second.",
+    "Use the field guide with a compass in the off hand.",
+    "",
+    "Take the stairs to the telescope.",
+    "Each chest has a crystal, food and one class supply.",
+    "Tier II also needs birch log + feather.",
+    "Both come in the chest. Set up the altar separately."
+  ],
+  "quest.56D0715C1100002A.title": "Snowbell Lodge",
+  "quest.56D0715C1100002A.quest_desc": [
+    "Explore fresh Overworld chunks in snowy plains or snowy taiga.",
+    "Stand inside for a second.",
+    "Use the field guide with a compass in the off hand.",
+    "",
+    "Pass the spruce door and check the back wall.",
+    "Each chest has a crystal, food and one class supply.",
+    "Tier IV also needs cherry log + fragrant blossom.",
+    "Both come in the chest. Set up the altar separately."
+  ],
+  "quest.56D0715C1100002B.title": "Sundial Ruins",
+  "quest.56D0715C1100002B.quest_desc": [
+    "Explore fresh Overworld chunks in deserts.",
+    "Stand inside for a second.",
+    "Use the field guide with a compass in the off hand.",
+    "",
+    "Circle the dial and step up into the rear chamber.",
+    "Each chest has a crystal, food and one class supply.",
+    "Tier I also needs cherry planks + carrot.",
+    "Both come in the chest. Set up the altar separately."
+  ],
+  "quest.56D0715C1100002C.title": "Tide Arch",
+  "quest.56D0715C1100002C.quest_desc": [
+    "Explore fresh Overworld chunks in beaches or snowy beaches.",
+    "Stand inside for a second.",
+    "Use the field guide with a compass in the off hand.",
+    "",
+    "Walk under the shell arch and turn right into the tower.",
+    "Each chest has a crystal, food and one class supply.",
+    "Tier III also needs moss block + glow ink sac.",
+    "Both come in the chest. Set up the altar separately."
+  ],
+  "quest.56D0715C1100002D.title": "Blossom Teacup",
+  "quest.56D0715C1100002D.quest_desc": [
+    "Check the chest at the Blossom Tea House.",
+    "Local keepsake 35%. Fragrance 10%.",
+    "Independent rolls give a 3.5% chance of both.",
+    "A chest is shared and never rerolls.",
+    "Pick up or trade for the keepsake to record it."
+  ],
+  "quest.56D0715C1100002E.title": "Brook Wheel",
+  "quest.56D0715C1100002E.quest_desc": [
+    "Check the chest at the Brook Mill.",
+    "Local keepsake 35%. Fragrance 10%.",
+    "Independent rolls give a 3.5% chance of both.",
+    "A chest is shared and never rerolls.",
+    "Pick up or trade for the keepsake to record it."
+  ],
+  "quest.56D0715C1100002F.title": "Plume Astrolabe",
+  "quest.56D0715C1100002F.quest_desc": [
+    "Check the chest at the Dew Observatory.",
+    "Local keepsake 35%. Fragrance 10%.",
+    "Independent rolls give a 3.5% chance of both.",
+    "A chest is shared and never rerolls.",
+    "Pick up or trade for the keepsake to record it."
+  ],
+  "quest.56D0715C11000030.title": "Snowbell",
+  "quest.56D0715C11000030.quest_desc": [
+    "Check the chest at the Snowbell Lodge.",
+    "Local keepsake 35%. Fragrance 10%.",
+    "Independent rolls give a 3.5% chance of both.",
+    "A chest is shared and never rerolls.",
+    "Pick up or trade for the keepsake to record it."
+  ],
+  "quest.56D0715C11000031.title": "Amber Sundial",
+  "quest.56D0715C11000031.quest_desc": [
+    "Check the chest at the Sundial Ruins.",
+    "Local keepsake 35%. Fragrance 10%.",
+    "Independent rolls give a 3.5% chance of both.",
+    "A chest is shared and never rerolls.",
+    "Pick up or trade for the keepsake to record it."
+  ],
+  "quest.56D0715C11000032.title": "Tide Pearl",
+  "quest.56D0715C11000032.quest_desc": [
+    "Check the chest at the Tide Arch.",
+    "Local keepsake 35%. Fragrance 10%.",
+    "Independent rolls give a 3.5% chance of both.",
+    "A chest is shared and never rerolls.",
+    "Pick up or trade for the keepsake to record it."
+  ],
+  "quest.56D0715C11000033.title": "Six Keepsakes",
+  "quest.56D0715C11000033.quest_desc": [
+    "Collect all six in any order. No need to keep them on you.",
+    "Use the guide while standing with a compass in the off hand.",
+    "The two marks track visits and keepsakes.",
+    "The personal advancement grants 250 XP.",
+    "Team progress does not replace a personal collection."
   ]
 }

@@ -1,0 +1,7 @@
+{
+  "type": "absmod:landmark",
+  "site": "brook_wheel",
+  "biomes": "#absmod:has_structure/brook_wheel",
+  "step": "surface_structures",
+  "spawn_overrides": {}
+}

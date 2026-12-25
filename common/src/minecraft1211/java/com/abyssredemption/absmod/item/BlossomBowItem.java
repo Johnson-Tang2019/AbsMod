@@ -27,11 +27,16 @@ public final class BlossomBowItem extends BowItem {
         this.stage = stage;
     }
 
+    public BlossomWeaponStage stage() {
+        return stage;
+    }
+
     @Override
     protected Projectile createProjectile(Level level, LivingEntity shooter, ItemStack bow, ItemStack ammo, boolean fullDraw) {
         var projectile = super.createProjectile(level, shooter, bow, ammo, fullDraw);
         if (projectile instanceof AbstractArrow arrow) {
-            arrow.setBaseDamage(arrow.getBaseDamage() + stage.arrowBonus());
+            arrow.setBaseDamage(arrow.getBaseDamage() + stage.arrowBonus(fullDraw));
+            if (fullDraw && !level.isClientSide()) arrow.getPersistentData().putBoolean("absmod:full_draw", true);
             if (fullDraw && stage.dark() && arrow.getPierceLevel() < 1) ((ArrowPiercingInvoker)arrow).absmod$setPierceLevel((byte)1);
             if (fullDraw && !stage.dark()) arrow.setGlowingTag(true);
         }

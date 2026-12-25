@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "absmod:snow_bell_lodge",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 19,
+    "separation": 8,
+    "salt": 191281702,
+    "exclusion_zone": {
+      "other_set": "minecraft:villages",
+      "chunk_count": 2
+    }
+  }
+}

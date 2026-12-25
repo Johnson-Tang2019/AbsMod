@@ -1,0 +1,81 @@
+{
+  "parent": "absmod:progression/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:compass"
+    },
+    "title": {
+      "translate": "advancement.absmod.six_keepsakes.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.six_keepsakes.description"
+    },
+    "frame": "challenge",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "bloom_tea_house": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "absmod:bloom_tea_house_keepsake"
+          }
+        ]
+      }
+    },
+    "brook_wheel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "absmod:brook_wheel_keepsake"
+          }
+        ]
+      }
+    },
+    "dew_observatory": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "absmod:dew_observatory_keepsake"
+          }
+        ]
+      }
+    },
+    "snow_bell_lodge": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "absmod:snow_bell_lodge_keepsake"
+          }
+        ]
+      }
+    },
+    "sun_dial_ruins": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "absmod:sun_dial_ruins_keepsake"
+          }
+        ]
+      }
+    },
+    "tide_arch": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "absmod:tide_arch_keepsake"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 250
+  }
+}

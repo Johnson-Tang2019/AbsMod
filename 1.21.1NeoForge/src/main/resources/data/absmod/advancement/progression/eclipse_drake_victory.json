@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/root",
+  "display": {
+    "icon": {
+      "id": "absmod:eclipse_drake_crest"
+    },
+    "title": {
+      "translate": "advancement.absmod.eclipse_drake_victory.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.eclipse_drake_victory.description"
+    },
+    "frame": "challenge",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

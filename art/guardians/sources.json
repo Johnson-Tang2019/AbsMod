@@ -1,0 +1,15 @@
+{
+  "origin": "Original art made with the built-in image generation tool. The host did not report a model revision.",
+  "packer": "tools/art/PackGuardianCrests.java",
+  "images": [
+    {
+      "file": "art/guardians/crests.png",
+      "width": 1774,
+      "height": 887,
+      "sha256": "d58cd058056742838ee96d7a6963e2f160a0d65056a7962a2fc469ad039ea2bb",
+      "brief": [
+        "Make an original matching set of EIGHT gorgeous fantasy RPG inventory icons on a transparent PNG canvas, a 4 column by 2 row sprite atlas in wide landscape ratio 2:1. Separate cells with generous clear space, no boxes or gridlines. Each animal is a jeweled brooch of its real silhouette, not a medallion. Equal sizes. Absolutely no words or numbers. TOP ROW left to right: blush white bunny head with upright ears and gold bell, elegant icy white crane with turquoise droplet, mint seafoam fox head furled tail, sunburst fire lion face in gold and orange. BOTTOM ROW left to right: garnet red scorpion raised tail and pincers, pink and red phoenix wings spread, periwinkle celestial blue manta ray with star, deep purple horned dragon head in profile with crescent. Elegant dreamy fairytale tone with champagne gold trim and luminous faceted enamel gems, crisp detail, berry edge. Cute lovely exquisite game art. High contrast, legible at small sizes. No detached sparkles, no cast shadows. Must be cleanly separated on transparent alpha with space in between."
+      ]
+    }
+  ]
+}

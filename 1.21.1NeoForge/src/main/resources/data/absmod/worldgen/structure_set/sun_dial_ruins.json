@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "absmod:sun_dial_ruins",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 20,
+    "separation": 8,
+    "salt": 191290979,
+    "exclusion_zone": {
+      "other_set": "minecraft:villages",
+      "chunk_count": 2
+    }
+  }
+}

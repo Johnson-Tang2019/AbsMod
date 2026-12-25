@@ -1,0 +1,7 @@
+{
+  "type": "absmod:landmark",
+  "site": "dew_observatory",
+  "biomes": "#absmod:has_structure/dew_observatory",
+  "step": "surface_structures",
+  "spawn_overrides": {}
+}

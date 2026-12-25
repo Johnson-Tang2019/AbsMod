@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "absmod:bloom_tea_house",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 9,
+    "separation": 4,
+    "salt": 191253871,
+    "exclusion_zone": {
+      "other_set": "minecraft:villages",
+      "chunk_count": 2
+    }
+  }
+}

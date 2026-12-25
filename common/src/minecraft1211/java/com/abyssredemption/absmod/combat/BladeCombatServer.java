@@ -151,11 +151,18 @@ public final class BladeCombatServer {
                     BladeStun.apply(heavyHit.getEntity());
                     com.abyssredemption.absmod.spirit.BladeAdvancements.award(player,"dark_heavy");
                 }
+                // The final point of durability can be spent during the authorized attack.
+                if (confirmedHit && hit instanceof net.minecraft.world.phys.EntityHitResult entityHit
+                        && entityHit.getEntity() instanceof net.minecraft.world.entity.monster.Enemy) {
+                    BlossomRelay.hit(player, entityHit.getEntity(), BlossomRelay.Role.BLADE);
+                    com.abyssredemption.absmod.spirit.BladeAdvancements.award(player, "blossom_cut");
+                }
                 updateCombo(player, state);
                 if (confirmedHit && eligible(player) && (heavy || sameWeapon(player, state))) {
                     state.combo.recordHit(tick, state.authorized, blade.stage().maxComboStacks());
-                    if(hit instanceof net.minecraft.world.phys.EntityHitResult entityHit)
-                        com.abyssredemption.absmod.spirit.BladeAffection.hit(player,entityHit.getEntity());
+                    if (hit instanceof net.minecraft.world.phys.EntityHitResult entityHit) {
+                        com.abyssredemption.absmod.spirit.BladeAffection.hit(player, entityHit.getEntity());
+                    }
                 }
                 if (state.tracing) {
                     LogUtils.getLogger().info("AbsMod blade attack player={} tick={} attackId={} epoch={} stage={} speed={} primaryHit={} stacksBefore={} stacksAfter={}",

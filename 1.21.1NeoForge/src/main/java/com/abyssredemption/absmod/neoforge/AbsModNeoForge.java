@@ -81,6 +81,7 @@ public final class AbsModNeoForge {
         RECIPES.register("rose_upgrade", () -> com.abyssredemption.absmod.item.RoseUpgradeRecipe.SERIALIZER);
         com.abyssredemption.absmod.registry.ArenaEvents.register();
         com.abyssredemption.absmod.registry.DuelEvents.register();
+        com.abyssredemption.absmod.neoforge.boss.MoonveilEncounters.register(modEventBus);
         com.abyssredemption.absmod.registry.CherryOrchard.register(modEventBus);
         com.abyssredemption.absmod.registry.CherryInteriors.register(modEventBus);
         com.abyssredemption.absmod.registry.RoseGold.register(modEventBus);
@@ -108,8 +109,18 @@ public final class AbsModNeoForge {
         MENUS.register(modEventBus);
         CAT_COATS.register(modEventBus);
         RECIPES.register(modEventBus);
+        if (net.neoforged.fml.ModList.get().isLoaded("tacz")) {
+            com.abyssredemption.absmod.neoforge.arsenal.PetalGuns.register(modEventBus);
+        }
+        com.abyssredemption.absmod.neoforge.arsenal.BlossomCombat.register();
         new NeoForgeCombatProbe(modEventBus);
         COMPONENTS.register(modEventBus);
+        var structures = DeferredRegister.create(Registries.STRUCTURE_TYPE, AbsMod.MOD_ID);
+        structures.register("landmark", () -> com.abyssredemption.absmod.landmark.LandmarkStructure.TYPE);
+        structures.register(modEventBus);
+        var pieces = DeferredRegister.create(Registries.STRUCTURE_PIECE, AbsMod.MOD_ID);
+        pieces.register("landmark", () -> com.abyssredemption.absmod.landmark.LandmarkPiece.TYPE);
+        pieces.register(modEventBus);
         ENTITIES.register(modEventBus);
         modEventBus.addListener(AbsModNeoForge::attributes);
         com.abyssredemption.absmod.registry.ModBlocks.BLOCKS.register(modEventBus);

@@ -62,5 +62,18 @@ public final class ModItems {
         for (var style : com.abyssredemption.absmod.spirit.SpiritAdornment.items())
             ITEMS.registerSimpleItem(style.getSerializedName(), new net.minecraft.world.item.Item.Properties().stacksTo(1));
     }
+    public static final DeferredItem<com.abyssredemption.absmod.item.MoonveilHeartItem> MOONVEIL_HEART =
+            ITEMS.registerItem("moonveil_heart", com.abyssredemption.absmod.item.MoonveilHeartItem::new);
+
+    static {
+        for (var site : com.abyssredemption.absmod.landmark.Landmark.values())
+            ITEMS.registerItem(site.keepsake(), properties ->
+                    new com.abyssredemption.absmod.landmark.KeepsakeItem(properties, site));
+        for (var kind : com.abyssredemption.absmod.boss.GuardianKind.values()) {
+            if (!kind.isHart()) ITEMS.registerItem(kind.trophy(),
+                    properties -> new com.abyssredemption.absmod.item.GuardianCrestItem(properties, kind));
+        }
+    }
+
     private ModItems() {}
 }

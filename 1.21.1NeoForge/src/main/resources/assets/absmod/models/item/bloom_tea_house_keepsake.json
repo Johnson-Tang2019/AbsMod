@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "absmod:item/bloom_tea_house_keepsake"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "absmod:progression/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:daylight_detector"
+    },
+    "title": {
+      "translate": "advancement.absmod.visit_sun_dial_ruins.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.visit_sun_dial_ruins.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "arrive": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "dimension": "minecraft:overworld",
+              "structures": "absmod:sun_dial_ruins"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

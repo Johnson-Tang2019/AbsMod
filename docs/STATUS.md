@@ -1,5 +1,30 @@
 # Ab's Mod 当前状态、TODO 与下一批任务
 
+## 2026-12-25 · 六境拾珍、樱境九守与织霞铳 0.15.0（1.21.1 NeoForge）
+
+本轮从 main 的 7acad2a 开始，保留原有两份未跟踪美术目录、九阶实剑原画、DaoMod 与 26.x。新内容只在活动工程。开发接续见[长期日志](DEVELOPMENT_LOG.md)，玩法见[玩家路线图](PLAYER_GUIDE.md)。九守维度与九阶对应、不同群系随机建筑、四职业分工为 CONFIRMED。伤害、节奏、掉落率、生成密度和收藏奖励数值为 PROPOSED。
+
+### 新增与调整
+
+- PETAL-WEAPON / PETAL-ART。common 的 Petalweaver 与 NeoForge 的 neoforge/arsenal、客户端骨架、TaCZ 配方和资源、runtime-mods.json、build.gradle。两张粉白与月紫主图，曲面枪体、圆角方镜、较大弹匣、检视与装填。新增 8 个原创音效。TaCZ 1.2.0-hotfix2 单独安装，关闭联动时保留三职业与九守。参见[四职业与实拍](PETALWEAVER.md)。
+- ROLE-RELAY / ROLE-GUIDE。刀客近战、满弦单发、术士控场、枪手高频，短窗内切武器攻击同一敌怪触发个人接力。正文 62–66、89–99 页，FTB 第 125–149 项。武器命中走服务端事件。
+- GUARDIAN-9 / GUARDIAN-RITUAL。common 的 boss、client/boss、徽记物品，NeoForge 注册、事件、奖励持久化与预警。按主世界四位、下界三位、末地两位配置，夜唤灵鹿、半血连招、倒计时和离场收束。各阶仪式与奖励见[九守与截图](GUARDIANS.md)。
+- GUARDIAN-REWARD / GUARDIAN-COOP / GUARDIAN-GUIDE。个人参与和胜利、满包暂存、九胜缩短徽记冷却。副手樱晶打开 13 页九守图鉴，FTB 第 150–162 项。副手空着看 100 页正文，潜行打开猫咪收藏。
+- LANDMARK-WORLD。common 的 landmark、FieldGuideItem、NeoForge 的 AbsModNeoForge 与 ModItems。六份 3955 结构 NBT、worldgen/structure、structure_set 与群系标签。原版结构起点、随机朝向和旋转存档，门前高差筛选与地基下延。建筑生成器、脚本与图库见[六境](LANDMARKS.md)。
+- LANDMARK-LOOT / LANDMARK-GUIDE。六份 loot_table/chests/landmarks、六件原创新图、六次到访与六件收藏及总收藏进度。副手指南针打开 8 页六境图鉴。FTB 第 163–175 项。语言、描述和图鉴同步。六箱共有 54 项概率与数量规则，见[逐箱数据](LANDMARK_LOOT.md)。
+- ART-CATALOG / HANDOFF。tools/art 下的装配与校验工具、art 下的原图与生成清单、[按文件重绘索引](TEXTURE_REPAINT.md)和[图集 UV 工作台](ART_WORKFLOW.md)。本批内置生成工具没有提供具体模型版本，旧素材来源按证据区分。两份 README、开发规格、安装说明、FTB 导出、AGENTS 与本日志同步。
+
+### 已执行的自动检查和实机验证
+
+- 构建与回归。根 build、活动工程 runClient -PworkshopTest、无测试参数的活动 build、git diff --check 和暂存检查。工坊、厨房、Curios、9 件锻造升级、33 种厨具加工、玻璃掉落及三件饰品兑换均在游戏中通过。FTB 实际载入双语、四章 206 项（175+31），原主章前 124 项结构和 ID 保留。版本语言表 686 对键及格式参数一致。
+- 资源。逐文件核对正式 JAR 中的 4,920 个 PNG、4,847 种字节内容和 28 组索引。独立临时目录从 14 份原稿重导出 123 个文件，含 27 张装配 PNG，结果一致。主机记录见 tools/art/verify_sources.py 与 texture_inventory.py。哈希检查不代表逐张视觉验收。
+- 战斗与多人。在 0.14.0 存档副本验证两个枪台、换物拦截、17 阶制作、68 个职业武器提示、开火与重载、重新进入保留余弹和配件。灵鹿客户端 320 生命同场记录刀、枪、弓、杖四类命中，祝福 160 刻、冷却 600 刻。独立本地服和两客户端跑过 8 发射击、竞技场拦截、旁观无奖励、半血后参战、满包重连补一件及全员离开。未模拟公网延迟。
+- 九守。无 TaCZ 的专服加载 9 类实体与奖励，验证 4/3/2、跳过 21 个联动进度和两个配方，并检查 150,907 个竞技场位置。无 TaCZ 客户端完成九场。带 TaCZ 客户端按同阶普通杖完成九场脚本移位测试，含最低粒子下 18 次地面预警、个人九胜、FTB 终章、图鉴和冷却，保留 70 张截图与 1,119 帧精选片段。独立超时试验跳过前 5,958 刻后，在第 6,000 刻确认清场不重复发奖。[倒计时](../art/guardians/validation/countdown.png) · [超时](../art/guardians/validation/timeout.png)
+- 六境。两个建筑生成器 --check、check_loot.py、普通世界专服种子 20261225 自然定位与开箱、保存退出和重启均通过。6 万次原版战利品抽取中藏品 20,965 次、香薰 6,003 次、二者同时出现 2,078 次。简中客户端打开六箱、点击图鉴与 FTB，13 项全部登记。收藏测试逐次提供每件样品并移走前一件，确认 250 经验，重复集齐不重复发放。地标间用测试传送移动，未验证全程生存赶路。剧情战斗、多人及无依赖测试与本轮最终包复核属于不同测试场次。
+- GUARDIAN-WALK。无附魔走位通过前八守，第九场落败。保护 IV 测试第一次通关时漏拍两张常态照，修复测试端取景窗口后重新完成整轮。发布包完整通过 9 场场内按键走位、70 张截图断言及全套任务、奖励和超时检查。见[走位数据和复核步骤](DEVELOPMENT_LOG.md)。
+- 安装与回读。实际发布包 SHA-256 为 `cda7a75ac5b5366c38ccef02b4100036369038cdaef2d27322ad4a36c722a4bd`。已在 1.21.1-NeoForge_21.1.265_miao 更新 Ab’s Mod、TaCZ 1.2.0-hotfix2、FTB 主章及双语文件。旧包和三份配置备份至实例内 `absmod-backups/20261225-173507`。安装后重新读取五个文件核对哈希。原有 124 项任务及原有 DaoMod 文件保留。用安装目录中的实际 JAR、依赖和任务配置启动独立客户端副本，确认九胜、终章、九件奖励和 175 项 FTB 主章，见[任务界面](../art/guardians/validation/quest-map.png)。未直接启动 PCL2 中玩家的正式世界。
+- 仍需关注。Carry On 与森罗厨具的既有可选标签日志仍见缺失引用。多种子密度、极端山崖、自定义地形、多人同时开同一箱、全职业跨装备强度与公网延迟尚无完整覆盖。测试客户端、服务器所在目录均为独立副本。
+
 ## 2026-12-25 · 花影剑卫 0.14.0（1.21.1 NeoForge）
 
 基线为本地 main 的 0ea036a。保留两份未跟踪美术目录、DaoMod 原包和历史版本。见[花庭玩法和五张客户端截图](CHERRY_GARDEN.md#客户端实拍)。

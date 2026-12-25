@@ -1,0 +1,33 @@
+{
+  "uv": "common/src/minecraft1211/java/com/abyssredemption/absmod/client/boss/WildPaint.java",
+  "atlases": [
+    {
+      "file": "1.21.1NeoForge/src/main/resources/assets/absmod/textures/entity/wild_guardians.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "b88d456ecd327b54c5388417803a800c11fbde3965c63c1dbb5dfce44e53b9e6",
+      "prompt": [
+        "Paint an original square in-game UV material atlas for a dreamy romantic pastel fantasy RPG. Sixteen equally sized perfectly square material swatches exactly edge to edge in a precise 4x4 grid on a square canvas. No gaps or borders at all. No labels, writing, numbers, logos, scenery or complete faces. High-end anime game cel painting with rich intricate material detail, not pixel art. Every panel is flat and filled right up to all edges. Only the BOTTOM row has eyes, precisely one per square.",
+        "FIRST ROW from left to right consists of these FOUR swatches: (1) plain pearl ivory short silken white animal fur with extremely subtle light beige details. (2) a smooth vertical gradient from white fluffy fur at upper edge to light pastel peachy pink bunny fur at lower edge, small cream heart flecks. (3) a delicate overlap motif of sleek silky crane wing feathers in pale white with icy aqua tips. (4) soft pale blush pink fluffy fox fur with white and blue curlicue motifs inspired by rippling water.",
+        "SECOND ROW four swatches: (1) smooth golden polished champagne-yellow brass metal with flowing specular glints, (2) deep plum-black glossy onyx with slight highlights, mostly very dark, (3) pearl rose pink soft silk with elegant wavy diagonal pale gold threads, (4) rich crimson-red silk flowing vertically with intricate curling orange and golden flame motifs like brocade.",
+        "THIRD ROW four sparkling jewel surfaces, like facets of polished gemstones interspersed with tiny star reflections. Left to right (1) pastel pink rose quartz, (2) turquoise and sky aqua crystal with delicate pink glints, (3) iridescent pale lavender crystal with delicate white-blue rippling concentric water circles, (4) topaz crystal, fiery warm golden yellow to bright red-orange gradient from top to bottom.",
+        "BOTTOM ROW four enchanting detailed magical animal eyes on pearl white animal fur. Each panel shows an ultra close-up of ONE single animal eye centered on a background filled entirely with plain pearly white fur. Eye centered inside its own square, in the central 65 percent of panel width. Eyes look LEFT. No face or nose. Beautiful black pupils with glossy star highlights, expressive dark upper lash. From left to right: (1) a very round innocent adorable pink and raspberry rabbit eye. (2) a graceful oval crane eye with dark eyeliner and turquoise blue iris. (3) a slanted mischievous almond shaped fox eye, violet blue iris with a vertical slit pupil, small pink-red flourish on outer RIGHT corner. (4) a fierce golden orange lion eye, angular dark russet lashes on top. Again, 4 eyes on white surrounded by fur on all sides only in the bottom row.",
+        "All 16 square texture samples are precisely aligned to the 4x4 grid. The samples meet perfectly without any lines, borders, shadows or gaps. Edge to edge, square aspect ratio, no caption."
+      ]
+    },
+    {
+      "file": "1.21.1NeoForge/src/main/resources/assets/absmod/textures/entity/wild_guardians_awakened.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "42bbc63dae763202257f6e1af575976798bacacc09ec9f708eb000c71ca1dd3d",
+      "reference": "1.21.1NeoForge/src/main/resources/assets/absmod/textures/entity/wild_guardians.png",
+      "prompt": [
+        "Create a second-phase awakening recolor of this fantasy RPG MATERIAL UV ATLAS. Preserve its EXACT cartoon artwork and layout. This is an edit changing the elemental palette, without moving a single cell or eye. Keep the square 4x4 grid and each material perfectly aligned to this original, all 16 cells exactly 1/4 the image width and height, edge to edge, no gaps or text. Keep fluffy, beautiful, bright, high-gloss fantasy anime artwork. More vivid and sparkling magical awakened elemental colors, high contrast. Use these color changes ONLY on the following cells.",
+        "Top row: (1) preserve pure pearl white fur, illuminant pale blue moonlight shadows. (2) rabbit fur becomes an enchanting gradient from pearl white to vivid golden apricot peach pink with brilliantly luminous heart spots. (3) crane feathers now tipped deep turquoise, ice blue and emerald jade. (4) fox fur changes from pink to vivid DEEP periwinkle indigo-blue-violet fox fur lit from within, with luminous bright cyan and white water ripple motifs, softly glowing magical sparkles.",
+        "Second row: (1) polished bright yellow gold. (2) keep deep glossy black. (3) lively sunset reddish pink silk with magical glowing gold threads. (4) vivid flowing dark magenta-red silk with nearly white-hot brilliant golden orange curlicue flame motifs and sparkling ember streaks.",
+        "Third row crystals: (1) shining peach to warm saturated sunshine yellow crystal. (2) luminous turquoise green emerald crystal with ice-white sparkles. (3) glowing azure glowing concentric water rings over deep blue and indigo opal crystal. (4) a dramatic intense white hot core at top through vivid bright red-orange garnet crystal to crimson at the bottom.",
+        "Bottom row: preserve four close-up eyes, with EXACT same position, proportions, shape and size and same surrounding pure white fur as original. Change ONLY their iris colors and increase the intensity of the luminous details. (1) warm pink highlights over a golden yellow amber iris. (2) very bright emerald green iris. (3) glowing bright electric cyan iris with a deep blue ring. (4) vivid fiery red iris with golden highlights. Retain same dark pupils, specular glints and sparkles. Do not add any new eyes, objects, characters, scenery, labels or margins."
+      ]
+    }
+  ]
+}

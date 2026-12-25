@@ -1,5 +1,19 @@
 # 下一批开发任务单
 
+## 1.21.1 · 0.15.0 六境拾珍
+
+- LANDMARK-WORLD / LANDMARK-LOOT。六种主世界群系地标，单箱保底材料，独立抽藏品与香薰。[找箱与概率](LANDMARKS.md)
+- LANDMARK-GUIDE。副手指南针，主手使用手册。FTB 主章第 163–175 项。
+- ART-CATALOG / HANDOFF。接续开发前看[大纲和交接日志](DEVELOPMENT_LOG.md)、[重绘索引](TEXTURE_REPAINT.md)和[图集 UV](ART_WORKFLOW.md)。
+
+## 1.21.1 · 0.15.0 樱境九守
+
+- GUARDIAN-9 / GUARDIAN-RITUAL。主世界 I–IV、下界 V–VII、末地 VIII–IX。按阶提示挑战，确认祭坛材料、独立姿态、半血连招、地面预警和离场条件。见[九守攻略](GUARDIANS.md)。
+- GUARDIAN-REWARD / GUARDIAN-GUIDE。参与者个人掉落、满包暂存、徽记共用冷却、九胜缩短冷却、13 页图鉴、手册第 100 页和 FTB 第 150–162 项。
+- PETAL-WEAPON / PETAL-ART。TaCZ 可选联动，枪台制作与升阶、普通九阶和暗樱八阶、圆角方镜、长弹匣、举枪、开镜、检视、换弹及第三人称。见[职业路线](PETALWEAVER.md)。
+- ROLE-RELAY / ROLE-GUIDE。弓手满弦、术士群体控制、刀客近战、枪手连射与换职业接力。手册第 62–66、89–99 页及 FTB 第 125–149 项。施工和验收记录见[当前状态](STATUS.md)。
+- 后续平衡观察。重点记录不同阶段的无传送单人通关、不同职业的消耗、延迟对躲避和多人节奏的影响。保留现有道途支线。
+
 ## 1.21.1 · 花影剑卫
 
 - COURT-CAST / COURT-MIGRATE。两位花庭角色使用独立实体、骨骼与图集。只接替旧花庭的固定引路人和带归属标记的临时守卫。

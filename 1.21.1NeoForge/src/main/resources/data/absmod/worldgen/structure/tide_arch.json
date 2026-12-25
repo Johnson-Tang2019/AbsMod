@@ -1,0 +1,7 @@
+{
+  "type": "absmod:landmark",
+  "site": "tide_arch",
+  "biomes": "#absmod:has_structure/tide_arch",
+  "step": "surface_structures",
+  "spawn_overrides": {}
+}

@@ -98,6 +98,7 @@ public final class ArenaTemplateVerification {
             check(!level.destroyBlock(CherryArena.MIRROR,true),"protected mirror");
             check(level.getChunk(15,15).getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE,0,0)<0,"void");
             com.abyssredemption.absmod.garden.CourtOwnershipVerification.verify(level);
+            GuardianServerChecks.verify(server);
             System.out.println("ARENA_DEDICATED_TEMPLATE_PASS cells="+blocks.size()+" palette="+palette.size());
             server.halt(false);
         } catch (IOException e) { throw new IllegalStateException(e); }

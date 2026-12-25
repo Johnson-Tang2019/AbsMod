@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "absmod:item/snow_bell_lodge_keepsake"
+  }
+}

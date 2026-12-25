@@ -3,7 +3,7 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.146'
 }
 group = 'com.abyssredemption.absmod'
-version = '0.14.0+1.21.1'
+version = '0.15.0+1.21.1'
 base.archivesName = 'absmod-neoforge'
 java {
     toolchain.languageVersion = JavaLanguageVersion.of(21)
@@ -21,6 +21,7 @@ neoForge {
 repositories { maven { url = 'https://api.modrinth.com/maven'; content { includeGroup 'maven.modrinth' } } }
 dependencies {
     ['farmers-delight': ['XTVZDOol', 'FarmersDelight-1.21.1-1.3.4.jar'],
+     'timeless-and-classics-zero': ['ynVt8gti', 'tacz-neoforge-1.21.1-1.2.0-hotfix2.jar'],
      'curios': ['KJsZIQrT', 'curios-neoforge-9.6.0+1.21.1.jar']].each { slug, release ->
         def local = file("run/mods/" + release[1])
         compileOnly(local.exists() ? files(local) : "maven.modrinth:${slug}:${release[0]}")
@@ -180,6 +181,17 @@ if (providers.gradleProperty("orchardTest").isPresent()) {
     }
 }
 
+if (providers.gradleProperty("landmarkTest").isPresent()) {
+    sourceSets.main.java.srcDir "src/landmarkverification/java"
+    neoForge.runs.server.gameDirectory = layout.buildDirectory.dir("landmark-server")
+    neoForge.runs.server.systemProperty "absmod.reopenLandmarks", providers.gradleProperty("landmarkReopen").isPresent().toString()
+}
+if (providers.gradleProperty("landmarkClient").isPresent()) {
+    sourceSets.main.java.srcDir "src/landmarkclient/java"
+    dependencies { compileOnly fileTree(dir: "run/mods", include: "*.jar") }
+    neoForge.runs.client.systemProperty "absmod.landmarkWorld", providers.gradleProperty("landmarkClient").get()
+}
+
 if (providers.gradleProperty("orchardGenerationTest").isPresent()) {
     sourceSets.main.java.srcDir "src/orchardworldverification/java"
     neoForge.runs.server.gameDirectory = layout.buildDirectory.dir("orchard-generation")
@@ -203,4 +215,37 @@ if (providers.gradleProperty("gardenTest").isPresent()) {
     neoForge.runs.client.systemProperty "absmod.gardenWorld", providers.gradleProperty("gardenTest").get()
     neoForge.runs.client.systemProperty "absmod.gardenPrepareLegacy", providers.gradleProperty("gardenPrepareLegacy").isPresent().toString()
     neoForge.runs.client.systemProperty "absmod.gardenReopen", providers.gradleProperty("gardenReopen").isPresent().toString()
+}
+
+if (providers.gradleProperty("guardianTest").isPresent()) {
+    sourceSets.main.java.srcDir "src/guardianverification/java"
+    dependencies { compileOnly fileTree(dir: "run/mods", include: "*.jar") }
+    neoForge.runs.client.systemProperty "absmod.guardianWorld", providers.gradleProperty("guardianTest").get()
+    neoForge.runs.client.systemProperty "absmod.guardianReopen", providers.gradleProperty("guardianReopen").isPresent().toString()
+    neoForge.runs.client.systemProperty "absmod.guardianFilm", providers.gradleProperty("guardianFilm").isPresent().toString()
+    neoForge.runs.client.systemProperty "absmod.guardianWalk", providers.gradleProperty("guardianWalk").isPresent().toString()
+}
+
+if (providers.gradleProperty("hartTest").isPresent()) {
+    sourceSets.main.java.srcDir "src/hartverification/java"
+    dependencies { compileOnly fileTree(dir: "run/mods", include: "*.jar") }
+    neoForge.runs.client.systemProperty "absmod.hartWorld", providers.gradleProperty("hartTest").get()
+    neoForge.runs.client.systemProperty "absmod.hartFilm", providers.gradleProperty("hartFilm").isPresent().toString()
+}
+
+if (providers.gradleProperty("arsenalTest").isPresent()) {
+    sourceSets.main.java.srcDir "src/arsenalverification/java"
+    dependencies { compileOnly fileTree(dir: "run/mods", include: "*.jar") }
+    neoForge.runs.client.systemProperty "absmod.arsenalWorld", providers.gradleProperty("arsenalTest").get()
+    neoForge.runs.client.systemProperty "absmod.arsenalReopen", providers.gradleProperty("arsenalReopen").isPresent().toString()
+    neoForge.runs.client.systemProperty "absmod.arsenalFilm", providers.gradleProperty("arsenalFilm").isPresent().toString()
+}
+
+if (providers.gradleProperty("arsenalPeerTest").isPresent()) {
+    sourceSets.main.java.srcDir "src/arsenalpeers/java"
+    neoForge.runs.server.gameDirectory = layout.buildDirectory.dir("arsenal-peers/server")
+    def role = providers.gradleProperty("arsenalPeerRole").getOrElse("PetalOwner")
+    if (!(role in ["PetalOwner", "PetalGuest"])) throw new GradleException("Unknown arsenal test role")
+    neoForge.runs.client.gameDirectory = layout.buildDirectory.dir("arsenal-peers/" + role)
+    neoForge.runs.client.programArguments.addAll("--username", role)
 }

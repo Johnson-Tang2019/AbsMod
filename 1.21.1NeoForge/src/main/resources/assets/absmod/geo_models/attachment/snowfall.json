@@ -1,0 +1,1 @@
+{"format_version":"1.12.0","minecraft:geometry":[{"description":{"identifier":"geometry.absmod.snowfall","texture_width":2172,"texture_height":1978,"visible_bounds_width":6,"visible_bounds_height":4,"visible_bounds_offset":[0,0.5,0]},"bones":[{"name":"scope_view","pivot":[0,3.45,19.8]},{"name":"absmod_opal_loft","pivot":[0,0,0]}]}]}

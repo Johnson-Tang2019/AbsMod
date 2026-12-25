@@ -1,0 +1,40 @@
+{
+  "parent": "absmod:progression/petal_bench",
+  "display": {
+    "icon": {
+      "id": "tacz:ammo",
+      "components": {
+        "minecraft:custom_data": "{AmmoId:\"absmod:petal_charge\"}"
+      }
+    },
+    "title": {
+      "translate": "advancement.absmod.petal_charge.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.petal_charge.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "tacz:ammo",
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"absmod:petal_charge\"}"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tacz"
+    }
+  ]
+}

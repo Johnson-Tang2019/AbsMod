@@ -1,5 +1,15 @@
 # Ab's Mod quest export / 任务导出
 
+## 0.15.0
+
+Quests 163–175 track six visits, six keepsakes and one collection reward. Hold a compass in the offhand and use the field guide. Chest rolls and the original advancement reward work without FTB. A traded item counts toward collection only.
+
+第 163–175 项依次为六处到访、六件收藏与总收藏。副手指南针，站立使用观察手册。箱子与原版进度不依赖 FTB，交易只记收藏。[路线、任务 ID 与实拍](../../docs/LANDMARKS.md)
+
+Keep the first 124 quests and all three DaoMod chapters intact. Version 0.15.0 adds 25 role and rifle quests, four Moonveil quests, eight other victories, the guardian finale and 13 exploration quests. The main chapter has 175 entries, or 206 with DaoMod. Merge the main chapter and both language files together. Preserve team data. The exported rifle quests remain visible if TaCZ is absent. Install TaCZ 1.2.0-hotfix2 on both sides to play that branch. All nine guardians are independent of the gunner.
+
+保留原有 124 项与道途三章 31 项。主章新增职业与枪械 25 项、灵鹿 4 项、其余八守各一项、九守终章一项，六境拾珍 13 项，共 175 项，含道途共 206 项。一起合并主章与两份语言表，保留队伍记录。静态任务包会列出枪械任务，游玩该支线需要两端安装 TaCZ 1.2.0-hotfix2。九位首领均可独立挑战。FTB 可共享队伍进度，徽记冷却奖励查个人原版进度。[枪械与接力](../../docs/PETALWEAVER.md) · [九守攻略](../../docs/GUARDIANS.md)
+
 ## 0.14.0
 
 The 121 existing quest IDs remain unchanged. The main chapter now has 124 quests. First meditation, advanced melee practice and the one-time lantern bring the total to 155 with DaoMod. Update the main chapter and both translations together. The three DaoMod chapters are unchanged.

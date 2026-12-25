@@ -1,0 +1,50 @@
+{
+  "state_machine": "tacz:default_state_machine_v2",
+  "ads_preset": "tacz:renew",
+  "model": "absmod:gun/blossom_gun",
+  "texture": "absmod:gun/uv/daydream",
+  "slot": "absmod:gun/slot/daydream",
+  "hud": "absmod:gun/hud/daydream",
+  "animation": "absmod:petal_dawn",
+  "use_default_animation": "rifle",
+  "third_person_animation": "default",
+  "transform": {
+    "scale": {
+      "thirdperson": [
+        0.63,
+        0.63,
+        0.63
+      ],
+      "ground": [
+        0.43,
+        0.43,
+        0.43
+      ],
+      "fixed": [
+        0.57,
+        0.57,
+        0.57
+      ]
+    }
+  },
+  "muzzle_flash": {
+    "type": "renew",
+    "texture": "absmod:flash/petal_dawn",
+    "scale": 0.85,
+    "smoke_scale": 0.08,
+    "initial_speed_scale": 0.35
+  },
+  "iron_zoom": 1.8,
+  "model_fov": 62,
+  "zoom_model_fov": 48,
+  "sounds": {
+    "shoot": "absmod:petal/shoot",
+    "shoot_3p": "absmod:petal/shoot_3p",
+    "reload_empty": "absmod:petal/reload_empty",
+    "reload_tactical": "absmod:petal/reload_tactical",
+    "draw": "absmod:petal/draw",
+    "put_away": "absmod:petal/put_away",
+    "inspect": "absmod:petal/inspect",
+    "inspect_empty": "absmod:petal/inspect_empty"
+  }
+}

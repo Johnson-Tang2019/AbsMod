@@ -33,5 +33,10 @@
     "file": "kaleidoscopecookery-1.6.0-neoforge+mc1.21.1.jar",
     "url": "https://cdn.modrinth.com/data/v17FatAc/versions/g8w0b2ly/kaleidoscopecookery-1.6.0-neoforge%2Bmc1.21.1.jar",
     "sha256": "e93784a3f17e546ebfa7c449572933bf67c6b694c01cb26b83ad120c40452b33"
+  },
+  {
+    "file": "tacz-neoforge-1.21.1-1.2.0-hotfix2.jar",
+    "url": "https://cdn.modrinth.com/data/SzzJttH8/versions/ynVt8gti/tacz-neoforge-1.21.1-1.2.0-hotfix2.jar",
+    "sha256": "b7e1ce718ae38d62fa20d50708038265128350c1f9b363c21ca084613c8d6ce1"
   }
 ]

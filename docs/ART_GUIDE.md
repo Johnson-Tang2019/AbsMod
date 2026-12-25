@@ -1,5 +1,18 @@
 # Ab's Mod 美术与生图执行指南
 
+[逐图重绘索引](TEXTURE_REPAINT.md)记录正式包路径、来源、外框、色样、透明度和引用。[原稿与 UV](ART_WORKFLOW.md)记录六境藏品、九守、织霞铳的图集坐标与重画步骤。新建贴图时保留原始提示词和原稿，改图后刷新索引。
+
+## 0.15.0 · 九守和织霞铳
+
+**CONFIRMED**　新增及重绘的游戏贴图采用图像大模型。用户指定 GPT Image 2。本批使用内置图像生成工具，工具未返回可核对的模型版本号。下列图集及透明原稿保留在仓库。技能的预警边界来自服务端几何。验证目录里的图片均为游戏实拍。
+
+- 主世界的长耳、露滴、卷尾与鹿角用于区分首领。下界用双钳、鬃毛和复羽区分轮廓。末地用横展的星鳍和竖直的翼骨区分两位守护者。每位都有自己的形体和姿态。常态和半血觉醒按实体状态切换材质及装饰。六张材质图集的尺寸、生成说明和 SHA-256 见[灵鹿](../art/moonveil_hart/atlas-sources.json)、[兔鹤狐狮](../art/wild_guardians/atlas-sources.json)、[螯凰鳐龙](../art/astral_guardians/atlas-sources.json)。[九守实拍对照](GUARDIANS.md#首领实拍)
+- 八枚动物徽记使用[同批透明原稿](../art/guardians/crests.png)，月绮之心使用[独立原稿](../art/moonveil_hart/moonveil_heart.png)。手持时用双面模型防止透明边缘挤出毛刺。保留快捷栏图标尺寸，检查双手的耳尖、羽翼和准星空间。
+- 织霞铳采用长轮廓、层叠珍珠翼、流线粉白机身、加大晶体弹匣、圆角方形变倍镜。用弧线、缎带和散瓣表现樱花，不在枪身添加完整五瓣花朵。两条线分别以白粉和淡紫为主，17 个枪械身份共享两套主画稿，逐阶增加嵌饰。源图和尺寸见[原稿清单](../art/petalweaver/sources.json)。第三方枪包只用于观察比例、材质层次与负空间，参考了 [EMX-Arms](https://www.curseforge.com/minecraft/customization/tacz-emx-arms-gunpack/gallery)、[CUST-Gunsmith](https://www.curseforge.com/minecraft/customization/tacz-emx-gunsmith-gunpack/gallery) 和 [Metis](https://www.curseforge.com/minecraft/mc-addons/metiss-gun-pack-for-tacz/gallery) 的公开展示。本项目不分发这些枪包的内容。
+- 在项目根目录运行 `java tools/art/PackGuardianCrests.java` 和 `java tools/art/PackPetalSprites.java` 可将原稿按格裁切、缩放、装入图集。运行 `python tools/art/blossom_arsenal.py` 重新导出 TaCZ 索引、数据、骨架、动画和配方。枪身沿 `PetalShell` 的轮廓线构造曲面，`PetalMesh` 按部位映射 UV，`PetalLens` 构造目镜。改图后重新校对 UV、倍率和持握。八个动作音效在 `assets/absmod/tacz_sounds/petal`，由 Sound 生成的原创音效处理为游戏用 Ogg。
+
+原有喵刀九阶贴图和刀光不随本版枪械美术调整。
+
 ## 0.14.0 · 花庭角色
 
 引路人穿浅粉绣花衣，梳双髻，发簪与袖口缀五瓣花，腰间用小块青玉压色。提灯跟随手臂，灯身会随步态和呼吸回摆。试炼守卫佩白底朱纹狐面和分层深梅色甲，背后束高马尾，右手握弧刃。进阶形态加挂双肩花饰和垂穗背旗。上举直斩和侧身横扫分别对应地面的直线与半圆花瓣。

@@ -2760,6 +2760,1278 @@
       "dependencies": [
         "71E0E638CC9A900C"
       ]
+    },
+    {
+      "id": "56D0715C11000001",
+      "title": "枪手入门",
+      "description": [
+        "打开 TaCZ 的枪械工作台。",
+        "需要客户端和服务器都安装官方 TaCZ 1.2.0-hotfix2。普通工作台上排原木三块，中排铁锭、铁块、铁锭，下排左右各一铁锭。",
+        "放下后空手右键打开。花庭仅可近战，请在庭外试枪。"
+      ],
+      "x": 0,
+      "y": 46,
+      "tasks": [
+        {
+          "id": "56D0715C22000001",
+          "type": "advancement",
+          "advancement": "absmod:progression/petal_bench",
+          "criterion": ""
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "id": "56D0715C11000002",
+      "title": "樱花晶弹",
+      "description": [
+        "取得织霞铳专用的樱花晶弹。",
+        "先做铁制弹药箱。木板围一圈，上方正中的木板换铁锭。再用 2×2 合成，上排两铜锭，下排铁锭、弹药箱，得到弹药装配台。",
+        "在弹药装配台的弹药页，用两铜锭、一粉红色花簇与一紫水晶碎片制作 64 发。弹药留在背包，按 R 换弹。"
+      ],
+      "x": 2,
+      "y": 50,
+      "tasks": [
+        {
+          "id": "56D0715C22000002",
+          "type": "advancement",
+          "advancement": "absmod:progression/petal_charge",
+          "criterion": ""
+        }
+      ],
+      "rewards": [],
+      "dependencies": [
+        "56D0715C11000001"
+      ]
+    },
+    {
+      "id": "56D0715C11000003",
+      "title": "樱花织霞铳 I",
+      "description": [
+        "在枪械工作台的步枪页制造樱花织霞铳。",
+        "带上铁锭 8、樱花木板 4、紫水晶碎片 2 和粉红色花簇 4。",
+        "普通九阶与暗樱八阶各要一把一阶枪。转线只能从普通一阶开始。"
+      ],
+      "x": 2,
+      "y": 46,
+      "tasks": [
+        {
+          "id": "56D0715C22000003",
+          "type": "advancement",
+          "advancement": "absmod:progression/blossom_gun",
+          "criterion": ""
+        }
+      ],
+      "rewards": [],
+      "dependencies": [
+        "56D0715C11000001"
+      ]
+    },
+    {
+      "id": "56D0715C11000004",
+      "title": "樱花织霞铳 II",
+      "description": [
+        "在枪械工作台把樱花织霞铳 I 升到 II 阶。",
+        "背包备粉红色花簇、铜锭各一。按 P 打开樱花升阶，左右切换选择原枪，核对槽号和名称后点「升到下一阶」。",
+        "原枪保留名字、余弹和射击模式。"
+      ],
+      "x": 4,
+      "y": 46,
+      "tasks": [
+        {
+          "id": "56D0715C22000004",
+          "type": "advancement",
+          "advancement": "absmod:progression/blossom_gun_stage_2",
+          "criterion": ""
+        }
+      ],
+      "rewards": [],
+      "dependencies": [
+        "56D0715C11000003"
+      ]
+    },
+    {
+      "id": "56D0715C11000005",
+      "title": "樱花织霞铳 III",
+      "description": [
+        "在枪械工作台把樱花织霞铳 II 升到 III 阶。",
+        "背包备粉红色花簇、紫水晶块各一。按 P 打开樱花升阶，左右切换选择原枪，核对槽号和名称后点「升到下一阶」。",
+        "原枪保留名字、余弹和射击模式。"
+      ],
+      "x": 6,
+      "y": 46,
+      "tasks": [
+        {
+          "id": "56D0715C22000005",
+          "type": "advancement",
+          "advancement": "absmod:progression/blossom_gun_stage_3",
+          "criterion": ""
+        }
+      ],
+      "rewards": [],
+      "dependencies": [
+        "56D0715C11000004"
+      ]
+    },
+    {
+      "id": "56D0715C11000006",
+      "title": "樱花织霞铳 IV",
+      "description": [
+        "在枪械工作台把樱花织霞铳 III 升到 IV 阶。",
+        "背包备粉红色花簇、金锭各一。按 P 打开樱花升阶，左右切换选择原枪，核对槽号和名称后点「升到下一阶」。",
+        "原枪保留名字、余弹和射击模式。"
+      ],
+      "x": 8,
+      "y": 46,
+      "tasks": [
+        {
+          "id": "56D0715C22000006",
+          "type": "advancement",
+          "advancement": "absmod:progression/blossom_gun_stage_4",
+          "criterion": ""
+        }
+      ],
+      "rewards": [],
+      "dependencies": [
+        "56D0715C11000005"
+      ]
+    },
+    {
+      "id": "56D0715C11000007",
+      "title": "樱花织霞铳 V",
+      "description": [
+        "在枪械工作台把樱花织霞铳 IV 升到 V 阶。",
+        "背包备粉红色花簇、钻石各一。按 P 打开樱花升阶，左右切换选择原枪，核对槽号和名称后点「升到下一阶」。",
+        "原枪保留名字、余弹和射击模式。"
+      ],
+      "x": 10,
+      "y": 46,
+      "tasks": [
+        {
+          "id": "56D0715C22000007",
+          "type": "advancement",
+          "advancement": "absmod:progression/blossom_gun_stage_5",
+          "criterion": ""
+        }
+      ],
+      "rewards": [],
+      "dependencies": [
+        "56D0715C11000006"
+      ]
+    },
+    {
+      "id": "56D0715C11000008",
+      "title": "樱花织霞铳 VI",
+      "description": [
+        "在枪械工作台把樱花织霞铳 V 升到 VI 阶。",
+        "背包备粉红色花簇、烈焰棒各一。按 P 打开樱花升阶，左右切换选择原枪，核对槽号和名称后点「升到下一阶」。",
+        "原枪保留名字、余弹和射击模式。"
+      ],
+      "x": 12,
+      "y": 46,
+      "tasks": [
+        {
+          "id": "56D0715C22000008",
+          "type": "advancement",
+          "advancement": "absmod:progression/blossom_gun_stage_6",
+          "criterion": ""
+        }
+      ],
+      "rewards": [],
+      "dependencies": [
+        "56D0715C11000007"
+      ]
+    },
+    {
+      "id": "56D0715C11000009",
+      "title": "樱花织霞铳 VII",
+      "description": [
+        "在枪械工作台把樱花织霞铳 VI 升到 VII 阶。",
+        "背包备粉红色花簇、回响碎片各一。按 P 打开樱花升阶，左右切换选择原枪，核对槽号和名称后点「升到下一阶」。",
+        "原枪保留名字、余弹和射击模式。"
+      ],
+      "x": 14,
+      "y": 46,
+      "tasks": [
+        {
+          "id": "56D0715C22000009",
+          "type": "advancement",
+          "advancement": "absmod:progression/blossom_gun_stage_7",
+          "criterion": ""
+        }
+      ],
+      "rewards": [],
+      "dependencies": [
+        "56D0715C11000008"
+      ]
+    },
+    {
+      "id": "56D0715C1100000A",
+      "title": "樱花织霞铳 VIII",
+      "description": [
+        "在枪械工作台把樱花织霞铳 VII 升到 VIII 阶。",
+        "背包备粉红色花簇、下界合金锭各一。按 P 打开樱花升阶，左右切换选择原枪，核对槽号和名称后点「升到下一阶」。",
+        "原枪保留名字、余弹和射击模式。"
+      ],
+      "x": 16,
+      "y": 46,
+      "tasks": [
+        {
+          "id": "56D0715C2200000A",
+          "type": "advancement",
+          "advancement": "absmod:progression/blossom_gun_stage_8",
+          "criterion": ""
+        }
+      ],
+      "rewards": [],
+      "dependencies": [
+        "56D0715C11000009"
+      ]
+    },
+    {
+      "id": "56D0715C1100000B",
+      "title": "樱花织霞铳 IX",
+      "description": [
+        "在枪械工作台把樱花织霞铳 VIII 升到 IX 阶。",
+        "背包备粉红色花簇、下界之星各一。按 P 打开樱花升阶，左右切换选择原枪，核对槽号和名称后点「升到下一阶」。",
+        "原枪保留名字、余弹和射击模式。"
+      ],
+      "x": 18,
+      "y": 46,
+      "tasks": [
+        {
+          "id": "56D0715C2200000B",
+          "type": "advancement",
+          "advancement": "absmod:progression/blossom_gun_stage_9",
+          "criterion": ""
+        }
+      ],
+      "rewards": [],
+      "dependencies": [
+        "56D0715C1100000A"
+      ]
+    },
+    {
+      "id": "56D0715C1100000C",
+      "title": "暗樱织霞铳 I",
+      "description": [
+        "把另一把普通一阶织霞铳转入暗樱。",
+        "背包放回响碎片与哭泣的黑曜石各一。在枪械工作台按 P，左右切换核对原枪槽位，选「转至暗樱」再确认。",
+        "转线不可逆。暗樱单发更重、射速稍慢、换弹更久。"
+      ],
+      "x": 2,
+      "y": 48,
+      "tasks": [
+        {
+          "id": "56D0715C2200000C",
+          "type": "advancement",
+          "advancement": "absmod:progression/dark_blossom_gun",
+          "criterion": ""
+        }
+      ],
+      "rewards": [],
+      "dependencies": [
+        "56D0715C11000003"
+      ]
+    },
+    {
+      "id": "56D0715C1100000D",
+      "title": "暗樱织霞铳 II",
+      "description": [
+        "在枪械工作台把暗樱织霞铳 I 升到 II 阶。",
+        "背包备粉红色花簇、黑曜石各一。按 P 打开樱花升阶，左右切换选择原枪，核对槽号和名称后点「升到下一阶」。",
+        "原枪保留名字、余弹和射击模式。"
+      ],
+      "x": 4,
+      "y": 48,
+      "tasks": [
+        {
+          "id": "56D0715C2200000D",
+          "type": "advancement",
+          "advancement": "absmod:progression/dark_blossom_gun_stage_2",
+          "criterion": ""
+        }
+      ],
+      "rewards": [],
+      "dependencies": [
+        "56D0715C1100000C"
+      ]
+    },
+    {
+      "id": "56D0715C1100000E",
+      "title": "暗樱织霞铳 III",
+      "description": [
+        "在枪械工作台把暗樱织霞铳 II 升到 III 阶。",
+        "背包备粉红色花簇、岩浆膏各一。按 P 打开樱花升阶，左右切换选择原枪，核对槽号和名称后点「升到下一阶」。",
+        "原枪保留名字、余弹和射击模式。"
+      ],
+      "x": 6,
+      "y": 48,
+      "tasks": [
+        {
+          "id": "56D0715C2200000E",
+          "type": "advancement",
+          "advancement": "absmod:progression/dark_blossom_gun_stage_3",
+          "criterion": ""
+        }
+      ],
+      "rewards": [],
+      "dependencies": [
+        "56D0715C1100000D"
+      ]
+    },
+    {
+      "id": "56D0715C1100000F",
+      "title": "暗樱织霞铳 IV",
+      "description": [
+        "在枪械工作台把暗樱织霞铳 III 升到 IV 阶。",
+        "背包备粉红色花簇、凋灵骷髅头颅各一。按 P 打开樱花升阶，左右切换选择原枪，核对槽号和名称后点「升到下一阶」。",
+        "原枪保留名字、余弹和射击模式。"
+      ],
+      "x": 8,
+      "y": 48,
+      "tasks": [
+        {
+          "id": "56D0715C2200000F",
+          "type": "advancement",
+          "advancement": "absmod:progression/dark_blossom_gun_stage_4",
+          "criterion": ""
+        }
+      ],
+      "rewards": [],
+      "dependencies": [
+        "56D0715C1100000E"
+      ]
+    },
+    {
+      "id": "56D0715C11000010",
+      "title": "暗樱织霞铳 V",
+      "description": [
+        "在枪械工作台把暗樱织霞铳 IV 升到 V 阶。",
+        "背包备粉红色花簇、幽匿催发体各一。按 P 打开樱花升阶，左右切换选择原枪，核对槽号和名称后点「升到下一阶」。",
+        "原枪保留名字、余弹和射击模式。"
+      ],
+      "x": 10,
+      "y": 48,
+      "tasks": [
+        {
+          "id": "56D0715C22000010",
+          "type": "advancement",
+          "advancement": "absmod:progression/dark_blossom_gun_stage_5",
+          "criterion": ""
+        }
+      ],
+      "rewards": [],
+      "dependencies": [
+        "56D0715C1100000F"
+      ]
+    },
+    {
+      "id": "56D0715C11000011",
+      "title": "暗樱织霞铳 VI",
+      "description": [
+        "在枪械工作台把暗樱织霞铳 V 升到 VI 阶。",
+        "背包备粉红色花簇、远古残骸各一。按 P 打开樱花升阶，左右切换选择原枪，核对槽号和名称后点「升到下一阶」。",
+        "原枪保留名字、余弹和射击模式。"
+      ],
+      "x": 12,
+      "y": 48,
+      "tasks": [
+        {
+          "id": "56D0715C22000011",
+          "type": "advancement",
+          "advancement": "absmod:progression/dark_blossom_gun_stage_6",
+          "criterion": ""
+        }
+      ],
+      "rewards": [],
+      "dependencies": [
+        "56D0715C11000010"
+      ]
+    },
+    {
+      "id": "56D0715C11000012",
+      "title": "暗樱织霞铳 VII",
+      "description": [
+        "在枪械工作台把暗樱织霞铳 VI 升到 VII 阶。",
+        "背包备粉红色花簇、下界合金锭各一。按 P 打开樱花升阶，左右切换选择原枪，核对槽号和名称后点「升到下一阶」。",
+        "原枪保留名字、余弹和射击模式。"
+      ],
+      "x": 14,
+      "y": 48,
+      "tasks": [
+        {
+          "id": "56D0715C22000012",
+          "type": "advancement",
+          "advancement": "absmod:progression/dark_blossom_gun_stage_7",
+          "criterion": ""
+        }
+      ],
+      "rewards": [],
+      "dependencies": [
+        "56D0715C11000011"
+      ]
+    },
+    {
+      "id": "56D0715C11000013",
+      "title": "暗樱织霞铳 VIII",
+      "description": [
+        "在枪械工作台把暗樱织霞铳 VII 升到 VIII 阶。",
+        "背包备粉红色花簇、下界之星各一。按 P 打开樱花升阶，左右切换选择原枪，核对槽号和名称后点「升到下一阶」。",
+        "原枪保留名字、余弹和射击模式。"
+      ],
+      "x": 16,
+      "y": 48,
+      "tasks": [
+        {
+          "id": "56D0715C22000013",
+          "type": "advancement",
+          "advancement": "absmod:progression/dark_blossom_gun_stage_8",
+          "criterion": ""
+        }
+      ],
+      "rewards": [],
+      "dependencies": [
+        "56D0715C11000012"
+      ]
+    },
+    {
+      "id": "56D0715C11000014",
+      "title": "晶匣入膛",
+      "description": [
+        "持织霞铳成功装入樱花晶弹。",
+        "主手拿枪，背包有晶弹，按 R。装填完成再切换。余弹换装比空匣更快。默认 H 检视，改键以 TaCZ 设置为准。"
+      ],
+      "x": 4,
+      "y": 50,
+      "tasks": [
+        {
+          "id": "56D0715C22000014",
+          "type": "advancement",
+          "advancement": "absmod:progression/petal_reload",
+          "criterion": ""
+        }
+      ],
+      "rewards": [],
+      "dependencies": [
+        "56D0715C11000002",
+        "56D0715C11000003"
+      ]
+    },
+    {
+      "id": "56D0715C11000015",
+      "title": "迎风连射",
+      "description": [
+        "用织霞铳击伤敌怪。",
+        "庭外按住左键连射，右键瞄准，开镜按 V 变倍，G 切换全自动和半自动。中近距离追踪，超过有效距离伤害衰减。",
+        "远处单体用满弦弓，贴身可换喵刀。"
+      ],
+      "x": 6,
+      "y": 50,
+      "tasks": [
+        {
+          "id": "56D0715C22000015",
+          "type": "advancement",
+          "advancement": "absmod:progression/petal_hit",
+          "criterion": ""
+        }
+      ],
+      "rewards": [],
+      "dependencies": [
+        "56D0715C11000014"
+      ]
+    },
+    {
+      "id": "56D0715C11000016",
+      "title": "刀客 · 贴身",
+      "description": [
+        "用喵刀在近处命中敌怪。",
+        "按住攻击连续挥刀，普通线命中叠加连击。暗黑线持刀按 G 准备重击。花庭只允许近战。"
+      ],
+      "x": 10,
+      "y": 50,
+      "tasks": [
+        {
+          "id": "56D0715C22000016",
+          "type": "advancement",
+          "advancement": "absmod:progression/blossom_cut",
+          "criterion": ""
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "id": "56D0715C11000017",
+      "title": "弓手 · 满弦",
+      "description": [
+        "用满弦樱花弓或暗樱弓击伤敌怪。",
+        "背包备箭，按住使用键至少一秒再松开。高额加成只在满弦时触发。暗樱可额外穿透一个目标，射后恢复半秒。"
+      ],
+      "x": 12,
+      "y": 50,
+      "tasks": [
+        {
+          "id": "56D0715C22000017",
+          "type": "advancement",
+          "advancement": "absmod:progression/blossom_focus",
+          "criterion": ""
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "id": "56D0715C11000018",
+      "title": "术士 · 控场",
+      "description": [
+        "用樱花权杖或暗樱权杖直击敌怪。",
+        "瞄准使用，消耗耐久。普通线减速主目标和附近至多三个可见敌怪。暗樱对周围至多三敌造成四成溅射。墙能隔断法术。"
+      ],
+      "x": 14,
+      "y": 50,
+      "tasks": [
+        {
+          "id": "56D0715C22000018",
+          "type": "advancement",
+          "advancement": "absmod:progression/blossom_cast",
+          "criterion": ""
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "id": "56D0715C11000019",
+      "title": "花印接力",
+      "description": [
+        "四秒内换职业再次命中同一敌怪。",
+        "例如先用普通杖再换满弦弓。以接手职业为准，刀获短暂抗性，弓标记并减速，杖回复一颗心，枪提高移速。",
+        "接力个人冷却五秒。只需两种职业，花庭内不触发。"
+      ],
+      "x": 16,
+      "y": 50,
+      "tasks": [
+        {
+          "id": "56D0715C22000019",
+          "type": "advancement",
+          "advancement": "absmod:progression/blossom_relay",
+          "criterion": ""
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "id": "56D0715C1100001A",
+      "title": "月下闻铃",
+      "description": [
+        "唤醒月绮灵鹿，或有效命中它加入试炼。",
+        "主世界生存非和平难度，等到夜晚。把原版樱花原木嵌进平地中央。周围 3×3 地面要实心，上方空出四格，另留奔跑空间。",
+        "主手拿樱晶，副手拿香樱花，潜行右键原木顶面，成功时各用一份。附近 48 格已有守护者时不能重复召唤。",
+        "旧世界可用一紫水晶碎片、一香樱花和两份粉红色花簇合成一颗樱晶。"
+      ],
+      "x": 2,
+      "y": 53,
+      "tasks": [
+        {
+          "id": "56D0715C2200001A",
+          "type": "advancement",
+          "advancement": "absmod:progression/moonveil_call",
+          "criterion": ""
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "id": "56D0715C1100001B",
+      "title": "月环与星雨",
+      "description": [
+        "亲自参战，见证灵鹿半血觉醒。",
+        "低头蓄势时横向跑开。抬起前蹄时看清月环，退到圈外或进内圈。",
+        "半血后星雨锁定脚下，离开光圈。等它喘息时反击。"
+      ],
+      "x": 4,
+      "y": 53,
+      "tasks": [
+        {
+          "id": "56D0715C2200001B",
+          "type": "advancement",
+          "advancement": "absmod:progression/moonveil_phase",
+          "criterion": ""
+        }
+      ],
+      "rewards": [],
+      "dependencies": [
+        "56D0715C1100001A"
+      ]
+    },
+    {
+      "id": "56D0715C1100001C",
+      "title": "IV · 月绮灵鹿",
+      "description": [
+        "击败月绮灵鹿，赢得月绮之心。",
+        "每位队友都要亲自造成伤害，在祭坛 32 格内存活到胜利。限时五分钟，最后一分钟显示倒计时。旁观没有奖励。背包满时腾出空位自动补发。",
+        "可用刀、弓、杖，或安装了 TaCZ 的织霞铳。灵鹿在主世界，不受花庭近战规则限制。掉线或队伍离场可能结束当次挑战。"
+      ],
+      "x": 6,
+      "y": 56,
+      "tasks": [
+        {
+          "id": "56D0715C2200001C",
+          "type": "advancement",
+          "advancement": "absmod:progression/moonveil_victory",
+          "criterion": ""
+        }
+      ],
+      "rewards": [],
+      "dependencies": [
+        "56D0715C1100001B"
+      ]
+    },
+    {
+      "id": "56D0715C1100001D",
+      "title": "掌中月华",
+      "description": [
+        "手持月绮之心，对空气右键获得护盾。",
+        "获得 8 秒伤害吸收 II，最多四颗额外黄心。再次使用需等 30 秒，物品保留，同一玩家的多颗共用冷却。",
+        "已有伤害吸收时请等效果结束。"
+      ],
+      "x": 8,
+      "y": 53,
+      "tasks": [
+        {
+          "id": "56D0715C2200001D",
+          "type": "advancement",
+          "advancement": "absmod:progression/moonveil_blessing",
+          "criterion": ""
+        }
+      ],
+      "rewards": [],
+      "dependencies": [
+        "56D0715C1100001C"
+      ]
+    },
+    {
+      "id": "56D0715C1100001E",
+      "title": "I · 铃芽灵兔",
+      "description": [
+        "主世界 · 推荐普通I阶 · 非和平生存",
+        "主手樱晶，副手胡萝卜。",
+        "实心3×3平地，上方空出四格。",
+        "中间嵌樱花木板，潜行右键顶面。",
+        "成功各耗一份。",
+        "樱晶用紫水晶碎片和香樱花各一，",
+        "加两份粉红色花簇合成。",
+        "书和生鳕鱼合成猫咪观察手册。",
+        "跑出落点光圈，近震时后退。",
+        "半血后连跳两次，等落地再反击。",
+        "半血觉醒时免伤，结束后再出手。",
+        "避免隔墙或上下相差超过两格。",
+        "限时五分钟，全队离场会中断。",
+        "造成伤害，留在祭坛32格内存活至胜利。",
+        "",
+        "直接发放铃芽兔徽，满包腾位补发。",
+        "右键获得跳跃提升 II 12 秒。",
+        "八徽共用30秒冷却。",
+        "副手持樱晶，使用手册查看个人图鉴。"
+      ],
+      "x": 1.5,
+      "y": 56,
+      "tasks": [
+        {
+          "id": "56D0715C2200001E",
+          "type": "advancement",
+          "advancement": "absmod:progression/bell_hare_victory",
+          "criterion": ""
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "id": "56D0715C1100001F",
+      "title": "II · 露羽鹤",
+      "description": [
+        "主世界 · 推荐普通II阶 · 非和平生存",
+        "主手樱晶，副手羽毛。",
+        "实心3×3平地，上方空出四格。",
+        "中间嵌白桦原木，潜行右键顶面。",
+        "成功各耗一份。",
+        "",
+        "横移躲开冲刺，贴着两翼中线站。",
+        "半血后它会转身再扫，跟着换位。",
+        "半血觉醒时免伤，结束后再出手。",
+        "避免隔墙或上下相差超过两格。",
+        "限时五分钟，全队离场会中断。",
+        "造成伤害，留在祭坛32格内存活至胜利。",
+        "",
+        "直接发放露羽鹤徽，满包腾位补发。",
+        "右键获得缓降 15 秒。",
+        "八徽共用30秒冷却。",
+        "副手持樱晶，使用手册查看个人图鉴。"
+      ],
+      "x": 3,
+      "y": 56,
+      "tasks": [
+        {
+          "id": "56D0715C2200001F",
+          "type": "advancement",
+          "advancement": "absmod:progression/dew_crane_victory",
+          "criterion": ""
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "id": "56D0715C11000020",
+      "title": "III · 琉泉狐",
+      "description": [
+        "主世界 · 推荐普通III阶 · 非和平生存",
+        "主手樱晶，副手荧光墨囊。",
+        "实心3×3平地，上方空出四格。",
+        "中间嵌苔藓块，潜行右键顶面。",
+        "成功各耗一份。",
+        "",
+        "从三道光路的缝里穿过。",
+        "觉醒后离开新旧脚印，冲刺后再躲光路。",
+        "半血觉醒时免伤，结束后再出手。",
+        "避免隔墙或上下相差超过两格。",
+        "限时五分钟，全队离场会中断。",
+        "造成伤害，留在祭坛32格内存活至胜利。",
+        "",
+        "直接发放琉泉狐徽，满包腾位补发。",
+        "右键获得水下呼吸 24 秒。",
+        "八徽共用30秒冷却。",
+        "副手持樱晶，使用手册查看个人图鉴。"
+      ],
+      "x": 4.5,
+      "y": 56,
+      "tasks": [
+        {
+          "id": "56D0715C22000020",
+          "type": "advancement",
+          "advancement": "absmod:progression/spring_fox_victory",
+          "criterion": ""
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "id": "56D0715C11000021",
+      "title": "V · 炽绡狮",
+      "description": [
+        "下界 · 推荐普通V阶 · 非和平生存",
+        "主手樱晶，副手烈焰粉。",
+        "实心3×3平地，上方空出四格。",
+        "中间嵌下界岩，潜行右键顶面。",
+        "成功各耗一份。",
+        "",
+        "横移躲冲锋，绕到背后躲咆哮。",
+        "它会再次瞄准，留体力躲第二冲。",
+        "半血觉醒时免伤，结束后再出手。",
+        "避免隔墙或上下相差超过两格。",
+        "限时五分钟，全队离场会中断。",
+        "造成伤害，留在祭坛32格内存活至胜利。",
+        "",
+        "直接发放炽绡狮徽，满包腾位补发。",
+        "右键获得抗火 20 秒。",
+        "八徽共用30秒冷却。",
+        "副手持樱晶，使用手册查看个人图鉴。"
+      ],
+      "x": 8,
+      "y": 56,
+      "tasks": [
+        {
+          "id": "56D0715C22000021",
+          "type": "advancement",
+          "advancement": "absmod:progression/cinder_lion_victory",
+          "criterion": ""
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "id": "56D0715C11000022",
+      "title": "VI · 熔晶螯",
+      "description": [
+        "下界 · 推荐普通VI阶 · 非和平生存",
+        "主手樱晶，副手岩浆膏。",
+        "实心3×3平地，上方空出四格。",
+        "中间嵌玄武岩，潜行右键顶面。",
+        "成功各耗一份。",
+        "",
+        "贴双钳中线，离开尾针落点。",
+        "觉醒后接外环，趁间隙回到圈心。",
+        "半血觉醒时免伤，结束后再出手。",
+        "避免隔墙或上下相差超过两格。",
+        "限时五分钟，全队离场会中断。",
+        "造成伤害，留在祭坛32格内存活至胜利。",
+        "",
+        "直接发放熔晶螯徽，满包腾位补发。",
+        "右键获得急迫 II 16 秒。",
+        "八徽共用30秒冷却。",
+        "副手持樱晶，使用手册查看个人图鉴。"
+      ],
+      "x": 9.5,
+      "y": 56,
+      "tasks": [
+        {
+          "id": "56D0715C22000022",
+          "type": "advancement",
+          "advancement": "absmod:progression/magma_scorpion_victory",
+          "criterion": ""
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "id": "56D0715C11000023",
+      "title": "VII · 绯焰凰",
+      "description": [
+        "下界 · 推荐普通VII阶 · 非和平生存",
+        "主手樱晶，副手恶魂之泪。",
+        "实心3×3平地，上方空出四格。",
+        "中间嵌哭泣的黑曜石，潜行右键顶面。",
+        "成功各耗一份。",
+        "",
+        "俯冲路径会复燃，等火退再追。",
+        "觉醒后先退出近震，再贴近躲外环。",
+        "半血觉醒时免伤，结束后再出手。",
+        "避免隔墙或上下相差超过两格。",
+        "限时五分钟，全队离场会中断。",
+        "造成伤害，留在祭坛32格内存活至胜利。",
+        "",
+        "直接发放绯焰凰徽，满包腾位补发。",
+        "右键获得生命恢复 II 6 秒。",
+        "八徽共用30秒冷却。",
+        "副手持樱晶，使用手册查看个人图鉴。"
+      ],
+      "x": 11,
+      "y": 56,
+      "tasks": [
+        {
+          "id": "56D0715C22000023",
+          "type": "advancement",
+          "advancement": "absmod:progression/ember_phoenix_victory",
+          "criterion": ""
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "id": "56D0715C11000024",
+      "title": "VIII · 星轨鳐",
+      "description": [
+        "末地 · 推荐普通VIII阶 · 非和平生存",
+        "主手樱晶，副手紫颂果。",
+        "实心3×3平地，上方空出四格。",
+        "中间嵌末地石，潜行右键顶面。",
+        "成功各耗一份。",
+        "",
+        "穿过三轨缝隙，斜走躲十字。",
+        "觉醒后光路旋转四十五度，再次换位。",
+        "半血觉醒时免伤，结束后再出手。",
+        "避免隔墙或上下相差超过两格。",
+        "限时五分钟，全队离场会中断。",
+        "造成伤害，留在祭坛32格内存活至胜利。",
+        "",
+        "直接发放星轨鳐徽，满包腾位补发。",
+        "右键获得速度 II 12 秒。",
+        "八徽共用30秒冷却。",
+        "副手持樱晶，使用手册查看个人图鉴。"
+      ],
+      "x": 13,
+      "y": 56,
+      "tasks": [
+        {
+          "id": "56D0715C22000024",
+          "type": "advancement",
+          "advancement": "absmod:progression/astral_ray_victory",
+          "criterion": ""
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "id": "56D0715C11000025",
+      "title": "IX · 镜夜龙",
+      "description": [
+        "末地 · 推荐普通IX阶 · 非和平生存",
+        "主手樱晶，副手龙息。",
+        "实心3×3平地，上方空出四格。",
+        "中间嵌紫珀块，潜行右键顶面。",
+        "成功各耗一份。返还玻璃瓶。",
+        "",
+        "绕背躲龙息，斜走避开两组十字。",
+        "半血后接外环，冲刺后还会喷吐。",
+        "半血觉醒时免伤，结束后再出手。",
+        "避免隔墙或上下相差超过两格。",
+        "限时五分钟，全队离场会中断。",
+        "造成伤害，留在祭坛32格内存活至胜利。",
+        "",
+        "直接发放镜夜龙徽，满包腾位补发。",
+        "右键获得抗性提升 II 8 秒。",
+        "八徽共用30秒冷却。",
+        "副手持樱晶，使用手册查看个人图鉴。"
+      ],
+      "x": 14.5,
+      "y": 56,
+      "tasks": [
+        {
+          "id": "56D0715C22000025",
+          "type": "advancement",
+          "advancement": "absmod:progression/eclipse_drake_victory",
+          "criterion": ""
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "id": "56D0715C11000026",
+      "title": "樱境九守",
+      "description": [
+        "亲自赢下九场守护者挑战，顺序自选。",
+        "主世界四场 · 下界三场 · 末地两场",
+        "第四场灵鹿需要夜间召唤。",
+        "",
+        "副手持樱晶，主手使用观察手册。",
+        "绿色加号表示个人已胜。",
+        "队伍进度不会替代个人战绩。",
+        "",
+        "集齐后，八徽冷却从30秒降至24秒。",
+        "月绮之心仍独立冷却30秒。",
+        "原有武器升阶路线保持不变。"
+      ],
+      "x": 8,
+      "y": 59,
+      "tasks": [
+        {
+          "id": "56D0715C22000026",
+          "type": "advancement",
+          "advancement": "absmod:progression/nine_guardians",
+          "criterion": ""
+        }
+      ],
+      "rewards": [],
+      "dependencies": [
+        "56D0715C1100001E",
+        "56D0715C1100001F",
+        "56D0715C11000020",
+        "56D0715C1100001C",
+        "56D0715C11000021",
+        "56D0715C11000022",
+        "56D0715C11000023",
+        "56D0715C11000024",
+        "56D0715C11000025"
+      ]
+    },
+    {
+      "id": "56D0715C11000027",
+      "title": "花宴茶亭",
+      "description": [
+        "在主世界新生成的樱花树林寻找。",
+        "站进建筑内，停留至少一秒。",
+        "副手指南针，主手右键观察手册查图鉴。",
+        "",
+        "穿过临水茶席，在茶室后方找箱子。",
+        "每箱有樱晶、口粮及一种职业材料。",
+        "IV 阶所需的樱花原木、香樱花也在箱内。",
+        "另找平地布置祭坛，开箱不会召唤。"
+      ],
+      "x": 3,
+      "y": 62,
+      "tasks": [
+        {
+          "id": "56D0715C22000027",
+          "type": "advancement",
+          "advancement": "absmod:progression/visit_bloom_tea_house",
+          "criterion": ""
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "id": "56D0715C11000028",
+      "title": "溪畔水磨",
+      "description": [
+        "在主世界新生成的平原、向日葵平原寻找。",
+        "站进建筑内，停留至少一秒。",
+        "副手指南针，主手右键观察手册查图鉴。",
+        "",
+        "从水车旁进屋，走右侧楼梯上阁楼。",
+        "每箱有樱晶、口粮及一种职业材料。",
+        "I 阶所需的樱花木板、胡萝卜也在箱内。",
+        "另找平地布置祭坛，开箱不会召唤。"
+      ],
+      "x": 5,
+      "y": 62,
+      "tasks": [
+        {
+          "id": "56D0715C22000028",
+          "type": "advancement",
+          "advancement": "absmod:progression/visit_brook_wheel",
+          "criterion": ""
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "id": "56D0715C11000029",
+      "title": "露羽观星台",
+      "description": [
+        "在主世界新生成的繁花森林、白桦林或原始白桦林寻找。",
+        "站进建筑内，停留至少一秒。",
+        "副手指南针，主手右键观察手册查图鉴。",
+        "",
+        "沿右侧楼梯登台，在望远镜旁找箱子。",
+        "每箱有樱晶、口粮及一种职业材料。",
+        "II 阶所需的白桦原木、羽毛也在箱内。",
+        "另找平地布置祭坛，开箱不会召唤。"
+      ],
+      "x": 7,
+      "y": 62,
+      "tasks": [
+        {
+          "id": "56D0715C22000029",
+          "type": "advancement",
+          "advancement": "absmod:progression/visit_dew_observatory",
+          "criterion": ""
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "id": "56D0715C1100002A",
+      "title": "雪铃暖屋",
+      "description": [
+        "在主世界新生成的积雪的平原、积雪的针叶林寻找。",
+        "站进建筑内，停留至少一秒。",
+        "副手指南针，主手右键观察手册查图鉴。",
+        "",
+        "穿过云杉木门，在暖屋后墙附近找箱子。",
+        "每箱有樱晶、口粮及一种职业材料。",
+        "IV 阶所需的樱花原木、香樱花也在箱内。",
+        "另找平地布置祭坛，开箱不会召唤。"
+      ],
+      "x": 9,
+      "y": 62,
+      "tasks": [
+        {
+          "id": "56D0715C2200002A",
+          "type": "advancement",
+          "advancement": "absmod:progression/visit_snow_bell_lodge",
+          "criterion": ""
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "id": "56D0715C1100002B",
+      "title": "日晷遗迹",
+      "description": [
+        "在主世界新生成的沙漠寻找。",
+        "站进建筑内，停留至少一秒。",
+        "副手指南针，主手右键观察手册查图鉴。",
+        "",
+        "绕过日晷，上一级台阶进入后方石室。",
+        "每箱有樱晶、口粮及一种职业材料。",
+        "I 阶所需的樱花木板、胡萝卜也在箱内。",
+        "另找平地布置祭坛，开箱不会召唤。"
+      ],
+      "x": 11,
+      "y": 62,
+      "tasks": [
+        {
+          "id": "56D0715C2200002B",
+          "type": "advancement",
+          "advancement": "absmod:progression/visit_sun_dial_ruins",
+          "criterion": ""
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "id": "56D0715C1100002C",
+      "title": "潮汐拱门",
+      "description": [
+        "在主世界新生成的沙滩、积雪的沙滩寻找。",
+        "站进建筑内，停留至少一秒。",
+        "副手指南针，主手右键观察手册查图鉴。",
+        "",
+        "穿过贝壳拱门后右拐，进入灯塔。",
+        "每箱有樱晶、口粮及一种职业材料。",
+        "III 阶所需的苔藓块、荧光墨囊也在箱内。",
+        "另找平地布置祭坛，开箱不会召唤。"
+      ],
+      "x": 13,
+      "y": 62,
+      "tasks": [
+        {
+          "id": "56D0715C2200002C",
+          "type": "advancement",
+          "advancement": "absmod:progression/visit_tide_arch",
+          "criterion": ""
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "id": "56D0715C1100002D",
+      "title": "花宴茶盏",
+      "description": [
+        "花宴茶亭的宝箱里有 35% 概率出现。",
+        "另有独立的 10% 概率获得当地香薰。",
+        "双出概率为 3.5%。",
+        "同一箱多人共用，重开不会重抽。",
+        "带入背包即可记录，也能与朋友交换。"
+      ],
+      "x": 3,
+      "y": 65,
+      "tasks": [
+        {
+          "id": "56D0715C2200002D",
+          "type": "advancement",
+          "advancement": "absmod:progression/collect_bloom_tea_house",
+          "criterion": ""
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "id": "56D0715C1100002E",
+      "title": "溪声水轮",
+      "description": [
+        "溪畔水磨的宝箱里有 35% 概率出现。",
+        "另有独立的 10% 概率获得当地香薰。",
+        "双出概率为 3.5%。",
+        "同一箱多人共用，重开不会重抽。",
+        "带入背包即可记录，也能与朋友交换。"
+      ],
+      "x": 5,
+      "y": 65,
+      "tasks": [
+        {
+          "id": "56D0715C2200002E",
+          "type": "advancement",
+          "advancement": "absmod:progression/collect_brook_wheel",
+          "criterion": ""
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "id": "56D0715C1100002F",
+      "title": "露羽星盘",
+      "description": [
+        "露羽观星台的宝箱里有 35% 概率出现。",
+        "另有独立的 10% 概率获得当地香薰。",
+        "双出概率为 3.5%。",
+        "同一箱多人共用，重开不会重抽。",
+        "带入背包即可记录，也能与朋友交换。"
+      ],
+      "x": 7,
+      "y": 65,
+      "tasks": [
+        {
+          "id": "56D0715C2200002F",
+          "type": "advancement",
+          "advancement": "absmod:progression/collect_dew_observatory",
+          "criterion": ""
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "id": "56D0715C11000030",
+      "title": "雪绒铃",
+      "description": [
+        "雪铃暖屋的宝箱里有 35% 概率出现。",
+        "另有独立的 10% 概率获得当地香薰。",
+        "双出概率为 3.5%。",
+        "同一箱多人共用，重开不会重抽。",
+        "带入背包即可记录，也能与朋友交换。"
+      ],
+      "x": 9,
+      "y": 65,
+      "tasks": [
+        {
+          "id": "56D0715C22000030",
+          "type": "advancement",
+          "advancement": "absmod:progression/collect_snow_bell_lodge",
+          "criterion": ""
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "id": "56D0715C11000031",
+      "title": "琥珀日晷",
+      "description": [
+        "日晷遗迹的宝箱里有 35% 概率出现。",
+        "另有独立的 10% 概率获得当地香薰。",
+        "双出概率为 3.5%。",
+        "同一箱多人共用，重开不会重抽。",
+        "带入背包即可记录，也能与朋友交换。"
+      ],
+      "x": 11,
+      "y": 65,
+      "tasks": [
+        {
+          "id": "56D0715C22000031",
+          "type": "advancement",
+          "advancement": "absmod:progression/collect_sun_dial_ruins",
+          "criterion": ""
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "id": "56D0715C11000032",
+      "title": "潮生珠贝",
+      "description": [
+        "潮汐拱门的宝箱里有 35% 概率出现。",
+        "另有独立的 10% 概率获得当地香薰。",
+        "双出概率为 3.5%。",
+        "同一箱多人共用，重开不会重抽。",
+        "带入背包即可记录，也能与朋友交换。"
+      ],
+      "x": 13,
+      "y": 65,
+      "tasks": [
+        {
+          "id": "56D0715C22000032",
+          "type": "advancement",
+          "advancement": "absmod:progression/collect_tide_arch",
+          "criterion": ""
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "id": "56D0715C11000033",
+      "title": "六境拾珍",
+      "description": [
+        "六件藏品可分次收集，无需同时携带。",
+        "主手观察手册，副手指南针，站立右键。",
+        "目录的两个符号依次表示到访、已收集。",
+        "个人集齐六件后，原版进度奖励 250 点经验。",
+        "FTB 队伍完成不会代替个人进度。"
+      ],
+      "x": 8,
+      "y": 68,
+      "tasks": [
+        {
+          "id": "56D0715C22000033",
+          "type": "advancement",
+          "advancement": "absmod:progression/six_keepsakes",
+          "criterion": ""
+        }
+      ],
+      "rewards": [],
+      "dependencies": [
+        "56D0715C1100002D",
+        "56D0715C1100002E",
+        "56D0715C1100002F",
+        "56D0715C11000030",
+        "56D0715C11000031",
+        "56D0715C11000032"
+      ]
     }
   ]
 }

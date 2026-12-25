@@ -1,0 +1,28 @@
+{
+  "parent": "absmod:progression/visit_tide_arch",
+  "display": {
+    "icon": {
+      "id": "absmod:tide_arch_keepsake"
+    },
+    "title": {
+      "translate": "advancement.absmod.collect_tide_arch.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.collect_tide_arch.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "tide_arch": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "absmod:tide_arch_keepsake"
+          }
+        ]
+      }
+    }
+  }
+}

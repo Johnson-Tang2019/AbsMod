@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "absmod:item/sun_dial_ruins_keepsake"
+  }
+}

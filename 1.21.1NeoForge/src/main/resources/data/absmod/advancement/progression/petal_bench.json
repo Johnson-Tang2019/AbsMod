@@ -1,0 +1,27 @@
+{
+  "parent": "absmod:progression/root",
+  "display": {
+    "icon": {
+      "id": "tacz:gun_smith_table"
+    },
+    "title": {
+      "translate": "advancement.absmod.petal_bench.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.petal_bench.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tacz"
+    }
+  ]
+}

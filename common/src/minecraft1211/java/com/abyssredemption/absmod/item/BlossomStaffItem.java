@@ -1,6 +1,10 @@
 package com.abyssredemption.absmod.item;
 
+import com.abyssredemption.absmod.combat.BlossomRelay;
+import com.abyssredemption.absmod.spirit.BladeAdvancements;
 import java.util.Comparator;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -40,6 +44,10 @@ public final class BlossomStaffItem extends Item {
         this.stage = stage;
     }
 
+    public BlossomWeaponStage stage() {
+        return stage;
+    }
+
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         var staff = player.getItemInHand(hand);
@@ -64,8 +72,15 @@ public final class BlossomStaffItem extends Item {
         if (hit != null) {
             end = hit.getLocation();
             var target = (LivingEntity)hit.getEntity();
+            float health = target.getHealth();
             if (canHarm(caster, target) && target.hurt(level.damageSources().indirectMagic(caster, caster), stage.spellDamage())
-                    && stage.dark()) darkBloom(level, caster, target);
+                    && target.getHealth() < health) {
+                if (target instanceof Enemy) {
+                    BlossomRelay.hit(caster, target, BlossomRelay.Role.STAFF);
+                    BladeAdvancements.award(caster, "blossom_cast");
+                }
+                if (stage.dark() || target instanceof Enemy) bloom(level, caster, target);
+            }
         }
         var trail = stage.dark() ? DUSK : BLOSSOM;
         Vec3 direction = end.subtract(start).normalize();
@@ -85,7 +100,8 @@ public final class BlossomStaffItem extends Item {
         return !(target instanceof TamableAnimal pet && pet.isOwnedBy(caster));
     }
 
-    private void darkBloom(ServerLevel level, ServerPlayer caster, LivingEntity center) {
+    private void bloom(ServerLevel level, ServerPlayer caster, LivingEntity center) {
+        if (!stage.dark()) slow(caster, center);
         Vec3 origin = center.getBoundingBox().getCenter();
         level.getEntitiesOfClass(LivingEntity.class, center.getBoundingBox().inflate(2.5),
                         mob -> mob != center && mob instanceof Enemy && mob.isAlive() && canHarm(caster, mob)
@@ -94,10 +110,21 @@ public final class BlossomStaffItem extends Item {
                 .filter(mob -> level.clip(new ClipContext(origin, mob.getBoundingBox().getCenter(),
                         ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, caster)).getType() == HitResult.Type.MISS)
                 .limit(3).forEach(mob -> {
-                    if (mob.hurt(level.damageSources().indirectMagic(caster, caster), stage.spellDamage() * 0.5F)) {
-                        level.sendParticles(DUSK, mob.getX(), mob.getY(0.5), mob.getZ(), 8, 0.25, 0.25, 0.25, 0);
+                    if (stage.dark()) {
+                        if (mob.hurt(level.damageSources().indirectMagic(caster, caster), stage.spellDamage() * 0.4F))
+                            level.sendParticles(DUSK, mob.getX(), mob.getY(0.5), mob.getZ(), 8, 0.25, 0.25, 0.25, 0);
+                    } else {
+                        slow(caster, mob);
                     }
                 });
+    }
+
+    private static void slow(ServerPlayer caster, LivingEntity target) {
+        if (target.isAlive() && target.addEffect(
+                new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 26, 0, false, true), caster)) {
+            caster.serverLevel().sendParticles(BLOSSOM, target.getX(), target.getY(.15), target.getZ(),
+                    8, .34, .07, .34, .012);
+        }
     }
 
     @Override

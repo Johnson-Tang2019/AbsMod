@@ -1,0 +1,40 @@
+{
+  "parent": "absmod:progression/dark_blossom_gun_stage_7",
+  "display": {
+    "icon": {
+      "id": "tacz:modern_kinetic_gun",
+      "components": {
+        "minecraft:custom_data": "{GunId:\"absmod:dark_blossom_gun_stage_8\"}"
+      }
+    },
+    "title": {
+      "translate": "advancement.absmod.dark_blossom_gun_stage_8.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.dark_blossom_gun_stage_8.description"
+    },
+    "frame": "challenge",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "tacz:modern_kinetic_gun",
+            "predicates": {
+              "minecraft:custom_data": "{GunId:\"absmod:dark_blossom_gun_stage_8\"}"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tacz"
+    }
+  ]
+}

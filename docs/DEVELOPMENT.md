@@ -1,5 +1,15 @@
 # Ab's Mod 开发规格（Source of Truth）
 
+0.15.0 · LANDMARK-WORLD / LANDMARK-LOOT / LANDMARK-GUIDE。主世界群系结构、原版战利品箱和收藏支线见[六境拾珍](LANDMARKS.md)。长期交接时先看[开发日志](DEVELOPMENT_LOG.md)与[贴图清单](TEXTURE_REPAINT.md)。
+
+## 1.21.1 · 樱境九守与四职业
+
+**CONFIRMED**　主世界 4 位、下界 3 位、末地 2 位首领对应普通九阶。刀、弓、杖、枪均可挑战。枪手使用 TaCZ 工作台制作和升级，偏高频，弓偏高单击。修仙分支本轮维持现状。
+
+**PROPOSED**　[九守仪式、两阶段技能、奖励和个人图鉴](GUARDIANS.md)及[花印接力、配方和数值](PETALWEAVER.md)按当前原型执行。阶位给出推荐挑战，不新增武器升阶门槛。八枚徽记的缩短冷却查询个人原版进度。FTB 可共享的队伍任务和物品持有状态均不替代该记录。
+
+运行中的挑战由服务端维护，首领不写入存档。离场和超时收场，临时招式范围只向客户端同步。玩家背包满时，个人待发奖励以白名单物品 ID 写入玩家持久数据 `absmod:pending_guardian_trophies`。安装包不替换原有武器物品 ID，不内置 TaCZ 或 DaoMod。
+
 ## 1.21.1 · 花庭角色与对练
 
 CONFIRMED。引路人与守卫使用专属实体、模型和贴图。保留 0.13.0 的任务身份、个人入道资格及 DaoMod 的存储。当前动作时长、招式数值和初胜赠礼为 PROPOSED。详见[花庭对练](CHERRY_GARDEN.md)。

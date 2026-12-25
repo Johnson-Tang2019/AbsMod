@@ -1,0 +1,27 @@
+{
+  "parent": "absmod:progression/petal_reload",
+  "display": {
+    "icon": {
+      "id": "minecraft:target"
+    },
+    "title": {
+      "translate": "advancement.absmod.petal_hit.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.petal_hit.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tacz"
+    }
+  ]
+}

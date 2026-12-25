@@ -1,0 +1,28 @@
+{
+  "parent": "absmod:progression/visit_bloom_tea_house",
+  "display": {
+    "icon": {
+      "id": "absmod:bloom_tea_house_keepsake"
+    },
+    "title": {
+      "translate": "advancement.absmod.collect_bloom_tea_house.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.collect_bloom_tea_house.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "bloom_tea_house": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "absmod:bloom_tea_house_keepsake"
+          }
+        ]
+      }
+    }
+  }
+}

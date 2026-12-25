@@ -1,0 +1,7 @@
+{
+  "type": "absmod:landmark",
+  "site": "sun_dial_ruins",
+  "biomes": "#absmod:has_structure/sun_dial_ruins",
+  "step": "surface_structures",
+  "spawn_overrides": {}
+}

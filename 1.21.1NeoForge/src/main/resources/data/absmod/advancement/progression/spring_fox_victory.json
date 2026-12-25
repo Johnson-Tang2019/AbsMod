@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/root",
+  "display": {
+    "icon": {
+      "id": "absmod:spring_fox_crest"
+    },
+    "title": {
+      "translate": "advancement.absmod.spring_fox_victory.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.spring_fox_victory.description"
+    },
+    "frame": "challenge",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

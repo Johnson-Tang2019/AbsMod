@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/root",
+  "display": {
+    "icon": {
+      "id": "absmod:dew_crane_crest"
+    },
+    "title": {
+      "translate": "advancement.absmod.dew_crane_victory.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.dew_crane_victory.description"
+    },
+    "frame": "challenge",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

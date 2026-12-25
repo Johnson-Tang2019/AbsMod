@@ -1,0 +1,28 @@
+{
+  "parent": "absmod:progression/visit_dew_observatory",
+  "display": {
+    "icon": {
+      "id": "absmod:dew_observatory_keepsake"
+    },
+    "title": {
+      "translate": "advancement.absmod.collect_dew_observatory.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.collect_dew_observatory.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "dew_observatory": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "absmod:dew_observatory_keepsake"
+          }
+        ]
+      }
+    }
+  }
+}

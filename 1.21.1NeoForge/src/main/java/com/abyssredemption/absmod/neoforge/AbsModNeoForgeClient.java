@@ -1,5 +1,13 @@
 package com.abyssredemption.absmod.neoforge;
+import com.abyssredemption.absmod.boss.GuardianEncounter;
 import com.abyssredemption.absmod.client.*;
+import com.abyssredemption.absmod.client.boss.GuardianWarnings;
+import java.util.Collections;
+import java.util.IdentityHashMap;
+import java.util.Set;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
+import net.neoforged.neoforge.event.level.LevelEvent;
 import com.abyssredemption.absmod.network.ClientPayloadBridge;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.phys.Vec3;
@@ -12,9 +20,15 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import org.joml.Vector3f;
 @Mod(value="absmod",dist=Dist.CLIENT)
 public final class AbsModNeoForgeClient {
+    private final Set<GuardianEncounter> guardians = Collections.newSetFromMap(new IdentityHashMap<>());
     private final MeowSlashEffects effects=new MeowSlashEffects();
     private final BladeCombatClient combat=new BladeCombatClient();
     public AbsModNeoForgeClient(IEventBus bus) {
+        if (net.neoforged.fml.ModList.get().isLoaded("tacz")) {
+            com.abyssredemption.absmod.neoforge.arsenal.PetalBenchScreen.register();
+            com.abyssredemption.absmod.neoforge.arsenal.PetalPoseRecovery.register(bus);
+            com.abyssredemption.absmod.neoforge.arsenal.PetalGlint.register(bus);
+        }
         bus.addListener((net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event) -> event.enqueueWork(() -> {
             for (String name : java.util.List.of("pull", "pulling")) {
                 var key = net.minecraft.resources.ResourceLocation.withDefaultNamespace(name);
@@ -29,6 +43,19 @@ public final class AbsModNeoForgeClient {
                     com.abyssredemption.absmod.client.ResonanceScreen::new);
             event.register(com.abyssredemption.absmod.cat.CatJournalMenu.TYPE,
                     com.abyssredemption.absmod.client.CatJournalScreen::new);
+        });
+        bus.addListener((EntityRenderersEvent.RegisterRenderers event) -> {
+            event.registerEntityRenderer(com.abyssredemption.absmod.boss.MoonveilHart.type(),
+                    com.abyssredemption.absmod.client.boss.MoonveilHartRenderer::new);
+            for (var kind : com.abyssredemption.absmod.boss.GuardianKind.values()) {
+                if (kind.isHart()) continue;
+                var type = com.abyssredemption.absmod.boss.BlossomGuardian.type(kind);
+                if (kind.tier() <= 5) {
+                    event.registerEntityRenderer(type, com.abyssredemption.absmod.client.boss.WildGuardianRenderer::new);
+                } else {
+                    event.registerEntityRenderer(type, com.abyssredemption.absmod.client.boss.AstralGuardianRenderer::new);
+                }
+            }
         });
         bus.addListener((EntityRenderersEvent.RegisterRenderers event) -> event.registerEntityRenderer(
                 com.abyssredemption.absmod.registry.CherryInteriors.FRAME.get(), net.minecraft.client.renderer.entity.ItemFrameRenderer::new));
@@ -56,6 +83,16 @@ public final class AbsModNeoForgeClient {
         ClientPayloadBridge.status = p -> combat.acceptStatus(Minecraft.getInstance(), p);
         ClientPayloadBridge.swing=p->effects.confirm(Minecraft.getInstance(),p);
         NeoForge.EVENT_BUS.addListener(this::tick);
+        // Only track guardians the client actually received. Do not search chunk sections each frame.
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, (EntityJoinLevelEvent event) -> {
+            if (event.getEntity() instanceof GuardianEncounter boss && event.getLevel().isClientSide()) guardians.add(boss);
+        });
+        NeoForge.EVENT_BUS.addListener((EntityLeaveLevelEvent event) -> {
+            if (event.getEntity() instanceof GuardianEncounter boss && event.getLevel().isClientSide()) guardians.remove(boss);
+        });
+        NeoForge.EVENT_BUS.addListener((LevelEvent.Unload event) -> {
+            if (event.getLevel().isClientSide()) guardians.removeIf(boss -> boss.level() == event.getLevel());
+        });
         NeoForge.EVENT_BUS.addListener(this::render);
     }
     private void tick(ClientTickEvent.Post event) {
@@ -64,6 +101,11 @@ public final class AbsModNeoForgeClient {
     private void render(RenderLevelStageEvent event) {
         if(event.getStage()!=RenderLevelStageEvent.Stage.AFTER_PARTICLES)return;
         var mc=Minecraft.getInstance();var camera=event.getCamera();var rotation=camera.rotation();
+        if (mc.level != null && !guardians.isEmpty()) {
+            GuardianWarnings.render(mc.level, guardians, camera.getPosition(),
+                    event.getPartialTick().getGameTimeDeltaPartialTick(false), event.getPoseStack(),
+                    mc.renderBuffers().bufferSource());
+        }
         MeowSlashRenderer.render(effects.extract(camera.getPosition(),event.getPartialTick().getGameTimeDeltaPartialTick(false)),
             new Vec3(rotation.transform(new Vector3f(1,0,0))),new Vec3(rotation.transform(new Vector3f(0,1,0))),event.getPoseStack(),mc.renderBuffers().bufferSource());
     }

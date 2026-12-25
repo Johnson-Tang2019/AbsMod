@@ -1,0 +1,8 @@
+{
+  "name": "gun.absmod.blossom_gun",
+  "display": "absmod:blossom_gun",
+  "data": "absmod:blossom_gun",
+  "tooltip": "gun.absmod.petals.dawn",
+  "type": "rifle",
+  "sort": 81
+}

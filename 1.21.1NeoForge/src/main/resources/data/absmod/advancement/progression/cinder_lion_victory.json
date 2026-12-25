@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/root",
+  "display": {
+    "icon": {
+      "id": "absmod:cinder_lion_crest"
+    },
+    "title": {
+      "translate": "advancement.absmod.cinder_lion_victory.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.cinder_lion_victory.description"
+    },
+    "frame": "challenge",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

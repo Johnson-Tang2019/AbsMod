@@ -1,0 +1,58 @@
+{
+  "origin": "Original art made with the built-in image generation tool. The host did not report a model revision.",
+  "packer": "tools/art/PackPetalSprites.java",
+  "images": [
+    {
+      "file": "art/petalweaver/daydream.png",
+      "width": 2172,
+      "height": 724,
+      "sha256": "263c7326c178e5ca806beafa834612255a6b1590096b847da50fb815ad251115",
+      "brief": [
+        "Art direct a major design refinement of the attached ORIGINAL fantasy video game inventory item. Keep the same dreamy romantic sakura-breeze magical marksman's rifle, the same long proportions, hand-painted pearl wings holding a luminous heart, powder pink ribbon and drop pendant, ornate open shoulder bow, individually inlaid petals, elegant long layered feather-tip. This is a high-end fantasy fashion game prop, powdery PINK, luminous PEARL WHITE, faint blush shadows edged in warm rose gold, gemstones like pale starry rose quartz and sky opal, mother of pearl sheen. Celestial romance. Please make TWO OBVIOUS SCULPTURAL DESIGN CHANGES:",
+        "1. REPLACE that plain long optic on top completely. A gorgeous sculpted fairy-tale holographic sight. A BIG rounded SQUARE eye-piece, a second larger square objective and a dramatically pinched, airy bridge between them. Shorter overall, two flaring stepped ends, like a swan with wings. Silhouette side view of a beautiful rectangular futuristic fantasy sight about 2.65 times as long as tall, the waist has a curved cut-out. The sight sits securely on the body on two beautiful arched rose gold supports. Pearl white sculpted wing-shaped side shells curl and sweep to a point around a luminous, flowing pink-to-opal blue glass core with tiny star flecks. Rose gold fine seam highlights, a gorgeous small faceted pink gemstone setting. Multiple depth planes, the light catches the softly sculpted layer edges. Solid square ends with rounded corners, NO cylindrical telescope, no plain oblong box or blank panel.",
+        "2. Give it a LARGE and very readable removable crystal MAGAZINE directly under the front receiver, just LEFT of the trigger and just FORWARD of the center winged heart. Replace the tiny horizontal vial entirely. It extends DOWNWARD the SAME LENGTH AS THE PISTOL GRIP, leaning diagonally LEFT toward the muzzle, graceful curved silhouette like a swept falling feather, as WIDE as one and a half times the grip. Inlaid luminous pink transparent faceted starlight crystal held within curling opalescent white enamel at the top and a defined gold trimmed powder pink pearly base cap. Beautiful carving across it, an elegant white wing tracing the edge, a tiny star. It is a DISTINCT large object with a broad side visible to the viewer, physically fitted to the underside of the body. Leave clear negative space between it and the trigger, and between it and the grip. This should balance the design.",
+        "Prioritize exactly these two changes but make them gorgeous and convincing. No full flowers, no five-petal blossoms, no logo, no text, no numbers, nothing else. No harsh black, grey or neon. A single item. Same exact horizontal LEFT FACING side view on a VERY WIDE TRANSPARENT canvas, 3:1 landscape. No foreshortening. Preserve the entire length from tip to stock, with slim clear margins, NO cropping any part. No background, shadow, glow outside the object or legend sheet. Crisp luminous details, clean alpha, masterpiece finish."
+      ]
+    },
+    {
+      "file": "art/petalweaver/moonlight.png",
+      "width": 2172,
+      "height": 724,
+      "sha256": "fd7b035a64e6660c2cb2cc59edda6ef40ded613c24a6090219df423c408ce97e",
+      "brief": [
+        "Edit the provided original fantasy game ITEM SPRITE in place. This is a NIGHT colorway of the very SAME item for a matching game skin. Exact same ultra-wide 3:1 transparent canvas dimensions 2172 by 724, same position and pixel alignment, identical outline, identical geometry, exact same size and margins and shape. NO crop. No new ornament or object. This is a texture variant so preserve the precise individual seams, exact registration and every contour. Recolor only with a very distinct tint of radiant MOONLIGHT VIOLET, like a lilac twilight dream, cool periwinkle pearlescent shadows contrasting soft pink starlight, some pink-iris dew glints, maintain the white winged heart and powder pink ribbon. Preserve the dreamlike pastel romance, silky white-pink feathered heart, the sweet ribbon and pearly feather fins. Think of a romantic moonlit dream under the stars: glaze a few recessed enamel surfaces and the weapon spine with iridescent medium periwinkle-lavender and smoky luminous lilac-blue-violet, softly gradient from pastel to moonlit indigo. Retain MOST of the shells bright moon-white mother of pearl, satin bows soft pale blush pink. Preserve luminous pink heart gemstone, large diagonally projecting downward magazine brilliantly glazed in pink-violet quartz and luminous lilac, perfectly matching the large square eye pieces on both ends of the elegant curved optic on top. Keep the original hourglass-shaped connecting arch and open cutouts. Preserve the rest of the outline and the original stationary position, mysterious opalescent soft twilight blue lens with a few tiny painted starlight flecks. Delicate light silvery champagne-gold edges. A dreamy second colorway, elegant, no neon, no racing stripes, no harsh dark armor. No complete flowers of any kind, no shadow, no text or logos. Output an isolated item with true TRANSPARENT background and the exact same holes and contour with clean alpha."
+      ]
+    },
+    {
+      "file": "art/petalweaver/opal.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "a1b5997404d97ffec4a352ab3a68f0e9e4c63c6a057d3375fe65b354f6fb478d",
+      "brief": [
+        "Paint an original matching OPAQUE game UV texture sheet of materials to put on the EDGES, BACKS and LENSES of the dreamy fantasy game item in the reference. Do not draw the weapon itself. Exactly square 1:1 canvas 1536 x 1536, two by two exact grid. FOUR EQUAL SQUARE texture tiles, full bleed, touch directly with no gaps or outlines. Use same dreamy bridal romantic pastel hand-painted JRPG illustration style as reference, flowing and glistening. All four are perfectly flat face-on textures, NO perspective and no frame. No letters, no symbols, no text, no logo, absolutely no flowers, no border.",
+        "UPPER LEFT square: pure glossy pale azure and periwinkle-blue glass with a hint of luminous pink at the bottom, subtle soft dreamy gradient with depth. Like looking at a dawn sky through a magical optical lens. Diagonal broad slanted white reflection near top left, a few tiny glinting star flecks. Very elegant, clearly readable reflection. No rim. Pure glass fills entire tile.",
+        "UPPER RIGHT square: soft pure snowy white iridescent mother of pearl ceramic with delicate wavy silky satin light streaks softly undulating vertically, ivory reflected highlights, cool pearlescent pale gray shadows, whisper of pale blue and light blush. Not too much pattern. ",
+        "LOWER LEFT square: 4 EQUAL VERTICAL metallic material bands, left to right: brushed champagne rose gold with delicate longitudinal white reflections, pastel rose quartz satin, polished midnight blue-gray, and pure milky white nacre. All have shiny glancing vertically flowing streaks all the way up and down, seamless vertical. ",
+        "LOWER RIGHT square: a close-up translucent blush-pink faceted crystal glass with a faint pale peach to soft pale rose gradient, few large painted reflective facets, beautiful tiny white sparkles. Clear, bright and luminous baby pink. ",
+        "Keep stylistic consistency to the exact original, clean and very refined. Production textures, no outside margins, no pictures of objects."
+      ]
+    },
+    {
+      "file": "art/petalweaver/eyepiece.png",
+      "width": 1402,
+      "height": 1122,
+      "sha256": "be2ba70274a1ee8ef806b0f1075b1647c9d6039c9cba618b54eb93cd007a3a3c",
+      "brief": [
+        "Design exactly ONE isolated game UI asset for the SAME romantic pearl and rose fantasy game equipment. ONLY the frontal frame of this enchanted viewing glass as seen looking straight at the eyepiece. Do NOT draw the rifle, its parts, or an object sheet. ",
+        "The subject is a beautifully ornate hollow rounded-square frame. Pure front elevation, symmetric, centered, zero perspective. The inside opening should be a very LARGE and completely EMPTY TRANSPARENT softly rounded RECTANGLE, width-to-height about 1.25 to 1, slightly wider than tall, leaving an unobstructed view. It must be a see-through hole. NO glass or fill, NO reticle, NO crosshair. The frame itself is a thin nested rounded rectangle of glowing softly pink rose quartz and pearl porcelain, a subtle dark rose inner shadow, a few luminous rose-gold trim lines, fine edges, gentle nacre reflections. The INSIDE edges stay clean. A pair of small white feather wings grows from the left and right LOWER OUTSIDE corners and curls upward, hugging the frame closely on the OUTSIDE. Gold-edged sculpted feather tips; a subtle blush pink satin ribbon wrapped tightly around the sides. A lovely luminous, faceted, heart-cut pale pink gemstone setting at bottom center of the frame, a tiny four-pointed dawn star crown above the center of the top OUTER edge, nothing inside the opening. Correspond closely to the scale of the little jewelry details on the reference. Dreamlike powder pink + pearl white colorway, with opalescent ice blue and rose-gold accents. Exquisite JRPG legendary inventory icon painting, subtle depth with bevels and glowing highlights WITHIN the gilded rim only, pristine crisp silhouette, fine cel painted textures with clean occlusion. NOT a golden baroque picture frame. No vegetation, no flowers, no five petal flowers. No text, no extra elements, no shadows, no background scenery. No detached elements; everything touches the frame. Square or slightly landscape canvas, frame occupies entire view with narrow clean transparent margins all around. True transparent PNG inside AND outside."
+      ]
+    },
+    {
+      "file": "art/petalweaver/effects.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "c3f2d17c0e97dd571f518416ec124b5aaab3ff6584bc2fe84b25376e1bbb1500",
+      "usage": "The upper left and right cells supply day and dusk flashes and particles. The bottom left cell supplies the ammunition icon."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "description": "Original opaque UV materials for the four late-game guardians. Each PNG is the unmodified image generation output and edit source. Both phases share 16 inset material windows.",
+  "generator": "Built-in image_gen.imagegen. The host does not expose the model revision.",
+  "uv": "common/src/minecraft1211/java/com/abyssredemption/absmod/client/boss/AstralForm.java",
+  "rig": "common/src/minecraft1211/java/com/abyssredemption/absmod/client/boss/GuardianRig.java",
+  "models": [
+    "common/src/minecraft1211/java/com/abyssredemption/absmod/client/boss/MagmaScorpionForm.java",
+    "common/src/minecraft1211/java/com/abyssredemption/absmod/client/boss/EmberPhoenixForm.java",
+    "common/src/minecraft1211/java/com/abyssredemption/absmod/client/boss/AstralRayForm.java",
+    "common/src/minecraft1211/java/com/abyssredemption/absmod/client/boss/EclipseDrakeForm.java"
+  ],
+  "atlases": [
+    {
+      "file": "1.21.1NeoForge/src/main/resources/assets/absmod/textures/entity/astral_guardians.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "33a2dc94f260168b07f0f40d5b7060508816d90e3bb54988fa96591775ae991d",
+      "prompt": [
+        "Create an original professional game-production texture atlas, a single perfectly square opaque PNG. This is a UV material source for a set of 3D fantasy creatures. The entire image consists of exactly sixteen equally sized square material swatches in a tightly packed 4 by 4 grid. No seams, no paddings, no outlines, no dividers, each swatch reaches the edges of its cell. Eight boundaries only by color changes. Every panel is a flat orthographic close-up of the surface material only, lit evenly as RPG albedo art, illustrated and polished with rich controlled colors and micro detailing, elegant painterly fantasy, stylized hand-painted crystalline enamels and gold trim. Include crisp understated brush details within every square. No creature illustrations, no full objects, no shadows cast on anything, no sky scene, no text, no letters, no numbers or logos at all.",
+        "Strictly follow this left-to-right order:",
+        "Top row (volcanic scorpion materials) — [1] dark charcoal black plum lacquered chitin armor plates with a few thin fiery red molten cracks, [2] vivid scarlet molten glass with golden glowing elongated vertical flowing filaments, [3] deep burgundy and glowing orange ember chitin overlapping ovoid scales, [4] smooth warm champagne-gold and copper brushed metal with elegant pale highlights.",
+        "Second row (phoenix materials) — [1] scarlet red finely barbed feather texture, close-up of parallel red plumes merging into softly lit burgundy roots, [2] flame-orange to bright golden yellow barbs in flowing featherlike streaks, [3] vibrant peony pink down fading to coral, [4] creamy pearl-white down with whisper soft pink highlights. No individual quills, all four swatches fully filled with feather TEXTURE.",
+        "Third row (astral ray materials) — [1] very deep midnight indigo enchanted velvety star dust with delicate white stars scattered sparsely, [2] radiant cyan teal aurora light waves in bright and dark turquoise silky ribbons, [3] pearl white mother-of-pearl with ice blue iridescence, [4] rich royal blue and lavender flowing nebula full of fine starlight pinpricks.",
+        "Bottom row (eclipse dragon materials) — [1] layered glossy indigo and blue violet dragon scales, dark and elegantly curved pearly edges, [2] amethyst and icy blue faceted reflective cut crystal, [3] pale pastel blush pink flawless opalite merging into pure white faceted gemstone, [4] saturated orchid magenta and violet glittering cut mirror crystal with pale pink light glints. Keep all tiles square and each tile its own specified single material. The grid is 4 columns and 4 rows precisely. Fill entire canvas with color."
+      ]
+    },
+    {
+      "file": "1.21.1NeoForge/src/main/resources/assets/absmod/textures/entity/astral_guardians_awakened.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "31db5921c0653b27de88a368b95e001423b0d30e19b7e97b0848cd79a50c17f0",
+      "reference": "1.21.1NeoForge/src/main/resources/assets/absmod/textures/entity/astral_guardians.png",
+      "prompt": [
+        "Use this original square 4x4 in-game 3D material atlas as the exact layout. Generate the transformed, awakened counterpart to it. Keep the same square canvas and the same edge-to-edge perfectly aligned 16 square cells in 4 rows and 4 columns, same class of material in each panel. No borders, no text, no labels or figures. One specific change: magical brighter awakened color palettes, treated as rich, luminous fantasy hand-painted albedo material with fine texture, never flatten details or wash out colors. ",
+        "In the top row (volcanic scorpion), enhance dark shell with fiery orange glowing fissures, intensify molten glass into white-hot lemon yellow and gold, third panel incandescent blood-orange armor with bright yellow lava in each overlapping rim, keep the gold metal of panel 4 smooth and bright.",
+        "In the second row (phoenix), transform panel 1 into luminous fuchsia and coral-red feathers, panel 2 into superbright ivory flame with orange-gold feather streaks, panel 3 into radiant blush and pastel-pink metallic rosy feathers, panel 4 into snowy cream white and pearl pale pink down.",
+        "In the third row (sky ray), keep panel 1 deep ink navy starry universe with pink stars, panel 2 change teal to striking magenta and rose-lilac aurora waves, panel 3 remains luminous icy white mother of pearl, panel 4 becomes a richly saturated turquoise-blue nebula with pinprick starlight.",
+        "In the bottom row (eclipse dragon), panel 1 gradient ice silver dragon scales with blue violet edges luminous rather than dark, panel 2 radiant saturated deep cobalt-blue and cyan fractal crystal, panel 3 rose pink shining opalite moonstone with pale gold reflections, panel 4 vivid deep violet and black amethyst faceted mirror crystal with ultraviolet and pink highlights.",
+        "Full bleed just like the supplied original, artistic game texture atlas. Absolutely no gutters or separator lines."
+      ]
+    }
+  ]
+}

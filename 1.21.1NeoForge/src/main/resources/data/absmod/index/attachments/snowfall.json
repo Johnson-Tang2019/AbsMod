@@ -1,0 +1,9 @@
+{
+  "hidden": true,
+  "builtin_attachment": true,
+  "name": "attachment.absmod.snowfall",
+  "type": "scope",
+  "display": "absmod:snowfall",
+  "data": "absmod:snowfall",
+  "sort": 80
+}

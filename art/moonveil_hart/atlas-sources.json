@@ -1,0 +1,35 @@
+{
+  "uv": "common/src/minecraft1211/java/com/abyssredemption/absmod/client/boss/HartMesh.java",
+  "geometry": "common/src/minecraft1211/java/com/abyssredemption/absmod/client/boss/HartForm.java",
+  "atlases": [
+    {
+      "file": "1.21.1NeoForge/src/main/resources/assets/absmod/textures/entity/moonveil_hart.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "324e5597a2f7ea4a365ef60b993c70d5d7aea723fae4452608a41b7ca7d3a7a4",
+      "prompt": [
+        "Create a beautiful square 2 by 2 videogame UV MATERIAL TEXTURE SHEET for an original romantic pink-and-white celestial stag boss called Moonveil Hart in a fantasy RPG. A single professionally hand-painted in-game albedo texture atlas with FOUR SAME SIZE SQUARE PANELS in a perfectly even 2x2 grid. Every panel extends exactly to the edge. NO margins, borders or gaps, NO text, NO labels, NO logos. Clean ornamental animation cel-painting. Softly luminous pastel pink, bright pearl white, sky-blue and warm champagne gold palette. Delicate but readable.",
+        "1. TOP LEFT square: close-up seamless field of soft pearly white deer coat fur softly blushing pink toward the bottom, short fine stylized fur tufts flowing horizontally. A few very sparse small, plain white glowing deer spots in the pink area near the bottom third. Mostly soft clean plain white fur in upper half. Flat material color swatch, NO body or head. ",
+        "2. TOP RIGHT square: a sparkling sky-opal crystalline surface, translucent pink rose quartz at the bottom fading smoothly to bright sky blue opal at the top. Faceted planes, flecks of radiant white starlight scattered across the surface, precious jewel detail, luminous and soft. Fill the entire panel with faceted crystal.",
+        "3. BOTTOM LEFT square: FOUR STRAIGHT VERTICAL equally wide stripes of polished materials, from left to right: brushed reflective warm pale gold metal with gold-amber shadows, luminous blush pink silk, glossy celestial deep plum violet obsidian, iridescent sky-blue silk. All four continuous from top to bottom of this quadrant with smooth vertical specular highlights. Pure material swatches with no writing, patterns, decoration or objects.",
+        "4. BOTTOM RIGHT square: a CLOSE-UP of a single exquisitely beautiful anime DEER EYE at the center, viewed exactly from the side of the face on surrounding unbroken short pearl-white deer fur. One big almond shaped dark eye of a graceful deer looking to the left. Warm dark plum lashes and a luminous large glossy iris gradating from deep purple into rose pink and sky blue, a dark pupil and wet white reflective highlights with one shapely star glint. A tiny light gold filigree eyelid flourish at the outer RIGHT corner. This romantic eye dominates the central 70 percent width of this quadrant. The rest of the panel around the eye must be FILLED with pale white fur. Do NOT show a muzzle, eyebrow, ears, whole head, eyelid makeup, human face or skin, or any body. ",
+        "No characters, no flowers, no scenery, only four tightly packed exquisite square flat UV material swatches touching one another. Square canvas."
+      ]
+    },
+    {
+      "file": "1.21.1NeoForge/src/main/resources/assets/absmod/textures/entity/moonveil_hart_awakened.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "a2c0f18935bafd400889b953bf528eef2e87a73587df568520740e585a9c8214",
+      "reference": "1.21.1NeoForge/src/main/resources/assets/absmod/textures/entity/moonveil_hart.png",
+      "prompt": [
+        "Recolor this exact original in-game material texture atlas to make a beautiful Moonlight awakened phase for the SAME fantasy celestial stag. The whole layout must be perfectly identical, same 1254x1254 square, same 2x2 material swatch grid with the same precise quadrant registration and same eye placement. Edit ONLY colors / inner material texture.",
+        "TOP LEFT retain pearl white fur with gentle moonlit lavender highlights on top, change the pink fur on bottom to a medium blue-violet lavender shaded color with brighter white glowing dots in it. Keep most of the fur pearl-white.",
+        "TOP RIGHT precious faceted star crystal gradient, very light luminous icy aqua at the top and deep radiant indigo/amethyst at the bottom, with sparkling little gold and white glints within it.",
+        "BOTTOM LEFT exactly four separate same sized vertical material swatches in the same positions: keep gold metal, change pink silk to lavender violet silk, keep obsidian, keep blue silk.",
+        "BOTTOM RIGHT keep the exact same beautiful eye including shape, size, fur frame, lashes, sparkle, position, and gold detail — make the iris glow saturated luminous sky turquoise fading to periwinkle blue, while retaining depth and the white star. Leave the surrounding pale fur white.",
+        "No margins or labels. No flowers or added elements. Do not add any new shapes. Softly luminous high-end anime color painting."
+      ]
+    }
+  ]
+}

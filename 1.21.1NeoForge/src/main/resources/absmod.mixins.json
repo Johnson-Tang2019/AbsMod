@@ -43,7 +43,9 @@
     "client.BladeFirstPersonMixin",
     "client.BladePlayerPoseMixin",
     "client.CookeryRendererMixin",
-    "client.PinkDisplayFrameModelMixin"
+    "client.PinkDisplayFrameModelMixin",
+    "client.PetalModelMixin",
+    "client.PetalStaticItemMixin"
   ],
   "injectors": {
     "defaultRequire": 1

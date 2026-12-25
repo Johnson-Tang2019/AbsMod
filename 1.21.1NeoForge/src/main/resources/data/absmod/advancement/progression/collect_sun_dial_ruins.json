@@ -1,0 +1,28 @@
+{
+  "parent": "absmod:progression/visit_sun_dial_ruins",
+  "display": {
+    "icon": {
+      "id": "absmod:sun_dial_ruins_keepsake"
+    },
+    "title": {
+      "translate": "advancement.absmod.collect_sun_dial_ruins.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.collect_sun_dial_ruins.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "sun_dial_ruins": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "absmod:sun_dial_ruins_keepsake"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -21,9 +21,21 @@ public final class FieldGuideItem extends WrittenBookItem {
             }
             return net.minecraft.world.InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide());
         }
-        var pages=new ArrayList<Filterable<Component>>();
-        for(int i=1;i<=88;i++)pages.add(Filterable.passThrough(Component.translatable("guide.absmod.page."+i)));
-        player.getItemInHand(hand).set(DataComponents.WRITTEN_BOOK_CONTENT,new WrittenBookContent(Filterable.passThrough("猫咪观察手册"),"Ab's Mod",0,pages,true));
+        boolean guardians = hand == InteractionHand.MAIN_HAND
+                && com.abyssredemption.absmod.boss.MoonveilRitual.isCrystal(player.getOffhandItem());
+        var pages = new ArrayList<Filterable<Component>>();
+        boolean landmarks = hand == InteractionHand.MAIN_HAND && player.getOffhandItem().is(Items.COMPASS);
+        if (landmarks) {
+            pages.addAll(com.abyssredemption.absmod.landmark.LandmarkJournal.pages(player));
+        } else if (guardians) {
+            pages.addAll(com.abyssredemption.absmod.boss.GuardianJournal.pages(player));
+        } else {
+            for (int i = 1; i <= 100; ++i)
+                pages.add(Filterable.passThrough(Component.translatable("guide.absmod.page." + i)));
+        }
+        var title = landmarks ? "六境拾珍" : guardians ? "樱境九守" : "猫咪观察手册";
+        player.getItemInHand(hand).set(DataComponents.WRITTEN_BOOK_CONTENT,
+                new WrittenBookContent(Filterable.passThrough(title), "Ab's Mod", 0, pages, true));
         // Synchronize generated pages before the client receives the open-book packet.
         if(player instanceof ServerPlayer serverPlayer) {
             serverPlayer.containerMenu.broadcastChanges();

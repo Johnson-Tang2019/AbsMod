@@ -1,0 +1,32 @@
+{
+  "parent": "absmod:progression/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:nautilus_shell"
+    },
+    "title": {
+      "translate": "advancement.absmod.visit_tide_arch.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.visit_tide_arch.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "arrive": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "dimension": "minecraft:overworld",
+              "structures": "absmod:tide_arch"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

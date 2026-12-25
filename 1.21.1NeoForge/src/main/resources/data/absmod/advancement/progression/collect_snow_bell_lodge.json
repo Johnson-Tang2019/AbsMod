@@ -1,0 +1,28 @@
+{
+  "parent": "absmod:progression/visit_snow_bell_lodge",
+  "display": {
+    "icon": {
+      "id": "absmod:snow_bell_lodge_keepsake"
+    },
+    "title": {
+      "translate": "advancement.absmod.collect_snow_bell_lodge.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.collect_snow_bell_lodge.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "snow_bell_lodge": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "absmod:snow_bell_lodge_keepsake"
+          }
+        ]
+      }
+    }
+  }
+}

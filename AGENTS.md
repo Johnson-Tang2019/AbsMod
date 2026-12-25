@@ -6,7 +6,10 @@
 - Implement shared behavior in `common`; register platform events in the Fabric and NeoForge modules.
 - Implement new features only on Minecraft 1.21.1 NeoForge. Preserve historical targets in place. Validate the active build and follow `CONTRIBUTING.md` before pushing.
 - Stage values may use the PROPOSED PvE table in docs/BALANCE.md for clearly labeled prototypes; they are not final or gameplay-validated. The nine stage textures have been supplied and integrated; preserve the original artwork. Do not invent progression or stage-switching mechanics.
+- For newly drawn or repainted game textures use GPT Image 2 artwork. Retain editable sources and use code for geometry, UV mapping and packing. Disclose when the image host cannot verify a model revision.
 - Before implementation, read `docs/STATUS.md` and all relevant specifications completely.
+- Maintain `docs/DEVELOPMENT_LOG.md` as the long-term outline and handoff. Record verified milestones, decisions, pitfalls, failures, remaining checks and recovery steps at each significant checkpoint.
+- For texture changes, record the actual source, drawing brief, model/UV layout and replacement workflow in `docs/ART_WORKFLOW.md` or its linked manifests. Refresh the per-file index in `docs/TEXTURE_REPAINT.md` with `tools/art/texture_inventory.py` and compare it to the release JAR.
 - After implementation, update `docs/STATUS.md` with actual code and validation evidence; distinguish automated checks from in-game acceptance.
 - Synchronize new confirmed settings into the relevant documents; preserve CONFIRMED, PROPOSED, DRAFT and TBD distinctions. Never finalize unspecified parameters.
 

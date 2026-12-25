@@ -1,0 +1,15 @@
+{
+  "origin": "Original art made with the built-in image generation tool. The host did not report a model revision.",
+  "packer": "tools/art/PackPetalSprites.java",
+  "images": [
+    {
+      "file": "art/moonveil_hart/moonveil_heart.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "d923a78a79280783af828c4f7e5ff54f6d8a3cdf5547698441685531a30c6323",
+      "brief": [
+        "Create a beautiful single original RPG inventory icon, a game treasure called the Moonveil Heart. Transparent PNG. A radiant, stylized, luminous blush pink faceted HEART CRYSTAL cradled by two elegant, branching white stag antlers shaped into rising golden crescent horns, snow white with fine rose gold edges. The tip of each antler fades to opal blue. A tiny bright star glints over the heart. A small icy lavender teardrop dangles from the bottom point. The heart is the main shape, quite LARGE. The branching antlers are stylized and clear with two or three tips on each side so the whole icon looks like a crowned heart. Pure romance and starlit spring enchantment. It is a single wearable brooch shaped like a miniature deer-antler crown holding a heart gem. No face, no animal, no full flowers, no background. Painted with beautiful soft painterly gradient, glossy rose-quartz reflections and one clear rim of dark dusty plum that makes the silhouette legible on light backgrounds. Colors inspired by exquisite pearly enamel jewelry, ivory pink, soft sakura rose, opalescent periwinkle, champagne rose gold. High-end game inventory art, COMPACT, BOLD, polished, clean value groups, must read clearly at a 32 by 32 pixel thumbnail. Generous solid shapes, preserve two distinct antler branches either side of the heart. Symmetrical, exact front view, large and centered, fits an entire square canvas with a little clean margin, no parts clipped. Isolated on true transparent background with clean alpha. No border, no detached effects, no cast shadow, NO lettering or numbers."
+      ]
+    }
+  ]
+}

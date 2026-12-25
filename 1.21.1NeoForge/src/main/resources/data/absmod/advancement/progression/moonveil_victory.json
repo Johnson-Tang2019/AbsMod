@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/moonveil_phase",
+  "display": {
+    "icon": {
+      "id": "absmod:moonveil_heart"
+    },
+    "title": {
+      "translate": "advancement.absmod.moonveil_victory.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.moonveil_victory.description"
+    },
+    "frame": "challenge",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

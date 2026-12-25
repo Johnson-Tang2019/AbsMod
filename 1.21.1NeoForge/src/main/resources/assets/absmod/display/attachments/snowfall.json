@@ -1,0 +1,20 @@
+{
+  "slot": "absmod:attachment/slot/snowfall",
+  "model": "absmod:attachment/snowfall",
+  "texture": "absmod:gun/uv/daydream",
+  "zoom": [
+    1.8,
+    3.5
+  ],
+  "views": [
+    1,
+    1
+  ],
+  "views_fov": [
+    45,
+    36
+  ],
+  "scope": true,
+  "sight": false,
+  "fov": 45
+}

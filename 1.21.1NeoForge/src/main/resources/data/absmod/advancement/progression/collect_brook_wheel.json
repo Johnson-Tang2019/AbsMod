@@ -1,0 +1,28 @@
+{
+  "parent": "absmod:progression/visit_brook_wheel",
+  "display": {
+    "icon": {
+      "id": "absmod:brook_wheel_keepsake"
+    },
+    "title": {
+      "translate": "advancement.absmod.collect_brook_wheel.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.collect_brook_wheel.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "brook_wheel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "absmod:brook_wheel_keepsake"
+          }
+        ]
+      }
+    }
+  }
+}

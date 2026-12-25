@@ -1,0 +1,32 @@
+{
+  "parent": "absmod:progression/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:bell"
+    },
+    "title": {
+      "translate": "advancement.absmod.visit_snow_bell_lodge.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.visit_snow_bell_lodge.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "arrive": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "dimension": "minecraft:overworld",
+              "structures": "absmod:snow_bell_lodge"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

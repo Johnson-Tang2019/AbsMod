@@ -1,0 +1,6 @@
+{
+  "parent": "absmod:item/guardian_emblem",
+  "textures": {
+    "layer0": "absmod:item/cinder_lion_crest"
+  }
+}

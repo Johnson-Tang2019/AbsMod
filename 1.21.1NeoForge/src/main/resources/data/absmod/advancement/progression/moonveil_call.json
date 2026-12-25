@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/root",
+  "display": {
+    "icon": {
+      "id": "absmod:cherry_crystal"
+    },
+    "title": {
+      "translate": "advancement.absmod.moonveil_call.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.moonveil_call.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

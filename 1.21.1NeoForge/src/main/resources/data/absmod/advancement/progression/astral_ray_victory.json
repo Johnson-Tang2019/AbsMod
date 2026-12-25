@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/root",
+  "display": {
+    "icon": {
+      "id": "absmod:astral_ray_crest"
+    },
+    "title": {
+      "translate": "advancement.absmod.astral_ray_victory.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.astral_ray_victory.description"
+    },
+    "frame": "challenge",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
