@@ -128,3 +128,10 @@ python -B -X utf8 tools/check_handoff.py --instance "D:/Program Files/PCL2/.mine
 - **隔离回滚**　在 build/trails16/upgrade-rehearsal/instance 只复制 0.15.0 本体、已锁定的依赖和 FTB 配置。额外加入两条模拟本地翻译和一份合成的存档标记。分别在写完第 1、2、3、4 个文件后注入异常，四轮均恢复原文件哈希并移除新 JAR。正常升级后旧包及主章、双语文件的四份备份与原文件哈希一致，其他条目与标记保留。验证的是捕获异常后的恢复，不覆盖断电、磁盘损坏或强制结束进程。
 - **正式包进旧世界副本**　只复制先前开发环境 0.15.0 九守世界 absmod-guardians-1798188863。在 build/trails16/isolated-live-1798196019 由独立测试模组读取已升级副本的发布 JAR 和 FTB。核对 GUARDIAN_PACKED、GUARDIAN_REOPEN、GUARDIAN_FTB_SCREEN 与 PACKAGED_RUNTIME_PASS。九位守护者进度、各一份奖励和终章保留。FTB 共 4 章 222 项，客户端本体主章 191 项。[终章原帧](../art/validation/0.16/field/upgraded-guardian-finale.png)。临时目录的 live 表示读取安装布局，本次输入是隔离副本，玩家的实际存档未打开。
 - 安装预检通过，当前用户不能写入 miao 下的 mods、absmod-backups、FTB 章节和语言目录。Windows 提权待确认，上次读取仍是 0.15.0。若中途离开，先看本机 `build/trails16/installed.json` 并运行页首核对命令。未通过前不能宣称已安装。若仍是 0.15.0，检查游戏关闭后再用已验证的安装脚本，切勿覆盖后来版本或本地更改。
+
+### EXPEDITION-NATURAL · 暮色第一关
+
+- 从 99cb475 继续。新增 1.21.1 测试源集 `src/courtyardverification` 和 `-PnagaTest`。测试用角色仅在预设的新世界执行。四款联动共存，验证真实水池投钻、接触传送门、地图两张配方与开图。使用结构查询和传送缩短路程，入场后由自然庭院刷怪方块触发。娜迦没有被改血或关闭 AI。
+- 本机 `build/trails16/naga1.log` 暴露测试编译缺 FTB 类路径，已在专属开关下补齐。第 2 场服务端单独拉弓，客户端提前松弦，箭耗尽。第 3 场改为真实客户端按住和释放后通过。第 5 场遇树篱使长按会话停止，沿用旧会话无法续攻，测试角色未完成。改用客户端实际按键、避障和松开再按，保留服务器方块优先规则。第 7 场刀客通过。
+- 3、4、6、7、8 场分别为弓、杖、铳、刀、弓。五次 NAGA_NATURAL_PASS 均同时复查 `twilightforest:progress_naga`、`absmod:expeditions/naga` 和 FTB `56D0715C1100003A`。[资源消耗与时间](BOSS_PRESSURE.md#娜迦庭院二阶实测)。仅首场外部挑战有实战数据，其他九种仍为受控死亡事件。未做全程人工探索，也未验证远程团队击杀。
+- 个别日志有联动模组外部 supporters.json 加载失败、可选实体图标及材质提示。未下载或提取整合包贴图。正常构建不编译该测试类，继续以 RELEASE_1211.json 的哈希验证正式 JAR。

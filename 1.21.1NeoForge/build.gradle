@@ -200,6 +200,12 @@ if (providers.gradleProperty("harmonyTest").isPresent()) {
     sourceSets.main.java.srcDir "src/harmonyverification/java"
     neoForge.runs.client.systemProperty "absmod.harmonyTest", "true"
 }
+if (providers.gradleProperty("nagaTest").isPresent()) {
+    sourceSets.main.java.srcDir "src/courtyardverification/java"
+    dependencies { compileOnly fileTree(dir: "run/mods", include: "ftb-*.jar") }
+    neoForge.runs.client.systemProperty "absmod.nagaTest", providers.gradleProperty("nagaTest").get()
+    neoForge.runs.client.systemProperty "absmod.nagaRole", providers.gradleProperty("nagaRole").getOrElse("bow")
+}
 if (providers.gradleProperty("expeditionTest").isPresent()) {
     sourceSets.main.java.srcDir "src/expeditionverification/java"
     neoForge.runs.client.systemProperty "absmod.expeditionTest", "true"

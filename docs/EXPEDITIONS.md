@@ -25,7 +25,7 @@ Naga　`twilightforest:naga`
 2. 渡鸦羽毛、火炬浆果、荧石粉各一合成魔法地图核心，外围八张纸做成空白魔法地图，在暮色使用。
 3. 跟蛇头标志找娜迦庭院，走进围墙中央引出娜迦。拾取鳞片并确认暮色进度点亮。
 
-建议 II 阶弓手。侧移躲撞，等它转头再松开满弦，瞄准头部。
+建议 II 阶弓手。侧移躲撞，等它转头再松开满弦，瞄准头部。先在围墙内找一片能看清蛇头的空地。刀客追击时若准星碰到树篱，绕开后松开攻击键再按。枪手多带备用晶弹，趁蛇头转向或被树篱隔开时换弹。术士先确认目标在射程内，树篱会挡住法术。
 
 ### 02 · 镜影之塔 · 巫妖
 
@@ -154,3 +154,17 @@ Possessed Warden　`occultism:possessed_warden`
 - [目标清单](../common/src/minecraft1211/java/com/abyssredemption/absmod/expedition/Expedition.java)按完整注册名匹配。巫妖的 `MasterLich` 标记排除分身，奇美拉依赖原实体的最终死亡状态。只识别实体与致命伤害归属，不另查生成来源或维度。
 - [服务端事件](../1.21.1NeoForge/src/main/java/com/abyssredemption/absmod/neoforge/expedition/ExpeditionEvents.java)在 `LivingDeathEvent` 后排队复查取消标记和死亡状态，避免同一事件后续被救回时误记。[个人进度](../1.21.1NeoForge/src/main/resources/data/absmod/advancement/expeditions/)不引用外部实体、物品或类。
 - 仅在隔离的开发世界，使用未获得过远征记录的玩家，从服务端线程调用 [ExpeditionVerification.run(player)](../1.21.1NeoForge/src/expeditionverification/java/com/abyssredemption/absmod/neoforge/expedition/ExpeditionVerification.java)。检查日志中的 `EXPEDITION_PASS` 和已加载数量。全部安装应为 10，无联动时应为 0。夹具对实际注册的实体设置致命生命值并调用死亡方法，覆盖取消、非玩家伤害、同名原版实体和分身排除。它不验证自然生成、材料消耗、完整战斗或玩家实机体验。
+
+### 在暮色庭院验证第一场
+
+独立的 1.21.1 世界中，用罂粟围水池，投钻石触发暮色传送门并进入暮色。工作台真实消耗了渡鸦羽毛、火炬浆果、荧石粉和八张纸，取得魔法地图后在暮色使用，物品变为 `twilightforest:filled_magic_map`。定位使用服务端结构查询，测试角色直接抵达庭院。进入庭院后由原模组的刷怪方块生成满血娜迦，保留移动、反击、恢复与伤害判定。四种二阶武器分别取得了真实击杀。
+
+三处都需确认。暮色森林的 `twilightforest:progress_naga` 完成，手册读取的 `absmod:expeditions/naga` 完成，FTB 任务 `56D0715C1100003A` 完成。前两项使用个人记录，最后一项检查队伍。其余九场仍处于受控死亡验证阶段。见[四职业实测](BOSS_PRESSURE.md#娜迦庭院二阶实测)。
+
+使用 [NagaVerification](../1.21.1NeoForge/src/courtyardverification/java/com/abyssredemption/absmod/neoforge/expedition/NagaVerification.java) 在独立客户端复现。准备带暮色森林、TaCZ 和 FTB 的开发目录，将主任务章导入该目录，确认 run/mods 有 FTB 编译依赖。示例命令如下。
+
+```powershell
+.\gradlew.bat -p 1.21.1NeoForge runClient -PtrailProfile=naga -PnagaTest=absmod-naga-2026122591 -PnagaRole=bow
+```
+
+每次更换世界名末尾的数字。职业参数为 `blade`、`bow`、`staff` 或 `gun`。检查 NAGA_PORTAL、NAGA_CROSSED、NAGA_MAP、NAGA_SPAWNER、NAGA_START、NAGA_BATTLE 和 NAGA_NATURAL_PASS。主世界为超平坦，种子 314159，庭院在暮色森林维度生成。测试程序提供材料和装备，辅助走位与瞄准。未验收从采集材料开始的徒步寻址与人工操作难度。
