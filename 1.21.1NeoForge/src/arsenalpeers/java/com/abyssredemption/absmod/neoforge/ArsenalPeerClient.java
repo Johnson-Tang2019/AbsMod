@@ -2,6 +2,8 @@ package com.abyssredemption.absmod.neoforge;
 
 import com.abyssredemption.absmod.arena.CherryArena;
 import com.abyssredemption.absmod.item.Petalweaver;
+import com.abyssredemption.absmod.landmark.Landmark;
+import com.abyssredemption.absmod.registry.ModItems;
 import com.abyssredemption.absmod.neoforge.arsenal.PetalGuns;
 import com.tacz.guns.api.client.gameplay.IClientPlayerGunOperator;
 import com.tacz.guns.api.item.IGun;
@@ -14,6 +16,8 @@ import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.client.multiplayer.resolver.ServerAddress;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Items;
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
@@ -25,6 +29,8 @@ public final class ArsenalPeerClient {
     private int wait, age, court;
     private boolean photograph;
     private boolean rejoined;
+    private final boolean trails = Boolean.getBoolean("absmod.trailPeers");
+    private boolean requested;
 
     public ArsenalPeerClient() {
         NeoForge.EVENT_BUS.addListener(this::tick);
@@ -61,6 +67,18 @@ public final class ArsenalPeerClient {
         mc.getToasts().clear();
         mc.gui.getChat().clearMessages(false);
         boolean owner = mc.player.getGameProfile().getName().equals("PetalOwner");
+        if (trails) {
+            if (!mc.player.getMainHandItem().is(ModItems.FIELD_GUIDE.get())
+                    || !mc.player.getOffhandItem().is(Items.COMPASS)) return;
+            if (!requested) {
+                requested = true;
+                var site = owner ? Landmark.BROOK_WHEEL : Landmark.BLOOM_TEA_HOUSE;
+                PacketDistributor.sendToServer(new LandmarkTrailPayload(site.ordinal() + 1));
+            }
+            if (++age == 110) capture(mc, "route");
+            if (rejoined && mc.player.tickCount == 40) capture(mc, "rejoined");
+            return;
+        }
         if (mc.level.dimension() == CherryArena.DIMENSION && owner && ++court == 40) {
             var op = IClientPlayerGunOperator.fromLocalPlayer(mc.player);
             System.out.println("PETAL_COURT_INPUT " + op.shoot());
@@ -86,24 +104,25 @@ public final class ArsenalPeerClient {
         age++;
         if (!owner) {
             mc.options.hideGui = true;
-            if (age == 34 || age == 78 || age == 105 || age == 146) capture(mc, "observer-" + age);
+            if (age == 34 || age == 78 || age == 105 || age == 146 || age == 169) capture(mc, "observer-" + age);
             return;
         }
         var op = IClientPlayerGunOperator.fromLocalPlayer(mc.player);
-        if (age == 42 || age == 96) {
+        // Give real-time TaCZ cooldowns room during shader compilation on two clients.
+        if (age == 42 || age == 118) {
             AimKey.setControllerAimDown(age == 42);
             op.aim(age == 42);
         }
         if (age == 58) capture(mc, "aim");
-        if (age >= 65 && age <= 90) {
+        if (age >= 65 && age <= 112) {
             mc.player.setYRot(0);
             mc.player.setXRot(4);
             var result = op.shoot();
             if (result.name().equals("SUCCESS")) System.out.println("PETAL_PEER_INPUT " + age);
         }
-        if (age == 100) op.reload();
-        if (age == 111) capture(mc, "reload");
-        if (age == 150) {
+        if (age == 124) op.reload();
+        if (age == 135) capture(mc, "reload");
+        if (age == 175) {
             var stack = mc.player.getMainHandItem();
             System.out.println("PETAL_PEER_AMMO " + IGun.getIGunOrNull(stack).getCurrentAmmoCount(stack));
         }

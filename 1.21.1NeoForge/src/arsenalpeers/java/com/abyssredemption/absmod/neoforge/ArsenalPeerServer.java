@@ -32,6 +32,7 @@ public final class ArsenalPeerServer {
     private final java.util.Map<Integer, Float> hits = new java.util.HashMap<>();
     private Husk target;
     private final MoonveilPeers trial = new MoonveilPeers();
+    private final TrailPeerChecks trails = Boolean.getBoolean("absmod.trailPeers") ? new TrailPeerChecks() : null;
 
     public ArsenalPeerServer() {
         NeoForge.EVENT_BUS.addListener(this::tick);
@@ -68,6 +69,10 @@ public final class ArsenalPeerServer {
         var shooter = server.getPlayerList().getPlayerByName("PetalOwner");
         var viewer = server.getPlayerList().getPlayerByName("PetalGuest");
         if (shooter == null || viewer == null) return;
+        if (trails != null) {
+            trails.tick(shooter, viewer);
+            return;
+        }
         ++connected;
         var world = server.overworld();
         if (connected == 1) {

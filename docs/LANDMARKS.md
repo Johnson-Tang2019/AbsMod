@@ -58,6 +58,17 @@
 
 6 万次合计，藏品 20,965 次（34.94%），香薰 6,003 次（10.01%），双出 2,078 次（3.46%）。专服重启前后核对六处结构、旋转、箱位、箱内各物品总数及战利品表清空标记。简中客户端在该世界副本进入建筑并打开已生成的箱子。测试用传送在建筑间移动，用六件分次提供的样品单独验证图鉴、任务和经验。尚未覆盖多种子密度、整程生存寻路、多人抢箱或所有地形模组。
 
+## 联机寻踪
+
+每个人单独选择目的地。主世界的路线可以带过下界旅行，返回主世界，手持指南针就能重新看到方向。同伴点击停止只会清除同伴自己的当前目标。退出游戏前请等到显示具体目的地，服务器不会保存尚未结束的搜索。
+
+2026-12-25 使用种子 314159、两个独立客户端和回环专服验证。客户端分别发送选择包，服务端保存了两组入口及各自的历史。测试在新世界固定位置进行，没有走完整条路。访客往返下界后以原身份重新连接，另一名玩家停止路线时，访客的记录没有变化。两人的视角分别启用 Reimagined 和 Unbound。
+
+| 玩家 | 当前目标 | 实拍 |
+| --- | --- | --- |
+| PetalOwner | 溪畔水磨，入口 -270, 66, 852 | [正前方 894 格](../art/validation/0.16/peers/owner-mill.png) |
+| PetalGuest | 花宴茶亭，入口 3218, 111, 2616 | [左前方 4146 格](../art/validation/0.16/peers/guest-tea.png) · [重连后](../art/validation/0.16/peers/guest-rejoined.png) |
+
 ## 复测
 
 1. 根目录执行 `python -B tools/landmarks/garden_sites.py --check`、`python -B tools/landmarks/frontier_sites.py --check`、`python -B tools/landmarks/check_loot.py`。详见[花园组说明](../art/landmarks/garden_sites.md)和[边境组说明](../art/landmarks/frontier_sites.md)。

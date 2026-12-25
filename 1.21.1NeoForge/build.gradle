@@ -268,11 +268,15 @@ if (providers.gradleProperty("arsenalTest").isPresent()) {
     neoForge.runs.client.systemProperty "absmod.arsenalFilm", providers.gradleProperty("arsenalFilm").isPresent().toString()
 }
 
-if (providers.gradleProperty("arsenalPeerTest").isPresent()) {
+def trailPeers = providers.gradleProperty("trailPeerTest").isPresent()
+if (trailPeers || providers.gradleProperty("arsenalPeerTest").isPresent()) {
     sourceSets.main.java.srcDir "src/arsenalpeers/java"
-    neoForge.runs.server.gameDirectory = layout.buildDirectory.dir("arsenal-peers/server")
+    def fixtureDirectory = trailPeers ? "trail-peers" : "arsenal-peers"
+    neoForge.runs.server.gameDirectory = layout.buildDirectory.dir(fixtureDirectory + "/server")
+    neoForge.runs.server.systemProperty "absmod.trailPeers", trailPeers.toString()
+    neoForge.runs.client.systemProperty "absmod.trailPeers", trailPeers.toString()
     def role = providers.gradleProperty("arsenalPeerRole").getOrElse("PetalOwner")
     if (!(role in ["PetalOwner", "PetalGuest"])) throw new GradleException("Unknown arsenal test role")
-    neoForge.runs.client.gameDirectory = layout.buildDirectory.dir("arsenal-peers/" + role)
+    neoForge.runs.client.gameDirectory = layout.buildDirectory.dir(fixtureDirectory + "/" + role)
     neoForge.runs.client.programArguments.addAll("--username", role)
 }

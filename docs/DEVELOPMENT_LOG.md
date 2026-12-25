@@ -109,16 +109,19 @@ python -B -X utf8 tools/check_handoff.py --instance "D:/Program Files/PCL2/.mine
 | shader-prism-left10、release-left10 | 左主手，Reimagined，游戏写回帧率上限 40。5 次确认与职业灯光断言通过。已查看起手、横斩、收招、第三人称、弓、重载和预警帧。无夹具重建后 JAR 哈希保持。 |
 | shader-unbound-left11、release-unbound11 | 左主手，Unbound，60 帧上限。早期 Unbound 帧未捕捉到暗黑刀光和预警重叠。改为连续取帧后第 5 和 8 刻均可见，单人画面复核通过。 |
 | rifle-prism3 | 开镜、变倍、检视、换弹、重载、实射及四种接力。第一轮受实验性世界确认阻断，第二轮测试按键相邻两刻导致漏触发。修正夹具后刀首击 7，枪靶扣约 38.50，17 款重载成功。 |
+| peers2、release-peers2 | 双光影联机首轮服务端 4 发低于预定下限，保留断言延长测试输入。复测服务端 8 发均命中，合计 61.60，旁观、近战场禁枪、灵鹿中途加入与满包重连通过。见[双端实拍](SHADER_COMPATIBILITY.md#同机双客户端与独立服务端)。 |
+| trailpeers、release-trailpeers | 独立服，两个客户端选择不同地标，访客往返下界并重连后保持原有入口和历史，主测停止只取消自己一条路线。TRAIL_PEERS_PASS 通过。 |
 | root、workshop、final-no-flags | 根构建成功。实机工作间、樱纹饰品和玫瑰金厨房三条通过。夹具外另构建发布 JAR 并查入包内容。Gradle test 为 NO-SOURCE。 |
 | tools/quests/check_trails.py、tools/check_boss_pressure.py | 191 项主章、106 页、两种语言各 773 个覆盖键、17 档数值。与 0.15.0 比较 4,920 张 PNG 的路径和逐张 SHA-256 全部相同。 |
 | tools/landmarks 与 tools/art | 六套模板、54 个掉落概率及六个联合分布，14 份来源、123 个可复现文件、29 页图录通过。 |
 
 **材料限制**　香草纪元仅作只读玩法和模组列表参考，没有提取任何图片，贴图流程见[美术边界](ART_WORKFLOW.md)。外部模组单独验证，原版完整模组和依赖留在本机可选目录 `build/trails16/optional-expeditions/`，不收入 Git、不放入本体 JAR。四个世界生成模组只建议先在副本上体验。光影与截图均来自隔离开发实例。
 
-**继续开发**　按[下一批工作单](CURRENT_TASK.md)分别验证十场从寻址或召唤开始的完整战斗、四职业实战消耗与通关时间、多人和跨重登寻踪、更多光影组合。数值保持 PROPOSED。更新后先执行本页开头的交接检查，不用重新整理素材。
+**继续开发**　按[下一批工作单](CURRENT_TASK.md)分别验证十场从寻址或召唤开始的完整战斗、四职业实战消耗与通关时间、多人同箱探查与高延迟寻踪、更多光影组合。数值保持 PROPOSED。更新后先执行本页开头的交接检查，不用重新整理素材。
 
 ### DELIVERY · 0.16.0
 
-- 活动 JAR 为 `absmod-neoforge-0.16.0+1.21.1.jar`。发布 SHA-256 为 `58cfd344db050e593dc7c820e897e8725f5ed5ab0a7a24e60ff0fe05eb18acc5`。36 张实机原帧与开发目录逐一核对，29 张光影对照和 7 张路线界面均在 art/validation/0.16 下。未使用香草纪元的贴图。
+- 6c26d53 已推送并回读 origin/main。随后增加的客户端联测与专服代码仅用于验证。
+- 活动 JAR 为 `absmod-neoforge-0.16.0+1.21.1.jar`。发布 SHA-256 为 `58cfd344db050e593dc7c820e897e8725f5ed5ab0a7a24e60ff0fe05eb18acc5`。44 张实机原帧与开发目录逐一核对，29 张单人光影对照、7 张路线界面和 8 张双端画面均在 art/validation/0.16 下。未使用香草纪元的贴图。
 - 本机 `build/trails16/absmod-0.16.0-1.21.1.zip` 为已校验的离线更新包。只含本体、主章、待合并的两份语言表、说明和校验值。不会把第三方模组带入玩家存档。实际安装必须备份旧包、主章和两份语言表，仅合并本项目条目，保留其他章节与玩家数据。
 - 安装预检通过，当前用户不能写入 miao 下的 mods、absmod-backups、FTB 章节和语言目录。Windows 提权待确认，上次读取仍是 0.15.0。若中途离开，先看本机 `build/trails16/installed.json` 并运行页首核对命令。未通过前不能宣称已安装。若仍是 0.15.0，检查游戏关闭后再用已验证的安装脚本，切勿覆盖后来版本或本地更改。
