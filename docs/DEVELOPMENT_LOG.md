@@ -156,3 +156,9 @@ python -B -X utf8 tools/check_handoff.py --instance "D:/Program Files/PCL2/.mine
 - **恢复与离线包**　六个 FTB 文件的写入在隔离副本逐个注入异常，六次均恢复原哈希，正式更新前仍须备份。离线包 `build/trails16/absmod-0.16.0-1.21.1-ftb.zip` 已核对 12 个条目、内部校验表及随包迁移脚本。只含本体、任务及配套工具，不捆绑其他模组。
 
 - **两种编号复验**　RoseWorkshopTest 改为沿任务实际关联回查显现、共鸣和根任务。默认编号与既有实例随机编号两套配置分别通过 shop-locale5、shop-upgrade5 的三项实机回归。release-locale5 无测试标志重建成功，JAR 哈希仍为 `58cfd344db050e593dc7c820e897e8725f5ed5ab0a7a24e60ff0fe05eb18acc5`。check_handoff.py 分别识别两套配置的 0 和 29 个本地编号，均核对通过。
+
+### 2026-12-26 · DELIVERY · FTB 修正已安装
+
+- **安装范围**　从 `8c86294` 接续，仅更新 1.21.1 miao 的四个 FTB 章节与两张语言表。本机清单 `build/trails16/installed-locales.json` 记录目标与哈希。旧六份配置备份在实例的 `absmod-backups/20261226-185029-ftb-900678`，旧文件与写入结果已逐份核对。本次无需保留额外的本地编号。保留已有 Curios，只额外安装暮色森林、灾变与 Lionfish API。未写入玩家世界。
+- **装后复测**　以 miao 实际 13 个 JAR 和六份任务配置的新副本启动中文 Minecraft，用 0.15.0 九守开发世界的已升级副本重开。证据在本机 `build/trails16/locale-zh_cn-1798282239`。核对 `initial-ftb.json` 与安装清单，JAR 逐个比对。日志记录 GUARDIAN_REOPEN 9/9、终章与全部奖励，GUARDIAN_FTB_SCREEN 主章 191 项，客户端正常保存退出。FTB 重写四章后逐项核对 `rendered-links.json` 的四章 222 项、主章 158 条前置、任务和奖励编号、选做状态及 15 个多件收集数量。简中 `rendered-quests.json` 的 483 个字段与导出表完全一致。未从 PCL 登录，未进入个人存档。
+- **下次接续**　按本页开头命令核对安装与远端。此次的六文件备份只用于还原本次任务修订。回到 0.15.0 需另外使用早期备份和对应世界副本，不能直接对已经载入新维度的世界移除模组。其余七场实战和团队数据仍在[任务单](CURRENT_TASK.md)中。核对 FieldGuideItem 的主副手和潜行条件后，已在 PLAYER_GUIDE、EXPEDITIONS、FTB_1211 中区分用于查战绩的原版地图与用于寻址的暮色魔法地图。同次更新 STATUS 和本页，正式 JAR 与已测任务内容保持不变。
