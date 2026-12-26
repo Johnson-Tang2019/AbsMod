@@ -1,4 +1,4 @@
-"""Export stable FTB advancement quests from the shipped advancement descriptions."""
+"""Recreate early FTB exports. The maintained 1.21.1 pack includes later hand-authored quests."""
 import hashlib
 import json
 from pathlib import Path
@@ -167,7 +167,8 @@ def generate():
     for quest in legacy_quests:
         translations["quest." + quest["id"] + ".title"] = quest["title"]
         translations["quest." + quest["id"] + ".quest_desc"] = quest["description"]
-    legacy = ROOT / "quest-packs/ftb-1.21.1/config/ftbquests/quests"
+    # The legacy snapshot lacks the current IDs, language tables and post-0.6 quests.
+    legacy = ROOT / "build/quest-history/ftb-1.21.1/config/ftbquests/quests"
     write_json(legacy / "chapters/absmod_progression.snbt", dict(chapter, quests=legacy_quests))
     write_json(legacy / "lang/zh_cn.snbt", translations)
 
@@ -199,7 +200,7 @@ def generate():
     modern_ids = [modern_id(value) for value in ids]
     assert len(modern_ids) == len(set(modern_ids)) and all(int(value, 16) > 1 for value in modern_ids)
     assert all(q["tasks"][0]["advancement"].split("/")[-1] in names for q in quests)
-    print(f"Exported {len(legacy_quests)} active quests and {len(quests)} archived quests; stable IDs and advancement references verified. Runtime not implied.")
+    print(f"Exported {len(legacy_quests)} early 1.21.1 quests to {legacy} and {len(quests)} archived quests.")
 
 
 def write_json(path, data):

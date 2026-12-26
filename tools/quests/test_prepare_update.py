@@ -1,0 +1,79 @@
+"""Regression tests for 1.21.1 FTB serialization and upgrade identity."""
+
+from copy import deepcopy
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+if __package__:
+    from .prepare_update import ALIASES, MAIN, QUESTS, comparable, plan, read_table, remap, stage
+else:
+    from prepare_update import ALIASES, MAIN, QUESTS, comparable, plan, read_table, remap, stage
+
+
+class QuestUpdateTest(unittest.TestCase):
+    def setUp(self):
+        self.main = read_table(QUESTS / "chapters" / MAIN)
+        self.old = deepcopy(self.main)
+        self.old["quests"] = self.old["quests"][:175]
+
+    def test_unloaded_legacy_export(self):
+        old = remap(self.old, {new: old for old, new in ALIASES.items()})
+        fixed, aliases = plan(old)
+        self.assertEqual(fixed, self.main)
+        self.assertEqual(aliases, {})
+        self.assertEqual(len(ALIASES), 29)
+        self.assertEqual(sum(len(q.get("dependencies", [])) for q in fixed["quests"]), 158)
+
+    def test_previously_loaded_instance(self):
+        # FTB assigned different valid IDs and dropped references to unreadable strings.
+        retained = {key: f"{0x7510000000000000 + i:016X}" for i, key in enumerate(ALIASES.values())}
+        migrated = remap(self.old, retained)
+        for quest in migrated["quests"]:
+            quest["dependencies"] = [key for key in quest.get("dependencies", []) if key not in retained.values()]
+        with TemporaryDirectory() as work:
+            old = Path(work) / MAIN
+            old.write_text(json.dumps(migrated), encoding="utf-8")
+            output = Path(work) / "new"
+            stage(old, output)
+            self.assertEqual(read_table(old), migrated)
+            self.assertEqual(read_table(output / MAIN), remap(self.main, retained))
+            self.assertEqual(read_table(output / "local-ids.json"), retained)
+            for name in ("en_us", "zh_cn"):
+                language = read_table(QUESTS / "lang" / (name + ".snbt"))
+                result = read_table(output / f"merge-{name}.snbt")
+                self.assertEqual(len(language), len(result))
+                for key, value in language.items():
+                    kind, identifier, suffix = key.split(".", 2)
+                    self.assertEqual(result[f"{kind}.{retained.get(identifier, identifier)}.{suffix}"], value)
+            with self.assertRaises(FileExistsError):
+                stage(old, output)
+
+    def test_modified_and_colliding_identifiers(self):
+        self.old["quests"][2]["id"] = self.old["quests"][1]["id"]
+        with self.assertRaisesRegex(ValueError, "collision"):
+            plan(self.old)
+        self.old["quests"][1]["id"] = "7712345678900001"
+        with self.assertRaisesRegex(ValueError, "Unexpected ID change"):
+            plan(self.old)
+
+    def test_ftb_resave(self):
+        with TemporaryDirectory() as work:
+            path = Path(work) / "chapter.snbt"
+            path.write_text(
+                '{\n images: []\n default_hide_dependency_lines: false\n'
+                '  quests: [{ x: -2.0d, y: 4.5d\n icon: { id: "minecraft:map" }\n'
+                '    tasks: [{type: "item", count: 8L, item: {count: 1, id: "minecraft:apple"}}] }]\n}',
+                encoding="utf-8")
+            saved = read_table(path)
+        exported = {"quests": [{"x": -2, "y": 4.5, "icon": {"count": 1, "id": "minecraft:map"},
+                                "tasks": [{"type": "item", "count": 8, "item": {"count": 1, "id": "minecraft:apple"}}],
+                                "rewards": []}]}
+        self.assertEqual(comparable(saved), comparable(exported))
+        saved["quests"][0]["tasks"][0]["count"] = 1
+        self.assertNotEqual(comparable(saved), comparable(exported))
+
+
+if __name__ == "__main__":
+    unittest.main()

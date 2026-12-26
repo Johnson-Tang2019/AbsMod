@@ -8,7 +8,7 @@
 
 - TRAIL。`common/src/minecraft1211/java` 下的 LandmarkSearch、LandmarkTrail、LandmarkJournal、LandmarkPiece 与 LandmarkStructure，以及平台端 LandmarkTrailClient、LandmarkTrailEvents 和 LandmarkTrailPayload。副手指南针打开六境，选择、换目标和停止使用受限选择包。只接受当前玩家和固定地名，服务端核对手持物并分批寻找。坐标与最近四处记录随玩家保存，指南针不被改写。生成改到植被之后，入口按真实路径偏移旋转，新增两项进度。[入口、18 处实测与复现](LANDMARKS.md)
 - HARMONY。TrailEnchantments、TrailEvents、两种附魔书配方、两种附魔和四项进度。头盔配指南针找未开宝箱，靴子配提灯和藏品缓冲落地，樱纹已有加一级生效。[配方与操作](ENCHANTMENT_LINKS.md)
-- EXPEDITION / GUIDE。Expedition、ExpeditionEvents、ExpeditionJournal 与 FieldGuideItem。副手地图开 11 页个人远征图鉴。外部四模组十种目标各有独立隐藏进度，生存或冒险本人最后一击。FTB 主章 191 项，第 176–177 寻踪、178–181 行旅附魔、182–191 选做远征。保留 175 个旧任务的 ID、条件、依赖、位置和奖励，道途 31 项不动。正文 106 页，前三种副手图鉴互不覆盖。[实机任务页](../art/validation/0.16/field/landmark-expedition-ftb.png) · [十场详细攻略](EXPEDITIONS.md)
+- EXPEDITION / GUIDE。Expedition、ExpeditionEvents、ExpeditionJournal 与 FieldGuideItem。副手地图开 11 页个人远征图鉴。外部四模组十种目标各有独立隐藏进度，生存或冒险本人最后一击。FTB 主章 191 项，第 176–177 寻踪、178–181 行旅附魔、182–191 选做远征。原有 175 个目标的进度条件、依赖目标、位置和奖励保留。修正 FTB 无法解析的 29 个编号，并按已写明的数量修复道途收集目标。详见[兼容说明](FTB_1211.md)。正文 106 页，前三种副手图鉴互不覆盖。[实机任务页](../art/validation/0.16/field/landmark-expedition-ftb.png) · [十场详细攻略](EXPEDITIONS.md)
 - BALANCE。BossPressure、BladeAttackScope、BladeComboAttributes、BlossomCombat、BlossomBowItem、BlossomStaffItem。调整首领直击倍率、满弦暗箭与单目标法术恢复，保留其他目标与枪包参数。没有额外伤害回调。[17 档数值与边界](BOSS_PRESSURE.md)
 - SHADER。AuthoredCube、BedrockGeometry、BedrockPolyMesh、BladeSpiritGeometry、EffectBuffers、BladeFirstPersonMixin、GuardianWarnings 与 MeowSlashRenderer。解决 Sodium 缓存临时 UV 造成的剑灵彩噪，处理 Iris 的延迟提交与双手渲染顺序。无硬性光影依赖。[实拍与限制](SHADER_COMPATIBILITY.md)
 
@@ -27,9 +27,21 @@
 
 在独立安装副本分别模拟四个写入点抛出异常，旧 JAR、旧章和两张语言表的哈希全部恢复。正常升级时保留额外语言条目。未测试进程强杀或断电。另用正式 JAR 打开 0.15.0 九守开发世界副本，实机确认 9/9 进度、每位首领奖励各一件、终章及 FTB 记录均保留，4 章合计 222 项。[终章截图](../art/validation/0.16/field/upgraded-guardian-finale.png) · [复测路径](DEVELOPMENT_LOG.md)。未进入玩家存档。
 
+### FTB 读取、存盘和重开
+
+首次测试发现 FTB Quests 2101.1.37 会把行内中文写进英文表。17 个早期任务和 12 个判定项还会被随机换号，造成 31 条前置关系丢失。双语表各 483 个键已独立提供。保留有效编号，29 个无效写法按[映射](../quest-packs/ftb-1.21.1/legacy-ids.json)固定。旧实例已生成的编号由迁移工具优先保留。道途 15 个物品数量改用 FTB 的任务计数字段，沿用原说明的目标数量。未改 DaoMod 的 JAR 或修炼规则。
+
+- 客户端实读 222 个任务、主章 158 条前置关系、15 个数量。工作间与寻踪客户端用同一套 12 个运行依赖复测成功，新增了共鸣前置和主章显示检查。中英文分别逐项核对 483 个实际显示字段。手册和 FTB 实拍见[任务迁移与验收](FTB_1211.md)。
+- 已由旧版 FTB 自动改号的开发世界使用迁移工具，原 29 个本地编号全部留存。重开后 631 条完成记录、284 条目标进度和 500 条开始记录逐项相同。这些是队伍文件的记录数，并非任务总数。没有导入个人世界。
+
 ### 交付状态
 
-已按 [RELEASE_1211.json](RELEASE_1211.json) 复核独立发布 JAR、任务包和 45 张实拍。外部首领模组及依赖仅存于本机可选目录，没有随本体安装。PCL miao 实例的更新已通过旧包和旧章节预检，Windows 目录写入等待 UAC，最后核对的实例仍为 0.15.0。安装与远端状态用[交接命令](DEVELOPMENT_LOG.md)分别回读。
+**2026-12-26 · miao 已安装，正式包复测通过。** 专用实例 `1.21.1-NeoForge_21.1.265_miao` 已装 0.16.0、主章和两张合并后的语言表。0.15.0 本体及三份旧任务文件备份在实例内 `absmod-backups/20261225-202859`。备份不含玩家世界。首次载入前请另存完整世界副本。
+
+- **FTB 写回修正**　初次部署已写入 191 项主章与两张语言表。后续对自动换号、英文迁移和收集数量的修正已完成独立复测，实际实例更新等待 Windows 写入授权。用本机 `build/trails16/installed-locales.json` 和[安装校验](DEVELOPMENT_LOG.md)共同确认。
+- **联动范围**　只额外加入暮色森林 4.8.3287、灾变 3.33 和 Lionfish API 3.1，保留 Curios 9.6.0。实际 13 个 JAR 与测试清单逐个核对。未安装新生魔艺、神秘学、测试光影组件或整合包内容。发布包仍可独立使用。见[依赖哈希](RELEASE_1211.json)和[交接命令](DEVELOPMENT_LOG.md)。
+- **八场远征**　与玩家相同的组合在独立世界中识别 8/10。FTB 主章 182–189 对应暮色与灾变，190–191 可跳过。受控击杀和任务记录通过，除娜迦外，另外七场的完整自然实战待测。[本次手册实拍](../art/validation/0.16/field/expeditions-forest-cataclysm.png)与[中文任务页](../art/validation/0.16/field/expedition-first-zh-cn.png)、[英文任务页](../art/validation/0.16/field/expedition-first-en-us.png)均已保存，本轮共 48 张。
+- **装后复测**　直接从实际安装目录复制 13 个 JAR 与 FTB 配置到独立环境，用正式包读 0.15.0 九守开发存档副本。9/9、终章、每位奖励各一件、主章 191 项、四章共 222 项均通过，客户端正常退出。未打开玩家存档或通过 PCL 启动。FTB 可选实体图标、灾变部分字幕和森罗物语两个联动标签仍有日志报错，实测边界见[接续日志](DEVELOPMENT_LOG.md)。
 
 ## 2026-12-25 · 六境拾珍、樱境九守与织霞铳 0.15.0（1.21.1 NeoForge）
 

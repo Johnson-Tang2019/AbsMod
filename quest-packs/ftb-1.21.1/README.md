@@ -6,6 +6,14 @@ The main chapter has 191 quests, plus 31 DaoMod entries. Preserve the chapter ID
 
 主章 191 项，加道途 31 项共 222 项。升级时只合并主章和中英语言文件，保留队伍和存档。寻踪 176–177，行旅附魔 178–181，远征 182–191。后十项均为选做，每场独立判定，缺少联动模组请跳过。主手手册搭配副手地图查个人击杀，FTB 可共享队伍进度。遇到任务文字有出入时先检查是否同时更新章节及语言表。[游玩顺序](../../docs/PLAYER_GUIDE.md)
 
+**Existing worlds**　Use the chapter from the instance that last saved the world. FTB 2101.1.37 assigned different IDs to 17 quests and 12 tasks in some earlier installs. The command below stages an update in a new folder while keeping those local IDs. Review the staged chapter and merge both language files by key. The three DaoMod chapters now use the documented quantities on the item tasks. Keep any pack-specific edits. Back up the world and configuration together before installing.
+
+**已有存档**　用上次保存世界时配套的主章做输入。下面的命令只在新目录中生成候选文件，保留 FTB 已分配的 29 个本地编号。合并语言表时保留其他模组和本机自定义内容。道途三章按原说明修复了收集数量。安装前完整备份世界和配置。[具体步骤与验证](../../docs/FTB_1211.md)
+
+```powershell
+python -B tools/quests/prepare_update.py "<instance>/config/ftbquests/quests/chapters/absmod_progression.snbt" build/ftb-update
+```
+
 ## 0.15.0
 
 Quests 163–175 track six visits, six keepsakes and one collection reward. Hold a compass in the offhand and use the field guide. Chest rolls and the original advancement reward work without FTB. A traded item counts toward collection only.
@@ -72,7 +80,7 @@ Validated on Minecraft 1.21.1 NeoForge 21.1.265 and FTB Quests 2101.1.37: the 0.
 
 已完成1.21.1运行验证与安装。中文任务、自动完成和存档重载已实测；不代表多人全流程或最终平衡验收。26.2仍使用原版进度与观察手册。
 
-Regenerate with `python tools/quests/export_quests.py`. The chapter contains 60 advancement tasks with stable IDs, no automatic rewards, and separate normal-blade, dark-blade and cat paths. The cat path includes four collection, family tree, nest, and bell goals. Normal stage 9 is intentionally excluded until its boss gate exists. All tasks refer to real `absmod:progression/*` IDs.
+Historical export only. The old `tools/quests/export_quests.py` cannot regenerate the current pack. The early chapter contains 60 advancement tasks with stable IDs, no automatic rewards, and separate normal-blade, dark-blade and cat paths. The cat path includes four collection, family tree, nest, and bell goals. Normal stage 9 is intentionally excluded until its boss gate exists. All tasks refer to real `absmod:progression/*` IDs.
 
 Source schema: FTBTeam/FTB-Quests branch `1.21.1/main`, commit `dc94c46a6a9ae806fb5921159513448fcedc8816`, `AdvancementTask.java` and `Chapter.java`. Only schema names are used; no upstream Java or assets are copied.
 

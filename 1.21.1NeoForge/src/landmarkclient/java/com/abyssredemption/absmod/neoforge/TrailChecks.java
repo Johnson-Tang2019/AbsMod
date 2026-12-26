@@ -160,6 +160,15 @@ final class TrailChecks {
         if (t == 285) {
             var chapter = ClientQuestFile.getInstance().getChapter(0x1C4E810187B7DDC2L);
             check(chapter.getQuests().size() == 191, "chapter size");
+            // FTB may load every row while discarding links to IDs outside the signed range.
+            long links = chapter.getQuests().stream().flatMap(row -> row.streamDependencies()).count();
+            check(links == 158, "loaded FTB dependency count " + links);
+            for (var row : chapter.getQuests()) {
+                check(!row.getTitle().getString().isBlank() &&
+                        row.getDescription().stream().anyMatch(line -> !line.getString().isBlank()),
+                        "missing FTB text " + row.getCodeString());
+            }
+            System.out.println("TRAIL_FTB_PASS titles=191 descriptions=191 dependencies=" + links);
             quests.selectChapter(chapter);
         }
         if (t == 289) quests.addZoom((16 - quests.getZoom()) / 4.0);

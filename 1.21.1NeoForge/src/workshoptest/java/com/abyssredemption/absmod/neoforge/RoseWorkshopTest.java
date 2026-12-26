@@ -189,6 +189,14 @@ public final class RoseWorkshopTest {
             server(mc,p -> {
                 var file=dev.ftb.mods.ftbquests.quest.ServerQuestFile.INSTANCE;
                 var data=file.getTeamData(p).orElseThrow();
+                // An upgraded instance can retain FTB-assigned IDs for the three early quests.
+                var parent = file.getQuest(0x1815871d23a3fe7bL);
+                for (String step : new String[]{"manifest", "resonance", "root"}) {
+                    var links = parent.streamDependencies().toList();
+                    check(links.size() == 1, "missing prerequisite " + step);
+                    parent = file.getQuest(links.getFirst().getId());
+                    check(parent != null && data.isCompleted(parent), "FTB prerequisite " + step);
+                }
                 for (long id : new long[]{0x5406ba805fadbdb3L, 0x1815871d23a3fe7bL, 0x1cb5786f600c5910L}) {
                     check(data.isCompleted(file.getQuest(id)), "FTB completion " + id);
                 }
@@ -224,6 +232,11 @@ public final class RoseWorkshopTest {
         use(p, table, 0.5);
         check(p.getOffhandItem().getCount()==1 && p.getMainHandItem()==blade && blade.getDamageValue()==5
                 && p.getInventory().contains(stack("paw_crystal")), "blade imprint settlement");
+        // Trigger the inventory advancements before the spirit and keepsake quests.
+        p.inventoryMenu.broadcastChanges();
+        p.setItemInHand(InteractionHand.MAIN_HAND, stack("resonance_heart"));
+        p.inventoryMenu.broadcastChanges();
+        check(complete(p, "root") && complete(p, "resonance"), "workshop prerequisites");
         p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
         var curio = CuriosApi.getCuriosInventory(p).orElseThrow();
         for (int i=0;i<CHARMS.length;i++) {

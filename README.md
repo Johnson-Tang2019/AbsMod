@@ -5,6 +5,8 @@
 **0.16.0 · Trails and Expeditions**
 Craft a field guide with a book and raw cod. Stand and use the guide with a compass offhand. Pick a landmark and press **Track**. With a map offhand, open a personal checklist for ten optional bosses from The Twilight Forest, Cataclysm, Ars Nouveau and Occultism. The external mods are separate. Missing encounters do not block the base game.
 
+With just The Twilight Forest and Cataclysm installed for expeditions, search FTB Quests for **Expedition 01** to start with the Naga. Encounters 01–08 are available. Skip 09–10, which require two other mods.
+
 Use Chest Whisper to locate unopened landmark chests and Lantern Feather to cushion a fall while carrying a cherry lantern. The four roles have a dedicated boss profile. This release also fixes scrambled spirit textures with Sodium. [Travel enchantments](docs/ENCHANTMENT_LINKS.md) · [Boss routes](docs/EXPEDITIONS.md) · [Class tuning](docs/BOSS_PRESSURE.md) · [Shader tests](docs/SHADER_COMPATIBILITY.md)
 
 **Six Keepsakes** · Use the field guide while standing with a compass in your offhand. Search new Overworld terrain for a tea house, mill, observatory, lodge, sundial and tide arch. Every chest supplies materials for one boss ritual. Each rolls a keepsake at 35% and a fragrance at 10% independently. Collect all six over time for 250 XP. [Sites and screenshots](docs/LANDMARKS.md) · [Loot tables](docs/LANDMARK_LOOT.md) · [Texture index](docs/TEXTURE_REPAINT.md)

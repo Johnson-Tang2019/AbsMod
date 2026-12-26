@@ -10,6 +10,18 @@
     {
       "file": "abyssredemptiondaomod-1.0.0.jar",
       "sha256": "b72e649d78db1f8f3e088325ddadd1670947a91ec0335f31241cf7f889d30916"
+    },
+    {
+      "file": "twilightforest-1.21.1-4.8.3287-universal.jar",
+      "sha256": "5ed1d20e11827db9d1757ff7a080a9640285ad18b858c83893d43795a3c20f7c"
+    },
+    {
+      "file": "L_Ender's Cataclysm 1.21.1-3.33.jar",
+      "sha256": "371956d0c2e3b56729ee93b955e936875d210e372fe734cdb74326d89ef79875"
+    },
+    {
+      "file": "lionfishapi-3.1.jar",
+      "sha256": "aeebf0692650afbbc78259c0d4e3d5b7edf037707e8ae5d56045066d83a19cf6"
     }
   ]
 }

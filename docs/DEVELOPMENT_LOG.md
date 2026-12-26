@@ -4,7 +4,7 @@
 
 ## 恢复入口 · 0.16.0
 
-**0.16.0 已完成独立实机与发布包复核。** 当前本机安装有待 Windows 授权，以本页命令回读的实例为准。
+**miao 已安装 0.16.0、暮色森林、灾变和 Lionfish API。** 已按安装目录实物复测旧开发存档，见本页末尾。下方命令可核对本体、联动依赖、任务和远端。
 
 开新会话时先看本段，再按日期读最后一条结果。玩家用[路线图](PLAYER_GUIDE.md)，美术看[逐张清单](TEXTURE_REPAINT.md)和[重绘流程](ART_WORKFLOW.md)。发布文件的 SHA-256 存在 [RELEASE_1211.json](RELEASE_1211.json)。不要因一次对话压缩重建项目、重跑全部录像或退回此前远端基线。
 
@@ -35,6 +35,7 @@ python -B -X utf8 tools/check_handoff.py --instance "D:/Program Files/PCL2/.mine
 |花庭|传送门、虚空决斗场、引路人和试炼守卫、DaoMod 入口|0.14.0 迁移只认固定身份。近期不扩展修仙线。|
 |0.15.0 战斗|刀近战、弓高伤、杖控场、枪高频，四职业接力，九阶九守|[职业与枪械](PETALWEAVER.md)、[九守](GUARDIANS.md)。奖励独立、机关与伤害由服务器裁定。|
 |0.15.0 探索|主世界六种群系地标、宝藏、收藏与首领入门|新生成区块探索，旧建筑和旧箱子不扫描改写。概率和密度先作为试行值。|
+|0.16.0 寻踪与远征|指南针寻踪、听匣与灯羽、四职业首领数值、光影和选做远征|[八场路线](EXPEDITIONS.md#暮色森林和灾变八场路线)适用于当前玩家配置。另两场仅在四款联动共存时验证过。|
 
 ## 2026-12-25 · 第一次交接点
 
@@ -124,10 +125,10 @@ python -B -X utf8 tools/check_handoff.py --instance "D:/Program Files/PCL2/.mine
 - 6c26d53 已推送并回读 origin/main。随后增加的客户端联测与专服代码仅用于验证。
 - 双客户端联测 a978c39 已推送，回读远端主分支一致。
 - 活动 JAR 为 `absmod-neoforge-0.16.0+1.21.1.jar`。发布 SHA-256 为 `58cfd344db050e593dc7c820e897e8725f5ed5ab0a7a24e60ff0fe05eb18acc5`。45 张实机原帧与开发目录逐一核对，29 张单人光影对照、8 张路线及升级界面和 8 张双端画面均在 art/validation/0.16 下。未使用香草纪元的贴图。
-- 本机 `build/trails16/absmod-0.16.0-1.21.1.zip` 为已校验的离线更新包。只含本体、主章、待合并的两份语言表、说明和校验值。不会把第三方模组带入玩家存档。实际安装必须备份旧包、主章和两份语言表，仅合并本项目条目，保留其他章节与玩家数据。
+- 本机早期 `build/trails16/absmod-0.16.0-1.21.1.zip` 已由本页末尾的 FTB 修订包取代。只含本体、主章、待合并的两份语言表、说明和校验值。不会把第三方模组带入玩家存档。实际安装必须备份旧包、主章和两份语言表，仅合并本项目条目，保留其他章节与玩家数据。
 - **隔离回滚**　在 build/trails16/upgrade-rehearsal/instance 只复制 0.15.0 本体、已锁定的依赖和 FTB 配置。额外加入两条模拟本地翻译和一份合成的存档标记。分别在写完第 1、2、3、4 个文件后注入异常，四轮均恢复原文件哈希并移除新 JAR。正常升级后旧包及主章、双语文件的四份备份与原文件哈希一致，其他条目与标记保留。验证的是捕获异常后的恢复，不覆盖断电、磁盘损坏或强制结束进程。
 - **正式包进旧世界副本**　只复制先前开发环境 0.15.0 九守世界 absmod-guardians-1798188863。在 build/trails16/isolated-live-1798196019 由独立测试模组读取已升级副本的发布 JAR 和 FTB。核对 GUARDIAN_PACKED、GUARDIAN_REOPEN、GUARDIAN_FTB_SCREEN 与 PACKAGED_RUNTIME_PASS。九位守护者进度、各一份奖励和终章保留。FTB 共 4 章 222 项，客户端本体主章 191 项。[终章原帧](../art/validation/0.16/field/upgraded-guardian-finale.png)。临时目录的 live 表示读取安装布局，本次输入是隔离副本，玩家的实际存档未打开。
-- 安装预检通过，当前用户不能写入 miao 下的 mods、absmod-backups、FTB 章节和语言目录。Windows 提权待确认，上次读取仍是 0.15.0。若中途离开，先看本机 `build/trails16/installed.json` 并运行页首核对命令。未通过前不能宣称已安装。若仍是 0.15.0，检查游戏关闭后再用已验证的安装脚本，切勿覆盖后来版本或本地更改。
+- 本机安装目录需要 Windows 授权写入。2026-12-25 完成本体和 FTB 更新，次日按用户选择补装两款远征模组与一项依赖。最新验证及恢复边界见本页末尾。
 
 ### EXPEDITION-NATURAL · 暮色第一关
 
@@ -135,3 +136,23 @@ python -B -X utf8 tools/check_handoff.py --instance "D:/Program Files/PCL2/.mine
 - 本机 `build/trails16/naga1.log` 暴露测试编译缺 FTB 类路径，已在专属开关下补齐。第 2 场服务端单独拉弓，客户端提前松弦，箭耗尽。第 3 场改为真实客户端按住和释放后通过。第 5 场遇树篱使长按会话停止，沿用旧会话无法续攻，测试角色未完成。改用客户端实际按键、避障和松开再按，保留服务器方块优先规则。第 7 场刀客通过。
 - 3、4、6、7、8 场分别为弓、杖、铳、刀、弓。五次 NAGA_NATURAL_PASS 均同时复查 `twilightforest:progress_naga`、`absmod:expeditions/naga` 和 FTB `56D0715C1100003A`。[资源消耗与时间](BOSS_PRESSURE.md#娜迦庭院二阶实测)。仅首场外部挑战有实战数据，其他九种仍为受控死亡事件。未做全程人工探索，也未验证远程团队击杀。
 - 个别日志有联动模组外部 supporters.json 加载失败、可选实体图标及材质提示。未下载或提取整合包贴图。正常构建不编译该测试类，继续以 RELEASE_1211.json 的哈希验证正式 JAR。
+
+### 2026-12-26 · DELIVERY / EXPEDITION · 1.21.1 miao
+
+- **CONFIRMED**　从已推送的 d0f680f 接续，玩家实例只加暮色森林 4.8.3287、灾变 3.33、Lionfish API 3.1，使用原有 Curios 9.6.0。新生魔艺、神秘学、附加库、Iris、Sodium 和光影包均未装入 miao。没有读取或复制香草纪元的贴图。历史目标未动。
+- **安装前验证**　`1.21.1NeoForge/build/trail-chosen` 使用玩家原有的九项依赖和三个待装原版发布件，FTB 配置来自已更新的玩家实例。独立世界 `absmod-landmarks-2026122519` 的 `build/trails16/field-chosen19.log` 记录 TRAIL_UI_PASS、TRAIL_REROLL_PASS、HARMONY_PASS、PRESSURE_PASS、EXPEDITION_PASS available=8/10 与 TRAIL_CLIENT_PASS FTB=191。对应[手册原帧](../art/validation/0.16/field/expeditions-forest-cataclysm.png)直接取自开发客户端，显示受控击杀后的个人记录。其后无验证参数重建成功，见 release-chosen19.log。
+- **写入与回读**　Windows 授权后，本机 `build/trails16/installed.json` 记录本体、主章和合并后的双语文件。`installed-expeditions.json` 仅记录三份新增 JAR。回读 13 个 JAR 的文件名和 SHA-256，与本体发布包及上述测试目录一致。已在 RELEASE_1211.json 的 local_dependencies 加入这三项，通用 runtime-mods.json 未变。第一版安装时 check_trails.py 仅比较导出文件，175 个旧任务各字段与备份一致，中英表分别为 483、215 条。后续在游戏写回时发现换号与覆盖，处理结果见下文。两版 4,920 张图片逐张一致。
+- **正式包进旧世界**　从玩家实例只复制已安装的模组和任务，独立目录 `build/trails16/isolated-live-1798277325` 另挂本地检查模组，用 Java 21 打开 0.15.0 开发世界 `absmod-guardians-1798188863` 的新副本。qa.log 记录正式 JAR 路径、GUARDIAN_REOPEN 9/9、终章与奖励、GUARDIAN_FTB_SCREEN chapter=191、四章 222 项。程序正常退出，PACKAGED_RUNTIME_PASS live。未打开玩家世界，未验证 PCL 登录过程。
+- **仍有日志提示**　此轮旧档测试有 98 条外部实体图标设置缺失、12 条灾变字幕缺失和 2 条标签错误。两个标签是 `carryon:block_blacklist` 与 `kaleidoscope_cookery:cookery_mod_items`，均指向森罗物语的 Quark 家具条目。实机可读任务、可进出世界。未自行补装其他依赖、替换第三方资源或修改外部模组。
+- **恢复**　实例的 `absmod-backups/20261225-202859` 仅有旧 JAR、旧主章和两张旧语言表。不要把这四份文件当作世界备份。载入含新维度和地城的模组前另存完整世界，恢复时使用同一时间的世界、依赖和任务进度，避免对已写入新内容的世界直接卸载。下轮从 [CURRENT_TASK](CURRENT_TASK.md) 的剩余七场和团队实战继续，其他两场保持独立测试。
+
+### 2026-12-26 · GUIDE / FTB 语言、编号和目标数量
+
+- **问题复现**　装后复测在游戏关闭后再次对比配置，发现四个章节与英文语言表变化。FTB 2101.1.37 把行内中文写入 en_us。先去掉行内文字后，早期 17 个任务在两个世界使用不同的随机编号，34 个显示字段缺失。另有 12 个判定项被改号。对照运行时读取逻辑，旧的 16 位十六进制字符串超出有符号长整数范围。改用带负号字符串的实验恢复标题，但依赖仍只有 127/158。该方案没有安装。
+- **修复**　1.21.1 主章只存结构，双语表各 483 键，补齐英文缺少的 268 项。对 [29 个无法解析的编号](../quest-packs/ftb-1.21.1/legacy-ids.json)建立固定映射并同步关联和翻译。其余有效编号不动。FTB 存盘时还把 15 项道途物品栈显示数改成 1，现将原数值放在判定项自身的 count 字段。未修改道途程序和奖励。详见[任务说明](FTB_1211.md)。
+- **升级工具**　`tools/quests/prepare_update.py` 对照本实例已经保存的主章，按唯一进度保留已分配的有效编号，只生成新目录，发现重号或未知任务即停止。旧 `export_quests.py` 的 1.21.1 部分改写到 build/quest-history，防止损坏正式章，26.x 的历史文件未动。check_handoff.py 能核对 FTB 重存格式。check_trails.py 校验正数编号、依赖图、旧包对照、收集目标和双语。test_prepare_update.py 的四个测试覆盖两种输入、冲突、重复输出、保存格式和真实计数差异。
+- **运行时**　测试材料均在 build/trails16。locale-zh_cn-1798278423 的 475 个显示字段及 15 个收集目标、重开后的 locale-en_us-1798278483 的 483 个字段全部匹配。对第一份 JAR 升级副本 isolated-live-1798277325 的已改号章节生成更新，再用旧世界副本打开 locale-zh_cn-1798278516。191 对任务与目标编号全部相同、中文 483 个显示字段全部匹配、主章前置 158 条。队伍文件 500 条开始、631 条完成和 284 条目标进度逐条相同。未实测个人存档或从零生存全流程。
+- **回归**　第一次离线构建使用默认缓存未找到 ModDevGradle 2.0.146。后续命令将 GRADLE_USER_HOME 指向仓库的 .gradle-user-home，使用 JDK 25。恢复前置后 shop-locale2 中「落地拾穗」未结算，原夹具跳过了共鸣之心。RoseWorkshopTest 先让背包检测紫水晶碎片与共鸣之心，并额外断言根任务、共鸣与显现。shop-locale3 的 BLUSH_KEEPSAKES_CLIENT_PASS、ROSE_WORKSHOP_CLIENT_PASS、ROSE_ALLOY_CLIENT_PASS 全部通过。TrailChecks 新增客户端可读性与依赖断言。root-locale4、field-locale4、release-locale4 成功，联动 8/10、TRAIL_FTB_PASS 191 项标题与正文、158 条前置关系，正式 JAR 哈希不变。外部版本检查有连接超时。
+- **恢复与离线包**　六个 FTB 文件的写入在隔离副本逐个注入异常，六次均恢复原哈希，正式更新前仍须备份。离线包 `build/trails16/absmod-0.16.0-1.21.1-ftb.zip` 已核对 12 个条目、内部校验表及随包迁移脚本。只含本体、任务及配套工具，不捆绑其他模组。
+
+- **两种编号复验**　RoseWorkshopTest 改为沿任务实际关联回查显现、共鸣和根任务。默认编号与既有实例随机编号两套配置分别通过 shop-locale5、shop-upgrade5 的三项实机回归。release-locale5 无测试标志重建成功，JAR 哈希仍为 `58cfd344db050e593dc7c820e897e8725f5ed5ab0a7a24e60ff0fe05eb18acc5`。check_handoff.py 分别识别两套配置的 0 和 29 个本地编号，均核对通过。

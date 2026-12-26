@@ -688,5 +688,756 @@
     "",
     "Stand and use your field guide with a map offhand. In the index, × means unavailable and + marks your own win.",
     "Team credit is shared. Your journal records your own kills only."
+  ],
+  "chapter.1C4E810187B7DDC2.title": "Meow Blades and Cat Care",
+  "quest.6B3C47D1AA6174D9.title": "Growing Together",
+  "quest.6B3C47D1AA6174D9.quest_desc": [
+    "Gain affection by talking, giving raw cod, traveling actively together or fighting. Daily caps apply.",
+    "See Ab's Field Guide (book + raw cod) for controls and recipes.",
+    "Manifest your spirit, right-click the air with the Bond Bell and select your spirit to see affection, the next stage's requirement and today's activity. Right-click the spirit with an empty hand to talk or with raw cod to give a gift. Reopen the details or click Refresh to see the result."
+  ],
+  "quest.4F30DF8D1CCF70D3.title": "Hear the Bell",
+  "quest.4F30DF8D1CCF70D3.quest_desc": [
+    "Use a Bond Bell to call one of your nearby cats that can reach you.",
+    "See Ab's Field Guide (book + raw cod) for controls and recipes.",
+    "Place copper ingot, pink dye, copper ingot across the top row and copper ingot, amethyst shard, copper ingot across the middle row. Put string in the bottom center and leave both corners empty.",
+    "Right-click your tamed cat with the bell to select it. Step back a few blocks, then sneak and right-click the air to call it. The cat must be loaded, within 16 blocks and able to reach you.",
+    "Right-click the air to see your companions and their last known locations. You can recall your original blade from a nearby spirit's details if its original slot or the Spectral Meow Blade slot is available."
+  ],
+  "quest.0B907F18604F3767.title": "The Chocolate Secret",
+  "quest.0B907F18604F3767.quest_desc": [
+    "Observe a non-pink kitten with recorded parents that expresses bb in the black or chocolate coat family.",
+    "See Ab's Field Guide (book + raw cod) for controls and recipes.",
+    "Use the guide to find Bb carriers. When both parents are Bb, each kitten has a 25% chance of inheriting bb. Choose the black or chocolate family and observe the offspring. Cinnamon, orange and pink coats do not qualify."
+  ],
+  "quest.0C40FE16BD0D9954.title": "Explore the Cat Collection",
+  "quest.0C40FE16BD0D9954.quest_desc": [
+    "Observe at least one cat, then use a filter in the guide's Cat Collection.",
+    "See Ab's Field Guide (book + raw cod) for controls and recipes.",
+    "Right-click a cat with the guide to record it. Sneak and right-click the air with the guide. Click coat color, pattern or eyes to cycle through filters. You can also show only your own cats."
+  ],
+  "quest.34E3BF58AE347BCB.title": "A Hidden Color",
+  "quest.34E3BF58AE347BCB.quest_desc": [
+    "Check the odds for a pair, then breed and observe a kitten with the dd dilution genotype.",
+    "See Ab's Field Guide (book + raw cod) for controls and recipes."
+  ],
+  "quest.5E13E7815F3499D9.title": "A Cat Family",
+  "quest.5E13E7815F3499D9.quest_desc": [
+    "Tame two adult cats, feed them fish to breed them, then observe their kitten with the guide.",
+    "See Ab's Field Guide (book + raw cod) for controls and recipes."
+  ],
+  "quest.1D4B5A29C0F24A55.title": "Soft Lilac",
+  "quest.1D4B5A29C0F24A55.quest_desc": [
+    "Observe a non-pink kitten with recorded parents that expresses bb dd in the black or chocolate coat family.",
+    "See Ab's Field Guide (book + raw cod) for controls and recipes.",
+    "If both parents are Dd Bb, each kitten has a 6.25% chance of inheriting bb dd. Two bb dd parents always pass on that combination. Colorpoint kittens can also qualify."
+  ],
+  "quest.6EF7AAC7E947FCF4.title": "Triple Recessive",
+  "quest.6EF7AAC7E947FCF4.quest_desc": [
+    "Observe a non-pink kitten with recorded parents that expresses dd bb cscs in the black or chocolate coat family.",
+    "See Ab's Field Guide (book + raw cod) for controls and recipes.",
+    "Two Dd Bb Ccs parents give each kitten a 1/64 chance (about 1.56%) of dd bb cscs. There is no guaranteed result. Try breeding lilac and colorpoint cats separately first, then plan the cross. Coat collecting is optional for Meow Blade progression."
+  ],
+  "quest.748803B75D9C83A3.title": "A Moonfelt Home",
+  "quest.748803B75D9C83A3.quest_desc": [
+    "Use a Bond Bell to assign a Moonfelt Cat Nest to one of your tamed cats.",
+    "See Ab's Field Guide (book + raw cod) for controls and recipes.",
+    "Put string in the top corners and leave the center empty. Fill the middle row with 3 white wool and the bottom row with 3 planks of any kind.",
+    "Right-click your tamed cat with the Bond Bell, then right-click a placed nest to bind it. Right-click the nest with an empty hand to send the cat home. Sneak and right-click to unbind it. The cat needs a clear path and must be within 16 blocks."
+  ],
+  "quest.0F0848705704F039.title": "Meet a New Friend",
+  "quest.0F0848705704F039.quest_desc": [
+    "Use Ab's Field Guide to check a cat's dilution genes.",
+    "See Ab's Field Guide (book + raw cod) for controls and recipes."
+  ],
+  "quest.633AE1D0131E8C4E.title": "Two Different Stars",
+  "quest.633AE1D0131E8C4E.quest_desc": [
+    "Observe a kitten with recorded parents and two different eye colors.",
+    "See Ab's Field Guide (book + raw cod) for controls and recipes.",
+    "Odd eyes can be inherited or arise from a random change in eye color. They have no effect on health and impose no new sex restrictions."
+  ],
+  "quest.5E5A60C0C13015A4.title": "Cat Kaleidoscope",
+  "quest.5E5A60C0C13015A4.quest_desc": [
+    "Observe a newborn kitten with a combination of coat traits.",
+    "See Ab's Field Guide (book + raw cod) for controls and recipes.",
+    "There are 2048 standard combinations and 256 pink ones. Collect them by base color, pattern, white spotting, eye color and colorpoint markings. Existing cats keep their looks. Breed new kittens to discover combinations."
+  ],
+  "quest.187A1C164CF6064B.title": "Patterns of Every Kind",
+  "quest.187A1C164CF6064B.quest_desc": [
+    "Observe a kitten with recorded parents and a non-solid coat pattern.",
+    "See Ab's Field Guide (book + raw cod) for controls and recipes.",
+    "Each trait comes from one parent and also has a 1/32 chance to change at random. Use the guide to inspect traits and plan pairings. This is a simplified model of inheritance."
+  ],
+  "quest.36EE8561675FBA69.title": "Pawprints on the Family Tree",
+  "quest.36EE8561675FBA69.quest_desc": [
+    "Open the family tree of a cat with recorded parents from your Cat Collection.",
+    "See Ab's Field Guide (book + raw cod) for controls and recipes.",
+    "First observe a kitten with a recorded lineage. Open the guide's collection and click that kitten. You can click parents and offspring you have observed. Unobserved parents appear as empty slots."
+  ],
+  "quest.0CEB75F537D7A006.title": "A Rare Blush",
+  "quest.0CEB75F537D7A006.quest_desc": [
+    "Observe a pink kitten. Two ordinary parents have a 1/16384 chance per kitten. This fantasy mutation is optional.",
+    "See Ab's Field Guide (book + raw cod) for controls and recipes.",
+    "The odds are 1/16384 with two ordinary parents, 1/1024 with one pink parent and 1/128 with two pink parents. Each kitten rolls independently, with no guaranteed result. Dye cannot produce this pale milky pink coat, and reloading the world does not reroll it. The main route never requires it."
+  ],
+  "quest.386ABD768F5DA804.title": "Colorpoint",
+  "quest.386ABD768F5DA804.quest_desc": [
+    "Observe a colorpoint kitten with recorded parents that expresses cscs.",
+    "See Ab's Field Guide (book + raw cod) for controls and recipes.",
+    "Look for Ccs carriers or cscs cats of Siamese ancestry. The chance of cscs is 25% for Ccs × Ccs and 100% for cscs × cscs. B/b and D/d also affect the color of the points."
+  ],
+  "quest.2C65ACFCEBE608D6.title": "A Measured Heavy Strike",
+  "quest.2C65ACFCEBE608D6.quest_desc": [
+    "Land a Dark Blade Heavy Strike. The default key is G and can be rebound. The windup lasts 0.6 seconds and the cooldown is 8 seconds. A purple ring marks a hit.",
+    "See Ab's Field Guide (book + raw cod) for controls and recipes.",
+    "Equip a Dark Meow Blade in your main hand. No materials are consumed. Aim at a creature you can attack, press the heavy strike key (G by default) and keep your aim steady through the windup.",
+    "Normal dark attacks make short purple arcs. The heavy strike bar shows readiness, windup and cooldown. A purple ring confirms a hit. Switching blades or opening a screen interrupts the windup."
+  ],
+  "quest.1956B7BEEE9F4513.title": "A Dark Pact",
+  "quest.1956B7BEEE9F4513.quest_desc": [
+    "Craft in any arrangement with a netherite sword, 4 crying obsidian in separate slots and purple dye.",
+    "See Ab's Field Guide (book + raw cod) for controls and recipes."
+  ],
+  "quest.12F5B44B112375CB.title": "Dark Resonance · Stage 2",
+  "quest.12F5B44B112375CB.quest_desc": [
+    "The upgrade requires 5 affection. Bring 8 obsidian.",
+    "See Ab's Field Guide (book + raw cod) for controls and recipes.",
+    "Use the Resonance Heart to open the pink panel. Place the original blade on the left and the materials on the right. Once you meet the affection requirement, click Resonate and take back your upgraded blade."
+  ],
+  "quest.72BA6A5724618C9A.title": "Dark Resonance · Stage 3",
+  "quest.72BA6A5724618C9A.quest_desc": [
+    "The upgrade requires 12 affection. Bring 8 gold ingots and 2 blaze rods.",
+    "See Ab's Field Guide (book + raw cod) for controls and recipes.",
+    "Use the Resonance Heart to open the pink panel. Place the original blade on the left and the materials on the right. Once you meet the affection requirement, click Resonate and take back your upgraded blade."
+  ],
+  "quest.45EBBF761C694ECB.title": "Dark Resonance · Stage 4",
+  "quest.45EBBF761C694ECB.quest_desc": [
+    "The upgrade requires 22 affection. Bring 8 crying obsidian.",
+    "See Ab's Field Guide (book + raw cod) for controls and recipes.",
+    "Use the Resonance Heart to open the pink panel. Place the original blade on the left and the materials on the right. Once you meet the affection requirement, click Resonate and take back your upgraded blade."
+  ],
+  "quest.7CE9CA0A38DBECC9.title": "Dark Resonance · Stage 5",
+  "quest.7CE9CA0A38DBECC9.quest_desc": [
+    "The upgrade requires 35 affection. Bring 2 ghast tears.",
+    "See Ab's Field Guide (book + raw cod) for controls and recipes.",
+    "Use the Resonance Heart to open the pink panel. Place the original blade on the left and the materials on the right. Once you meet the affection requirement, click Resonate and take back your upgraded blade."
+  ],
+  "quest.6C9936400AD69C67.title": "Dark Resonance · Stage 6",
+  "quest.6C9936400AD69C67.quest_desc": [
+    "The upgrade requires 50 affection. Bring 2 netherite scraps.",
+    "See Ab's Field Guide (book + raw cod) for controls and recipes.",
+    "Use the Resonance Heart to open the pink panel. Place the original blade on the left and the materials on the right. Once you meet the affection requirement, click Resonate and take back your upgraded blade."
+  ],
+  "quest.170DE9D7C0DEAA94.title": "Dark Resonance · Stage 7",
+  "quest.170DE9D7C0DEAA94.quest_desc": [
+    "The upgrade requires 70 affection. Bring 8 blaze rods and 8 ender pearls.",
+    "See Ab's Field Guide (book + raw cod) for controls and recipes.",
+    "Use the Resonance Heart to open the pink panel. Place the original blade on the left and the materials on the right. Once you meet the affection requirement, click Resonate and take back your upgraded blade."
+  ],
+  "quest.3DA26732C36EF7CD.title": "Dark Resonance · Stage 8",
+  "quest.3DA26732C36EF7CD.quest_desc": [
+    "The upgrade requires 100 affection. Bring 1 netherite ingot.",
+    "See Ab's Field Guide (book + raw cod) for controls and recipes.",
+    "Use the Resonance Heart to open the pink panel. Place the original blade on the left and the materials on the right. Once you meet the affection requirement, click Resonate and take back your upgraded blade."
+  ],
+  "quest.2EE6DAB584A476BC.title": "Field Guide",
+  "quest.2EE6DAB584A476BC.quest_desc": [
+    "Craft Ab's Field Guide with a book and raw cod. Right-click the air to read it or right-click a cat to observe it.",
+    "See Ab's Field Guide (book + raw cod) for controls and recipes."
+  ],
+  "quest.4A47756BA2B0D3F5.title": "A Little Grooming",
+  "quest.4A47756BA2B0D3F5.quest_desc": [
+    "Use a Gentle Brush on your own tamed cat or manifested blade spirit.",
+    "See Ab's Field Guide (book + raw cod) for controls and recipes.",
+    "At a crafting table, place pink wool and white wool side by side. Place string directly below the white wool and a stick below the string.",
+    "Hold the brush in your main hand, approach your tamed cat or manifested spirit and right-click. Your cat turns its head and purrs. Your spirit bows its head.",
+    "Brushing your spirit and talking to it share one daily affection reward. You can still brush after claiming it."
+  ],
+  "quest.40A7C3C1C2EE40FF.title": "Meet Your Spirit",
+  "quest.40A7C3C1C2EE40FF.quest_desc": [
+    "Sneak and right-click with your blade to manifest its spirit. Sneak and right-click the spirit to recall it.",
+    "See Ab's Field Guide (book + raw cod) for controls and recipes.",
+    "Obtain a Meow Blade. Hold it in your main hand, sneak and right-click. A Spectral Meow Blade remains in the original slot. Finding your spirit again costs no extra materials.",
+    "After crossing a portal, wait on safe ground. If your spirit falls behind, hold the Spectral Meow Blade in your main hand and right-click the air to check its last known location. Return to that area.",
+    "Sneak and right-click your spirit up close to recall it. Attacking with the Spectral Meow Blade can recall a loaded spirit in the same dimension. Logging back in checks interrupted transfers. If the original slot is occupied, clear it and log back in. If you still hold the spectral blade, you can also right-click the air to retry."
+  ],
+  "quest.0CCBF2B94EB71E5E.title": "Milkshake Tea Party",
+  "quest.0CCBF2B94EB71E5E.quest_desc": [
+    "Take a milkshake from a placed Milkshake Tray.",
+    "See Ab's Field Guide (book + raw cod) for controls and recipes.",
+    "Complete the Field Guide quest first. Gather five cherry planks, two pink wool, an amethyst shard and any existing milkshake.",
+    "Place cherry planks in the top corners and leave the center empty. Put pink wool, an amethyst shard and pink wool across the middle. Fill the bottom row with 3 cherry planks.",
+    "Place the tray. With a milkshake in your main hand, right-click an empty coaster. Right-click the same coaster with an empty main hand to take the drink back and finish the quest. Guests can help themselves. Breaking the tray drops all remaining drinks."
+  ],
+  "quest.10D294E7E7DE7BAA.title": "First Meow",
+  "quest.10D294E7E7DE7BAA.quest_desc": [
+    "Craft in any arrangement with a diamond sword, 4 amethyst shards in separate slots, raw cod and pink dye.",
+    "See Ab's Field Guide (book + raw cod) for controls and recipes.",
+    "Hold Attack with a normal Meow Blade in your main hand. Only valid primary hits build your combo. The bar shows your current stacks, when you reach the cap and how stacks decay."
+  ],
+  "quest.3FA472D83CF0C5FF.title": "Normal Resonance · Stage 2",
+  "quest.3FA472D83CF0C5FF.quest_desc": [
+    "Recall your original blade first. The upgrade requires 10 affection. Bring 8 amethyst shards and 8 copper ingots.",
+    "See Ab's Field Guide (book + raw cod) for controls and recipes.",
+    "Use the Resonance Heart to open the pink panel. Place the original blade on the left and the materials on the right. Once you meet the affection requirement, click Resonate and take back your upgraded blade."
+  ],
+  "quest.3AAF35B040478285.title": "Normal Resonance · Stage 3",
+  "quest.3AAF35B040478285.quest_desc": [
+    "Recall your original blade first. The upgrade requires 25 affection. Bring 2 diamonds and 16 lapis lazuli.",
+    "See Ab's Field Guide (book + raw cod) for controls and recipes.",
+    "Use the Resonance Heart to open the pink panel. Place the original blade on the left and the materials on the right. Once you meet the affection requirement, click Resonate and take back your upgraded blade."
+  ],
+  "quest.12780AC709DDADD0.title": "Normal Resonance · Stage 4",
+  "quest.12780AC709DDADD0.quest_desc": [
+    "Recall your original blade first. The upgrade requires 45 affection. Bring 4 amethyst blocks and 4 ender pearls.",
+    "See Ab's Field Guide (book + raw cod) for controls and recipes.",
+    "Use the Resonance Heart to open the pink panel. Place the original blade on the left and the materials on the right. Once you meet the affection requirement, click Resonate and take back your upgraded blade."
+  ],
+  "quest.6FBE68BD3C4AB5FB.title": "Normal Resonance · Stage 5",
+  "quest.6FBE68BD3C4AB5FB.quest_desc": [
+    "Recall your original blade first. The upgrade requires 70 affection. Bring 4 diamonds and 4 blaze rods.",
+    "See Ab's Field Guide (book + raw cod) for controls and recipes.",
+    "Use the Resonance Heart to open the pink panel. Place the original blade on the left and the materials on the right. Once you meet the affection requirement, click Resonate and take back your upgraded blade."
+  ],
+  "quest.58C6F838B8646DCB.title": "Normal Resonance · Stage 6",
+  "quest.58C6F838B8646DCB.quest_desc": [
+    "Recall your original blade first. The upgrade requires 100 affection. Bring 2 ghast tears, 4 phantom membranes and 8 amethyst blocks.",
+    "See Ab's Field Guide (book + raw cod) for controls and recipes.",
+    "Use the Resonance Heart to open the pink panel. Place the original blade on the left and the materials on the right. Once you meet the affection requirement, click Resonate and take back your upgraded blade."
+  ],
+  "quest.4BF138F905D4A819.title": "Normal Resonance · Stage 7",
+  "quest.4BF138F905D4A819.quest_desc": [
+    "Recall your original blade first. The upgrade requires 140 affection. Bring 16 chorus fruit, 2 shulker shells and 4 diamonds.",
+    "See Ab's Field Guide (book + raw cod) for controls and recipes.",
+    "Use the Resonance Heart to open the pink panel. Place the original blade on the left and the materials on the right. Once you meet the affection requirement, click Resonate and take back your upgraded blade."
+  ],
+  "quest.0A372975825F2B68.title": "Normal Resonance · Stage 8",
+  "quest.0A372975825F2B68.quest_desc": [
+    "Recall your original blade first. The upgrade requires 190 affection. Bring 1 nether star and 1 heart of the sea.",
+    "See Ab's Field Guide (book + raw cod) for controls and recipes.",
+    "Use the Resonance Heart to open the pink panel. Place the original blade on the left and the materials on the right. Once you meet the affection requirement, click Resonate and take back your upgraded blade.",
+    "Heart Mirror of the Same Soul\n\nPlace an amethyst block at the top center, an amethyst shard on either side of Pink Glowing Glass in the middle row, and crying obsidian at the bottom center. Leave two clear blocks above the mirror. Right-click it with your original Stage 8 blade from the normal path and keep that blade in your main hand. Stay within 12 blocks of a mirror you built or within 34 blocks of the arena center for the arena mirror."
+  ],
+  "quest.14107493DB5542A5.title": "Resonance Heart",
+  "quest.14107493DB5542A5.quest_desc": [
+    "Craft in any arrangement with 4 amethyst shards, a gold ingot and pink dye. Right-click to open Resonance.",
+    "See Ab's Field Guide (book + raw cod) for controls and recipes.",
+    "Right-click with the Resonance Heart in your main hand. Place your recalled original blade in the upper-left slot of the pink panel and add the materials on the right.",
+    "Hover over each required material to see how many you still need. Check the affection gap, click Resonate, then retrieve your blade. Each session upgrades one stage. Reopen the panel for the next upgrade.",
+    "If a session is interrupted, log back in. Unconfirmed blades and materials are returned. A saved upgrade finishes exactly once. If your inventory is full, make room and reopen the workshop with the Resonance Heart to collect your items."
+  ],
+  "quest.5093C5A19DFEFCB0.title": "A Blade and a Bond",
+  "quest.5093C5A19DFEFCB0.quest_desc": [
+    "Find an amethyst shard or crying obsidian to begin your Meow Blade journey.",
+    "See Ab's Field Guide (book + raw cod) for controls and recipes."
+  ],
+  "quest.4C1B8CF84280F105.title": "A Look of Her Own",
+  "quest.4C1B8CF84280F105.quest_desc": [
+    "Equip your manifested blade spirit with a handcrafted adornment.",
+    "See Ab's Field Guide (book + raw cod) for controls and recipes.",
+    "Combine a gold nugget, string and one special ingredient in any arrangement. Use pink wool for the Blossom Clip or an amethyst shard for the Moon Clip. See pages 32–33 of Ab's Field Guide for the other ten designs.",
+    "Keep the adornment in your inventory and manifest your spirit. Right-click the air with the Bond Bell, open your nearby spirit's details and click Adornments.",
+    "Browse the pages to change or put away a design. Adornments are reusable. The look stays with that blade."
+  ],
+  "quest.03E3D6EFF96763A4.title": "One More Round",
+  "quest.03E3D6EFF96763A4.quest_desc": [
+    "Play a full game of Tic-Tac-Toe with your spirit through the Bond Bell.",
+    "See Ab's Field Guide (book + raw cod) for controls and recipes.",
+    "Manifest your spirit and stay nearby. No extra materials are needed. Right-click the air with the Bond Bell, open your spirit's details and click Companion Games.",
+    "Select Spirit Tic-Tac-Toe. You play X and go first. Your spirit plays O. The first to line up three marks wins.",
+    "Finish the match to complete the quest. Wins, losses and draws all count."
+  ],
+  "quest.36ED45ABD53F632E.title": "Five in a Row",
+  "quest.36ED45ABD53F632E.quest_desc": [
+    "Finish a game of Gomoku with your spirit.",
+    "See Ab's Field Guide (book + raw cod) for controls and recipes.",
+    "Manifest your spirit and stay nearby. No extra materials are needed. Right-click the air with the Bond Bell, open your spirit's details and click Companion Games.",
+    "Select Gomoku. Line up five stones horizontally, vertically or diagonally on the 9×9 board to win.",
+    "Finish the match to complete the quest. Wins, losses and draws all count."
+  ],
+  "quest.77E539A2439BD876.title": "Turn the Tables",
+  "quest.77E539A2439BD876.quest_desc": [
+    "Finish a game of Reversi with your spirit.",
+    "See Ab's Field Guide (book + raw cod) for controls and recipes.",
+    "Manifest your spirit and stay nearby. No extra materials are needed. Right-click the air with the Bond Bell, open your spirit's details and click Companion Games.",
+    "Select Reversi. You play black and go first. Click a dotted square to trap and flip white discs. A player with no legal move automatically passes. Whoever has more discs at the end wins.",
+    "Finish the match to complete the quest. Wins, losses and draws all count."
+  ],
+  "quest.0D575533E7E4BE32.title": "First Paw Imprint",
+  "quest.0D575533E7E4BE32.quest_desc": [
+    "Hold any physical Meow Blade in your main hand and an amethyst shard in your offhand. Right-click a smithing table without sneaking to imprint one Paw Crystal at a time. You keep your blade and its durability. Spectral blades cannot imprint crystals."
+  ],
+  "quest.73663AD296E12DB4.title": "Feline Curios",
+  "quest.73663AD296E12DB4.quest_desc": [
+    "Craft any charm with a Paw Crystal and equip it to gain its ability.",
+    "Each of the seven workshop charms takes one Paw Crystal plus two ingredients in any order. For the Paw Signet, add a gold nugget and a rabbit's foot. Dusk Ears take leather and a golden carrot. Quarry Mittens take rabbit hide and an iron ingot. Spring Slippers take pink wool and a rabbit's foot.",
+    "The Tide Pendant takes string and a nautilus shell. The Fishbone Sash takes leather and sugar. The Cloud Mantle takes pink wool and a phantom membrane. Equip charms in their matching Curios slots. Without Curios, you can activate one charm by holding it in your offhand."
+  ],
+  "quest.7392A4DC071C23DC.title": "Rose Toolkit",
+  "quest.7392A4DC071C23DC.quest_desc": [
+    "Upgrade any iron tool at a smithing table.",
+    "At a smithing table, place pink dye on the left, an iron tool, iron armor piece or original Farmer's Delight utensil in the middle, and a Paw Crystal on the right. You can finish a stove, cutting board, cooking pot, skillet, wooden basket, bamboo basket, oak cabinet or iron knife. Light the stove with flint and steel."
+  ],
+  "quest.3162B5683E346F88.title": "Rose Guard",
+  "quest.3162B5683E346F88.quest_desc": [
+    "Upgrade any piece of iron armor at a smithing table.",
+    "At a smithing table, place pink dye on the left, an iron tool, iron armor piece or original Farmer's Delight utensil in the middle, and a Paw Crystal on the right. You can finish a stove, cutting board, cooking pot, skillet, wooden basket, bamboo basket, oak cabinet or iron knife. Light the stove with flint and steel."
+  ],
+  "quest.4693819EF9BFE0C8.title": "Cherry Kitchen",
+  "quest.4693819EF9BFE0C8.quest_desc": [
+    "With Farmer's Delight installed, upgrade one of its original kitchen utensils at a smithing table.",
+    "At a smithing table, place pink dye on the left, an iron tool, iron armor piece or original Farmer's Delight utensil in the middle, and a Paw Crystal on the right. You can finish a stove, cutting board, cooking pot, skillet, wooden basket, bamboo basket, oak cabinet or iron knife. Light the stove with flint and steel."
+  ],
+  "quest.5406BA805FADBDB3.title": "Follow the Whiskers",
+  "quest.5406BA805FADBDB3.quest_desc": [
+    "Use the Whisker Compass to find one of your cats or your manifested Blade Spirit.",
+    "Hold your own Stage II or higher Meow Blade in your main hand and a regular compass in your offhand. Right-click a cartography table without sneaking to calibrate the compass. Equip the Whisker Compass and sneak. Petals point to your nearest cat or Blade Spirit within 24 blocks. The distance appears above your hotbar."
+  ],
+  "quest.1815871D23A3FE7B.title": "Gather on Landing",
+  "quest.1815871D23A3FE7B.quest_desc": [
+    "Wear the Petal Gleaning Anklet and land while sneaking to pick up a stack of dropped items.",
+    "Manifest your Stage III or higher Blade Spirit. With a rabbit's foot in your offhand, finish any board game with her, win or lose. Equip the anklet and land while sneaking after falling at least 2.5 blocks. It gathers up to 12 visible stacks you can pick up within 4 blocks. Fall damage still applies."
+  ],
+  "quest.1CB5786F600C5910.title": "Bottle the Rain",
+  "quest.1CB5786F600C5910.quest_desc": [
+    "Wear the Rainfish Locket and catch rain in a glass bottle under the open sky.",
+    "Have your Blade Spirit stand in the rain under the open sky. Hold a glass bottle in your offhand and give her raw cod from your main hand as your first gift of the day. Equip the locket and stand in the open rain. Look up at least 45° and right-click the air with an empty glass bottle in your main hand to fill it with water."
+  ],
+  "quest.79667ABB4706871A.title": "Rose Gold Alloy",
+  "quest.79667ABB4706871A.quest_desc": [
+    "Craft a Rose Gold Ingot.",
+    "Combine 2 gold ingots, 4 copper ingots and 1 Paw Crystal in any arrangement on a crafting table for 2 Rose Gold Ingots. Pack 9 ingots into a Block of Rose Gold or unpack it to recover all 9. Use the ingots at an anvil to repair any piece of rose gold gear.",
+    "Craft a Rose Gold Upgrade Smithing Template with one diamond, one copper block, one Paw Crystal and one pink dye in any order. To get two templates, put the template at the top center, a copper block in the center and gold ingots in the other seven slots. Each upgrade consumes one template and one Rose Gold Ingot."
+  ],
+  "quest.47BD3124D2193A99.title": "A Silken Edge",
+  "quest.47BD3124D2193A99.quest_desc": [
+    "Upgrade a tool to rose gold for built-in Silk Touch.",
+    "Craft a Rose Gold Upgrade Smithing Template with one diamond, one copper block, one Paw Crystal and one pink dye in any order. To get two templates, put the template at the top center, a copper block in the center and gold ingots in the other seven slots. Each upgrade consumes one template and one Rose Gold Ingot.",
+    "At the smithing table, place the template, a diamond pickaxe, axe, shovel, hoe or sword, and a Rose Gold Ingot from left to right. All five tools come with Silk Touch I. Try mining glass. Remove Fortune before upgrading. Existing wear, custom names and compatible enchantments carry over."
+  ],
+  "quest.168F83FDF865767D.title": "Rose Gold Armor",
+  "quest.168F83FDF865767D.quest_desc": [
+    "Use the template to upgrade any piece of diamond armor.",
+    "Craft a Rose Gold Upgrade Smithing Template with one diamond, one copper block, one Paw Crystal and one pink dye in any order. To get two templates, put the template at the top center, a copper block in the center and gold ingots in the other seven slots. Each upgrade consumes one template and one Rose Gold Ingot.",
+    "Use the same template and ingot recipe to upgrade a diamond helmet, chestplate, leggings and boots one piece at a time. The set retains diamond-level protection and gains durability and enchantability. Silk Touch comes from the tool you hold."
+  ],
+  "quest.06C33725DCF2BBF5.title": "Blush Cookery",
+  "quest.06C33725DCF2BBF5.quest_desc": [
+    "Obtain any Blush kitchen item from Kaleidoscope Cookery. This quest requires that mod.",
+    "With Kaleidoscope Cookery 1.6.0 installed, place a Rose Gold Upgrade Smithing Template, the original utensil and a Rose Gold Ingot in the smithing table. Blush stoves, woks, stockpots, lids, steamers, roasting spits, cutting boards, millstones, oil pots, enamel basins and spatulas keep their original controls.",
+    "You can also finish utensil racks, fruit baskets, bamboo trays, teapots, empty cups, all eight cups of tea, clay-pot milk tea, four kinds of kitchen knife, the sickle, recipe, transmutation lunch bag and trash can. Filled containers keep their contents. One Blush item completes the quest."
+  ],
+  "quest.3AA11E663BD2F070.title": "Beyond the Bloom",
+  "quest.3AA11E663BD2F070.quest_desc": [
+    "Obtain an enchanted Rose tool or piece of Rose armor.",
+    "At a smithing table, place pink dye on the left, an iron tool, iron armor piece or original Farmer's Delight utensil in the middle, and a Paw Crystal on the right. You can finish a stove, cutting board, cooking pot, skillet, wooden basket, bamboo basket, oak cabinet or iron knife. Light the stove with flint and steel.",
+    "The four Rose tools and four Rose armor pieces add one effective level to every existing enchantment, even above its normal limit. Efficiency V works as VI and Protection IV as V. No extra imprint is needed. Enchant plain gear first. Curses also gain a level. Anvils and grindstones use the underlying levels."
+  ],
+  "quest.2AA18B80E5226D11.title": "Windows in Bloom",
+  "quest.2AA18B80E5226D11.quest_desc": [
+    "Obtain a Pink Glowing Glass Pane.",
+    "Combine 4 pink stained glass blocks and 1 glowstone dust on a crafting table to make 4 Pink Glowing Glass blocks. Arrange 6 blocks in two full rows for 16 panes. Both emit light level 12 and drop themselves when broken. Panes connect to adjacent panes."
+  ],
+  "quest.563AE4F1ED152BCA.title": "A Blush Gallery",
+  "quest.563AE4F1ED152BCA.quest_desc": [
+    "Obtain a Pink Clear Display Frame and try displaying your Meow Blade at home.",
+    "Combine an item frame, 1 Pink Glowing Glass Pane and 1 Pink Petals item in any order. Right-click a wall, floor or ceiling to mount the open-center frame. Right-click with an item to display it and right-click again to rotate it. In Survival, hit the display once to remove the item, then hit the frame to take it down."
+  ],
+  "quest.080AD3073C650462.title": "Two Blossom Lamps",
+  "quest.080AD3073C650462.quest_desc": [
+    "Obtain a Cherry Blossom Floor Lamp and a Cherry Blossom Table Lamp.",
+    "Put paper, Pink Glowing Glass and paper across the top row. Place a cherry slab directly below the glass for a table lamp. For a floor lamp, replace that slab with a cherry fence and put a cherry slab at the bottom center. The floor lamp needs a solid floor and two blocks of headroom. Right-click either half with an empty hand to toggle it. The table lamp stays lit."
+  ],
+  "quest.4E879B6570E66FD8.title": "A Cherry Tea Room",
+  "quest.4E879B6570E66FD8.quest_desc": [
+    "Obtain a Cherry Tea Table, Cherry Flower Stand and Cherry Storage Cabinet.",
+    "For a tea table, put 3 cherry slabs in a row above a cherry fence, Pink Petals and another cherry fence. Stack a cherry slab, cherry fence and cherry slab vertically to make a flower stand that holds a flowerpot on top. For a 27-slot cabinet, fill the top and bottom rows with cherry slabs and put Pink Petals, a barrel and Pink Petals across the middle."
+  ],
+  "quest.1D4D2E8F48E7AA03.title": "Set the Table",
+  "quest.1D4D2E8F48E7AA03.quest_desc": [
+    "Fit a Milkshake Tray to a Cherry Tea Table.",
+    "Tea for Two\n\nRight-click the top of a Cherry Tea Table with a Milkshake Tray, then put a milkshake on any coaster. Use your Bond Bell on your own Blade Spirit, then on the cup you want to serve. Leave a clear block of walkable ground beside the table."
+  ],
+  "quest.1846776214F76AB8.title": "An Invitation to Tea",
+  "quest.1846776214F76AB8.quest_desc": [
+    "Invite your Blade Spirit and let her finish the cup you chose.",
+    "Tea for Two\n\nRight-click the top of a Cherry Tea Table with a Milkshake Tray, then put a milkshake on any coaster. Use your Bond Bell on your own Blade Spirit, then on the cup you want to serve. Leave a clear block of walkable ground beside the table.",
+    "Serving a Cup\n\nEach finished drink returns one empty bucket. A shared drink and a conversation count toward the same daily affection reward. Ring the bell on your spirit again, leave the table, remove the cup or break the table to cancel the invitation. Visitors can take cups too. Breaking the table drops the table, tray and remaining cups."
+  ],
+  "quest.79F2310DDDF5539A.title": "Home for a Nap",
+  "quest.79F2310DDDF5539A.quest_desc": [
+    "Let your cat return to its bound nest and lie down.",
+    "Nest Diary\n\nBind the nest to your cat and let it follow a clear path home from within 16 blocks. The location and world tick are recorded when it lies down. In the guide's collection, click your cat, then the first row of its family tree to select it. Check the Bond Bell's Companions page for its latest return.",
+    "A Cherry Corner\n\nA Cherry Paw Cushion also works as a nest. Place Pink Petals at the top center, then pink wool, a cherry slab and pink wool in the row below. For a Cherry Scratching Post, center pink wool above string and fill the bottom row with cherry slabs. Select your cat with the bell, then use the bell on the post beside your awake cat."
+  ],
+  "quest.0CE33A72B13EAAD6.title": "Enter the Mirror",
+  "quest.0CE33A72B13EAAD6.quest_desc": [
+    "Start the trial with your own bound, original normal Stage VIII Meow Blade.",
+    "Heart Mirror\n\nPlace an amethyst block at the top center, an amethyst shard, Pink Glowing Glass and another shard across the middle, and crying obsidian at the bottom center. Leave two blocks clear above the mirror. Right-click it with your own original normal Stage VIII Meow Blade and keep that blade in your main hand. Stay within 12 blocks of a mirror you placed or within 34 blocks of the arena center for the arena mirror."
+  ],
+  "quest.19EF437F13F31165.title": "Face Your Echo",
+  "quest.19EF437F13F31165.quest_desc": [
+    "Strike during the Mirror Echo's recovery and defeat it with the original blade you brought into the trial.",
+    "Heart Mirror\n\nPlace an amethyst block at the top center, an amethyst shard, Pink Glowing Glass and another shard across the middle, and crying obsidian at the bottom center. Leave two blocks clear above the mirror. Right-click it with your own original normal Stage VIII Meow Blade and keep that blade in your main hand. Stay within 12 blocks of a mirror you placed or within 34 blocks of the arena center for the arena mirror.",
+    "Stage IX Resonance\n\nSidestep the white line, move out of the purple landing zone and attack the Mirror Echo as its shards spread apart. You can retry if you lose. Only the original blade used in the trial earns the victory. Bring that blade and 16 amethyst blocks to the Resonance Workshop. Confirm the upgrade at 250 affection. If you die, recover your blade according to your world's death drop rules."
+  ],
+  "quest.4ACE82CA4A3C572B.title": "IX · One Soul",
+  "quest.4ACE82CA4A3C572B.quest_desc": [
+    "Complete Stage IX resonance with the same normal Stage VIII blade that won the Heart Mirror trial.",
+    "Stage IX Resonance\n\nSidestep the white line, move out of the purple landing zone and attack the Mirror Echo as its shards spread apart. You can retry if you lose. Only the original blade used in the trial earns the victory. Bring that blade and 16 amethyst blocks to the Resonance Workshop. Confirm the upgrade at 250 affection. If you die, recover your blade according to your world's death drop rules."
+  ],
+  "quest.380BF67747B66180.title": "Cherry Blossom Lantern",
+  "quest.380BF67747B66180.quest_desc": [
+    "On a crafting table, put a chain at the top center, Pink Petals, a lantern and Pink Petals across the middle, and cherry planks at the bottom center.",
+    "Hold the lantern in your offhand or wear it in the Curios belt slot, then walk into the dark. It gives no light in a regular inventory slot."
+  ],
+  "quest.4CCA65CFC041C1DB.title": "Blossom Hunt",
+  "quest.4CCA65CFC041C1DB.quest_desc": [
+    "Collect a Fragrant Cherry Blossom from a cherry tree.",
+    "Fragrant Blossoms\n\nNaturally grown cherry leaves have a 1 in 8 chance to drop a Fragrant Cherry Blossom when they decay or you break them by hand. Shears, Silk Touch and player-placed leaves yield no blossoms. Use the blossom in cooking or plant it on the underside of cherry leaves to grow Hanging Cherries."
+  ],
+  "quest.4826AA0A572418C6.title": "Ripe on the Branch",
+  "quest.4826AA0A572418C6.quest_desc": [
+    "Right-click a ripe cluster with an empty hand to harvest Dew Cherries yourself.",
+    "Branch Harvest\n\nSome vanilla cherry leaves bloom underneath at light level 9 or higher if the block below is empty. The fruit passes through four stages, from bud to green fruit to blushing fruit to ripe pink cherries. Right-click a pale pink cluster with an empty hand for 2–3 Dew Cherries. The branch will bear fruit again. Each use of bone meal advances growth by one stage."
+  ],
+  "quest.4D1BB9AD0FF872C1.title": "Blossom Honey Tea",
+  "quest.4D1BB9AD0FF872C1.quest_desc": [
+    "Make Cherry Blossom Honey Tea at a crafting table.",
+    "Blossom Drinks\n\nFor Cherry Blossom Honey Tea, use 1 Fragrant Cherry Blossom, 1 honey bottle and 1 empty glass bottle. Crafting returns the honey bottle empty, and drinking the tea returns the other bottle. For Dew Cherry Cordial, use 2 Dew Cherries, 1 sugar and 1 empty glass bottle. You can drink either even when full."
+  ],
+  "quest.4417FF41885006BC.title": "Bottle the Harvest",
+  "quest.4417FF41885006BC.quest_desc": [
+    "Make Dew Cherry Cordial.",
+    "Blossom Drinks\n\nFor Cherry Blossom Honey Tea, use 1 Fragrant Cherry Blossom, 1 honey bottle and 1 empty glass bottle. Crafting returns the honey bottle empty, and drinking the tea returns the other bottle. For Dew Cherry Cordial, use 2 Dew Cherries, 1 sugar and 1 empty glass bottle. You can drink either even when full."
+  ],
+  "quest.4B862CE9293E047F.title": "Dumplings Under the Blossoms",
+  "quest.4B862CE9293E047F.quest_desc": [
+    "Turn a blossom and wheat into a Blossom Dumpling Skewer.",
+    "Spring Sweets\n\nFor a Blossom Dumpling Skewer, use 1 Fragrant Cherry Blossom, 1 wheat, 1 sugar and 1 stick. For a Spring Cherry Tart, combine one each of Dew Cherries, Fragrant Cherry Blossom, wheat, egg and sugar. Both recipes work in any arrangement on a crafting table."
+  ],
+  "quest.4AB30C381479BA4D.title": "Spring Cherry Tart",
+  "quest.4AB30C381479BA4D.quest_desc": [
+    "Make a Spring Cherry Tart with fruit and a blossom.",
+    "Spring Sweets\n\nFor a Blossom Dumpling Skewer, use 1 Fragrant Cherry Blossom, 1 wheat, 1 sugar and 1 stick. For a Spring Cherry Tart, combine one each of Dew Cherries, Fragrant Cherry Blossom, wheat, egg and sugar. Both recipes work in any arrangement on a crafting table."
+  ],
+  "quest.4EC12E877A6B9481.title": "First Spring Bath",
+  "quest.4EC12E877A6B9481.quest_desc": [
+    "Bathe in water source blocks warmed by a Blossom Spring Stone.",
+    "Build a Spring\n\nHot springs sometimes form on level clearings in cherry groves. To make your own, put a Fragrant Cherry Blossom at the top center of a crafting table, calcite, a campfire and calcite across the middle, and calcite at the bottom center. Set the Blossom Spring Stone in the pool floor and fill a single 3×3 layer above it with connected, still water source blocks."
+  ],
+  "quest.4565BF284D5262AF.title": "A Shared Soak",
+  "quest.4565BF284D5262AF.quest_desc": [
+    "Bathe with your own Blade Spirit for 5 uninterrupted seconds.",
+    "A Shared Soak\n\nEnter the still water above the stone for Regeneration I and Resistance I. Manifest your Blade Spirit and lead her into the same pool. Spend 5 continuous seconds together in the water for +1 affection. Each soul can earn this once per Overworld day, separately from conversation and tea.",
+    "To manifest your spirit, hold a physical Meow Blade in your main hand and sneak-right-click the air. Lead her into the shallow pool and stay near the same Blossom Spring Stone."
+  ],
+  "quest.71E0E638CC9A8001.title": "Open the Blossom Gate",
+  "quest.71E0E638CC9A8001.quest_desc": [
+    "Build an upright frame of cherry logs, 4 blocks wide and 5 high on the outside. Leave a 2×3 opening. You may omit the corners.",
+    "Hold a Fragrant Cherry Blossom and right-click the top face of either inner log along the bottom edge. Walk through the portal when petals appear inside the frame."
+  ],
+  "quest.71E0E638CC9A8002.title": "Court of Falling Blossoms",
+  "quest.71E0E638CC9A8002.quest_desc": [
+    "Pass through the flower gate with hanging lamps to the south. Head north along the flat, pale cherry floor. Use your own original normal Stage VIII Meow Blade on the Heart Mirror just north of center to begin the trial. The boss fights on the ground within a 34-block radius.",
+    "The crescent moon and shallow flower pool mark the north end. Two sets of stepping stones cross the pale pink brook to the west, and three cherry trees stand to the east. The arena is protected. Falling returns you to the spawn platform. Exit through the south gate to return to your entry point. If there is no safe landing there, you return to the Overworld spawn."
+  ],
+  "quest.71E0E638CC9A9001.title": "Crystal in Bloom",
+  "quest.71E0E638CC9A9001.quest_desc": [
+    "Mine Cherry Ore beneath newly generated cherry groves at Y 16–128 with a stone pickaxe or better. You can also craft 1 Cherry Crystal from 1 amethyst shard, 1 Fragrant Cherry Blossom and 2 Pink Petals. Arrange 3 Cherry Crystals and 2 sticks in the usual axe pattern. The Cherry Axe instantly breaks cherry logs, wood and leaves without losing durability."
+  ],
+  "quest.71E0E638CC9A9002.title": "Cherry Harvest",
+  "quest.71E0E638CC9A9002.quest_desc": [
+    "Mine Cherry Ore beneath newly generated cherry groves at Y 16–128 with a stone pickaxe or better. You can also craft 1 Cherry Crystal from 1 amethyst shard, 1 Fragrant Cherry Blossom and 2 Pink Petals. Arrange 3 Cherry Crystals and 2 sticks in the usual axe pattern. The Cherry Axe instantly breaks cherry logs, wood and leaves without losing durability."
+  ],
+  "quest.71E0E638CC9A9003.title": "Deep Rose Gold",
+  "quest.71E0E638CC9A9003.quest_desc": [
+    "Mine Rose Gold Ore in newly generated Overworld chunks at Y −48 to 16 with an iron pickaxe or better. Each piece of Raw Rose Gold yields 1 ingot in a furnace or blast furnace. Both Cherry Ore and Rose Gold Ore support Fortune and Silk Touch. In older mining areas, you can still use the alloy recipe on page 45."
+  ],
+  "quest.71E0E638CC9A9004.title": "A Breath of Blossoms",
+  "quest.71E0E638CC9A9004.quest_desc": [
+    "Combine honeycomb, charcoal and sugar for 3 Incense Bases. Make Cherry Incense with 1 base, 1 glass bottle, 1 block of cherry leaves and 1 Fragrant Cherry Blossom. Right-click the air to give yourself and players within 3 blocks Regeneration I for 30 seconds. You get the empty bottle back.",
+    "Combine 1 Incense Base and 1 glass bottle with a flower. A rose bush gives Strength, a dandelion gives Speed, an oxeye daisy gives Haste, a cornflower gives Night Vision and a blue orchid gives Water Breathing. All effects are level I. Hold the incense and right-click to release its scent."
+  ],
+  "quest.71E0E638CC9A9005.title": "Perfumed Home",
+  "quest.71E0E638CC9A9005.quest_desc": [
+    "Put glass at the top center, a copper ingot, a Cherry Crystal and another copper ingot across the middle, and 3 cherry planks along the bottom. Place the Blossom Diffuser and right-click it with incense to spread the scent within 10 blocks for 3 minutes. Right-click with an empty hand to check the remaining time. Let the incense burn out before refilling. Breaking the diffuser wastes the remaining scent."
+  ],
+  "quest.71E0E638CC9A9006.title": "One in 520",
+  "quest.71E0E638CC9A9006.quest_desc": [
+    "Each time cherry leaves drop a regular cherry sapling, there is a 1/520 chance of an extra Giant Cherry Sapling. Plant it in the middle of a flat grassy clearing with 12 blocks clear in each direction and 21 blocks of air above. It grows into a flowering tree after 1,314 seconds. Bone meal has no effect. Right-click with an empty hand to check the timer."
+  ],
+  "quest.71E0E638CC9A9007.title": "A Patient Gardener · 1,314 Seconds",
+  "quest.71E0E638CC9A9007.quest_desc": [
+    "Each time cherry leaves drop a regular cherry sapling, there is a 1/520 chance of an extra Giant Cherry Sapling. Plant it in the middle of a flat grassy clearing with 12 blocks clear in each direction and 21 blocks of air above. It grows into a flowering tree after 1,314 seconds. Bone meal has no effect. Right-click with an empty hand to check the timer.",
+    "Stand within 32 blocks of the sapling when it grows. If there is too little space, the sapling stays in place and tries again every 10 seconds."
+  ],
+  "quest.304CDDB1808E6D52.title": "Blossom Bow I",
+  "quest.304CDDB1808E6D52.quest_desc": [
+    "At a crafting table, combine 1 Bow, 1 Cherry Planks, 1 Pink Petals and 1 Amethyst Shard in any order.",
+    "Hold Use to draw the bow and release to shoot. At full draw, Blossom Bow arrows have a glowing outline and Dark Blossom Bow arrows can pierce one extra target."
+  ],
+  "quest.3D469DAF29DEC846.title": "Blossom Bow II",
+  "quest.3D469DAF29DEC846.quest_desc": [
+    "Fill the smithing table from left to right with 1 Pink Petals, 1 Blossom Bow I and 1 Copper Ingot.",
+    "Hold Use to draw the bow and release to shoot. At full draw, Blossom Bow arrows have a glowing outline and Dark Blossom Bow arrows can pierce one extra target."
+  ],
+  "quest.36394CC49FFC4D47.title": "Blossom Bow III",
+  "quest.36394CC49FFC4D47.quest_desc": [
+    "Fill the smithing table from left to right with 1 Pink Petals, 1 Blossom Bow II and 1 Block of Amethyst.",
+    "Hold Use to draw the bow and release to shoot. At full draw, Blossom Bow arrows have a glowing outline and Dark Blossom Bow arrows can pierce one extra target."
+  ],
+  "quest.34D8CBEE3CB3AD16.title": "Blossom Bow IV",
+  "quest.34D8CBEE3CB3AD16.quest_desc": [
+    "Fill the smithing table from left to right with 1 Pink Petals, 1 Blossom Bow III and 1 Gold Ingot.",
+    "Hold Use to draw the bow and release to shoot. At full draw, Blossom Bow arrows have a glowing outline and Dark Blossom Bow arrows can pierce one extra target."
+  ],
+  "quest.3EADF7739319F65F.title": "Blossom Bow V",
+  "quest.3EADF7739319F65F.quest_desc": [
+    "Fill the smithing table from left to right with 1 Pink Petals, 1 Blossom Bow IV and 1 Diamond.",
+    "Hold Use to draw the bow and release to shoot. At full draw, Blossom Bow arrows have a glowing outline and Dark Blossom Bow arrows can pierce one extra target."
+  ],
+  "quest.399F6A15ED077412.title": "Blossom Bow VI",
+  "quest.399F6A15ED077412.quest_desc": [
+    "Fill the smithing table from left to right with 1 Pink Petals, 1 Blossom Bow V and 1 Blaze Rod.",
+    "Hold Use to draw the bow and release to shoot. At full draw, Blossom Bow arrows have a glowing outline and Dark Blossom Bow arrows can pierce one extra target."
+  ],
+  "quest.3D3F955EA2A09F37.title": "Blossom Bow VII",
+  "quest.3D3F955EA2A09F37.quest_desc": [
+    "Fill the smithing table from left to right with 1 Pink Petals, 1 Blossom Bow VI and 1 Echo Shard.",
+    "Hold Use to draw the bow and release to shoot. At full draw, Blossom Bow arrows have a glowing outline and Dark Blossom Bow arrows can pierce one extra target."
+  ],
+  "quest.304C00F9E860C049.title": "Blossom Bow VIII",
+  "quest.304C00F9E860C049.quest_desc": [
+    "Fill the smithing table from left to right with 1 Pink Petals, 1 Blossom Bow VII and 1 Netherite Ingot.",
+    "Hold Use to draw the bow and release to shoot. At full draw, Blossom Bow arrows have a glowing outline and Dark Blossom Bow arrows can pierce one extra target."
+  ],
+  "quest.31703DC23F552B22.title": "Blossom Bow IX",
+  "quest.31703DC23F552B22.quest_desc": [
+    "Fill the smithing table from left to right with 1 Pink Petals, 1 Blossom Bow VIII and 1 Nether Star.",
+    "Hold Use to draw the bow and release to shoot. At full draw, Blossom Bow arrows have a glowing outline and Dark Blossom Bow arrows can pierce one extra target."
+  ],
+  "quest.3DCE378556824A08.title": "Dark Blossom Bow I",
+  "quest.3DCE378556824A08.quest_desc": [
+    "Fill the smithing table from left to right with 1 Echo Shard, 1 Blossom Bow I and 1 Crying Obsidian.",
+    "Hold Use to draw the bow and release to shoot. At full draw, Blossom Bow arrows have a glowing outline and Dark Blossom Bow arrows can pierce one extra target."
+  ],
+  "quest.380EC64EC934F225.title": "Dark Blossom Bow II",
+  "quest.380EC64EC934F225.quest_desc": [
+    "Fill the smithing table from left to right with 1 Pink Petals, 1 Dark Blossom Bow I and 1 Obsidian.",
+    "Hold Use to draw the bow and release to shoot. At full draw, Blossom Bow arrows have a glowing outline and Dark Blossom Bow arrows can pierce one extra target."
+  ],
+  "quest.31AE763569C31C67.title": "Dark Blossom Bow III",
+  "quest.31AE763569C31C67.quest_desc": [
+    "Fill the smithing table from left to right with 1 Pink Petals, 1 Dark Blossom Bow II and 1 Magma Cream.",
+    "Hold Use to draw the bow and release to shoot. At full draw, Blossom Bow arrows have a glowing outline and Dark Blossom Bow arrows can pierce one extra target."
+  ],
+  "quest.38C010EF79A3AF11.title": "Dark Blossom Bow IV",
+  "quest.38C010EF79A3AF11.quest_desc": [
+    "Fill the smithing table from left to right with 1 Pink Petals, 1 Dark Blossom Bow III and 1 Wither Skeleton Skull.",
+    "Hold Use to draw the bow and release to shoot. At full draw, Blossom Bow arrows have a glowing outline and Dark Blossom Bow arrows can pierce one extra target."
+  ],
+  "quest.3DAAF32EFF8F9928.title": "Dark Blossom Bow V",
+  "quest.3DAAF32EFF8F9928.quest_desc": [
+    "Fill the smithing table from left to right with 1 Pink Petals, 1 Dark Blossom Bow IV and 1 Sculk Catalyst.",
+    "Hold Use to draw the bow and release to shoot. At full draw, Blossom Bow arrows have a glowing outline and Dark Blossom Bow arrows can pierce one extra target."
+  ],
+  "quest.343408E7CC1C70EB.title": "Dark Blossom Bow VI",
+  "quest.343408E7CC1C70EB.quest_desc": [
+    "Fill the smithing table from left to right with 1 Pink Petals, 1 Dark Blossom Bow V and 1 Ancient Debris.",
+    "Hold Use to draw the bow and release to shoot. At full draw, Blossom Bow arrows have a glowing outline and Dark Blossom Bow arrows can pierce one extra target."
+  ],
+  "quest.3B3F1C0650BE16FC.title": "Dark Blossom Bow VII",
+  "quest.3B3F1C0650BE16FC.quest_desc": [
+    "Fill the smithing table from left to right with 1 Pink Petals, 1 Dark Blossom Bow VI and 1 Netherite Ingot.",
+    "Hold Use to draw the bow and release to shoot. At full draw, Blossom Bow arrows have a glowing outline and Dark Blossom Bow arrows can pierce one extra target."
+  ],
+  "quest.30AF505BFF1F4C7A.title": "Dark Blossom Bow VIII",
+  "quest.30AF505BFF1F4C7A.quest_desc": [
+    "Fill the smithing table from left to right with 1 Pink Petals, 1 Dark Blossom Bow VII and 1 Nether Star.",
+    "Hold Use to draw the bow and release to shoot. At full draw, Blossom Bow arrows have a glowing outline and Dark Blossom Bow arrows can pierce one extra target."
+  ],
+  "quest.3F137186A7CD1935.title": "Blossom Staff I",
+  "quest.3F137186A7CD1935.quest_desc": [
+    "At a crafting table, combine 1 Stick, 1 Cherry Planks, 1 Pink Petals and 1 Amethyst Shard in any order.",
+    "Aim and press Use to cast. The Blossom Staff hits the first target directly. A hit from the Dark Blossom Staff can also strike up to three nearby hostile mobs in sight."
+  ],
+  "quest.31EA630E5F6F42F4.title": "Blossom Staff II",
+  "quest.31EA630E5F6F42F4.quest_desc": [
+    "Fill the smithing table from left to right with 1 Pink Petals, 1 Blossom Staff I and 1 Copper Ingot.",
+    "Aim and press Use to cast. The Blossom Staff hits the first target directly. A hit from the Dark Blossom Staff can also strike up to three nearby hostile mobs in sight."
+  ],
+  "quest.329CEF0F006ED82A.title": "Blossom Staff III",
+  "quest.329CEF0F006ED82A.quest_desc": [
+    "Fill the smithing table from left to right with 1 Pink Petals, 1 Blossom Staff II and 1 Block of Amethyst.",
+    "Aim and press Use to cast. The Blossom Staff hits the first target directly. A hit from the Dark Blossom Staff can also strike up to three nearby hostile mobs in sight."
+  ],
+  "quest.3C4735571E4AA1C4.title": "Blossom Staff IV",
+  "quest.3C4735571E4AA1C4.quest_desc": [
+    "Fill the smithing table from left to right with 1 Pink Petals, 1 Blossom Staff III and 1 Gold Ingot.",
+    "Aim and press Use to cast. The Blossom Staff hits the first target directly. A hit from the Dark Blossom Staff can also strike up to three nearby hostile mobs in sight."
+  ],
+  "quest.354B728F1B0DE6FD.title": "Blossom Staff V",
+  "quest.354B728F1B0DE6FD.quest_desc": [
+    "Fill the smithing table from left to right with 1 Pink Petals, 1 Blossom Staff IV and 1 Diamond.",
+    "Aim and press Use to cast. The Blossom Staff hits the first target directly. A hit from the Dark Blossom Staff can also strike up to three nearby hostile mobs in sight."
+  ],
+  "quest.377022CC1C7E36F5.title": "Blossom Staff VI",
+  "quest.377022CC1C7E36F5.quest_desc": [
+    "Fill the smithing table from left to right with 1 Pink Petals, 1 Blossom Staff V and 1 Blaze Rod.",
+    "Aim and press Use to cast. The Blossom Staff hits the first target directly. A hit from the Dark Blossom Staff can also strike up to three nearby hostile mobs in sight."
+  ],
+  "quest.3DCFB3903FC61289.title": "Blossom Staff VII",
+  "quest.3DCFB3903FC61289.quest_desc": [
+    "Fill the smithing table from left to right with 1 Pink Petals, 1 Blossom Staff VI and 1 Echo Shard.",
+    "Aim and press Use to cast. The Blossom Staff hits the first target directly. A hit from the Dark Blossom Staff can also strike up to three nearby hostile mobs in sight."
+  ],
+  "quest.387563190825287B.title": "Blossom Staff VIII",
+  "quest.387563190825287B.quest_desc": [
+    "Fill the smithing table from left to right with 1 Pink Petals, 1 Blossom Staff VII and 1 Netherite Ingot.",
+    "Aim and press Use to cast. The Blossom Staff hits the first target directly. A hit from the Dark Blossom Staff can also strike up to three nearby hostile mobs in sight."
+  ],
+  "quest.39D7557EE060E2F1.title": "Blossom Staff IX",
+  "quest.39D7557EE060E2F1.quest_desc": [
+    "Fill the smithing table from left to right with 1 Pink Petals, 1 Blossom Staff VIII and 1 Nether Star.",
+    "Aim and press Use to cast. The Blossom Staff hits the first target directly. A hit from the Dark Blossom Staff can also strike up to three nearby hostile mobs in sight."
+  ],
+  "quest.385B07E58A8E5D2D.title": "Dark Blossom Staff I",
+  "quest.385B07E58A8E5D2D.quest_desc": [
+    "Fill the smithing table from left to right with 1 Echo Shard, 1 Blossom Staff I and 1 Crying Obsidian.",
+    "Aim and press Use to cast. The Blossom Staff hits the first target directly. A hit from the Dark Blossom Staff can also strike up to three nearby hostile mobs in sight."
+  ],
+  "quest.3CAB09CACF6176AC.title": "Dark Blossom Staff II",
+  "quest.3CAB09CACF6176AC.quest_desc": [
+    "Fill the smithing table from left to right with 1 Pink Petals, 1 Dark Blossom Staff I and 1 Obsidian.",
+    "Aim and press Use to cast. The Blossom Staff hits the first target directly. A hit from the Dark Blossom Staff can also strike up to three nearby hostile mobs in sight."
+  ],
+  "quest.3C623C42F23FE9DF.title": "Dark Blossom Staff III",
+  "quest.3C623C42F23FE9DF.quest_desc": [
+    "Fill the smithing table from left to right with 1 Pink Petals, 1 Dark Blossom Staff II and 1 Magma Cream.",
+    "Aim and press Use to cast. The Blossom Staff hits the first target directly. A hit from the Dark Blossom Staff can also strike up to three nearby hostile mobs in sight."
+  ],
+  "quest.352CCF13F509EBAE.title": "Dark Blossom Staff IV",
+  "quest.352CCF13F509EBAE.quest_desc": [
+    "Fill the smithing table from left to right with 1 Pink Petals, 1 Dark Blossom Staff III and 1 Wither Skeleton Skull.",
+    "Aim and press Use to cast. The Blossom Staff hits the first target directly. A hit from the Dark Blossom Staff can also strike up to three nearby hostile mobs in sight."
+  ],
+  "quest.37A7157A296E09A4.title": "Dark Blossom Staff V",
+  "quest.37A7157A296E09A4.quest_desc": [
+    "Fill the smithing table from left to right with 1 Pink Petals, 1 Dark Blossom Staff IV and 1 Sculk Catalyst.",
+    "Aim and press Use to cast. The Blossom Staff hits the first target directly. A hit from the Dark Blossom Staff can also strike up to three nearby hostile mobs in sight."
+  ],
+  "quest.3C9004046D43B5B5.title": "Dark Blossom Staff VI",
+  "quest.3C9004046D43B5B5.quest_desc": [
+    "Fill the smithing table from left to right with 1 Pink Petals, 1 Dark Blossom Staff V and 1 Ancient Debris.",
+    "Aim and press Use to cast. The Blossom Staff hits the first target directly. A hit from the Dark Blossom Staff can also strike up to three nearby hostile mobs in sight."
+  ],
+  "quest.37ED49C8DEF7E2ED.title": "Dark Blossom Staff VII",
+  "quest.37ED49C8DEF7E2ED.quest_desc": [
+    "Fill the smithing table from left to right with 1 Pink Petals, 1 Dark Blossom Staff VI and 1 Netherite Ingot.",
+    "Aim and press Use to cast. The Blossom Staff hits the first target directly. A hit from the Dark Blossom Staff can also strike up to three nearby hostile mobs in sight."
+  ],
+  "quest.310D50901A802FEC.title": "Dark Blossom Staff VIII",
+  "quest.310D50901A802FEC.quest_desc": [
+    "Fill the smithing table from left to right with 1 Pink Petals, 1 Dark Blossom Staff VII and 1 Nether Star.",
+    "Aim and press Use to cast. The Blossom Staff hits the first target directly. A hit from the Dark Blossom Staff can also strike up to three nearby hostile mobs in sight."
+  ],
+  "quest.3C10000000000000.quest_desc": [
+    "The Cultivation Guide is your complete in-game manual. Read the sections on cultivation realms, Qi, Dan Poison and Karma before you begin."
+  ],
+  "quest.3C20000000000000.quest_desc": [
+    "Place a Straw Prayer Mat and right-click it to sit down. Each round of meditation adds breakthrough progress based on the nearby aura."
+  ],
+  "quest.3C30000000000000.quest_desc": [
+    "Spirit Herbs give off a gentle aura. Plant several different kinds around your prayer mat to create a steady source of aura for meditation."
+  ],
+  "quest.3C40000000000000.quest_desc": [
+    "Spirit Ore gives off a stronger aura than Spirit Herbs. Leave some ore near your prayer mat when you mine."
+  ],
+  "quest.3C50000000000000.quest_desc": [
+    "You automatically break through at 100 progress. Any excess carries over. A minor breakthrough restores some health. Entering a new major realm fully restores your health and Qi.",
+    "Build up experience through cultivation, then set aside eight Bottles o' Enchanting for your travels."
+  ],
+  "quest.3C60000000000000.quest_desc": [
+    "Right-click while holding the Wenling Dagger to sense the nearest Spirit Herb or Spirit Ore within 10 blocks. The dagger shows its direction, distance and aura strength."
+  ],
+  "quest.3C70000000000000.quest_desc": [
+    "Pills can help you reach a breakthrough quickly, but taking them in succession builds up Dan Poison. During Dan Poison Recoil, neither pills nor meditation can advance your cultivation.",
+    "Obtain a pill to complete this objective. Check your Dan Poison level before taking it so you don't waste it during recoil."
+  ],
+  "quest.3C80000000000000.quest_desc": [
+    "Hold right-click to charge the Soul Sword and release to fire a sword beam. If your realm is below the sword's rank, both beam and melee damage are limited."
+  ],
+  "quest.3C90000000000000.quest_desc": [
+    "Once you reach Foundation Establishment, hold a usable spirit sword and right-click while airborne to start sword flight. Your Qi and the sword's rank determine whether you can sustain flight.",
+    "Pack eight Firework Rockets for extra thrust on long journeys or a quick escape in an emergency."
+  ],
+  "quest.3CA0000000000000.quest_desc": [
+    "Death costs you one minor stage and drains all your Qi. If you die at stage 0, you drop to a lower major realm. Kills add permanent Karma. At 20 Karma or more, a breakthrough also triggers a heart-demon tribulation."
+  ],
+  "quest.3CB0000000000000.quest_desc": [
+    "Pack a weapon suited to your realm, recovery items, spare blocks and a way home. Check the attributes panel in your inventory for health, attack damage, armor, movement speed and breakthrough progress."
+  ],
+  "quest.3E10000000000000.quest_desc": [
+    "You can choose a sect only once. Read about the bonuses, guards and outposts of all four sects before deciding."
+  ],
+  "quest.3E20000000000000.quest_desc": [
+    "Gain +3 attack damage and +5% movement speed. Tianshu Sword Attendants patrol the mountains and inflict Slowness on hit. Sword Pavilions and Sword Tombs are good places for sword cultivators to gather Sword Intent Grass (Jianyi Cao) and Gengjin ore."
+  ],
+  "quest.3E30000000000000.quest_desc": [
+    "Gain +3 Luck and recover Qi more efficiently. Creation Sect Disciples excel at healing themselves. Creation Workshops and Hidden Vaults supply materials for artifact crafting and alchemy."
+  ],
+  "quest.3E40000000000000.quest_desc": [
+    "Gain +5 armor and +20% knockback resistance. Thunder Monastery Monks inflict Weakness. Meditation Terraces in the highlands suit defensive melee fighters and body cultivators."
+  ],
+  "quest.3E50000000000000.quest_desc": [
+    "Gain +5 attack damage and +8% movement speed. Rakshasa Cultists attack outsiders on sight and inflict Wither. This path offers high burst damage and carries the greatest risk."
+  ],
+  "quest.3E60000000000000.quest_desc": [
+    "Use /dao join 1, /dao join 2, /dao join 3 or /dao join 4 to join your chosen sect. An administrator can correct a mistaken choice with /dao sect set."
+  ],
+  "quest.3E70000000000000.quest_desc": [
+    "Guards from your sect will not attack you first. Guards from different sects are hostile to each other. Rakshasa Cultists attack all players outside their sect."
+  ],
+  "quest.3E80000000000000.quest_desc": [
+    "Look for Sword Pavilions in the mountains, Creation Workshops in plains and woodlands, Meditation Terraces in the highlands, and Rakshasa Altars near badlands and caves.",
+    "Obtain one Divine Gengjin Ore (Gengjin Shenkuang) from an outpost or the Western Golden Wastes to show that you know where to find sect resources."
+  ],
+  "quest.3E90000000000000.quest_desc": [
+    "Defeat guards from rival sects or search outpost chests for Spirit Herbs, Spirit Ore or artifacts. Beware of guards calling for reinforcements."
+  ],
+  "quest.1200000000000001.quest_desc": [
+    "The World-Severing Gate takes you from the Overworld to the Spirit-Void Realm, then to the Emperorfall Abyss, the Eternal Immortal Realm and back to the Overworld. It preserves your X and Z coordinates."
+  ],
+  "quest.1400000000000001.quest_desc": [
+    "The Spirit-Void Realm is your main world in the middle of the game. Build a base at your arrival point before exploring the seven regions. Stay close to your return route at first."
+  ],
+  "quest.1600000000000001.quest_desc": [
+    "Look for Cold Iron (Hantie Kuang) in the Northern Nether Sea, Flame Gold (Lihuo Chijin) in the Southern Flame Domain, Divine Gengjin Ore (Gengjin Shenkuang) in the Western Golden Wastes, Spirit-Conducting Jade (Daoling Yu) in the Central Divine Land and Void Crystals (Xukong Jing) in the Outer Void.",
+    "Gather three of each resource. The quest tracks all five objectives separately and completes automatically when you meet them all."
+  ],
+  "quest.1800000000000001.quest_desc": [
+    "Find a Sword Tomb, Creation Hidden Vault, Ancient Nether Shrine, Void Observatory or Ancient Stele. Meditate near its core for a blessed-ground bonus."
+  ],
+  "quest.1A00000000000001.quest_desc": [
+    "Night never ends in the Emperorfall Abyss. Respawn Anchors work here, but beds do not. Before entering, prepare Fire Resistance, a way to break free of disabling effects and Slow Falling."
+  ],
+  "quest.1C00000000000001.quest_desc": [
+    "Watch for steep drops between the basalt, soul sand and fungal forests. Light the area and secure your retreat before searching for Void Crystals and materials for high-tier challenges."
+  ],
+  "quest.1E00000000000001.quest_desc": [
+    "Set up a Respawn Anchor, storage and a fireproof area. Set your spawn point before carrying all your high-tier materials deeper into the abyss."
+  ],
+  "quest.2100000000000001.quest_desc": [
+    "The Eternal Immortal Realm is made of floating islands like those in the End. Teleportation looks for a safe island surface first. If there is no island at your coordinates, you arrive on the central island."
+  ],
+  "quest.2300000000000001.quest_desc": [
+    "Build railings to prevent falls and set up storage. Explore in three stages. Start at a Creation Workshop, then visit an Observatory or Hidden Vault, and finish at an Ancient Stele."
+  ],
+  "quest.2500000000000001.quest_desc": [
+    "If you fall out of the Eternal Immortal Realm, you return high above the same X and Z coordinates in the Overworld with 12 seconds of Slow Falling. Carry Ender Pearls and blocks to help avoid losing your supplies."
+  ],
+  "quest.2700000000000001.quest_desc": [
+    "Use the World-Severing Gate again to return to the Overworld. Sort the resources from all three realms and prepare for the final Ancient Bloodline Challenge."
   ]
 }

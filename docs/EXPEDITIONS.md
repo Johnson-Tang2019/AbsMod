@@ -6,6 +6,19 @@
 
 打开 FTB 任务，按首领名搜索材料和详细步骤。选已安装的模组即可出发，缺少的支线可以直接跳过。暮色的前四场按原模组的解锁顺序走，灾变的四座地城各有定位道具，另外两场需要先准备仪式。武器阶数和职业搭配均为 **PROPOSED** 建议，不限制挑战资格。
 
+## 暮色森林和灾变八场路线
+
+两款远征模组搭配 Lionfish API 和 Curios 即可开启前八场。下表的序号对应 FTB 任务标题，括号内是主章中的位置。进入旧世界前先备份完整存档。老区块里找不到地城时，先去未探索的区域。
+
+| FTB 搜索词 | 目的地 | 出发前要做的事 |
+| --- | --- | --- |
+| 远征 01–04（182–185） | 暮色森林 | 先搜「远征 01」，用花池和钻石开门。按娜迦、巫妖、米诺菇、九头蛇的顺序走。拿到牛头人沙拉酱肉后亲自吃下，检查暮色进度。 |
+| 远征 05–06（186–187） | 下界 | 巨兽之眼找灵魂锻造厂，烈焰之眼找熔岩竞技场。后者还需要炽燃余烬激活祭坛。 |
+| 远征 07（188） | 主世界海域 | 深渊之眼找沉沦之城，带深渊祭品、水下呼吸和夜视。 |
+| 远征 08（189） | 末地外岛 | 虚空之眼找废弃堡垒，带缓降并向下找虚空祭坛。 |
+
+[八场受控击杀后的手册实拍](../art/validation/0.16/field/expeditions-forest-cataclysm.png)中，前八项的绿色加号表示测试角色已取得记录。新角色这八项显示减号。远征 09–10（190–191）仍在 FTB 列表中，手册里会显示 ×。两场都可以跳过，不影响九守、武器成长或前八场的个人记录。
+
 ## 个人记录怎么算
 
 - 生存或冒险模式下，亲自对指定首领打出最后一击。服务器按致命伤害的玩家归属记录，弓箭、法术或枪弹需要伤害来源保留射手身份。仅仅命中过、站在附近、捡到战利品、让宠物补刀或等首领摔死都不算。创造、旁观和自动化假玩家也不计。
@@ -153,7 +166,7 @@ Possessed Warden　`occultism:possessed_warden`
 
 - [目标清单](../common/src/minecraft1211/java/com/abyssredemption/absmod/expedition/Expedition.java)按完整注册名匹配。巫妖的 `MasterLich` 标记排除分身，奇美拉依赖原实体的最终死亡状态。只识别实体与致命伤害归属，不另查生成来源或维度。
 - [服务端事件](../1.21.1NeoForge/src/main/java/com/abyssredemption/absmod/neoforge/expedition/ExpeditionEvents.java)在 `LivingDeathEvent` 后排队复查取消标记和死亡状态，避免同一事件后续被救回时误记。[个人进度](../1.21.1NeoForge/src/main/resources/data/absmod/advancement/expeditions/)不引用外部实体、物品或类。
-- 仅在隔离的开发世界，使用未获得过远征记录的玩家，从服务端线程调用 [ExpeditionVerification.run(player)](../1.21.1NeoForge/src/expeditionverification/java/com/abyssredemption/absmod/neoforge/expedition/ExpeditionVerification.java)。检查日志中的 `EXPEDITION_PASS` 和已加载数量。全部安装应为 10，无联动时应为 0。夹具对实际注册的实体设置致命生命值并调用死亡方法，覆盖取消、非玩家伤害、同名原版实体和分身排除。它不验证自然生成、材料消耗、完整战斗或玩家实机体验。
+- 仅在隔离的开发世界，使用未获得过远征记录的玩家，从服务端线程调用 [ExpeditionVerification.run(player)](../1.21.1NeoForge/src/expeditionverification/java/com/abyssredemption/absmod/neoforge/expedition/ExpeditionVerification.java)。检查日志中的 `EXPEDITION_PASS` 和已加载数量。仅暮色和灾变时应为 8，四个联动模组都装时应为 10，无联动时应为 0。夹具对实际注册的实体设置致命生命值并调用死亡方法，覆盖取消、非玩家伤害、同名原版实体和分身排除。它不验证自然生成、材料消耗、完整战斗或玩家实机体验。
 
 ### 在暮色庭院验证第一场
 

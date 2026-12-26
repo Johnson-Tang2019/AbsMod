@@ -1,11 +1,17 @@
 """Check the shipped 1.21.1 journal, optional encounters and FTB links against an actual release JAR."""
 
 from argparse import ArgumentParser
+from graphlib import TopologicalSorter
 from hashlib import sha256
 import json
 from pathlib import Path
 import re
 from zipfile import ZipFile
+
+if __package__:
+    from .prepare_update import ALIASES, read_table, remap
+else:
+    from prepare_update import ALIASES, read_table, remap
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -28,28 +34,72 @@ def image_map(archive):
             for name in archive.namelist() if name.lower().endswith((".png", ".jpg", ".jpeg", ".webp", ".tga"))}
 
 
+def verify_locales(chapter, translations):
+    # FTB 2101.1.37 migrates inline text into en_us, replacing explicit translations on first load.
+    check("title" not in chapter, "Use a language key for the chapter title")
+    check(translations["zh_cn"].keys() == translations["en_us"].keys(), "Unpaired FTB language keys")
+    required = {"chapter." + chapter["id"] + ".title"}
+    for quest in chapter["quests"]:
+        check(not {"title", "subtitle", "description"}.intersection(quest), "Inline FTB text: " + quest["id"])
+        prefix = "quest." + quest["id"]
+        required.update((prefix + ".title", prefix + ".quest_desc"))
+    for locale, table in translations.items():
+        check(required <= table.keys(), (locale, "Missing FTB text", sorted(required - table.keys())))
+        for key, value in table.items():
+            if key.endswith(".quest_desc"):
+                check(isinstance(value, list) and all(isinstance(line, str) for line in value)
+                      and any(line.strip() for line in value), (locale, key))
+            else:
+                check(isinstance(value, str) and value.strip(), (locale, key))
+            if locale == "en_us":
+                check(not re.search(r"[\u4e00-\u9fff]", str(value)), "Chinese text in en_us: " + key)
+
+
 def verify(jar, baseline=None, previous=None):
+    check(len(ALIASES) == 29 and all(int(old, 16) - int(new, 16) == 1 << 63
+                                     for old, new in ALIASES.items()), "Unexpected legacy ID mapping")
     chapter = read(QUESTS / "chapters/absmod_progression.snbt")
     entries = chapter["quests"]
     check(len(entries) == 191, "Unexpected chapter size")
     if previous:
-        old = read(previous)
+        old = remap(read(previous), ALIASES)
         check(old["id"] == chapter["id"] and len(old["quests"]) == 175, "Not a 0.15.0 chapter")
         for old_row, row in zip(old["quests"], entries):
             for field in ("id", "tasks", "rewards", "dependencies", "x", "y"):
                 check(row.get(field) == old_row.get(field), (field, row["id"]))
     translations = {lang: read(QUESTS / "lang" / (lang + ".snbt")) for lang in LOCALES}
+    verify_locales(chapter, translations)
     overlay = {lang: read(PORT / "src/main/language" / (lang + ".json")) for lang in LOCALES}
     check(overlay["zh_cn"].keys() == overlay["en_us"].keys(), "Unpaired language keys")
     all_ids, positions = set(), set()
+    graph = {}
+    item_limits = []
     group = set()
     for path in (QUESTS / "chapters").glob("*.snbt"):
-        # DaoMod chapters use SNBT with unquoted keys and numeric suffixes.
-        ids = re.findall(r'(?<![\w:])"?id"?\s*:\s*"([A-Fa-f0-9]{16})"', path.read_text("utf-8"))
-        check(ids, "No chapter IDs in " + path.name)
+        data = read_table(path)
+        ids = [data["id"]]
+        for quest in data["quests"]:
+            ids.append(quest["id"])
+            graph[quest["id"]] = quest.get("dependencies", [])
+            prefix = "quest." + quest["id"]
+            check(prefix + ".title" in translations["zh_cn"] and prefix + ".quest_desc" in translations["zh_cn"],
+                  "Missing translation: " + prefix)
+            for obj in quest.get("rewards", []) + quest["tasks"]:
+                ids.append(obj["id"])
+            for task in quest["tasks"]:
+                if task["type"] == "item":
+                    check(task["item"].get("count", 1) == 1, "Set the target on the task, not its icon")
+                    if task.get("count", 1) > 1:
+                        item_limits.append(task["count"])
         for key in ids:
+            check(re.fullmatch("[0-7][0-9A-F]{15}", key) and int(key, 16) > 1, "Invalid FTB ID: " + key)
             check(key not in all_ids, "Colliding quest object " + key)
             all_ids.add(key)
+    check(len(graph) == 222 and len(list(TopologicalSorter(graph).static_order())) == len(graph),
+          "Missing FTB prerequisite or unexpected quest count")
+    check(sum(len(row.get("dependencies", [])) for row in entries) == 158, "Changed main quest links")
+    check(set(ALIASES.values()) <= all_ids, "Missing stable replacement ID")
+    check(sorted(item_limits) == [3] * 9 + [4, 8, 8, 8, 16, 64], "Unexpected collection targets")
     with ZipFile(jar) as archive:
         files = set(archive.namelist())
         if baseline:
@@ -80,8 +130,6 @@ def verify(jar, baseline=None, previous=None):
                     key = "quest." + uid
                     rows = text[key + ".quest_desc"]
                     check(text[key + ".title"].strip() and len(rows) >= 2, (locale, key))
-                    if locale == "zh_cn":
-                        check(entry["title"] == text[key + ".title"] and entry["description"] == rows, uid)
                 icon = entry["icon"]["id"]
                 if icon.startswith("absmod:"):
                     check("assets/absmod/models/item/" + icon[7:] + ".json" in files, icon)
@@ -109,7 +157,8 @@ def verify(jar, baseline=None, previous=None):
         check(not any("Verification" in n or "TrailChecks" in n or "LandmarkClient.class" in n for n in files),
               "Development-only tests in release")
         print(f"TRAILS_PACK_PASS quests={len(entries)} new={len(required)} optional={len(group)} "
-              f"journal=106 overlay={len(overlay['zh_cn'])} unchanged_images={len(image_map(archive)) if baseline else 'not compared'}")
+              f"journal=106 overlay={len(overlay['zh_cn'])} ftb_keys={len(translations['zh_cn'])} "
+              f"unchanged_images={len(image_map(archive)) if baseline else 'not compared'}")
 
 
 if __name__ == "__main__":

@@ -4,7 +4,7 @@
 
 [0.16.0 · 寻踪、光影、附魔、外部 Boss 与四职业验收清单](ROADMAP_016.md)
 
-[玩家路线图 · 第一趟探索与任务目录](PLAYER_GUIDE.md)
+[玩家路线图 · 第一趟探索与任务目录](PLAYER_GUIDE.md) · [FTB 1.21.1 任务升级与验证](FTB_1211.md)
 
 [六境拾珍与客户端实拍](LANDMARKS.md) · [宝箱概率](LANDMARK_LOOT.md) · [逐图重绘索引](TEXTURE_REPAINT.md) · [原稿和 UV](ART_WORKFLOW.md)
 

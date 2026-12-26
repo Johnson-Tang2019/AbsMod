@@ -7,6 +7,11 @@ import subprocess
 import sys
 from zipfile import ZipFile
 
+if __package__:
+    from .quests.prepare_update import comparable, localized, plan, read_table
+else:
+    from quests.prepare_update import comparable, localized, plan, read_table
+
 ROOT = Path(__file__).resolve().parents[1]
 PORT = ROOT / "1.21.1NeoForge"
 RELEASE = ROOT / "docs/RELEASE_1211.json"
@@ -33,20 +38,22 @@ def git(*args):
 
 def verify_quests(folder, expected):
     chapter = "absmod_progression.snbt"
+    local = {}
     for source in sorted((EXPORT / "chapters").glob("*.snbt")):
         target = folder / "chapters" / source.name
+        actual = read_table(target)
         if source.name == chapter:
-            exported = json.loads(source.read_bytes())
+            exported, local = plan(actual)
             check(len(exported["quests"]) == expected, "Unexpected quest count in export")
-            check(json.loads(target.read_bytes()) == exported, f"Chapter differs: {target}")
         else:
-            check(source.read_bytes() == target.read_bytes(), f"Chapter differs: {target}")
+            exported = read_table(source)
+        check(comparable(actual) == comparable(exported), f"Chapter differs: {target}")
     for locale in ["en_us", "zh_cn"]:
         name = Path("lang") / (locale + ".snbt")
-        installed = json.loads((folder / name).read_bytes())
-        for key, value in json.loads((EXPORT / name).read_bytes()).items():
+        installed = read_table(folder / name)
+        for key, value in localized(read_table(EXPORT / name), local).items():
             check(installed.get(key) == value, f"Quest text differs: {locale} {key}")
-    print("FTB chapter files and both translation tables match.")
+    print(f"FTB chapters and both translation tables match. Preserved local IDs: {len(local)}")
 
 
 def main():
@@ -87,6 +94,6 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except (OSError, ValueError, subprocess.SubprocessError) as error:
+    except (OSError, KeyError, ValueError, TypeError, subprocess.SubprocessError) as error:
         print(f"Check failed: {error}", file=sys.stderr)
         sys.exit(1)
