@@ -1,5 +1,11 @@
 # Ab's Mod quest export / 任务导出
 
+## 0.17.0 · 191 + 31
+
+The four standard chapters are unchanged from 0.16.0. Merge both language tables for five class tips and ten expedition guides. Search for **Expedition 01**. Use a vanilla map offhand to check personal wins. The Twilight Forest Magic Map locates dungeons. Teammates can finish FTB together, but each player needs a finishing blow for their journal. [Boss routes](../../docs/EXPEDITIONS.md)
+
+四个标准章节沿用 0.16.0。更新中英文语言表即可同步五项职业操作与十场远征的详解。搜**远征 01**。副手原版地图查个人胜场，暮色魔法地图用来找地城。FTB 可共享，个人图鉴看自己的最后一击。[暮色实战](../../docs/TWILIGHT_FIELD.md) · [灾变实战](../../docs/CATACLYSM_FIELD.md) · [联机对照](../../docs/PARTY_FIELD.md)
+
 ## 0.16.0 · 191 + 31
 
 The main chapter has 191 quests, plus 31 DaoMod entries. Preserve the chapter ID, team data and all previous quest IDs. Merge the chapter and both language files. Track a site with a compass offhand (176–177), craft travel enchantments (178–181), then check available expeditions with a map offhand (182–191). The last ten entries are optional and depend only on local advancement IDs. Missing external mods do not block the chapter.

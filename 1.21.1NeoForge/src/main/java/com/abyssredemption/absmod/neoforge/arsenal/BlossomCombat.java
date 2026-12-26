@@ -3,6 +3,7 @@ package com.abyssredemption.absmod.neoforge.arsenal;
 import com.abyssredemption.absmod.boss.GuardianJournal;
 import com.abyssredemption.absmod.boss.MoonveilRitual;
 import com.abyssredemption.absmod.combat.BlossomRelay;
+import com.abyssredemption.absmod.combat.BossPressure;
 import com.abyssredemption.absmod.item.BladeRoute;
 import com.abyssredemption.absmod.item.FieldGuideItem;
 import com.abyssredemption.absmod.item.BlossomBowItem;
@@ -16,6 +17,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.entity.PartEntity;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
@@ -24,11 +26,12 @@ public final class BlossomCombat {
     private BlossomCombat() {}
 
     public static void register() {
+        BossPressure.bindMultipartParent(hit -> hit instanceof PartEntity<?> part ? part.getParent() : hit);
         var bus = NeoForge.EVENT_BUS;
         bus.addListener(BlossomCombat::tips);
         bus.addListener((net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent event) -> {
             float amount = event.getAmount();
-            float tuned = com.abyssredemption.absmod.combat.BossPressure.incoming(
+            float tuned = BossPressure.incoming(
                     event.getEntity(), event.getSource(), amount);
             if (tuned != amount) event.setAmount(tuned);
         });
@@ -75,7 +78,7 @@ public final class BlossomCombat {
         } else return;
         event.getToolTip().add(tip.copy().withStyle(ChatFormatting.LIGHT_PURPLE));
         if (item instanceof BlossomStaffItem staff) {
-            float seconds = com.abyssredemption.absmod.combat.BossPressure.focusedRecovery(staff.stage()) / 20F;
+            float seconds = BossPressure.focusedRecovery(staff.stage()) / 20F;
             event.getToolTip().add(Component.translatable("arsenal.absmod.focused", seconds).withStyle(ChatFormatting.GRAY));
         } else if (item instanceof BlossomBowItem bow && bow.stage().dark()) {
             event.getToolTip().add(Component.translatable("arsenal.absmod.dark_draw").withStyle(ChatFormatting.GRAY));

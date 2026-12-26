@@ -68,6 +68,8 @@ def main():
     with ZipFile(path) as archive:
         names = archive.namelist()
         check(len(names) == len(set(names)), "Duplicate archive entries")
+        check(not any(n.startswith("test/local/absfield/") or "Verification" in n or "TrailChecks" in n
+                      or "LandmarkClient.class" in n for n in names), "Test classes in release")
         check(sum(n.endswith(".png") for n in names) == recorded["png_count"], "Unexpected PNG count")
         check(sum(n.startswith("data/absmod/structure/landmarks/") and n.endswith(".nbt")
                   for n in names) == recorded["landmarks"], "Unexpected structure count")

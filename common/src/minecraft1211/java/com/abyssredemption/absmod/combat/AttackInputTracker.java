@@ -37,7 +37,7 @@ public final class AttackInputTracker {
 
     public void requireRelease() { requiresRelease = true; }
 
-    /** Keep the same held intent across a server-confirmed spectral-to-sword replacement. */
+    /** Continue a held session after an authoritative durability or same-soul recall update. */
     public void replaceWeapon(Object previous, Object replacement) {
         if (active && weapon == previous) { weapon = replacement; }
     }

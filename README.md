@@ -2,6 +2,12 @@
 
 **Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 106 pages plus three journals for guardians (13 pages), landmarks (8) and expeditions (11). The optional FTB pack contains 191 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
 
+**0.17.0 · Boss combat and co-op**
+
+Hold attack with the Meow Blade through durability updates. Hit the Hydra's open mouth with a staff or aim for a Naga segment without sweeping the same boss twice. Two players can land full draws and direct staff hits together. Teams share FTB quests. Your expedition journal records your own finishing blows. Use the guide with a vanilla map offhand.
+
+Assisted survival tests covered the eight encounters available with Twilight Forest and Cataclysm, plus solo and two-player class comparisons. [Twilight Forest](docs/TWILIGHT_FIELD.md) · [Cataclysm](docs/CATACLYSM_FIELD.md) · [Co-op](docs/PARTY_FIELD.md)
+
 **0.16.0 · Trails and Expeditions**
 Craft a field guide with a book and raw cod. Stand and use the guide with a compass offhand. Pick a landmark and press **Track**. With a map offhand, open a personal checklist for ten optional bosses from The Twilight Forest, Cataclysm, Ars Nouveau and Occultism. The external mods are separate. Missing encounters do not block the base game.
 

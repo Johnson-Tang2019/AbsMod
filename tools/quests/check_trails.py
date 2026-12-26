@@ -9,9 +9,9 @@ import re
 from zipfile import ZipFile
 
 if __package__:
-    from .prepare_update import ALIASES, read_table, remap
+    from .prepare_update import ALIASES, comparable, read_table, remap
 else:
-    from prepare_update import ALIASES, read_table, remap
+    from prepare_update import ALIASES, comparable, read_table, remap
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -62,11 +62,15 @@ def verify(jar, baseline=None, previous=None):
     entries = chapter["quests"]
     check(len(entries) == 191, "Unexpected chapter size")
     if previous:
-        old = remap(read(previous), ALIASES)
-        check(old["id"] == chapter["id"] and len(old["quests"]) == 175, "Not a 0.15.0 chapter")
-        for old_row, row in zip(old["quests"], entries):
-            for field in ("id", "tasks", "rewards", "dependencies", "x", "y"):
-                check(row.get(field) == old_row.get(field), (field, row["id"]))
+        old = remap(read_table(previous), ALIASES)
+        check(old["id"] == chapter["id"], "Unexpected chapter ID")
+        if len(old["quests"]) == len(entries):
+            check(comparable(old) == comparable(chapter), "Existing quest structure changed")
+        else:
+            check(len(old["quests"]) == 175, "Unknown previous chapter size")
+            for old_row, row in zip(old["quests"], entries):
+                for field in ("id", "tasks", "rewards", "dependencies", "x", "y"):
+                    check(row.get(field) == old_row.get(field), (field, row["id"]))
     translations = {lang: read(QUESTS / "lang" / (lang + ".snbt")) for lang in LOCALES}
     verify_locales(chapter, translations)
     overlay = {lang: read(PORT / "src/main/language" / (lang + ".json")) for lang in LOCALES}
@@ -154,7 +158,8 @@ def verify(jar, baseline=None, previous=None):
         check(len(required) == 16 and len(group) == 10, "Missing trails or expeditions")
         check(len([k for k in files if k.startswith("data/absmod/enchantment/") and k.endswith(".json")]) >= 2,
               "Missing enchantments")
-        check(not any("Verification" in n or "TrailChecks" in n or "LandmarkClient.class" in n for n in files),
+        check(not any(n.startswith("test/local/absfield/") or "Verification" in n or "TrailChecks" in n
+                      or "LandmarkClient.class" in n for n in files),
               "Development-only tests in release")
         print(f"TRAILS_PACK_PASS quests={len(entries)} new={len(required)} optional={len(group)} "
               f"journal=106 overlay={len(overlay['zh_cn'])} ftb_keys={len(translations['zh_cn'])} "
@@ -164,7 +169,7 @@ def verify(jar, baseline=None, previous=None):
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--jar", required=True, type=Path)
-    parser.add_argument("--baseline", type=Path, help="Previous installed 0.15.0 JAR for image and content checks")
-    parser.add_argument("--previous", type=Path, help="Previous 0.15.0 absmod_progression.snbt for ID checks")
+    parser.add_argument("--baseline", type=Path, help="Previous installed JAR for image and content checks")
+    parser.add_argument("--previous", type=Path, help="Previous 0.15.0 or 0.16.0 absmod_progression.snbt for ID checks")
     args = parser.parse_args()
     verify(args.jar, args.baseline, args.previous)

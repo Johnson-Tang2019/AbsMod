@@ -1,5 +1,11 @@
 # Ab's Mod 开发规格（Source of Truth）
 
+## 0.17.0 · 远征实战与联机
+
+**CONFIRMED**　仅 1.21.1 NeoForge。按 miao 已选的暮色森林和灾变复测 02–08，保留 09–10 为额外模组的独立可选支线。测试客户端、开发存档和正式玩家存档分开。
+
+**实现**　[连续攻击](CONTINUOUS_COMBAT.md)维护同槽耐久同步和多部件命中。[首领战](BOSS_PRESSURE.md)保留相同玩家的受伤间隔，修正不同玩家满弦与权杖直击互相挡伤。个人战绩按本人最后一击，FTB 按队伍。阶段数值、职业曲线和推荐装备仍为 **PROPOSED**。
+
 ## 0.16.0 · 旅行和首领战
 
 **CONFIRMED**　只在 1.21.1 NeoForge 开发。以香草纪元等常见整合包为玩法参照，禁止使用其任何贴图。手册、FTB 双语引导与光影实机验证同步。**PROPOSED**　[六境寻踪](LANDMARKS.md)的范围和避让、[行旅附魔](ENCHANTMENT_LINKS.md)的配方与数值、[十场远征](EXPEDITIONS.md)的名单和[职业曲线](BOSS_PRESSURE.md)为本次试玩方案。验收范围见[清单](ROADMAP_016.md)。

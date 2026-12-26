@@ -1,5 +1,8 @@
 package com.abyssredemption.absmod.combat;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /** Thread-local capability for exactly one primary attack; nested attacks never inherit it. */
 public final class BladeAttackScope {
     private static final ThreadLocal<Frame> CURRENT = new ThreadLocal<>();
@@ -29,6 +32,17 @@ public final class BladeAttackScope {
         Frame frame = CURRENT.get();
         return frame != null && frame.player == player && frame.depth == 1;
     }
+    /** Vanilla excludes the physical part, but the owner's body may still be in the sweep box. */
+    public static <T> List<T> sweepTargets(Object player, Object contact, List<T> candidates) {
+        Frame frame = CURRENT.get();
+        if (frame == null || frame.player != player || frame.depth != 1 || frame.target == contact) {
+            return candidates;
+        }
+        var others = new ArrayList<>(candidates);
+        others.removeIf(candidate -> candidate == frame.target);
+        return others;
+    }
+
     public static void bindSource(Object player, Object source) {
         if (fullStrength(player)) { CURRENT.get().source = source; }
     }

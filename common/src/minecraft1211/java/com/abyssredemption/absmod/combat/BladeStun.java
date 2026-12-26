@@ -10,7 +10,7 @@ public final class BladeStun {
     private static final Map<Mob,Window> WINDOWS=new WeakHashMap<>();
     private BladeStun(){}
     public static boolean apply(Entity target) {
-        if(!(target instanceof Monster mob) || target.level().isClientSide()
+        if(!(target instanceof Monster mob) || target.level().isClientSide() || BossPressure.applies(mob)
             || target instanceof net.minecraft.world.entity.boss.wither.WitherBoss || target instanceof net.minecraft.world.entity.boss.enderdragon.EnderDragon
             || target.getType().builtInRegistryHolder().is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ENTITY_TYPE,
                 net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("absmod","heavy_stun_immune"))))return false;

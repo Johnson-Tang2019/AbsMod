@@ -2,10 +2,13 @@ package com.abyssredemption.absmod.client;
 
 import com.abyssredemption.absmod.combat.AttackInputTracker;
 import com.abyssredemption.absmod.item.MeowBladeItem;
+import com.abyssredemption.absmod.item.SpectralBladeItem;
+import com.abyssredemption.absmod.spirit.BladeSoulComponents;
 import com.abyssredemption.absmod.network.AttackIntentPayload;
 import com.abyssredemption.absmod.network.BladeCombatStatusPayload;
 import java.util.function.Consumer;
 import net.minecraft.client.Minecraft;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.HitResult;
 
 /** Client intent collection; only server confirmations drive actual blade swings. */
@@ -36,15 +39,34 @@ public final class BladeCombatClient {
         return snapshot.slot() == player.getInventory().selected && snapshot.stage() == blade.stage().number()
                 && snapshot.dark() == dark ? snapshot : BladeCombatStatusPayload.EMPTY;
     }
-    private net.minecraft.world.item.ItemStack previousWeapon = net.minecraft.world.item.ItemStack.EMPTY;
+    private ItemStack previousWeapon = ItemStack.EMPTY;
     private int previousSlot = -1;
 
-    private static boolean accepts(net.minecraft.world.item.ItemStack stack) {
+    private static boolean accepts(ItemStack stack) {
         return stack.getItem() instanceof MeowBladeItem
-                || stack.getItem() instanceof com.abyssredemption.absmod.item.SpectralBladeItem;
+                || stack.getItem() instanceof SpectralBladeItem;
     }
 
     public BladeCombatClient() { instance = this; }
+
+    // A slot update creates a new client stack after an ordinary hit. The server still verifies
+    // object identity, soul and slot on every tick. Never grant a fresh attack epoch for this packet.
+    private static boolean synchronizedBlade(ItemStack previous, ItemStack current) {
+        if (current == previous || !(current.getItem() instanceof MeowBladeItem)
+                || previous.getCount() != 1 || current.getCount() != 1) return false;
+        var soul = previous.get(BladeSoulComponents.REFERENCE);
+        if (soul != null) {
+            return (previous.is(current.getItem()) || previous.getItem() instanceof SpectralBladeItem)
+                    && soul.equals(current.get(BladeSoulComponents.REFERENCE));
+        }
+        // A full menu sync can send an unchanged, unbound sword a second time.
+        // Matching components keep the existing epoch only. A real swap ends it on the server.
+        if (ItemStack.isSameItemSameComponents(previous, current)) return true;
+        if (!previous.is(current.getItem()) || current.getDamageValue() <= previous.getDamageValue()) return false;
+        var worn = previous.copy();
+        worn.setDamageValue(current.getDamageValue());
+        return ItemStack.isSameItemSameComponents(worn, current);
+    }
 
     public static boolean interceptPress(Minecraft minecraft) {
         if (instance == null || !instance.enabled || minecraft.player == null
@@ -117,11 +139,7 @@ public final class BladeCombatClient {
         }
         if (player != null) {
             var current = player.getMainHandItem();
-            var reference = previousWeapon.get(com.abyssredemption.absmod.spirit.BladeSoulComponents.REFERENCE);
-            if (previousSlot == player.getInventory().selected
-                    && previousWeapon.getItem() instanceof com.abyssredemption.absmod.item.SpectralBladeItem
-                    && current.getItem() instanceof MeowBladeItem && reference != null
-                    && reference.equals(current.get(com.abyssredemption.absmod.spirit.BladeSoulComponents.REFERENCE))) {
+            if (previousSlot == player.getInventory().selected && synchronizedBlade(previousWeapon, current)) {
                 tracker.replaceWeapon(previousWeapon, current);
             }
             previousWeapon = current;

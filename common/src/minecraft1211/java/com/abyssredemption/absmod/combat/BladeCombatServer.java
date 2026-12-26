@@ -147,22 +147,21 @@ public final class BladeCombatServer {
                     confirmedHit = (!(hit instanceof net.minecraft.world.phys.EntityHitResult entityHit)
                             || attackAllowed.test(player, entityHit)) && BladeAttackExecutor.attack(player, hit);
                 } finally { if(heavy){damage.removeModifier(heavyId);state.heavyPending=false;} }
-                if(heavy && confirmedHit && hit instanceof net.minecraft.world.phys.EntityHitResult heavyHit) {
-                    BladeStun.apply(heavyHit.getEntity());
+                var victim = confirmedHit && hit instanceof net.minecraft.world.phys.EntityHitResult entityHit
+                        ? BossPressure.ownerOfHit(entityHit.getEntity()) : null;
+                if (heavy && victim != null) {
+                    BladeStun.apply(victim);
                     com.abyssredemption.absmod.spirit.BladeAdvancements.award(player,"dark_heavy");
                 }
                 // The final point of durability can be spent during the authorized attack.
-                if (confirmedHit && hit instanceof net.minecraft.world.phys.EntityHitResult entityHit
-                        && entityHit.getEntity() instanceof net.minecraft.world.entity.monster.Enemy) {
-                    BlossomRelay.hit(player, entityHit.getEntity(), BlossomRelay.Role.BLADE);
+                if (victim instanceof net.minecraft.world.entity.monster.Enemy) {
+                    BlossomRelay.hit(player, victim, BlossomRelay.Role.BLADE);
                     com.abyssredemption.absmod.spirit.BladeAdvancements.award(player, "blossom_cut");
                 }
                 updateCombo(player, state);
                 if (confirmedHit && eligible(player) && (heavy || sameWeapon(player, state))) {
                     state.combo.recordHit(tick, state.authorized, blade.stage().maxComboStacks());
-                    if (hit instanceof net.minecraft.world.phys.EntityHitResult entityHit) {
-                        com.abyssredemption.absmod.spirit.BladeAffection.hit(player, entityHit.getEntity());
-                    }
+                    if (victim != null) com.abyssredemption.absmod.spirit.BladeAffection.hit(player, victim);
                 }
                 if (state.tracing) {
                     LogUtils.getLogger().info("AbsMod blade attack player={} tick={} attackId={} epoch={} stage={} speed={} primaryHit={} stacksBefore={} stacksAfter={}",

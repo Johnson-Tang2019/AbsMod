@@ -216,31 +216,36 @@
     "Damage a hostile with the Petalweaver.",
     "Outside the court, hold attack, aim with use, press V while aiming to zoom, and G to cycle auto and semi. Stay at close to medium range for full damage.",
     "Use a full draw at distance and the blade in melee.",
-    "For bosses stay within 18 blocks with the regular gun or 15 with dark. Strafe during warnings and press R in cover. Use a full-draw bow without TaCZ."
+    "For bosses stay within 18 blocks with the regular gun or 15 with dark. Strafe during warnings and press R in cover. Use a full-draw bow without TaCZ.",
+    "Ask a teammate to cover you when reloading. Keep the line of fire clear. Shots spent and successful hits are counted separately."
   ],
   "quest.56D0715C11000016.title": "Blade · Close In",
   "quest.56D0715C11000016.quest_desc": [
     "Hit a hostile with a Meow Blade.",
     "Hold attack for continuous cuts. Build ordinary combos or press G with a dark blade for a heavy attack. The court is melee only.",
-    "Guardians and expedition bosses use tier-scaled melee damage. Ordinary combos add 1% damage per stack here, with normal speed growth. Move out on telegraphs."
+    "Guardians and expedition bosses use tier-scaled melee damage. Ordinary combos add 1% damage per stack here, with normal speed growth. Move out on telegraphs.",
+    "Hold attack on the enemy. Losing durability does not require a new press. Release and press again after switching slots, eating or opening a menu. Aim at an open Hydra mouth."
   ],
   "quest.56D0715C11000017.title": "Archer · Full Draw",
   "quest.56D0715C11000017.quest_desc": [
     "Damage a hostile with a fully drawn cherry or dusk bow.",
     "Carry arrows. Hold use for one second before release to earn the precision bonus. Dusk pierces one extra target and needs half a second to recover.",
-    "A fully drawn dark arrow gains 12% against guardians and expedition bosses. Short draws do not. Dodge, then release as the boss stops."
+    "A fully drawn dark arrow gains 12% against guardians and expedition bosses. Short draws do not. Dodge, then release as the boss stops.",
+    "Against bosses, two players can release full draws at once. Land your own killing blow for the personal record. Short draws, shields and phase immunity keep their normal rules."
   ],
   "quest.56D0715C11000018.title": "Caster · Control",
   "quest.56D0715C11000018.quest_desc": [
     "Land a direct staff hit on a hostile.",
     "Use to cast at the cost of durability. Ordinary magic slows the main target and up to three nearby visible foes. Dusk splashes 40% damage to up to three. Walls block both.",
-    "Damage one guardian or expedition boss with no splash targets. Normal recovery falls to 19–17 ticks by tier, dark to 22. A miss or nearby splash target keeps 20 or 36 ticks. 20 ticks is about one second."
+    "Damage one guardian or expedition boss with no splash targets. Normal recovery falls to 19–17 ticks by tier, dark to 22. A miss or nearby splash target keeps 20 or 36 ticks. 20 ticks is about one second.",
+    "Target the boss or a vulnerable part. Two casters can land direct hits together. Allies still block the beam. Cast from different sides."
   ],
   "quest.56D0715C11000019.title": "Petal Relay",
   "quest.56D0715C11000019.quest_desc": [
     "Hit the same hostile with a second role within four seconds.",
     "Try a staff then a full bow shot. The finisher grants resistance with a blade, marks and slows with a bow, heals one heart with a staff, or grants speed with a gun.",
-    "Personal five-second cooldown. Any two roles work outside the court."
+    "Personal five-second cooldown. Any two roles work outside the court.",
+    "Switch roles yourself. A teammate cannot trigger this for you. In a group, leave each other a clear shot and agree who needs the finishing blow."
   ],
   "quest.56D0715C1100001A.title": "Call of the Hart",
   "quest.56D0715C1100001A.quest_desc": [
@@ -545,12 +550,12 @@
     "",
     "1. Fill a 2×2 pool one block deep in the Overworld, plant flowers all around the rim and toss in a diamond. Step through after lightning strikes.",
     "2. Craft a Magic Map Focus with a Raven Feather, Torchberries and Glowstone Dust. Surround it with eight paper and use the blank map in the Twilight Forest.",
-    "3. Follow the serpent icon to a Naga Courtyard. Walk into the center, defeat the Naga and take its scales. Check your Twilight Forest advancement.",
+    "3. Follow the serpent icon to a Naga Courtyard. Walk to the center and defeat the Naga. By default, wait about 6 seconds for the central boss chest. Take the scales and check the Twilight Forest tab.",
     "",
-    "Try a tier II bow. Sidestep the charge and release a full draw at its head as it turns.",
+    "Try a tier II bow. Strafe in open ground. Release at the head as it turns. With a blade, hold attack near the head. If a hedge blocks the crosshair, move around it and press again.",
     "",
-    "Stand and use your field guide with a map offhand. In the index, × means unavailable and + marks your own win.",
-    "Team credit is shared. Your journal records your own kills only."
+    "Stand and use Ab's Field Guide in your main hand with an empty or filled vanilla map offhand. + means won and × means unavailable. Use a Magic Map for landmarks only.",
+    "Players on the same FTB team can share a quest. Only your own killing blows count in your journal."
   ],
   "quest.56D0715C1100003B.title": "Expedition 02 · Twilight Lich",
   "quest.56D0715C1100003B.quest_desc": [
@@ -560,12 +565,12 @@
     "Three lords appear in the scale. Only one can leave a scepter behind.",
     "",
     "1. Clear the Twilight Forest Naga advancement first. Find a Lich Tower on the Magic Map and climb to its top chamber. If a golden ward persists, check your personal advancement.",
-    "2. Avoid explosive shots. Bat the pearl-like bolts back at the real Lich to strip the orbiting shields. Clear its minions, finish the real Lich and take its scepter.",
+    "2. Break six shields, survive the summoning phase and defeat the real Lich. Stay at the top. By default the central boss chest appears after about 15 seconds. Take the scepter and check the Twilight Forest tab.",
     "",
-    "Try a tier III blade. Time individual melee strikes to reflect bolts. Shadow clones and minions do not count.",
+    "Try a tier III staff or blade. A direct Blossom Staff spell can strip the real Lich's shields. You can also bat back pearl bolts. Stay clear of the stairwell. Avoid explosives, clear minions, then pursue the sword-wielding Lich. Clones do not count.",
     "",
-    "Stand and use your field guide with a map offhand. In the index, × means unavailable and + marks your own win.",
-    "Team credit is shared. Your journal records your own kills only."
+    "Stand and use Ab's Field Guide in your main hand with an empty or filled vanilla map offhand. + means won and × means unavailable. Use a Magic Map for landmarks only.",
+    "Players on the same FTB team can share a quest. Only your own killing blows count in your journal."
   ],
   "quest.56D0715C1100003C.title": "Expedition 03 · Minoshroom",
   "quest.56D0715C1100003C.quest_desc": [
@@ -575,12 +580,12 @@
     "The spirit catches the scent of mushrooms. Bring this supper out of the maze.",
     "",
     "1. Complete the Twilight Lich advancement. Search the Twilight Swamp for a low mound with a Labyrinth entrance. Mark your route with torches, carry milk for poison and descend to level one.",
-    "2. Find the shaft to level two. Look for a fenced chamber full of mushrooms, defeat the Minoshroom yourself and retrieve Meef Stroganoff.",
+    "2. Find the shaft to level two. Look for the fenced mushroom chamber and defeat the Minoshroom.",
     "",
-    "Try a tier IV staff. Leave room to dodge the charge and line up your cast afterward. Ordinary Minotaurs do not count.",
+    "Try a tier IV staff or rifle. Dodge the charge and aim past fences. Ordinary Minotaurs do not count. Take Meef Stroganoff from the boss chest, step away, then hold use facing open air until you finish eating.",
     "",
-    "Stand and use your field guide with a map offhand. In the index, × means unavailable and + marks your own win.",
-    "Team credit is shared. Your journal records your own kills only."
+    "Stand and use Ab's Field Guide in your main hand with an empty or filled vanilla map offhand. + means won and × means unavailable. Use a Magic Map for landmarks only.",
+    "Players on the same FTB team can share a quest. Only your own killing blows count in your journal."
   ],
   "quest.56D0715C1100003D.title": "Expedition 04 · Hydra",
   "quest.56D0715C1100003D.quest_desc": [
@@ -592,10 +597,10 @@
     "1. After the Lich, eat Meef Stroganoff from the Labyrinth yourself. Confirm Mighty Stroganoff in the Twilight Forest tab before entering the Fire Swamp.",
     "2. Use the Magic Map to find a Hydra Lair, a hill open on one side. Approach its mouth with room to strafe in either direction.",
     "",
-    "Try a tier V bow and Fire Resistance. Strafe close to the lair and aim for an open mouth. Severing one head does not finish the encounter.",
+    "Try a tier V bow or staff. Eat the stroganoff even at full hunger for 3 min of Fire Resistance and 2 min of Strength. Top up if needed. Fire Resistance does not stop bites. Strafe within 20 blocks of the body. Shoot a full draw or cast into open mouths. A severed head alone does not count.",
     "",
-    "Stand and use your field guide with a map offhand. In the index, × means unavailable and + marks your own win.",
-    "Team credit is shared. Your journal records your own kills only."
+    "Stand and use Ab's Field Guide in your main hand with an empty or filled vanilla map offhand. + means won and × means unavailable. Use a Magic Map for landmarks only.",
+    "Players on the same FTB team can share a quest. Only your own killing blows count in your journal."
   ],
   "quest.56D0715C1100003E.title": "Expedition 05 · Netherite Monstrosity",
   "quest.56D0715C1100003E.quest_desc": [
@@ -607,10 +612,10 @@
     "1. Craft an Eye of Monstrous with an Eye of Ender in the center, Netherite Scrap above and below, Blackstone on each side and Lava Buckets in all four corners.",
     "2. Use the eye in an open part of the Nether and follow it to the Soul Black Smith. Enter the main forge, approach the dormant monster and strike it.",
     "",
-    "Try a tier VI rifle and Fire Resistance. Strafe along the rim and reload as it draws in lava. A bow works without TaCZ.",
+    "Try tier VI with Fire Resistance. Move past the pillars and keep a clear shot within 18 blocks. Reload as the boss draws lava. Strafe when it enrages. Use a TaCZ rifle or a fully drawn bow.",
     "",
-    "Stand and use your field guide with a map offhand. In the index, × means unavailable and + marks your own win.",
-    "Team credit is shared. Your journal records your own kills only."
+    "Stand and use Ab's Field Guide in your main hand with an empty or filled vanilla map offhand. + means won and × means unavailable.",
+    "Players on the same FTB team can share a quest. Only your own killing blows count in your journal."
   ],
   "quest.56D0715C1100003F.title": "Expedition 06 · Ignis",
   "quest.56D0715C1100003F.quest_desc": [
@@ -623,10 +628,10 @@
     "2. Follow the eye in the Nether to the Burning Arena. Defeat an Ignited Revenant for Burning Ashes or arrange four Dying Embers in a 2×2 square.",
     "3. Use Burning Ashes on the Altar of Fire, step back into open space and wait for Ignis.",
     "",
-    "Try a tier VII blade. Circle away from the shield, wait out the full combo and punish from the side. Keep off burning ground.",
+    "Try a tier VII staff. Drink Fire Resistance and leave a way out of the lava. Circle the shield within 15 blocks. Cast between swings. Being hit can heal Ignis. Return to dry ground and release use after eating.",
     "",
-    "Stand and use your field guide with a map offhand. In the index, × means unavailable and + marks your own win.",
-    "Team credit is shared. Your journal records your own kills only."
+    "Stand and use Ab's Field Guide in your main hand with an empty or filled vanilla map offhand. + means won and × means unavailable.",
+    "Players on the same FTB team can share a quest. Only your own killing blows count in your journal."
   ],
   "quest.56D0715C11000040.title": "Expedition 07 · The Leviathan",
   "quest.56D0715C11000040.quest_desc": [
@@ -637,12 +642,12 @@
     "",
     "1. Center an Eye of Ender with Crying Obsidian in the corners and Obsidian on the four sides to make an Eye of Abyss. Follow it in the Overworld to the Sunken City. Pack Water Breathing and Night Vision.",
     "2. Craft an Abyssal Sacrifice in any order with a Nautilus Shell, Athame, Crystallized Coral and Heart of the Sea, plus one block each of diamond, emerald, iron, amethyst and gold.",
-    "3. Find the Altar of Abyss in the submerged city and use the sacrifice on it. The Altar of Amethyst serves another purpose.",
+    "3. Dive into the Sunken City. Use the Abyssal Sacrifice on the Abyssal Altar. Back away and wait about six seconds. The Amethyst Altar cannot summon the Leviathan.",
     "",
-    "Try a tier VIII staff. Stay in water, maintain line of sight and swim sideways to evade beams. The Leviathan is normally invulnerable on land.",
+    "Try a tier VIII staff. Keep the boss’s eyes underwater. Strafe past pillars and aim for the head. Wait out phase changes. After its health bar empties, keep swimming sideways and up. Avoid the lingering purple magic before collecting loot.",
     "",
-    "Stand and use your field guide with a map offhand. In the index, × means unavailable and + marks your own win.",
-    "Team credit is shared. Your journal records your own kills only."
+    "Stand and use Ab's Field Guide in your main hand with an empty or filled vanilla map offhand. + means won and × means unavailable.",
+    "Players on the same FTB team can share a quest. Only your own killing blows count in your journal."
   ],
   "quest.56D0715C11000041.title": "Expedition 08 · Ender Guardian",
   "quest.56D0715C11000041.quest_desc": [
@@ -654,10 +659,10 @@
     "1. Collect Shulker Shells on the outer End islands. Craft an Eye of Void with Purpur Pillar, Shulker Shell, Purpur Pillar on top, End Stone Bricks, Eye of Ender, End Stone Bricks in the middle and Purpur Block, Shulker Shell, Purpur Block below.",
     "2. Use the eye in the End to locate a Ruined Citadel. Descend past traps and Ender Golems. Move within six blocks of an unused Altar of Void to trigger the guardian automatically.",
     "",
-    "Try a tier IX blade. Sidestep the slam, leave the cracking floor and punish from the flank. Bring Slow Falling. Ender Golems are not the target.",
+    "Try a tier IX staff with Slow Falling. Cast within 12 blocks. The helmet blocks normal arrows. Move away from the cracked floor after the helmet breaks. Wait out the phase change. Ender Golems do not count.",
     "",
-    "Stand and use your field guide with a map offhand. In the index, × means unavailable and + marks your own win.",
-    "Team credit is shared. Your journal records your own kills only."
+    "Stand and use Ab's Field Guide in your main hand with an empty or filled vanilla map offhand. + means won and × means unavailable.",
+    "Players on the same FTB team can share a quest. Only your own killing blows count in your journal."
   ],
   "quest.56D0715C11000042.title": "Expedition 09 · Wilden Chimera",
   "quest.56D0715C11000042.quest_desc": [
@@ -671,8 +676,8 @@
     "",
     "Try a tier V rifle or bow. Keep both flanks clear and reload during transformations. Only the final defeat after all three phases counts.",
     "",
-    "Stand and use your field guide with a map offhand. In the index, × means unavailable and + marks your own win.",
-    "Team credit is shared. Your journal records your own kills only."
+    "Stand and use Ab's Field Guide in your main hand with an empty or filled vanilla map offhand. + means won and × means unavailable.",
+    "Players on the same FTB team can share a quest. Only your own killing blows count in your journal."
   ],
   "quest.56D0715C11000043.title": "Expedition 10 · Possessed Warden",
   "quest.56D0715C11000043.quest_desc": [
@@ -686,8 +691,8 @@
     "",
     "Try a tier VIII bow. Move between full draws and watch for sonic booms through walls. Neither an ordinary Warden nor a burrowing escape counts.",
     "",
-    "Stand and use your field guide with a map offhand. In the index, × means unavailable and + marks your own win.",
-    "Team credit is shared. Your journal records your own kills only."
+    "Stand and use Ab's Field Guide in your main hand with an empty or filled vanilla map offhand. + means won and × means unavailable.",
+    "Players on the same FTB team can share a quest. Only your own killing blows count in your journal."
   ],
   "chapter.1C4E810187B7DDC2.title": "Meow Blades and Cat Care",
   "quest.6B3C47D1AA6174D9.title": "Growing Together",

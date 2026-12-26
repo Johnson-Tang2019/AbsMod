@@ -19,6 +19,7 @@ import net.minecraft.stats.Stats;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.monster.Enemy;
@@ -69,19 +70,20 @@ public final class BlossomStaffItem extends Item {
         Vec3 limit = start.add(caster.getLookAngle().scale(16 + stage.number()));
         Vec3 end = level.clip(new ClipContext(start, limit, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, caster)).getLocation();
         var hit = ProjectileUtil.getEntityHitResult(caster, start, end, new AABB(start, end).inflate(1),
-                entity -> entity instanceof LivingEntity living && living.isAlive() && living.isPickable() && !living.isSpectator(),
+                entity -> entity.isAlive() && entity.isPickable() && !entity.isSpectator()
+                        && BossPressure.ownerOfHit(entity) instanceof LivingEntity living
+                        && living.isAlive() && !living.isSpectator(),
                 start.distanceToSqr(end));
-        if (hit != null) {
+        if (hit != null && BossPressure.ownerOfHit(hit.getEntity()) instanceof LivingEntity target) {
             end = hit.getLocation();
-            var target = (LivingEntity)hit.getEntity();
             float health = target.getHealth();
-            if (canHarm(caster, target) && target.hurt(level.damageSources().indirectMagic(caster, caster), stage.spellDamage())
+            if (canHarm(caster, target) && hit.getEntity().hurt(BossPressure.spell(caster, target), stage.spellDamage())
                     && target.getHealth() < health) {
                 if (target instanceof Enemy) {
                     BlossomRelay.hit(caster, target, BlossomRelay.Role.STAFF);
                     BladeAdvancements.award(caster, "blossom_cast");
                 }
-                boolean crowd = (stage.dark() || target instanceof Enemy) && bloom(level, caster, target);
+                boolean crowd = (stage.dark() || target instanceof Enemy) && bloom(level, caster, target, hit.getEntity());
                 focused = !crowd && BossPressure.applies(target);
             }
         }
@@ -104,13 +106,14 @@ public final class BlossomStaffItem extends Item {
         return !(target instanceof TamableAnimal pet && pet.isOwnedBy(caster));
     }
 
-    private boolean bloom(ServerLevel level, ServerPlayer caster, LivingEntity center) {
+    private boolean bloom(ServerLevel level, ServerPlayer caster, LivingEntity center, Entity contact) {
         if (!stage.dark()) slow(caster, center);
-        Vec3 origin = center.getBoundingBox().getCenter();
-        var neighbours = level.getEntitiesOfClass(LivingEntity.class, center.getBoundingBox().inflate(2.5),
+        // For multipart bosses the struck head may be several blocks away from the body.
+        Vec3 origin = contact.getBoundingBox().getCenter();
+        var neighbours = level.getEntitiesOfClass(LivingEntity.class, contact.getBoundingBox().inflate(2.5),
                         mob -> mob != center && mob instanceof Enemy && mob.isAlive() && canHarm(caster, mob)
-                                && mob.distanceToSqr(center) <= 6.25)
-                .stream().sorted(Comparator.comparingDouble(center::distanceToSqr))
+                                && mob.distanceToSqr(contact) <= 6.25)
+                .stream().sorted(Comparator.comparingDouble(contact::distanceToSqr))
                 .filter(mob -> level.clip(new ClipContext(origin, mob.getBoundingBox().getCenter(),
                         ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, caster)).getType() == HitResult.Type.MISS)
                 .limit(3).toList();

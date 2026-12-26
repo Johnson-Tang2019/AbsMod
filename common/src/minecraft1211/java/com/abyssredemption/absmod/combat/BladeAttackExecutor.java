@@ -30,6 +30,7 @@ public final class BladeAttackExecutor {
                 || target.level() != player.level() || !player.hasLineOfSight(target)
                 || !player.level().getWorldBorder().isWithinBounds(target.blockPosition())
                 || !player.canInteractWithEntity(target,0)) { return false; }
-        return BladeAttackScope.runTracked(player, target, () -> player.attack(target));
+        Entity body = BossPressure.ownerOfHit(target);
+        return body.isAlive() && BladeAttackScope.runTracked(player, body, () -> player.attack(target));
     }
 }

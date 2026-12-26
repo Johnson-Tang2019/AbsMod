@@ -2,6 +2,7 @@ package com.abyssredemption.absmod.neoforge.arsenal;
 
 import com.abyssredemption.absmod.arena.CherryArena;
 import com.abyssredemption.absmod.combat.BlossomRelay;
+import com.abyssredemption.absmod.combat.BossPressure;
 import com.abyssredemption.absmod.item.Petalweaver;
 import com.abyssredemption.absmod.spirit.BladeAdvancements;
 import com.tacz.guns.api.TimelessAPI;
@@ -133,7 +134,7 @@ public final class PetalGuns {
             return;
         }
         if (!Petalweaver.owns(event.getGunId()) || !(event.getAttacker() instanceof ServerPlayer owner)) return;
-        var target = event.getHurtEntity();
+        var target = BossPressure.ownerOfHit(event.getHurtEntity());
         if (target == owner || target.isAlliedTo(owner) || owner.isAlliedTo(target)
                 || target instanceof Player other && (!owner.server.isPvpAllowed() || !owner.canHarmPlayer(other))
                 || target instanceof TamableAnimal pet && pet.isOwnedBy(owner)) event.setCanceled(true);
