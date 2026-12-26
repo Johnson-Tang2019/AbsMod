@@ -513,7 +513,7 @@ def validate(base, plan):
     return summary
 
 
-def monitor(base, plan, timeout):
+def monitor(base, plan, timeout, validate_run=validate):
     handles, procs, streams, partial = [], {}, {}, {}
 
     def start(name):
@@ -575,7 +575,7 @@ def monitor(base, plan, timeout):
     codes = {name: p.returncode for name, p in procs.items()}
     if any(codes.values()):
         raise RuntimeError(f"Abnormal shutdown {codes}")
-    result = validate(base, plan)
+    result = validate_run(base, plan)
     result["exits"] = codes
     run.write(base / "summary.json", json.dumps(result, indent=2) + "\n")
     print("BLADE_FINISHED", base.name, codes, flush=True)

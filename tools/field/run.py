@@ -46,6 +46,9 @@ def prepare(group: str, base: Path, jar: Path | None = None, *, mods_from: Path 
     if TESTS.resolve() not in base.parents or not re.fullmatch("[a-z]+", group):
         raise ValueError(f"Use a fresh folder under {TESTS}")
     sources = sorted((MOD / f"src/{group}field/java").rglob("*.java"))
+    if group == "travel":
+        core = MOD / "src/bladefield/java/test/local/absfield"
+        sources.extend((core / "BladeField.java", core / "BladeDelay.java"))
     if group in ("twilight", "cataclysm"):
         sources.extend(sorted((MOD / "src/expeditionfield/java").rglob("*.java")))
     if not sources:

@@ -15,11 +15,7 @@ public final class AttackInputTracker {
         if (!eligible || changed) { requiresRelease = true; }
         if (!down) { requiresRelease = false; }
         boolean next = eligible && down && !requiresRelease;
-        if (active && !next) {
-            active = false;
-            return new Intent(epoch, ++sequence, false, slot);
-        }
-        if (!next) { return null; }
+        if (!next) return stop();
         if (!active) {
             active = true;
             weapon = currentWeapon;
@@ -33,6 +29,18 @@ public final class AttackInputTracker {
             return new Intent(epoch, ++sequence, true, slot);
         }
         return null;
+    }
+
+    private Intent stop() {
+        if (!active) return null;
+        active = false;
+        return new Intent(epoch, ++sequence, false, slot);
+    }
+
+    /** A loading screen or lost focus may clear a mapping without a physical release. */
+    public Intent suspend() {
+        requireRelease();
+        return stop();
     }
 
     public void requireRelease() { requiresRelease = true; }

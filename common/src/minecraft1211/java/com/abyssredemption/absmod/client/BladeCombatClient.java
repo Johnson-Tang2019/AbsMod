@@ -120,15 +120,15 @@ public final class BladeCombatClient {
         tick++;
         while (BladeKeys.COMBAT_HUD.consumeClick()) { hudVisible = !hudVisible; }
         if (connection == null) { return; }
-        if (level != minecraft.level) {
-            level = minecraft.level;
-            tracker.requireRelease();
-        }
+        boolean changedLevel = level != minecraft.level;
+        level = minecraft.level;
         var player = minecraft.player;
         if (minecraft.level != null) { dimension = minecraft.level.dimension().location(); }
-        boolean eligible = enabled && player != null && minecraft.gameMode != null && minecraft.level != null
-                && !minecraft.isPaused() && minecraft.screen == null && minecraft.isWindowActive()
-                && player.isAlive() && !player.isSpectator() && !player.isSleeping() && !player.isHandsBusy()
+        boolean canReadInput = enabled && !changedLevel && minecraft.level != null && minecraft.gameMode != null
+                && !minecraft.isPaused() && minecraft.screen == null && minecraft.getOverlay() == null
+                && minecraft.isWindowActive() && player != null && player.isAlive()
+                && !player.isSpectator() && !player.isSleeping();
+        boolean eligible = canReadInput && !player.isHandsBusy()
                 && !player.isUsingItem() && !minecraft.options.keyUse.isDown() && !minecraft.gameMode.isDestroying()
                 && accepts(player.getMainHandItem())
                 && (minecraft.hitResult == null || minecraft.hitResult.getType() != HitResult.Type.BLOCK);
@@ -153,8 +153,11 @@ public final class BladeCombatClient {
             previousWeapon = current;
             previousSlot = player.getInventory().selected;
         }
-        var intent = tracker.tick(tick, minecraft.options.keyAttack.isDown() || pendingClick, eligible,
-                player == null ? null : player.getMainHandItem(), player == null ? -1 : player.getInventory().selected);
+        // A cleared binding during a world swap is not a release. Wait for a live key-up sample.
+        var intent = canReadInput
+                ? tracker.tick(tick, minecraft.options.keyAttack.isDown() || pendingClick, eligible,
+                        player.getMainHandItem(), player.getInventory().selected)
+                : tracker.suspend();
         pendingClick = false;
         if (intent != null && dimension != null) {
             send.accept(new AttackIntentPayload(intent.epoch(), intent.sequence(), intent.held(), intent.slot(), dimension));

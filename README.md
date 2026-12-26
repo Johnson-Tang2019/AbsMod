@@ -2,9 +2,11 @@
 
 **Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 112 pages plus three journals for guardians (13 pages), landmarks (8) and expeditions (11). The optional FTB pack contains 199 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
 
-**0.18.2 · Weapon tempering and blade motion**
+**0.18.3 · Weapon tempering and blade motion**
 
-[Watch the first tempering and shader demonstrations](art/validation/0.18/tempering-182.mp4) (Chinese captions). The [two rows on the left](art/validation/0.18/hud-combo.png) separate your current combo from the spirit earned by that weapon. The Dark Blade shows its windup and cooldown in the upper row. Hit and interruption messages stay above the hotbar. **Run 0.18.2 on the server and every client.** Keep the standard 0.18.0 or 0.18.1 quest pack if installed.
+After changing dimensions, release attack and press again to swing your blade. A loading screen clearing the key no longer restarts a held attack on arrival. Press again after closing your inventory or returning to the game window, too. [Two-client travel test](docs/BLADE_FIELD.md#0183-跨维度换刀)
+
+[Watch the first tempering and shader demonstrations](art/validation/0.18/tempering-182.mp4) (Chinese captions). The [two rows on the left](art/validation/0.18/hud-combo.png) separate your current combo from the spirit earned by that weapon. The Dark Blade shows its windup and cooldown in the upper row. Hit and interruption messages stay above the hotbar. **Run 0.18.3 on the server and every client.** Keep the standard 0.18.0, 0.18.1 or 0.18.2 quest pack if installed.
 
 [Watch the 0.18.1 two-client comparison](art/validation/0.18/blade-181.mp4). The first swing shows the motion without trails. At 15.85 seconds you can compare a delayed hotbar switch before and after the fix. A previous swing no longer starts on the replacement blade. Players who step into range mid-charge see the remaining windup.
 

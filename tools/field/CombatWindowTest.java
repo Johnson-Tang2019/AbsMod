@@ -66,6 +66,33 @@ public final class CombatWindowTest {
         check(!tracker.tick(t + 4, true, true, sword, 1).held(), "other weapon stops session");
     }
 
+    private static void interruptedInput() {
+        var first = new Object();
+        var second = new Object();
+        var tracker = new AttackInputTracker();
+        check(tracker.suspend() == null, "loading before first press");
+        check(tracker.tick(0, true, true, first, 0) == null, "held on login");
+        check(tracker.tick(1, false, true, first, 0) == null, "released after login");
+        var press = tracker.tick(2, true, true, first, 0);
+        check(press != null && press.held(), "entered live input");
+        var stop = tracker.suspend();
+        check(stop != null && !stop.held() && stop.epoch() == press.epoch()
+                && stop.sequence() == press.sequence() + 1 && stop.slot() == 0, "one stop per interruption");
+        int t = 3;
+        for (int i = 0; i < 48; ++i)
+            check(tracker.suspend() == null, "cleared bindings cannot arm or resend");
+        for (var weapon : List.of(first, second)) {
+            for (int i = 0; i < 48; ++i)
+                check(tracker.tick(t++, true, true, weapon, 0) == null, "no automatic attack after transfer");
+            check(tracker.suspend() == null, "repeated focus loss");
+        }
+        check(tracker.tick(t++, true, true, second, 0) == null, "held after second transfer");
+        check(tracker.tick(t++, false, true, second, 0) == null, "real release");
+        var fresh = tracker.tick(t, true, true, second, 0);
+        check(fresh != null && fresh.held() && fresh.epoch() == press.epoch() + 1
+                && fresh.sequence() == stop.sequence() + 1, "fresh attack exactly once");
+    }
+
     private static void authoritativeStop() {
         var session = new AttackInputSession();
         check(session.accept(1, 1, true, 1), "initial press");
@@ -112,6 +139,7 @@ public final class CombatWindowTest {
         windows(10);
         windows(Integer.MAX_VALUE - 5);
         heldInput();
-        System.out.println("FIELD_UNIT_PASS overlapping=3 external=3 wrap=1 held=1 sweep=6 stop=7");
+        interruptedInput();
+        System.out.println("FIELD_UNIT_PASS overlapping=3 external=3 wrap=1 held=1 sweep=6 stop=7 interrupted=1");
     }
 }
