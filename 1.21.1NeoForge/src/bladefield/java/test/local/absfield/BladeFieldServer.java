@@ -93,6 +93,8 @@ public final class BladeFieldServer {
                 player = server.getPlayerList().getPlayerByName(DUELIST);
                 check(player != null && player.gameMode.getGameModeForPlayer() == GameType.SURVIVAL, "survival player");
                 if (PAIR) server.getPlayerList().getPlayerByName(VIEWER).setGameMode(GameType.SPECTATOR);
+                for (var peer : server.getPlayerList().getPlayers())
+                    BladeDelay.install(peer.connection.getConnection(), peer.getScoreboardName());
                 platform(server);
                 server.getCommands().performPrefixedCommand(server.createCommandSourceStack(),
                         "absmod combat probe " + DUELIST + " true");
@@ -107,6 +109,8 @@ public final class BladeFieldServer {
                 expected = scene.begin();
             } else {
                 finish();
+                for (var peer : server.getPlayerList().getPlayers())
+                    BladeDelay.report(peer.connection.getConnection(), scene);
                 if (scene == (SWEEP_CHECK ? Scene.VANILLA : WINDUP_CHECK ? Scene.INTERRUPT : Scene.SWAP)) {
                     System.out.println("BLADE_SERVER_PASS scenes=" + (scene.ordinal() + 1) + " hits=" + overall
                             + " peers=" + readyCount() + " id=" + RUN);

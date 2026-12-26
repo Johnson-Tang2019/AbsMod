@@ -36,7 +36,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
-/** New survival player, vanilla crafting slots, regular input, real mobs and a single paid workshop visit. */
+/** New survival player, vanilla crafting slots, regular input, real mobs and paid workshop visits. */
 @Mod(value = "absfield", dist = Dist.CLIENT)
 public final class FirstStepsField {
     private enum Phase { SETUP, TABLE, BUILD, START, FIGHT, COLLECT, HEART, TEMPER, RETURN, BOOK, END }
@@ -51,7 +51,7 @@ public final class FirstStepsField {
     private final FirstStepsAudit audit = new FirstStepsAudit();
     private final String world = System.getProperty("absmod.firstStepsField", "");
     private boolean launched, done, pressed, targetSeen;
-    private int t, stage, ingredient, preview, round, entityId;
+    private int t, stage, ingredient, preview, round, entityId, rank;
     private Phase phase = Phase.SETUP;
     private QuestScreen quests;
 
@@ -139,15 +139,15 @@ public final class FirstStepsField {
             case FIGHT -> fight(mc);
             case COLLECT -> {
                 if (t == 7) {
-                    if (round == 5)
+                    if (round == 5 || FULL && server(mc, p -> audit.triggered()))
                         check(me.hasEffect(MobEffects.MOVEMENT_SPEED), "speed missing from client");
                     capture(mc, "05-kill-" + round);
                 }
                 // Leave the orbs to the vanilla attraction, pickup and level calculation.
                 if (t >= 34 && me.totalExperience == round * 5) {
                     server(mc, p -> { audit.kill(p, round); return null; });
-                    if (round == 4) next(Phase.HEART);
-                    else if (round == 5) next(Phase.BOOK);
+                    if (round == ROUNDS) next(Phase.BOOK);
+                    else if (rank + 1 < REQUIREMENTS.length && round == REQUIREMENTS[rank + 1]) next(Phase.HEART);
                     else encounter(mc);
                 }
             }
@@ -170,7 +170,7 @@ public final class FirstStepsField {
                 if (t == 2) KeyMapping.click(mc.options.keyHotbarSlots[0].getKey());
                 if (t == 15) {
                     check(mc.screen == null && me.getMainHandItem().is(item("meow_blade"))
-                            && !me.hasEffect(MobEffects.MOVEMENT_SPEED), "unexpected post-payment state");
+                            && (rank > 1 || !me.hasEffect(MobEffects.MOVEMENT_SPEED)), "unexpected post-payment state");
                     encounter(mc);
                 }
             }
@@ -180,17 +180,18 @@ public final class FirstStepsField {
                 if (t == 16) quests.addZoom((16 - quests.getZoom()) / 4.0);
                 if (t == 21) quests.questPanel.scrollTo(-5, -.5);
                 if (t == 33) capture(mc, "08-tasks");
-                if (t == 39) quests.viewQuest(ClientQuestFile.getInstance().getQuest(OPEN + 3));
+                if (t == 39) quests.viewQuest(ClientQuestFile.getInstance().getQuest(OPEN + (FULL ? 6 : 3)));
                 if (t == 55) {
                     check(mc.screen != null && quests != null, "quest page missing");
-                    capture(mc, "09-awaken");
+                    capture(mc, FULL ? "09-rank-three" : "09-awaken");
                     next(Phase.END);
                 }
             }
             case END -> {
                 if (t == 24) {
                     done = true;
-                    System.out.println("FIELD_PASS first_steps kills=5 rank=1 art=2 ftb=4");
+                    System.out.println("FIELD_PASS first_steps kills=" + round + " rank=" + rank
+                            + " art=2 ftb=" + (FULL ? 6 : 4));
                     mc.stop();
                 }
             }
@@ -269,23 +270,25 @@ public final class FirstStepsField {
         var screen = (TemperingScreen) mc.screen;
         var menu = screen.getMenu();
         if (t == 5) {
+            ++rank;
             check(menu.position() == 0 && menu.check(false, 2) == TemperingMenu.State.READY,
                     "client did not recognize original weapon");
             server(mc, p -> { audit.beforePay(p); return null; });
             click(screen, 34, 73);
             click(screen, 136, 99);
         }
-        if (t == 15) capture(mc, "06-ready");
+        String suffix = rank == 1 ? "" : "-" + rank;
+        if (t == 15) capture(mc, "06-ready" + suffix);
         if (t == 21) {
             // A second real click before server feedback must never charge for a second transaction.
             click(screen, 232, 198);
             click(screen, 232, 198);
         }
         if (t == 39) {
-            check(menu.done() && WeaponMastery.read(menu.weapon()).equals(new WeaponMastery.Progress(4, 4, 1, 2)),
+            check(menu.done() && WeaponMastery.read(menu.weapon()).equals(new WeaponMastery.Progress(round, round, rank, 2)),
                     "incorrect client mastery");
             server(mc, p -> { audit.paid(p); return null; });
-            capture(mc, "07-tempered");
+            capture(mc, "07-tempered" + suffix);
         }
         if (t == 46) {
             click(screen, 232, 198);

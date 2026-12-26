@@ -56,6 +56,7 @@ def stage(base, name, mode, plan, classes, resources):
     heap = 2048 if server else (3328 if len(plan["profiles"]) == 2 else 4096)
     vm += ["-Xms256m", f"-Xmx{heap}m", "-XX:ActiveProcessorCount=4", "-Dfile.encoding=UTF-8",
            "-Duser.language=zh", "-Duser.country=CN",
+           f"-Dabsfield.delay={plan.get('oneWayMillis', 0)}",
            f"-Dabsfield.port={plan['port']}", f"-Dabsfield.session={base.name}",
            f"-Dabsfield.pair={str(len(plan['profiles']) == 2).lower()}",
            f"-Dabsfield.legacy={str(plan['legacy']).lower()}", f"-Dabsfield.pack={active_pack(mode)}",
@@ -142,6 +143,29 @@ def validate_sweeps(server):
         print("BLADE_SPLASH_CHECK", scene, count, "full", events, "secondary hits", loss, "loss", flush=True)
 
 
+def check_delay(text, plan, peers, scenes):
+    """Verify order and measurements at each end, separately from client game-time offsets."""
+    expected = plan.get("oneWayMillis", 0)
+    records = re.findall(r"(?m)^BLADE_DELAY (\w+) peer=(\w+) ms=(\d+) delivered=(\d+) "
+                         r"minUs=(\d+) meanUs=(\d+) maxUs=(\d+)$", text)
+    require(len(records) == (len(scenes) * len(peers) if expected else 0), "Missing delay reports")
+    if not expected:
+        return {}
+    result = {}
+    for peer in peers:
+        rows = [row for row in records if row[1] == peer]
+        require([row[0] for row in rows] == scenes, f"Wrong delayed peer or scene for {peer}")
+        prior = 0
+        for scene, _, configured, count, low, mean, high in rows:
+            require(int(configured) == expected and int(count) > prior
+                    and (expected - 1) * 1000 <= int(low) <= int(mean) <= int(high),
+                    f"Invalid delay sample for {peer} at {scene}")
+            prior = int(count)
+        result[peer] = dict(zip(("packets", "minUs", "meanUs", "maxUs"), map(int, rows[-1][3:])))
+        print("BLADE_LATENCY_CHECK", peer, expected, result[peer], flush=True)
+    return result
+
+
 def validate(base, plan):
     scenes = SCENES + (["INTERRUPT"] if plan.get("windupCheck") else [])
     if plan.get("sweepCheck"):
@@ -170,8 +194,10 @@ def validate(base, plan):
     require(landed == re.findall(r"(?m)^BLADE_HIT (?!VANILLA )\w+ tick=(\d+)", server), "Damage tick mismatch")
     print("BLADE_SUMMARY", base.name, "authorizations", len(ids), "scenes", rows, flush=True)
     summary = {"server": [list(row) for row in rows], "actions": ids, "clients": {}}
+    summary["delay"] = {"server": check_delay(server, plan, plan["profiles"], scenes)}
     for name, mode in plan["profiles"].items():
         client = log(base, name)
+        summary["delay"][name] = check_delay(client, plan, [name], scenes)
         pack = active_pack(mode)
         require("BLADE_FAIL " not in client and "BLADE_RELOADED FAST" in client, f"Client failed {name}")
         require(re.findall(r"(?m)^BLADE_VIEW_PASS (\w+)", client) == scenes, f"Missing client scenes on {name}")
@@ -214,6 +240,18 @@ def validate(base, plan):
                         for scene, file, *_ in frames if scene == "HEAVY"]
             require(recorded == expected, "Heavy camera or HUD differs from the requested view")
             print("BLADE_HEAVY_VIEW", name, "first", first, "hud", first, "checked", len(recorded), flush=True)
+        if plan.get("swapCheck"):
+            swap = re.findall(r"(?m)^BLADE_SWAP tick=(\d+) armed=(\w+) pose=(\w+)$", client)
+            samples = [(str(int(Path(file).stem.rsplit("-", 1)[1])), pose)
+                       for scene, file, _, _, pose, _ in frames if scene == "SWAP"]
+            require([(t, pose) for t, _, pose in swap] == samples, f"Swap frame log mismatch on {name}")
+            states = [armed for _, armed, _ in swap]
+            require("true" in states and "false" in states and states == sorted(states, reverse=True)
+                    and any(pose == "true" for _, _, pose in swap)
+                    and all(armed == "true" or pose == "false" for _, armed, pose in swap),
+                    f"Wrong switch or a blade pose on the diamond sword on {name}")
+            boundary = swap[states.index("false")][0]
+            print("BLADE_SWAP_CHECK", name, "firstVanilla", boundary, "checks", len(swap), flush=True)
         files = [base / name / "screenshots" / row[1] for row in frames]
         require(len(set(files)) == len(files) and {row[0] for row in frames} == set(scenes), "Missing image sequence")
         dimensions = check_capture(files[0])
@@ -223,6 +261,8 @@ def validate(base, plan):
                                     "offsets": offsets, "unsampled": unsampled, "swapped": swapped}
         print("BLADE_FRAMES", name, pack, len(files), "matched", len(ids), dimensions,
               "offsets", offsets, "unsampled", unsampled, "already_swapped", swapped, flush=True)
+        if plan.get("swapCheck"):
+            summary["clients"][name]["swap"] = [list(row) for row in swap]
         report_sequence(name, frames, "FLOW", 71, 106)
         report_sequence(name, frames, "HEAVY", 5, 37)
         if plan.get("windupCheck"):
@@ -310,6 +350,8 @@ def main():
     cli.add_argument("--heavy-first", action="store_true", help="Show the heavy strike in first person with the HUD")
     cli.add_argument("--windup-check", action="store_true", help="Require windup poses and play the interruption scene")
     cli.add_argument("--sweep-check", action="store_true", help="Include windup, overlay and vanilla sweep controls")
+    cli.add_argument("--one-way-ms", type=int, default=0, choices=[0, 25, 50, 65, 75, 100],
+                     help="Delay incoming gameplay packets by this many ms at each loopback endpoint")
     cli.add_argument("--verify", metavar="ID")
     opts = cli.parse_args()
     parent = BASE / "blade"
@@ -322,7 +364,11 @@ def main():
         require(previous["exits"] == {name: 0 for name in ["server", *plan["profiles"]]}, "Abnormal exit status")
         current = validate(root, plan)
         require(all(current[key] == previous[key] for key in ("server", "actions")), "Changed server trace")
+        if plan.get("oneWayMillis"):
+            require(previous["delay"] == current["delay"], "Changed delay measurements")
         for name in plan["profiles"]:
+            if plan.get("swapCheck"):
+                require(previous["clients"][name]["swap"] == current["clients"][name]["swap"], f"Swap changed on {name}")
             require(all(current["clients"][name][key] == previous["clients"][name][key] for key in ("pack", "frames")),
                     f"Changed frame log for {name}")
         return
@@ -338,8 +384,8 @@ def main():
         port = s.getsockname()[1]
     release = next((base / "mods").glob("absmod-neoforge-*.jar"))
     plan = {"profiles": profiles, "port": port, "fps": opts.fps, "legacy": "-0.17." in release.name,
-            "defaultKeys": opts.default_keys, "heavyFirst": opts.heavy_first,
-            "windupCheck": opts.windup_check or opts.sweep_check, "sweepCheck": opts.sweep_check}
+            "defaultKeys": opts.default_keys, "heavyFirst": opts.heavy_first, "oneWayMillis": opts.one_way_ms,
+            "swapCheck": True, "windupCheck": opts.windup_check or opts.sweep_check, "sweepCheck": opts.sweep_check}
     run.write(base / "plan.json", json.dumps(plan, indent=2) + "\n")
     stage(base, "server", "plain", plan, classes, resources)
     for name, mode in profiles.items():

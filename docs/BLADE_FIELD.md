@@ -2,6 +2,23 @@
 
 适用 Minecraft 1.21.1、NeoForge 21.1.265。以[光影兼容记录](SHADER_COMPATIBILITY.md)和[四职业联机对照](PARTY_FIELD.md)为基础。专项使用独立服务端、真实 Minecraft 客户端和正式游戏 JAR。测试场景与键盘输入由程序控制，场地、物品和靶子专供测量。
 
+## 双端固定延迟
+
+[0.18.0 发布包双端实拍](../art/validation/0.18/blade-dual.mp4) · [视频时间与场景刻对照](../art/validation/0.18/README.md#双端光影对照)
+
+`BladeDelay` 仅在 `src/bladefield` 中。进入独立世界后，在本地专服和两个客户端的接收端各增加一段延时。每条连接按顺序交付，逐场检查累计报文量和投递耗时。未修改发行包、主世界、玩家启动配置或其他应用的网络。默认值 0 时跳过该步骤。两轮均使用 v7、Iris 1.8.12、Sodium 0.6.13、Complementary r5.9.3 和 60 帧上限。
+
+|场次|每方向设置|操作端 / 旁观端|双方各收到授权|命中 / 耐久|蓄力可见刻|中断可见刻|
+|---|---:|---|---:|---:|---|---|
+|1798307515502|50 毫秒|Reimagined 第一人称重击 / Unbound|49|30 / 30|10–20|10–15|
+|1798307712569|75 毫秒|Unbound 背面重击 / Reimagined|48|30 / 30|11–21|11–16|
+
+命中和耐久列只计喵刀主命中。两轮均是初阶 3 次、九阶 26 次、重击 1 次，达到 20 层。一次重击让主目标扣 90、副目标扣 1。第 12 刻按使用键的中断场无命中、无磨损。遮挡场和换槽场均无伤害。每轮原版钻石剑另有主目标 7 点、副目标 1 点及 1 次白色横扫。授权总数相差的 1 次来自关闭刀光的 POSE 空挥场，两轮依次为 7 次和 6 次。操作端与旁观端按顺序收到各自完整的授权序列，未向旁观端泄露持刀者的重击冷却。双方都完成资源重载。两次专服各十场、每端各 327 张截图，共 1,308 张，退出状态均为 0。
+
+- 第一次测试中，本人第 15 刻切槽，第 17 刻收到的旧刀确认没有生成姿态。第二次增加每张切换图的主手记录，以及每个实际渲染帧的断言。第 15、19 刻到达的旧确认都没有在本人手中的钻石剑上播放喵刀姿态。左侧快捷栏第 15 刻已经选中钻石剑，上一把刀仍有短暂的原版换装下落与弧光残影。右侧第 20 刻仍持喵刀，第 21 刻同步钻石剑后不再有喵刀姿态。核对两路各 25 张切换截图。远端换装有可见时差。
+- 每方向设置 50 毫秒时，操作端收到的报文平均等待 50.654 毫秒，专服接收其输入方向平均等待 57.046 毫秒，旁观端平均等待 50.858 毫秒、最长 171.738 毫秒。设置 75 毫秒时三者均值依次为 75.636、83.004、75.647 毫秒。以上仅测本机接收队列，包含调度开销。没有模拟丢包、带宽上限或真实异地主机。
+- `--verify` 回读两轮通过，并保留前六轮无附加延迟记录的可复核性。额外在内存中移除、重复、错配顺序、改动配置与提前交付样本，五例均拒绝。没有篡改原日志。
+
 ## 0.18.0 候选 v7 实测
 
 本轮 JAR 的 SHA-256 为 `6abbc14fde5913eedc00f031b70c94f58dc61d5b67e2542f567bec86431dd270`。沿用 v6 九个场景，增加副目标和第十场钻石剑对照。目标是确认喵刀专用动作仅隐藏原版白色横扫，保留范围伤害，并复查命中与中断时的中文提示。
@@ -163,6 +180,8 @@ python -B -X utf8 tools/field/blade.py prism --viewer unbound --windup-check --j
 python -B -X utf8 tools/field/blade.py unbound --heavy-first --windup-check --jar $jar
 python -B -X utf8 tools/field/blade.py unbound --heavy-first --sweep-check --jar $jar
 python -B -X utf8 tools/field/blade.py prism --viewer unbound --sweep-check --jar $jar
+python -B -X utf8 tools/field/blade.py prism --viewer unbound --heavy-first --sweep-check --one-way-ms 50 --jar $jar
+python -B -X utf8 tools/field/blade.py unbound --viewer prism --sweep-check --one-way-ms 75 --jar $jar
 python -B -X utf8 tools/field/blade.py plain --heavy-first --sweep-check --jar $jar
 python -B -X utf8 tools/field/blade.py iris-off --heavy-first --sweep-check --jar $jar
 python -B -X utf8 tools/field/blade.py prism --heavy-first --sweep-check --jar $jar

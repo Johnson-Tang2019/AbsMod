@@ -34,6 +34,9 @@ import net.neoforged.neoforge.event.entity.player.PlayerXpEvent;
 /** Server-thread observations for the guided route. Only setup and adding adult husks change the world. */
 final class FirstStepsAudit {
     static final long OPEN = 0x56D0715C11000044L;
+    static final boolean FULL = Boolean.getBoolean("absmod.firstStepsFull");
+    static final int ROUNDS = FULL ? 33 : 5;
+    static final int[] REQUIREMENTS = {0, 4, 12, 30};
     static final BlockPos TABLE = new BlockPos(-2, 90, 0);
     private static final String[] TASKS = {"open", "first", "rank_1", "awaken", "change", "rank_2", "rank_3", "champion"};
     private final List<Item> crafted = new ArrayList<>();
@@ -43,7 +46,9 @@ final class FirstStepsAudit {
     private Husk target;
     private int hits, drops, xp, orbs, gain, levelsPaid, payments, previousWear, procs;
     private int touches, levelBefore, hitCount, speedTicks, speedAmp;
-    private long start, procAt;
+    private final int[] activations = new int[4];
+    private int beforeProcs, beforeCooldown, nextRank;
+    private long start, procAt, defeatAt;
     private float fractionBefore;
     private boolean incorrectSource, pursued;
 
@@ -88,6 +93,12 @@ final class FirstStepsAudit {
         bag.setItem(13, new ItemStack(Items.COD));
         bag.setItem(14, new ItemStack(Items.GOLD_INGOT));
         bag.setItem(15, new ItemStack(Items.PINK_PETALS, 4));
+        if (FULL) {
+            // Include another copy of the final cost so a duplicate payment would be observable.
+            bag.setItem(16, new ItemStack(item("cherry_crystal"), 10));
+            bag.setItem(17, new ItemStack(item("rose_gold_ingot"), 5));
+            bag.setItem(18, new ItemStack(Items.ECHO_SHARD, 2));
+        }
         p.inventoryMenu.broadcastChanges();
         tasks(p, 0);
         NeoForge.EVENT_BUS.addListener(this::crafted);
@@ -128,6 +139,9 @@ final class FirstStepsAudit {
     private void drop(LivingExperienceDropEvent event) {
         if (event.getEntity() != target) return;
         if (event.getAttackingPlayer() != owner || event.getOriginalExperience() != 5) incorrectSource = true;
+        // This event is still inside death handling, before the deferred mastery commit.
+        defeatAt = owner.level().getGameTime();
+        beforeCooldown = MasteryCombat.cooldownTicks(owner);
         drops += event.getDroppedExperience();
     }
 
@@ -180,12 +194,21 @@ final class FirstStepsAudit {
         check(bag.getItem(0) == blade && bag.countItem(item("meow_blade")) == 1 && bag.countItem(item("resonance_heart")) == 1,
                 "weapon or heart replaced");
         check(kills == 0 ? record == null : record != null && record.id().equals(identity), "history identity changed");
-        check(WeaponMastery.read(blade).equals(new WeaponMastery.Progress(kills, kills, rank, rank * 2)),
+        check(WeaponMastery.read(blade).equals(new WeaponMastery.Progress(kills, kills, rank, rank == 0 ? 0 : 2)),
                 "unexpected growth " + WeaponMastery.read(blade));
-        check(bag.countItem(Items.AMETHYST_SHARD) == 8 - 4 * rank && bag.countItem(Items.PINK_PETALS) == 4 - 2 * rank,
+        int crystals = rank == 3 ? 4 : rank == 2 ? 8 : 10;
+        check(bag.countItem(Items.AMETHYST_SHARD) == (rank > 0 ? 4 : 8)
+                && bag.countItem(Items.PINK_PETALS) == (rank > 0 ? 2 : 4)
+                && bag.countItem(item("cherry_crystal")) == (FULL ? crystals : 0)
+                && bag.countItem(item("rose_gold_ingot")) == (FULL ? crystals / 2 : 0)
+                && bag.countItem(Items.ECHO_SHARD) == (FULL ? rank == 3 ? 1 : 2 : 0),
                 "incorrect material cost");
         check(drops == 5 * kills && orbs == drops && xp == orbs && p.totalExperience == xp, "XP source or pickup");
-        check(gain - levelsPaid == p.experienceLevel && levelsPaid == rank && payments == rank, "incorrect level charge");
+        check(gain - levelsPaid == p.experienceLevel && levelsPaid == rank * (rank + 1) / 2 && payments == rank,
+                "incorrect level charge");
+        long now = p.serverLevel().getGameTime();
+        check(MasteryCombat.cooldownTicks(p) == (procs == 0 ? 0 : Math.max(0, procAt + 200 - now)),
+                "cooldown reset or drift at " + kills + " kills");
         if (kills < 5) check(procs == 0 && MasteryCombat.cooldownTicks(p) == 0, "premature activation");
     }
 
@@ -214,46 +237,79 @@ final class FirstStepsAudit {
                 && level.noCollision(target) && level.addFreshEntity(target), "invalid husk");
         pursued = false;
         hitCount = hits;
+        beforeProcs = procs;
+        defeatAt = -1;
         System.out.println("STEPS_SPAWN entity=" + target.getId() + " hp=" + target.getHealth() + " ai=" + !target.isNoAi());
         return target.getId();
     }
 
+    boolean triggered() {
+        return procs != beforeProcs;
+    }
+
     void kill(ServerPlayer p, int round) {
-        progress(p, round, round == 5 ? 1 : 0);
+        int rank = payments;
+        progress(p, round, rank);
         check(target.isDeadOrDying() && !target.isNoAi() && !incorrectSource && pursued
-                && hits - hitCount >= 2 && blade.getDamageValue() > previousWear, "incomplete fight " + round);
+                && defeatAt > 0 && hits - hitCount >= 2 && blade.getDamageValue() > previousWear,
+                "incomplete fight " + round);
         previousWear = blade.getDamageValue();
-        tasks(p, round == 5 ? 15 : 2);
+        tasks(p, rank == 0 ? 2 : rank == 1 ? 15 : rank == 2 ? 47 : 111);
         System.out.println("STEPS_KILL round=" + round + " id=" + identity + " hits=" + (hits - hitCount)
                 + " wear=" + previousWear + " points=" + WeaponMastery.read(blade).points() + " hp=" + p.getHealth()
                 + " drops=" + drops + " pickup=" + orbs + " touches=" + touches + " level=" + p.experienceLevel
-                + " elapsed=" + (p.serverLevel().getGameTime() - start));
-        if (round == 5) {
+                + " elapsed=" + (p.serverLevel().getGameTime() - start) + " rank=" + rank
+                + " defeat=" + defeatAt + " before=" + beforeCooldown + " triggers=" + procs
+                + " cooldown=" + MasteryCombat.cooldownTicks(p) + " hunger=" + p.getFoodData().getFoodLevel());
+        if (procs > beforeProcs) {
             long elapsed = p.serverLevel().getGameTime() - procAt;
-            check(procs == 1 && speedTicks == 60 && speedAmp == 0 && elapsed >= 0 && elapsed < 200
-                    && MasteryCombat.cooldownTicks(p) == 200 - elapsed, "speed or shared timer mismatch");
+            check(rank > 0 && procs == beforeProcs + 1 && speedTicks == 20 * (2 * rank + 1) && speedAmp == 0
+                    && procAt >= defeatAt + beforeCooldown && elapsed >= 0 && elapsed < 200,
+                    "speed or shared timer mismatch");
+            activations[rank]++;
             System.out.println("STEPS_ART procs=" + procs + " speedTicks=" + speedTicks + " amplifier=" + speedAmp
-                    + " cooldown=" + MasteryCombat.cooldownTicks(p) + " elapsed=" + elapsed);
+                    + " cooldown=" + MasteryCombat.cooldownTicks(p) + " elapsed=" + elapsed
+                    + " round=" + round + " rank=" + rank + " tick=" + procAt);
+        } else {
+            check(rank == 0 || beforeCooldown > 0, "eligible defeat did not trigger " + round);
+        }
+        if (round == ROUNDS) {
+            for (int i = 1; i <= rank; i++) check(activations[i] > 0, "no activation at rank " + i);
+            check(rank == (FULL ? 3 : 1) && (!FULL || procs < ROUNDS - 4), "incomplete cooldown coverage");
+            System.out.println("STEPS_FINAL hits=" + hits + " ranks=" + rank + " costs=" + levelsPaid
+                    + " first=" + activations[1] + " second=" + activations[2] + " third=" + activations[3]
+                    + " blocked=" + (round - 4 - procs) + " deadline=" + (procAt + 200)
+                    + " elapsed=" + (p.serverLevel().getGameTime() - start) + " " + balance(p));
         }
     }
 
+    private static String balance(ServerPlayer p) {
+        var bag = p.getInventory();
+        return "level=" + p.experienceLevel + " shards=" + bag.countItem(Items.AMETHYST_SHARD)
+                + " petals=" + bag.countItem(Items.PINK_PETALS) + " crystals=" + bag.countItem(item("cherry_crystal"))
+                + " ingots=" + bag.countItem(item("rose_gold_ingot")) + " echoes=" + bag.countItem(Items.ECHO_SHARD);
+    }
+
     void beforePay(ServerPlayer p) {
-        progress(p, 4, 0);
-        tasks(p, 3);
+        nextRank = payments + 1;
+        int points = REQUIREMENTS[nextRank];
+        progress(p, points, nextRank - 1);
+        tasks(p, nextRank == 1 ? 3 : nextRank == 2 ? 15 : 47);
         check(p.containerMenu instanceof TemperingMenu m && m.weapon() == blade && m.check(false, 2) == TemperingMenu.State.READY,
                 "wrong server preview");
         levelBefore = p.experienceLevel;
         fractionBefore = p.experienceProgress;
-        check(levelBefore == 2 && previousWear == blade.getDamageValue(), "unexpected pre-payment state");
-        System.out.println("STEPS_READY id=" + identity + " points=4 level=" + levelBefore + " shards=8 petals=4");
+        check(levelBefore >= nextRank * 2 && previousWear == blade.getDamageValue(), "unexpected pre-payment state");
+        System.out.println("STEPS_READY id=" + identity + " points=" + points + " " + balance(p));
     }
 
     void paid(ServerPlayer p) {
-        progress(p, 4, 1);
-        tasks(p, 7);
-        check(p.experienceLevel == levelBefore - 1 && p.experienceProgress == fractionBefore
+        int points = REQUIREMENTS[nextRank];
+        progress(p, points, nextRank);
+        tasks(p, nextRank == 1 ? 7 : nextRank == 2 ? 47 : 111);
+        check(p.experienceLevel == levelBefore - nextRank && p.experienceProgress == fractionBefore
                 && previousWear == blade.getDamageValue(), "extra level, XP fraction or durability changed");
-        System.out.println("STEPS_PAID id=" + identity + " points=4 rank=1 art=2 level=" + p.experienceLevel
-                + " shards=4 petals=2 charges=" + payments + " elapsed=" + (p.serverLevel().getGameTime() - start));
+        System.out.println("STEPS_PAID id=" + identity + " points=" + points + " rank=" + nextRank
+                + " art=2 " + balance(p) + " charges=" + payments + " elapsed=" + (p.serverLevel().getGameTime() - start));
     }
 }

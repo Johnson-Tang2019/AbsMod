@@ -162,6 +162,7 @@ public final class BladeFieldClient {
                             if (p.windupTicks() != 0 || p.cooldownSeconds() != 0) ++privateStatuses;
                         };
                     }
+                    BladeDelay.install(mc.getConnection().getConnection(), viewer ? VIEWER : DUELIST);
                     PacketDistributor.sendToServer(new Cue(JOIN));
                 }
                 return;
@@ -198,6 +199,7 @@ public final class BladeFieldClient {
             }
             if (action >= scene.hold + 38) {
                 verify(owner);
+                BladeDelay.report(mc.getConnection().getConnection(), scene);
                 sent = true;
                 PacketDistributor.sendToServer(new Cue(scene.begin()));
             }
@@ -312,6 +314,8 @@ public final class BladeFieldClient {
         if (owner == null) return;
         var pose = BladeMotionPlayer.pose(owner, event.getPartialTick().getGameTimeDeltaPartialTick(false));
         if (pose != null) ++poseFrames;
+        if (scene == Scene.SWAP && owner.getMainHandItem().is(Items.DIAMOND_SWORD))
+            check(pose == null, "blade pose remaining after vanilla swap");
         if (lastCapture == action) return;
         boolean record = switch (scene) {
             case START, POSE, DARK, FAST -> action >= 4 && action <= 38;
@@ -325,6 +329,11 @@ public final class BladeFieldClient {
             check(action >= 6 && (scene != Scene.INTERRUPT || action < 20), "unexpected pose timing " + action);
             if (raisedFrom == 0) raisedFrom = action;
             raisedThrough = action;
+        }
+        if (scene == Scene.SWAP) {
+            boolean armed = owner.getMainHandItem().getItem() instanceof MeowBladeItem;
+            check(armed || owner.getMainHandItem().is(Items.DIAMOND_SWORD), "unexpected swap item");
+            System.out.println("BLADE_SWAP tick=" + action + " armed=" + armed + " pose=" + (pose != null));
         }
         if (!viewer && scene == Scene.HEAVY) {
             boolean first = mc.options.getCameraType().isFirstPerson();

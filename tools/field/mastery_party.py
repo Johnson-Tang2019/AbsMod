@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import tempfile
 import time
 from uuid import UUID
 
@@ -53,7 +54,7 @@ def verify(base, jar):
             check(fighter["health"] == (13 - index if got else 10)
                   and (fighter["cooldown"] > 0) == got, "Healing or cooldown mismatch")
     cache = {entry["name"]: str(UUID(entry["uuid"])) for entry in read_table(server / "usercache.json")}
-    args = [str(world)]
+    args = [str(world.resolve())]
     for index, name in enumerate(party.PLAYERS):
         history = re.findall(rf"PARTY_SYNC player={name} kills=(\d+) points=(\d+)", party.session_log(base / name))
         check(history == [("0", "0"), ("1", "1"), ("2", "2")], f"Unexpected client updates for {name}: {history}")
@@ -73,8 +74,10 @@ def verify(base, jar):
     classpath = run.read(run.MD / "clientLegacyClasspath.txt").splitlines()
     classpath.append(str(run.MD / "artifacts/neoforge-21.1.265.jar"))
     reader = Path(__file__).resolve().with_name("MasterySaveCheck.java")
-    subprocess.run([str(run.JAVA), "-Xmx192m", "-XX:ActiveProcessorCount=2", "-cp", os.pathsep.join(classpath),
-                    str(reader), *args], cwd=base, check=True, timeout=60)
+    # Minecraft logging may rotate logs on startup. Keep a read-only audit out of the recorded run.
+    with tempfile.TemporaryDirectory(prefix="read-", dir=base.parent) as scratch:
+        subprocess.run([str(run.JAVA), "-Xmx192m", "-XX:ActiveProcessorCount=2", "-cp", os.pathsep.join(classpath),
+                        str(reader), *args], cwd=scratch, check=True, timeout=60)
     party.report(base.name, f"MASTERY_PARTY_SAVED {build} players=2 teams={len(completed)} sync=0,1,2")
 
 
