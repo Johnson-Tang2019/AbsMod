@@ -22,11 +22,18 @@ public final class BladeField {
     static final boolean LEGACY = Boolean.getBoolean("absfield.legacy");
     static final boolean WINDUP_CHECK = Boolean.getBoolean("absfield.windupCheck");
     static final boolean SWEEP_CHECK = Boolean.getBoolean("absfield.sweepCheck");
+    static final boolean SWAP_TEST = Boolean.getBoolean("absmod.swapTest");
+    static final boolean FRESH_TEST = SWAP_TEST && Boolean.getBoolean("absmod.freshSwap");
+    static final boolean WINDUP_EDGE = Boolean.getBoolean("absmod.windupEdge");
     static final int JOIN = -1;
+    static final int ENTER_WINDUP = -100, EXIT_WINDUP = -200;
     static BiConsumer<Player, Integer> receive;
 
     public BladeField(IEventBus bus) {
         check(PORT > 0 && RUN.matches("[0-9]{13}"), "isolated launcher only");
+        check(!SWAP_TEST || PAIR && !LEGACY, "swap probes require both clients and weapon history");
+        check(!WINDUP_EDGE || PAIR && WINDUP_CHECK && !SWAP_TEST && !LEGACY,
+                "windup edge requires two clients and the interruption scene");
         bus.addListener((RegisterPayloadHandlersEvent event) -> event.registrar("1")
                 .playBidirectional(Cue.TYPE, Cue.CODEC, (value, context) -> receive.accept(context.player(), value.code)));
     }
@@ -48,7 +55,10 @@ public final class BladeField {
         COVER("meow_blade", 0, 0, 16),
         SWAP("meow_blade_stage_9", 0, 0, 30),
         INTERRUPT("dark_meow_blade_stage_8", 3, 3, 36),
-        VANILLA("diamond_sword", 0, 0, 20);
+        VANILLA("diamond_sword", 0, 0, 20),
+        STAGE_SWAP("meow_blade", 1, 1, 52),
+        HISTORY_SWAP("meow_blade", 1, 1, 52),
+        FRESH_SWAP("meow_blade", 0, 0, 52);
 
         final String blade;
         final int rank, art, hold;
@@ -62,7 +72,8 @@ public final class BladeField {
         boolean heavy() { return this == HEAVY || this == INTERRUPT; }
         boolean target() { return this == START || this == FLOW || heavy() || this == COVER || this == VANILLA; }
         boolean sweepTarget() { return SWEEP_CHECK && (this == START || this == HEAVY || this == VANILLA); }
-        boolean left() { return ordinal() >= FAST.ordinal(); }
+        boolean swapProbe() { return this == STAGE_SWAP || this == HISTORY_SWAP || this == FRESH_SWAP; }
+        boolean left() { return !swapProbe() && ordinal() >= FAST.ordinal(); }
         int setup() { return ordinal() * 2; }
         int begin() { return setup() + 1; }
 

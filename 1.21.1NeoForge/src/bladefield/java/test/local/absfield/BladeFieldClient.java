@@ -14,6 +14,7 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import java.util.function.Consumer;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -50,11 +51,14 @@ public final class BladeFieldClient {
     private int title, joined, age, action, lastCapture, shots, lastShots, lastRender, rendered;
     private int received, afterStop, poseFrames, combo, windup, cooldown;
     private int raisedFrom, raisedThrough, privateStatuses;
+    private int edgePackets, edgeTail, edgeWrong;
     private long sequence;
     private boolean sent, playing, interrupted, failed;
     private CompletableFuture<Void> reload;
     private UUID actor;
     private BladeFieldSweep sweep;
+    private BladeFieldSwap swap;
+    private boolean releaseSupported;
 
     public BladeFieldClient() {
         receive = (ignored, code) -> next(code);
@@ -67,13 +71,14 @@ public final class BladeFieldClient {
         var mc = Minecraft.getInstance();
         if (code % 2 == 0) {
             scene = Scene.values()[code / 2];
+            swap = null;
             if (sweep != null) sweep.begin(scene);
             sent = playing = interrupted = false;
             age = action = received = poseFrames = combo = windup = cooldown = raisedFrom = raisedThrough = 0;
             lastCapture = afterStop = -1;
             lastShots = shots;
             mc.options.keyAttack.setDown(false);
-            if (!viewer && scene == Scene.INTERRUPT) mc.player.getInventory().selected = 0;
+            if (!viewer && (scene == Scene.INTERRUPT || scene.swapProbe())) mc.player.getInventory().selected = 0;
             mc.options.setCameraType(viewer ? CameraType.FIRST_PERSON : switch (scene) {
                 case POSE -> CameraType.THIRD_PERSON_FRONT;
                 case FLOW -> CameraType.THIRD_PERSON_BACK;
@@ -113,10 +118,85 @@ public final class BladeFieldClient {
         check(owner != null, "missing tracked player");
         boolean armed = owner.getMainHandItem().getItem() instanceof MeowBladeItem;
         var sample = BladeMotionPlayer.pose(owner, 0);
+        if (swap != null) swap.ack(owner, p.attackId(), action, sample != null);
         check(armed || scene == Scene.SWAP && sample == null, "blade motion after change");
         System.out.println("BLADE_ACK " + scene + " id=" + p.attackId() + " sequence=" + sequence
                 + " style=" + p.style() + " clientTick=" + action + " delta=" + (mc.level.getGameTime() - p.startedTick())
                 + " interval=" + p.intervalTicks() + " sampled=" + (sample != null) + " armed=" + armed);
+    }
+
+    /** Observe the packaged handler after it runs. Older builds have no release channel at all. */
+    @SuppressWarnings("unchecked")
+    private void watchRelease() throws ReflectiveOperationException {
+        java.lang.reflect.Field bridge;
+        try {
+            bridge = ClientPayloadBridge.class.getField("release");
+        } catch (NoSuchFieldException legacy) {
+            System.out.println("BLADE_RELEASE_HOOK viewer=" + viewer + " available=false");
+            return;
+        }
+        var handler = (Consumer<Object>) bridge.get(null);
+        Consumer<Object> watcher = packet -> {
+            handler.accept(packet);
+            if (scene != Scene.FRESH_SWAP || !playing || sent) return;
+            try {
+                var playerId = (UUID) packet.getClass().getMethod("playerId").invoke(packet);
+                var attackId = (UUID) packet.getClass().getMethod("attackId").invoke(packet);
+                var owner = Minecraft.getInstance().level.getPlayerByUUID(playerId);
+                check(actor.equals(playerId) && owner != null, "foreign release");
+                swap.release(attackId, action, BladeMotionPlayer.pose(owner, 0) != null);
+            } catch (ReflectiveOperationException error) {
+                throw new IllegalStateException("Cannot inspect blade release", error);
+            }
+        };
+        bridge.set(null, watcher);
+        releaseSupported = true;
+        System.out.println("BLADE_RELEASE_HOOK viewer=" + viewer + " available=true");
+    }
+
+    /** Report receipt only after the installed handler runs. No test cue modifies combat or animation state. */
+    @SuppressWarnings("unchecked")
+    private void watchWindup() throws ReflectiveOperationException {
+        if (!viewer) {
+            var handler = ClientPayloadBridge.status;
+            ClientPayloadBridge.status = packet -> {
+                handler.accept(packet);
+                if (scene != Scene.INTERRUPT || !playing || sent || edgePackets > 0 || packet.windupTicks() <= 0) return;
+                ++edgePackets;
+                System.out.println("BLADE_WINDUP_OWNER INTERRUPT tick=" + action + " remaining=" + packet.windupTicks());
+                PacketDistributor.sendToServer(new Cue(ENTER_WINDUP - packet.windupTicks()));
+            };
+            return;
+        }
+        // Older jars used by the standard scenes lack the public windup channel.
+        var bridge = ClientPayloadBridge.class.getField("windup");
+        var handler = (Consumer<Object>) bridge.get(null);
+        Consumer<Object> watcher = packet -> {
+            handler.accept(packet);
+            if (scene != Scene.INTERRUPT || !playing || sent) return;
+            try {
+                var id = (UUID) packet.getClass().getMethod("playerId").invoke(packet);
+                long source = (long) packet.getClass().getMethod("tick").invoke(packet);
+                int remaining = (int) packet.getClass().getMethod("remaining").invoke(packet);
+                var mc = Minecraft.getInstance();
+                var owner = mc.level.getPlayerByUUID(id);
+                check(actor.equals(id) && owner != null, "foreign windup");
+                float distance = mc.player.distanceTo(owner);
+                boolean pose = BladeMotionPlayer.pose(owner, 0) != null;
+                System.out.println("BLADE_WINDUP_REMOTE INTERRUPT index=" + ++edgePackets + " tick=" + action
+                        + " source=" + source + " remaining=" + remaining + " distance=" + distance + " pose=" + pose);
+                if (edgePackets == 1) {
+                    check(remaining > 0 && remaining < 12 && distance < 32 && pose, "no late-entry anticipation");
+                    PacketDistributor.sendToServer(new Cue(EXIT_WINDUP - remaining));
+                } else {
+                    check(edgePackets == 2 && remaining == 0 && distance >= 33 && distance <= 35 && !pose,
+                            "missing or duplicate outside cancellation");
+                }
+            } catch (ReflectiveOperationException error) {
+                throw new IllegalStateException("Cannot inspect windup", error);
+            }
+        };
+        bridge.set(null, watcher);
     }
 
     private void tick(ClientTickEvent.Post event) {
@@ -155,6 +235,8 @@ public final class BladeFieldClient {
                         handler.accept(p);
                         observe(p);
                     };
+                    if (FRESH_TEST) watchRelease();
+                    if (WINDUP_EDGE) watchWindup();
                     if (viewer && WINDUP_CHECK) {
                         var statusHandler = ClientPayloadBridge.status;
                         ClientPayloadBridge.status = p -> {
@@ -177,6 +259,7 @@ public final class BladeFieldClient {
                         || owner.getMainArm() != (scene.left() ? HumanoidArm.LEFT : HumanoidArm.RIGHT)) return;
                 if (scene.glass()) check(owner.getOffhandItem().is(Items.GLASS), "offhand");
                 scene.verifyMastery(owner.getMainHandItem());
+                if (scene.swapProbe()) swap = new BladeFieldSwap(scene, viewer, owner);
                 if (!viewer && scene == Scene.COVER) check(mc.hitResult != null && mc.hitResult.getType() == HitResult.Type.BLOCK,
                         "no wall under crosshair");
                 actor = owner.getUUID();
@@ -212,6 +295,14 @@ public final class BladeFieldClient {
     }
 
     private void inputs(Minecraft mc) {
+        if (swap != null) {
+            // Wait out the first recovery. The second legal press precedes the switch by two ticks.
+            if (action == 6 || action == 46) mc.options.keyAttack.setDown(true);
+            if (action == 8 || action == 48) mc.options.keyAttack.setDown(false);
+            if (action == 48) swap.switchSlot(mc.player, action);
+            if (action == 68) afterStop = received;
+            return;
+        }
         if (scene == Scene.VANILLA) {
             if (action == 6) {
                 check(mc.hitResult instanceof net.minecraft.world.phys.EntityHitResult hit
@@ -256,6 +347,11 @@ public final class BladeFieldClient {
         else check(received > 0 && poseFrames > 0, "missing movement " + scene);
         if (scene == Scene.HEAVY) check(received == 1, "heavy count");
         if (scene.heavy()) check(viewer || (windup > 0 && cooldown > 0), "heavy cooldown");
+        if (WINDUP_EDGE && scene == Scene.INTERRUPT) {
+            if (viewer) System.out.println("BLADE_WINDUP_TAIL INTERRUPT frames=" + edgeTail + " wrongFrames=" + edgeWrong);
+            check(viewer ? edgePackets == 2 && edgeTail > 0 && edgeWrong == 0 : edgePackets == 1,
+                    "incomplete windup delivery or lingering pose");
+        }
         if (WINDUP_CHECK && scene.heavy()) {
             check(raisedFrom > 0 && raisedThrough > raisedFrom && privateStatuses == 0, "windup not visible");
             System.out.println("BLADE_WINDUP " + scene + " from=" + raisedFrom + " through=" + raisedThrough
@@ -264,6 +360,7 @@ public final class BladeFieldClient {
         if (scene == Scene.FLOW) check(received >= 20 && (viewer || combo >= 20), "combo " + combo);
         if (scene == Scene.POSE) check(received >= 5, "short slash sequence");
         if (scene == Scene.SWAP) check(owner.getMainHandItem().is(Items.DIAMOND_SWORD), "swap");
+        if (swap != null) swap.verify(releaseSupported);
         if (sweep != null) sweep.verify(viewer);
         if (!viewer) check(afterStop == received, "additional confirmations after stop " + scene);
         check(BladeMotionPlayer.pose(owner, .5F) == null, "recovery " + scene);
@@ -313,6 +410,11 @@ public final class BladeFieldClient {
         var owner = mc.level.getPlayerByUUID(actor);
         if (owner == null) return;
         var pose = BladeMotionPlayer.pose(owner, event.getPartialTick().getGameTimeDeltaPartialTick(false));
+        if (WINDUP_EDGE && scene == Scene.INTERRUPT && viewer && edgePackets == 2) {
+            ++edgeTail;
+            if (pose != null) ++edgeWrong;
+        }
+        if (swap != null) swap.frame(owner, action, pose != null);
         if (pose != null) ++poseFrames;
         if (scene == Scene.SWAP && owner.getMainHandItem().is(Items.DIAMOND_SWORD))
             check(pose == null, "blade pose remaining after vanilla swap");
@@ -322,6 +424,7 @@ public final class BladeFieldClient {
             case HEAVY, INTERRUPT -> action >= 5 && action <= 37;
             case FLOW -> action == 5 || (action >= 71 && action <= 106);
             case SWAP, VANILLA -> action >= 4 && action <= 24;
+            case STAGE_SWAP, HISTORY_SWAP, FRESH_SWAP -> action >= 5 && action <= 17 || action >= 43 && action <= 72;
             case COVER -> action == 10 || action == 17;
         };
         if (!record && (action < scene.hold + 30 || action > scene.hold + 33)) return;

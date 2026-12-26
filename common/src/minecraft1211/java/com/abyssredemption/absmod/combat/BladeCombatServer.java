@@ -3,6 +3,8 @@ package com.abyssredemption.absmod.combat;
 import com.abyssredemption.absmod.item.MeowBladeItem;
 import com.abyssredemption.absmod.item.BladeRoute;
 import com.abyssredemption.absmod.network.BladeCombatStatusPayload;
+import com.abyssredemption.absmod.network.BladeOrigin;
+import com.abyssredemption.absmod.network.BladeReleasePayload;
 import com.abyssredemption.absmod.network.BladeSwingPayload;
 import com.abyssredemption.absmod.network.BladeSwingStyle;
 import com.abyssredemption.absmod.network.BladeWindupPayload;
@@ -13,9 +15,12 @@ import com.abyssredemption.absmod.spirit.BladeSoulReference;
 import com.abyssredemption.absmod.spirit.BladeSoulService;
 import com.abyssredemption.absmod.spirit.BladeSoulStore;
 import com.mojang.logging.LogUtils;
+import java.util.HashSet;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 import java.util.function.BiConsumer;
 import java.util.function.BiPredicate;
@@ -32,6 +37,7 @@ public final class BladeCombatServer {
     private final BiPredicate<ServerPlayer, EntityHitResult> attackAllowed;
     private final BiConsumer<ServerPlayer, BladeSwingPayload> send;
     private final BiConsumer<ServerPlayer, BladeCombatStatusPayload> sendStatus;
+    private final BiConsumer<ServerPlayer, BladeReleasePayload> release;
     private final BiConsumer<ServerPlayer, BladeWindupPayload> sendWindup;
 
     public BladeCombatServer(BiConsumer<ServerPlayer, BladeSwingPayload> send,
@@ -42,13 +48,15 @@ public final class BladeCombatServer {
     public BladeCombatServer(BiConsumer<ServerPlayer, BladeSwingPayload> send,
             BiConsumer<ServerPlayer, BladeCombatStatusPayload> sendStatus,
             BiPredicate<ServerPlayer, EntityHitResult> attackAllowed) {
-        this(send, sendStatus, attackAllowed, (player, pose) -> {});
+        this(send, sendStatus, attackAllowed, (player, pose) -> {}, (viewer, end) -> {});
     }
 
     public BladeCombatServer(BiConsumer<ServerPlayer, BladeSwingPayload> send,
             BiConsumer<ServerPlayer, BladeCombatStatusPayload> sendStatus,
             BiPredicate<ServerPlayer, EntityHitResult> attackAllowed,
-            BiConsumer<ServerPlayer, BladeWindupPayload> sendWindup) {
+            BiConsumer<ServerPlayer, BladeWindupPayload> sendWindup,
+            BiConsumer<ServerPlayer, BladeReleasePayload> release) {
+        this.release = release;
         this.sendWindup = sendWindup;
         this.send = send;
         this.sendStatus = sendStatus;
@@ -122,6 +130,7 @@ public final class BladeCombatServer {
                 state = new State();
                 players.put(player.getUUID(), state);
             }
+            checkPresentation(player, state);
             updateCombo(player, state);
             if(state.heavyPending && (!eligible(player) || state.heavyWeapon!=player.getMainHandItem()
                 || state.heavyLevel!=player.level() || state.heavySlot!=player.getInventory().selected
@@ -150,6 +159,9 @@ public final class BladeCombatServer {
                 state.authorized++;
                 state.lastAttackId = UUID.randomUUID();
                 var blade = (MeowBladeItem) player.getMainHandItem().getItem();
+                var origin = BladeOrigin.capture(player);
+                state.presentation = new Presentation(player.getMainHandItem(), origin.slot(), player.level(),
+                        state.lastAttackId, tick);
                 int stacksBefore = state.combo.stacks();
                 boolean confirmedHit;
                 var damage=player.getAttribute(Attributes.ATTACK_DAMAGE);
@@ -187,9 +199,11 @@ public final class BladeCombatServer {
                             ? BladeSwingStyle.HEAVY_IMPACT : BladeSwingStyle.HEAVY;
                 }
                 var swing = new BladeSwingPayload(player.getUUID(), state.lastAttackId,
-                        state.authorized, player.level().getGameTime(), (float) (20.0 / speed), style);
+                        state.authorized, player.level().getGameTime(), (float) (20.0 / speed), style, origin);
+                var observer = swing.forObserver();
                 for (var viewer : server.getPlayerList().getPlayers()) {
-                    if (viewer.level() == player.level() && viewer.distanceToSqr(player) <= 32 * 32) { send.accept(viewer, swing); }
+                    if (viewer.level() == player.level() && viewer.distanceToSqr(player) <= 32 * 32)
+                        send.accept(viewer, viewer == player ? swing : observer);
                 }
                 if (heavy) {
                     // Queue the impact pose before ending anticipation, and clear the HUD before the result text.
@@ -200,6 +214,21 @@ public final class BladeCombatServer {
                 }
             }
             syncStatus(player, state);
+        }
+    }
+
+    private record Presentation(ItemStack weapon, int slot, Object level, UUID attackId, long tick) {}
+
+    private void checkPresentation(ServerPlayer player, State state) {
+        var shown = state.presentation;
+        if (shown == null) return;
+        if (tick - shown.tick > 50 || player.level() != shown.level) {
+            state.presentation = null;
+        } else if (player.getInventory().selected != shown.slot || player.getMainHandItem() != shown.weapon) {
+            // Use the attack UUID even for two indistinguishable, unbound swords in adjacent slots.
+            state.presentation = null;
+            // The original audience may have walked past the 32-block start radius.
+            release.accept(player, new BladeReleasePayload(player.getUUID(), shown.attackId));
         }
     }
 
@@ -220,15 +249,27 @@ public final class BladeCombatServer {
             int cooldown = (int) ((Math.max(0, state.nextHeavy - tick) + 19) / 20);
             status = new BladeCombatStatusPayload(player.getInventory().selected, dark, blade.stage().number(),
                     dark ? 0 : state.combo.stacks(), !dark && state.combo.decaying(tick),
-                    dark ? windup : 0, dark ? cooldown : 0);
+                    dark ? windup : 0, dark ? cooldown : 0,
+                    dark && windup > 0 ? Optional.of(BladeOrigin.capture(player)) : Optional.empty());
         }
         // Force a refresh on a dimension change even when slot and blade stage match.
         if (!status.equals(state.lastStatus) || state.lastStatusLevel != player.level()) {
-            // Only the two edges are public. The countdown and cooldown remain private to the owner.
-            if ((state.lastStatus.windupTicks() > 0) != (status.windupTicks() > 0)) {
-                var level = player.serverLevel();
-                sendWindup.accept(player, new BladeWindupPayload(player.getUUID(), level.dimension().location(),
-                        level.getGameTime(), status.stage(), status.windupTicks()));
+            // Notify each observer once, including anyone who comes into range during anticipation.
+            if (status.windupTicks() > 0) {
+                var origin = status.windupOrigin().orElseThrow().forObserver();
+                var start = new BladeWindupPayload(player.getUUID(), origin, player.level().getGameTime(), status.windupTicks());
+                for (var viewer : player.serverLevel().players()) {
+                    if (viewer != player && viewer.distanceToSqr(player) <= 32 * 32 && state.windupViewers.add(viewer.getUUID()))
+                        sendWindup.accept(viewer, start);
+                }
+            } else if (state.lastStatus.windupTicks() > 0) {
+                var origin = state.lastStatus.windupOrigin().orElseThrow().forObserver();
+                var stop = new BladeWindupPayload(player.getUUID(), origin, player.level().getGameTime(), 0);
+                for (var id : state.windupViewers) {
+                    var viewer = player.server.getPlayerList().getPlayer(id);
+                    if (viewer != null && viewer.level() == state.lastStatusLevel) sendWindup.accept(viewer, stop);
+                }
+                state.windupViewers.clear();
             }
             state.lastStatus = status;
             state.lastStatusLevel = player.level();
@@ -281,6 +322,7 @@ public final class BladeCombatServer {
     }
 
     private static final class State {
+        final Set<UUID> windupViewers = new HashSet<>();
         final AttackInputSession session = new AttackInputSession();
         final BladeComboState combo = new BladeComboState();
         final AttackCadence cadence = new AttackCadence();
@@ -298,6 +340,7 @@ public final class BladeCombatServer {
         BladeSoulReference heavySoul;
         Object heavyLevel;
         int heavySlot;
+        Presentation presentation;
         Object lastStatusLevel;
         BladeCombatStatusPayload lastStatus = BladeCombatStatusPayload.EMPTY;
     }

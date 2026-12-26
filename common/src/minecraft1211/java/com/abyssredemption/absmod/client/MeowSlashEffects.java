@@ -3,6 +3,7 @@ package com.abyssredemption.absmod.client;
 import com.abyssredemption.absmod.client.animation.BladeChoreography.Cue;
 import com.abyssredemption.absmod.client.animation.BladeMotionPlayer;
 import com.abyssredemption.absmod.item.MeowBladeItem;
+import com.abyssredemption.absmod.network.BladeReleasePayload;
 import com.abyssredemption.absmod.network.BladeSwingPayload;
 import com.abyssredemption.absmod.network.BladeSwingStyle;
 import java.util.ArrayList;
@@ -60,6 +61,10 @@ public final class MeowSlashEffects {
             emit(client, player, blade, hand, cue, motion.direction(1), BladeSwingStyle.regular(blade.stage().route()), null);
         }
         swings.keySet().retainAll(present);
+    }
+
+    public void release(BladeReleasePayload packet) {
+        if (BladeMotionPlayer.release(packet)) active.removeIf(effect -> packet.playerId().equals(effect.owner()));
     }
 
     public void confirm(Minecraft client, BladeSwingPayload payload) {

@@ -159,9 +159,10 @@ public final class MasteryVisuals {
         if (recent == null) return;
         int rank = recent.rank();
         boolean ready = rank < WeaponPaths.MAX_RANK && recent.points() >= WeaponPaths.price(rank + 1).points();
+        int seconds = recent.secondsLeft(world.getGameTime(), 45 - remaining);
         var state = recent.triggered() ? label("activated", label("art." + recent.art()))
                 : ready ? label("ready_short")
-                : recent.cooldown() > 0 ? label("cooling", (Math.max(0, recent.cooldown() - 45 + remaining) + 19) / 20)
+                : seconds > 0 ? label("cooling", seconds)
                 : label("art." + recent.art());
         var line = label("hit", recent.gain(), recent.points(), state);
         int width = mc.font.width(line);

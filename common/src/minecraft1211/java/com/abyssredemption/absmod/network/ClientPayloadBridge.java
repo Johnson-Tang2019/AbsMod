@@ -6,6 +6,7 @@ public final class ClientPayloadBridge {
     public static java.util.function.Consumer<BladeSwingPayload> swing=payload->{};
     public static java.util.function.Consumer<BladeCombatStatusPayload> status = payload -> {};
     public static java.util.function.Consumer<FinisherPayload> finish = payload -> {};
+    public static java.util.function.Consumer<BladeReleasePayload> release = payload -> {};
     public static java.util.function.Consumer<BladeWindupPayload> windup = payload -> {};
     private ClientPayloadBridge() {}
 }

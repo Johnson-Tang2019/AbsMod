@@ -1,6 +1,33 @@
 # 1.21.1 光影兼容与回归
 
+## 0.18.1 · 换刀、蓄势与光影
+
+[新双端录像](../art/validation/0.18/blade-181.mp4) · [延迟换刀与中途加入实测](BLADE_FIELD.md#0181-换刀与中途加入)
+
+- 使用 [0.18.1 正式包](RELEASE_1211.json) 的本地专服和双客户端，Iris 1.8.12、Sodium 0.6.13，Complementary Reimagined 和 Unbound r5.9.3 分别作操作端、旁观端再互换。两次都在最低粒子和资源重载后复核暗黑刀及重击。两边各收到 48 次出刀确认。本机切到钻石剑后有一次旧确认抵达，未触发额外动作。重击主目标损失 90，右键中断无命中或磨损。两轮的钻石剑对照仍有原版横扫。
+- 两轮共 1,307 张原始截图。50 毫秒场旁观者初阶第 13 刻未采到，视频的初阶段使用 75 毫秒场的完整序列。没有补帧。记录表示本机两套包与指定设置的测试结果。两把未绑定刀换槽及蓄势中途进圈另用无 Iris 双端测量。跨维度、实际跨网抖动、其他光影包和第三方玩家动画仍待验证。
+
 适用 Minecraft Java 1.21.1、NeoForge 21.1.265、Java 21。Iris 和 Sodium 均为可选客户端模组。发布代码没有直接引用其类。下列测试只在独立开发目录运行，光影包由测试客户端自行提供。
+
+### 另测 MakeUp Ultra Fast 与关闭光影的旁观端
+
+补测 1798312776249 的 P3 发行包。Iris 1.8.12、Sodium 0.6.13 在两个客户端均启用。操作端选择 MakeUp Ultra Fast 9.6a，旁观端在 Iris 里关闭光影。模拟单向 25 毫秒，重载资源前后都校验实际加载的光影名、柔光选择和粒子选项。
+
+|实拍|检查结果|
+|---|---|
+|[九阶连斩](../art/validation/0.18/makeup-combo.png)与[同场旁观](../art/validation/0.18/iris-disabled-combo.png)|操作端自动柔化，旁观端保留原亮度。两端均收到同序 47 次确认。九阶主命中 26 次，叠到 20 层。旁观端第 78 刻未采到，用第 84 刻并排抽查。|
+|[重击命中](../art/validation/0.18/makeup-impact.png)|重击命中 1 次，主目标损失 90，保留弧线与落地环。取消时无命中、无磨损。护手下劈时短暂经过冷却提示背景。|
+|[逐风与战意](../art/validation/0.18/makeup-tailwind.png)与[满弦准星](../art/validation/0.18/makeup-bow.png)|另在 1798312926051 简中 320 × 240 界面检查两种入口和手动柔光。8 项个人进度、8 项任务、8 个任务目标、6 页手册均在关服后复核。|
+
+本场第一人称与旁观端共采 327 + 326 张图。两边仍可见其他模组的 FTB 图标与灾变字幕错误，原有初阶刀图尺寸会使纹理图集的 mip 级别从 4 降为 1。MakeUp 另有 `betterendforge` 的方块属性和 `fixedTaaCorrection` 的 uniform 解析警告。没有观察到光影退回或着色器编译失败。单独场地的视觉抽查不代表其他整合包或硬件上的性能。
+
+运行下方命令前，在 `1.21.1NeoForge/build/lantern-verification` 下的 `mods` 准备同版 Iris、Sodium，`shaderpacks` 准备 `MakeUp-UltraFast-9.6a.zip`。光影包摘要为 `3ae0912d6a53be2d8e2913348d5851571046adec11011402466f78701347489c`，Iris 关闭对照沿用 `build/trail-prism`。测试只复制校验匹配的本地依赖到隔离目录。用户实例与发布包均不附带这些文件。
+
+```powershell
+$jar = '1.21.1NeoForge/build/libs/absmod-neoforge-0.18.1+1.21.1.jar'
+python -B -X utf8 tools/field/blade.py makeup --viewer iris-off --one-way-ms 25 --sweep-check --heavy-first --jar $jar
+python -B -X utf8 tools/field/tempering.py --lang zh_cn --compact --profile makeup --jar $jar
+```
 
 ## 0.18.0 · 动作、回流与柔光
 
@@ -28,7 +55,7 @@
 
 四组各保留 17 张原始帧，重读各自的 8 个个人进度、8 个 FTB 任务、8 个子目标、手册 6 页和材料结算。Reimagined 的[战意回流](../art/validation/0.18/tailwind-shader.png)能看到回流粒子和左侧的「逐风 发动」。[弓的满弦标记](../art/validation/0.18/draw-shader.png)在准星两侧。Unbound 的研磨页切回自动后右上角显示「光效 · 光影」。本次使用 Iris 1.8.12 和 Sodium 0.6.13。光影组仅在隔离目录加载，其他光影版本和模组组合没有由此得到验证。
 
-复测使用 `tools/field/tempering.py --profile`，可选 `plain`、`iris-off`、`prism` 或 `unbound`。与挥刀测试共用 [shader_profile.py](../tools/field/shader_profile.py) 的本地目录和摘要检查，所有依赖需事先准备，测试不会从外部下载光影包。请一次完整退出一组测试后再开下一组。
+复测使用 `tools/field/tempering.py --profile`，可选 `plain`、`iris-off`、`prism`、`unbound` 或新增的 `makeup`。与挥刀测试共用 [shader_profile.py](../tools/field/shader_profile.py) 的本地目录和摘要检查，所有依赖需事先准备，测试不会从外部下载光影包。请一次完整退出一组测试后再开下一组。
 
 ## 0.16.0 的绘制改动
 

@@ -25,7 +25,7 @@ public final class TemperingEvents {
         if (ModList.get().isLoaded("tacz")) Guns.bind();
         MasteryEvents.register(modBus, TemperingEvents::confirmed);
         modBus.addListener((RegisterPayloadHandlersEvent event) ->
-                event.registrar("1").playToClient(MasteryCue.TYPE, MasteryCue.CODEC,
+                event.registrar("2").playToClient(MasteryCue.TYPE, MasteryCue.CODEC,
                         (payload, context) -> receive.accept(payload)));
     }
 
@@ -38,7 +38,8 @@ public final class TemperingEvents {
         if (triggered) BladeAdvancements.award(player, "tempering/awaken");
         PacketDistributor.sendToPlayersTrackingEntityAndSelf(player, new MasteryCue(player.getId(),
                 victim.getX(), victim.getY(.56), victim.getZ(), record.rank(), record.art(), gain,
-                record.points(), MasteryCombat.cooldownTicks(player), path.route() == BladeRoute.DARK, triggered));
+                record.points(), MasteryCombat.cooldownTicks(player), player.level().getGameTime(),
+                path.route() == BladeRoute.DARK, triggered));
     }
 
     /** Isolate optional types so servers without TaCZ can load every shared class. */

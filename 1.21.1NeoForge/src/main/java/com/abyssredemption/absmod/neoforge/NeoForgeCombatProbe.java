@@ -6,6 +6,7 @@ import com.abyssredemption.absmod.spirit.ResonanceEscrow;
 import com.abyssredemption.absmod.command.CombatProbeCommands;
 import com.abyssredemption.absmod.network.AttackIntentPayload;
 import com.abyssredemption.absmod.network.BladeCombatStatusPayload;
+import com.abyssredemption.absmod.network.BladeReleasePayload;
 import com.abyssredemption.absmod.network.BladeWindupPayload;
 import com.abyssredemption.absmod.network.ClientPayloadBridge;
 import com.abyssredemption.absmod.network.CombatProbePayload;
@@ -23,8 +24,7 @@ public final class NeoForgeCombatProbe {
     private final SpiritCompanionTravel spirits = new SpiritCompanionTravel();
     private final BladeCombatServer probe = new BladeCombatServer(
             PacketDistributor::sendToPlayer, PacketDistributor::sendToPlayer, (player, hit) -> true,
-            (source, pose) -> PacketDistributor.sendToPlayersNear(source.serverLevel(), source,
-                    source.getX(), source.getY(), source.getZ(), 32, pose));
+            PacketDistributor::sendToPlayer, PacketDistributor::sendToPlayersTrackingEntityAndSelf);
 
     public NeoForgeCombatProbe(IEventBus modBus) {
         modBus.addListener(this::payloads);
@@ -36,7 +36,9 @@ public final class NeoForgeCombatProbe {
     }
 
     private void payloads(RegisterPayloadHandlersEvent event) {
-        var registrar = event.registrar("6");
+        var registrar = event.registrar("7");
+        registrar.playToClient(BladeReleasePayload.TYPE, BladeReleasePayload.CODEC,
+                (payload, context) -> ClientPayloadBridge.release.accept(payload));
         registrar.playToClient(BladeWindupPayload.TYPE, BladeWindupPayload.CODEC,
                 (payload, context) -> ClientPayloadBridge.windup.accept(payload));
         registrar.playToClient(com.abyssredemption.absmod.network.FinisherPayload.TYPE,

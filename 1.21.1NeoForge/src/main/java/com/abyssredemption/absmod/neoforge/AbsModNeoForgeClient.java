@@ -82,6 +82,7 @@ public final class AbsModNeoForgeClient {
         ClientPayloadBridge.finish=com.abyssredemption.absmod.client.animation.FinisherMotion::begin;
         ClientPayloadBridge.probe=p->combat.setEnabled(Minecraft.getInstance(),p.enabled());
         ClientPayloadBridge.status = p -> combat.acceptStatus(Minecraft.getInstance(), p);
+        ClientPayloadBridge.release = effects::release;
         ClientPayloadBridge.windup = p -> com.abyssredemption.absmod.client.animation.BladeMotionPlayer
                 .observeWindup(Minecraft.getInstance(), p);
         ClientPayloadBridge.swing=p->effects.confirm(Minecraft.getInstance(),p);

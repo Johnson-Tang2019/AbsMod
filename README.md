@@ -2,7 +2,9 @@
 
 **Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 112 pages plus three journals for guardians (13 pages), landmarks (8) and expeditions (11). The optional FTB pack contains 199 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
 
-**0.18.0 · Weapon tempering and blade motion**
+**0.18.1 · Weapon tempering and blade motion**
+
+[Watch the two-client comparison](art/validation/0.18/blade-181.mp4). The first swing shows the motion without trails. At 15.85 seconds you can compare a delayed hotbar switch before and after the fix. A previous swing no longer starts on the replacement blade. Players who step into range mid-charge see the remaining windup. **Run 0.18.1 on the server and every client.** Keep the 0.18.0 quest pack if you already have it.
 
 Finish enemies with the same Meow Blade, fully drawn Blossom Bow, direct staff spell or Petalweaver bullet. After four ordinary kills, bring two pink petals, four amethyst shards and one XP level. Sneak and use a Resonance Heart. Choose the weapon and select Dewfall, Tailwind or Petal Ward. You keep the spirit you earn. Use one more pink petal to retune. The tier guide lists the original upgrade costs, including a blade's bond and mirror requirements.
 

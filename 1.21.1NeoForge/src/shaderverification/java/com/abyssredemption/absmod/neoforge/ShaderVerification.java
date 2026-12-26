@@ -7,6 +7,7 @@ import com.abyssredemption.absmod.client.EffectBuffers;
 import com.abyssredemption.absmod.client.animation.BladeMotionPlayer;
 import com.abyssredemption.absmod.entity.BladeSpiritEntity;
 import com.abyssredemption.absmod.item.MeowBladeItem;
+import com.abyssredemption.absmod.network.BladeOrigin;
 import com.abyssredemption.absmod.network.BladeSwingPayload;
 import com.abyssredemption.absmod.network.BladeSwingStyle;
 import com.abyssredemption.absmod.network.ClientPayloadBridge;
@@ -109,7 +110,7 @@ public final class ShaderVerification {
     private void swing(Minecraft mc, BladeSwingStyle style) {
         checkPipeline();
         var confirm = new BladeSwingPayload(mc.player.getUUID(), UUID.randomUUID(), ++sequence,
-                mc.level.getGameTime(), 7, style);
+                mc.level.getGameTime(), 7, style, BladeOrigin.capture(mc.player));
         ClientPayloadBridge.swing.accept(confirm);
         check(BladeMotionPlayer.pose(mc.player, .5F) != null, "unaccepted pose " + style);
         check(!BladeMotionPlayer.confirm(mc, confirm), "duplicate presentation");

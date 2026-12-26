@@ -9,10 +9,11 @@ import re
 import shutil
 import socket
 import subprocess
+import tempfile
 import time
 
 import run
-from shader_profile import PROFILES, active_pack, configure, verify as verify_shader
+from shader_profile import PROFILES, active_pack, configure, shaders_enabled, verify as verify_shader
 
 BASE = run.ROOT / "build/forge18"
 # run.prepare enforces its test sandbox. Select this test series for the current Python process.
@@ -56,6 +57,10 @@ def stage(base, name, mode, plan, classes, resources):
     heap = 2048 if server else (3328 if len(plan["profiles"]) == 2 else 4096)
     vm += ["-Xms256m", f"-Xmx{heap}m", "-XX:ActiveProcessorCount=4", "-Dfile.encoding=UTF-8",
            "-Duser.language=zh", "-Duser.country=CN",
+           f"-Dabsmod.windupEdge={str(plan.get('windupEdge', False)).lower()}",
+           f"-Dabsmod.edgeSwap={str(plan.get('edge', False)).lower()}",
+           f"-Dabsmod.freshSwap={str(plan.get('fresh', False)).lower()}",
+           f"-Dabsmod.swapTest={str(bool(plan.get('replacement'))).lower()}",
            f"-Dabsfield.delay={plan.get('oneWayMillis', 0)}",
            f"-Dabsfield.port={plan['port']}", f"-Dabsfield.session={base.name}",
            f"-Dabsfield.pair={str(len(plan['profiles']) == 2).lower()}",
@@ -127,6 +132,34 @@ def validate_windup(client, name):
         print("BLADE_PREVIEW", name, scene, "raised", raised, "impact", bool(ack), flush=True)
 
 
+def validate_windup_edge(server, owner, observer):
+    """Check a mid-charge join and cancellation past the usual 32-block radius."""
+    crossing = re.findall(r"(?m)^BLADE_WINDUP_EDGE INTERRUPT event=(ENTER|EXIT) tick=(\d+) remaining=(\d+) "
+                          r"before=([\d.]+) after=([\d.]+) tracking=true visible=true$", server)
+    require([x[0] for x in crossing] == ["ENTER", "EXIT"], "Missing charge boundary crossings")
+    enter, leave = crossing
+    require(33 <= float(enter[3]) <= 35 and 0 < float(enter[4]) < 32 and 0 < float(leave[3]) < 32
+            and 33 <= float(leave[4]) <= 35 and int(enter[2]) > int(leave[2]) > 0,
+            "Invalid distances or no time left during the test")
+    private = re.findall(r"(?m)^BLADE_WINDUP_OWNER INTERRUPT tick=(\d+) remaining=(\d+)$", owner)
+    require(len(private) == 1 and private[0][1] == enter[2], "Charge entry did not match the owner")
+    events = re.findall(r"(?m)^BLADE_WINDUP_REMOTE INTERRUPT index=(\d+) tick=(\d+) source=(\d+) "
+                        r"remaining=(\d+) distance=([\d.]+) pose=(true|false)$", observer)
+    require([x[0] for x in events] == ["1", "2"], "Missing or duplicate charge events")
+    start, stop = events
+    require(start[3] == leave[2] and 0 < float(start[4]) < 32 and start[5] == "true"
+            and stop[3] == "0" and 33 <= float(stop[4]) <= 35 and stop[5] == "false",
+            "Observer did not receive the remaining windup and the remote cancellation")
+    require(int(enter[1]) <= int(start[2]) <= int(leave[1]) <= int(stop[2])
+            and int(stop[2]) > int(start[2]), "Charge notifications do not match the server order")
+    tail = re.findall(r"(?m)^BLADE_WINDUP_TAIL INTERRUPT frames=(\d+) wrongFrames=0$", observer)
+    require(len(tail) == 1 and int(tail[0]) > 0, "No clean renders after cancellation")
+    result = {"entered": [list(row) for row in crossing], "owner": list(private[0]),
+              "observer": [list(row) for row in events], "cleanFrames": int(tail[0])}
+    print("BLADE_WINDUP_EDGE_CHECK", result, flush=True)
+    return result
+
+
 def validate_sweeps(server):
     for scene in ("START", "HEAVY", "VANILLA"):
         sweeps = re.findall(fr"(?m)^BLADE_SWEEP {scene} tick=(\d+) strength=1\.0 vanilla=true sweeping=true$", server)
@@ -166,10 +199,76 @@ def check_delay(text, plan, peers, scenes):
     return result
 
 
+def verify_fresh(client, viewer, action, baseline):
+    rows = re.findall(fr"(?m)^BLADE_FRESH_FRAME viewer={viewer} id={action} index=(\d+) tick=(\d+) "
+                      r"released=(\w+) pose=(\w+)$", client)
+    require(rows and [int(r[0]) for r in rows] == list(range(1, len(rows) + 1)), "Fresh swap frame loss")
+    releases = re.findall(fr"(?m)^BLADE_FRESH_RELEASE viewer={viewer} id={action} tick=(\d+) "
+                          r"frames=(\d+) pose=(\w+)$", client)
+    if baseline:
+        require(not releases and all(row[2] == "false" for row in rows), "Unexpected baseline release")
+    else:
+        release, = releases
+        at = int(release[1])
+        require(release[2] == "false" and at < len(rows), "Missing release or subsequent frames")
+        require(all((i >= at) == (row[2] == "true") and (i < at or row[3] == "false")
+                    for i, row in enumerate(rows)), "Pose on replacement after release")
+        print("BLADE_FRESH_CHECK", viewer, "release", release[0], "before", at, "after", len(rows) - at)
+
+
+def validate_replacements(server, client, name, scenes, actions, baseline):
+    """Both inputs must arrive. Only the original weapon may accept each motion."""
+    viewer = str(name == VIEWER).lower()
+    result = {}
+    require(len(actions) == len(scenes) * 2, "Need two real authorizations per scene")
+    for i, scene in enumerate(scenes):
+        fresh = scene == "FRESH_SWAP"
+        rank = "0" if fresh else "1"
+        setup, = re.findall(fr"(?m)^BLADE_REPLACEMENT {scene} fromStage=1 toStage=(\d+) fromRank={rank} "
+                            r"toRank=(\d+) fromId=(\S+) toId=(\S+)$", server)
+        if fresh:
+            require(setup == ("1", "0", "null", "null"), "Fresh swords have an identity")
+            verify_fresh(client, viewer, actions[2*i + 1], baseline)
+        else:
+            require(setup[:2] == (("9", "3") if i == 0 else ("1", "1")) and setup[2] != setup[3], "Wrong pair")
+        rows = re.findall(fr"(?m)^BLADE_SWAP_ACK {scene} viewer={viewer} index=(\d+) id=(\S+) tick=(\d+) "
+                          r"slot=(-?\d+) stage=(\d+) rank=(\d+) history=(\S+) swapped=(\w+) sampled=(\w+)$", client)
+        require([r[0] for r in rows] == ["1", "2"] and [r[1] for r in rows] == actions[2*i:2*i+2],
+                f"Different attacks in {scene} on {name}")
+        require(rows[0][7:] == ("false", "true"), "Missing positive control")
+        for row in rows:
+            different = row[7] == "true"
+            expected = (setup[0], setup[1], setup[3]) if different else ("1", rank, setup[2])
+            require(row[4:7] == expected and int(row[3]) == (-1 if name == VIEWER else int(different)),
+                    f"Wrong weapon on {name} in {scene}")
+            require(different or row[8] == "true", "A valid attack was lost")
+        probe, = re.findall(fr"(?m)^BLADE_SWAP_PROBE {scene} viewer={viewer} switchTick=(\d+) received=2 "
+                             r"late=(\d+) wrongAck=(\d+) afterFrames=(\d+) wrongFrames=(\d+)$", client)
+        tick, late, wrong, frames, lingering = map(int, probe)
+        if fresh and baseline and name == VIEWER:
+            require(tick == frames == 0, "Unobservable swap should not receive a timestamp")
+        else:
+            require(frames > 0 and tick > 0, "No frames after change")
+        require(late == int(rows[1][7] == "true")
+                and wrong == late * int(rows[1][8] == "true"), "Inconsistent probe")
+        if name == DUELIST:
+            require(late == 1 and int(rows[0][2]) < tick <= int(rows[1][2]), "Need a late packet after slot change")
+        if baseline and name == DUELIST:
+            require(wrong == 1 and lingering > 0, f"Did not reproduce the old behavior in {scene}")
+        else:
+            require(wrong == lingering == 0, f"Motion accepted on a replacement in {scene} on {name}")
+        result[scene] = {"late": late, "wrong": wrong, "switch": tick, "after": frames, "wrongFrames": lingering}
+        print("BLADE_REPLACEMENT_CHECK", name, scene, result[scene], flush=True)
+    return result
+
+
 def validate(base, plan):
     scenes = SCENES + (["INTERRUPT"] if plan.get("windupCheck") else [])
     if plan.get("sweepCheck"):
         scenes.append("VANILLA")
+    replacement = plan.get("replacement")
+    if replacement:
+        scenes = ["STAGE_SWAP", "HISTORY_SWAP"] + (["FRESH_SWAP"] if plan.get("fresh") else [])
     manifest = json.loads(run.read(base / "profile.json"))
     verify_shader(base / "server", "plain", manifest, "")
     server = log(base, "server")
@@ -177,6 +276,12 @@ def validate(base, plan):
     ids = [uuid for uuid, _ in trace]
     require(ids and len(set(ids)) == len(ids), "Server trace missing or duplicate")
     require("BLADE_SERVER_PASS " in server and "BLADE_FAIL " not in server, "Server did not pass")
+    if plan.get("edge"):
+        edge, = re.findall(r"(?m)^BLADE_EDGE FRESH_SWAP id=(\S+) tick=\d+ slot=0 before=([\d.]+) "
+                           r"after=([\d.]+) tracking=true visible=true$", server)
+        require(edge[0] == ids[-1] and float(edge[1]) <= 32 and 33 <= float(edge[2]) <= 35,
+                "Unverified observer crossing")
+        print("BLADE_EDGE_CHECK", edge, flush=True)
     rows = re.findall(r"(?m)^BLADE_RESULT (\w+) hits=(\d+) healthLoss=([\d.]+) wear=(\d+).*", server)
     require([row[0] for row in rows] == scenes, "Missing scenes")
     if plan.get("windupCheck"):
@@ -194,12 +299,14 @@ def validate(base, plan):
     require(landed == re.findall(r"(?m)^BLADE_HIT (?!VANILLA )\w+ tick=(\d+)", server), "Damage tick mismatch")
     print("BLADE_SUMMARY", base.name, "authorizations", len(ids), "scenes", rows, flush=True)
     summary = {"server": [list(row) for row in rows], "actions": ids, "clients": {}}
+    if plan.get("windupEdge"):
+        summary["windupEdge"] = validate_windup_edge(server, log(base, DUELIST), log(base, VIEWER))
     summary["delay"] = {"server": check_delay(server, plan, plan["profiles"], scenes)}
     for name, mode in plan["profiles"].items():
         client = log(base, name)
         summary["delay"][name] = check_delay(client, plan, [name], scenes)
         pack = active_pack(mode)
-        require("BLADE_FAIL " not in client and "BLADE_RELOADED FAST" in client, f"Client failed {name}")
+        require("BLADE_FAIL " not in client and (replacement or "BLADE_RELOADED FAST" in client), f"Client failed {name}")
         require(re.findall(r"(?m)^BLADE_VIEW_PASS (\w+)", client) == scenes, f"Missing client scenes on {name}")
         require(re.findall(r"(?m)^BLADE_ACK \w+ id=(\S+)", client) == ids, f"Missing or duplicate swing {name}")
         timing = re.findall(r"(?m)^BLADE_ACK \w+ .*?delta=(-?\d+).*?sampled=(true|false)(?: armed=(true|false))?", client)
@@ -209,11 +316,11 @@ def validate(base, plan):
         swapped = sum(armed == "false" for _, _, armed in timing) if all(row[2] for row in timing) else None
         require(client.count(" pack=" + pack + " hand=") == len(scenes) * 2, "Pipeline checks")
         verify_shader(base / name, mode, manifest, client)
-        if not plan["legacy"]:
+        if not plan["legacy"] and not replacement:
             require(swapped is not None and all((sample == "true") == (armed == "true") for _, sample, armed in timing),
                     f"Incorrect first pose on confirmation for {name}")
             modes = re.findall(r"(?m)^BLADE_VISUALS (\w+) conservative=(true|false) reduced=(true|false)", client)
-            active = "true" if mode in ("prism", "unbound") else "false"
+            active = str(shaders_enabled(mode)).lower()
             require(modes == [(scene, active, str(i >= scenes.index("FAST")).lower())
                               for i, scene in enumerate(scenes) for _ in range(2)], f"Wrong visual modes on {name}")
         frames = re.findall(r"(?m)^BLADE_FRAME (\w+) name=(\S+) sequence=(\d+) frame=(\d+) pose=(\w+) millis=(\d+)", client)
@@ -263,6 +370,11 @@ def validate(base, plan):
               "offsets", offsets, "unsampled", unsampled, "already_swapped", swapped, flush=True)
         if plan.get("swapCheck"):
             summary["clients"][name]["swap"] = [list(row) for row in swap]
+        if replacement:
+            require(all(int(row[1]) == 0 for row in rows), "Swap attacks should miss")
+            summary["clients"][name]["replacement"] = validate_replacements(
+                server, client, name, scenes, ids, replacement == "baseline")
+            continue
         report_sequence(name, frames, "FLOW", 71, 106)
         report_sequence(name, frames, "HEAVY", 5, 37)
         if plan.get("windupCheck"):
@@ -338,6 +450,18 @@ def monitor(base, plan, timeout):
     print("BLADE_FINISHED", base.name, codes, flush=True)
 
 
+def wire_check(release):
+    if release is None:
+        release = run.MOD / "build/libs" / json.loads(run.read(run.ROOT / "docs/RELEASE_1211.json"))["file"]
+    reader = run.MOD / "src/bladefield/checks/BladeWireCheck.java"
+    libs = run.read(run.MD / "clientLegacyClasspath.txt").splitlines()
+    libs += [str(run.MD / "artifacts/neoforge-21.1.265.jar"), str(release.resolve(strict=True))]
+    BASE.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="wire-", dir=BASE) as scratch:
+        subprocess.run([str(run.JAVA), "-Xmx300m", "-XX:ActiveProcessorCount=2", "-cp", os.pathsep.join(libs),
+                        str(reader)], cwd=scratch, check=True, timeout=60)
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("profile", nargs="?", choices=PROFILES, default="plain")
@@ -345,15 +469,24 @@ def main():
     cli.add_argument("--fps", type=int, default=60, choices=[30, 40, 60, 90, 120])
     cli.add_argument("--timeout", type=int, default=600)
     cli.add_argument("--jar", type=Path)
+    cli.add_argument("--wire", action="store_true", help="Check play codecs and HUD timer, then exit")
     cli.add_argument("--compile-only", action="store_true")
     cli.add_argument("--default-keys", action="store_true", help="Reproduce the clean Curios / G key setup")
     cli.add_argument("--heavy-first", action="store_true", help="Show the heavy strike in first person with the HUD")
+    cli.add_argument("--windup-edge", action="store_true", help="Enter during a charge and leave before cancellation")
     cli.add_argument("--windup-check", action="store_true", help="Require windup poses and play the interruption scene")
     cli.add_argument("--sweep-check", action="store_true", help="Include windup, overlay and vanilla sweep controls")
     cli.add_argument("--one-way-ms", type=int, default=0, choices=[0, 25, 50, 65, 75, 100],
                      help="Delay incoming gameplay packets by this many ms at each loopback endpoint")
+    cli.add_argument("--edge", action="store_true", help="Move the viewer just outside the 32-block start radius")
+    cli.add_argument("--fresh", action="store_true", help="Also switch between two identical, unmarked swords")
+    cli.add_argument("--replacement", choices=["baseline", "check"],
+                     help="Isolate late swaps with a second client and a 75 to 100 ms per-direction delay")
     cli.add_argument("--verify", metavar="ID")
     opts = cli.parse_args()
+    if opts.wire:
+        wire_check(opts.jar)
+        return
     parent = BASE / "blade"
     if opts.verify:
         if not re.fullmatch("[0-9]{13}", opts.verify):
@@ -364,14 +497,29 @@ def main():
         require(previous["exits"] == {name: 0 for name in ["server", *plan["profiles"]]}, "Abnormal exit status")
         current = validate(root, plan)
         require(all(current[key] == previous[key] for key in ("server", "actions")), "Changed server trace")
+        if plan.get("windupEdge"):
+            require(previous["windupEdge"] == current["windupEdge"], "Changed windup boundary observations")
         if plan.get("oneWayMillis"):
             require(previous["delay"] == current["delay"], "Changed delay measurements")
         for name in plan["profiles"]:
+            if plan.get("replacement"):
+                require(previous["clients"][name]["replacement"] == current["clients"][name]["replacement"],
+                        f"Replacement evidence changed on {name}")
             if plan.get("swapCheck"):
                 require(previous["clients"][name]["swap"] == current["clients"][name]["swap"], f"Swap changed on {name}")
             require(all(current["clients"][name][key] == previous["clients"][name][key] for key in ("pack", "frames")),
                     f"Changed frame log for {name}")
         return
+    if opts.windup_edge:
+        if opts.profile != "plain" or opts.viewer != "plain" or opts.one_way_ms or opts.replacement:
+            cli.error("--windup-edge requires two plain clients, no delay and no replacement scenes")
+        opts.windup_check = True
+    if opts.edge:
+        opts.fresh = True
+    if opts.fresh and not opts.replacement:
+        cli.error("--fresh requires --replacement")
+    if opts.replacement and (not opts.viewer or opts.one_way_ms < 75 or opts.sweep_check or opts.windup_check):
+        cli.error("Use a viewer, at least 75 ms, and no other special scenes for replacements")
     base = parent / str(time.time_ns() // 1_000_000)
     _, classes, resources = run.prepare("blade", base, opts.jar)
     if opts.compile_only:
@@ -385,7 +533,10 @@ def main():
     release = next((base / "mods").glob("absmod-neoforge-*.jar"))
     plan = {"profiles": profiles, "port": port, "fps": opts.fps, "legacy": "-0.17." in release.name,
             "defaultKeys": opts.default_keys, "heavyFirst": opts.heavy_first, "oneWayMillis": opts.one_way_ms,
-            "swapCheck": True, "windupCheck": opts.windup_check or opts.sweep_check, "sweepCheck": opts.sweep_check}
+            "fresh": opts.fresh, "edge": opts.edge, "swapCheck": not opts.replacement,
+            "windupEdge": opts.windup_edge,
+            "replacement": opts.replacement,
+            "windupCheck": opts.windup_check or opts.sweep_check, "sweepCheck": opts.sweep_check}
     run.write(base / "plan.json", json.dumps(plan, indent=2) + "\n")
     stage(base, "server", "plain", plan, classes, resources)
     for name, mode in profiles.items():

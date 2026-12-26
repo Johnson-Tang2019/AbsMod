@@ -8,9 +8,11 @@ import run
 
 PROFILES = {
     "plain": ("plain", "none", ""),
-    "prism": ("prism", "ComplementaryReimagined_r5.9.3.zip",
+    "makeup": ("lantern-verification", "MakeUp-UltraFast-9.6a.zip",
+               "3ae0912d6a53be2d8e2913348d5851571046adec11011402466f78701347489c"),
+    "prism": ("trail-prism", "ComplementaryReimagined_r5.9.3.zip",
               "fed6c879e732cf7fc7bc6570ebb1def43235aa7e96f62859fbdbdbfa0b484b38"),
-    "unbound": ("unbound", "ComplementaryUnbound_r5.9.3.zip",
+    "unbound": ("trail-unbound", "ComplementaryUnbound_r5.9.3.zip",
                 "98ac741dee294d2a3c82d153349148c3bb7fb688c30eb3b49c3b9ac37e968c5a"),
 }
 # Use exactly the same installation as the active Reimagined case. Only enableShaders differs.
@@ -23,6 +25,10 @@ ENGINE = {
 
 def active_pack(mode):
     return "(off)" if mode == "iris-off" else PROFILES[mode][1]
+
+
+def shaders_enabled(mode):
+    return active_pack(mode) not in ("none", "(off)")
 
 
 def checked_copy(source, dest, digest):
@@ -40,7 +46,7 @@ def configure(folder, mode):
         raise ValueError("Refusing non-test game directory")
     source, pack, digest = PROFILES[mode]
     if pack != "none":
-        src = run.MOD / f"build/trail-{source}"
+        src = run.MOD / "build" / source
         for filename, expected in ENGINE.items():
             checked_copy(src / "mods" / filename, folder / "mods" / filename, expected)
         checked_copy(src / "shaderpacks" / pack, folder / "shaderpacks" / pack, digest)
@@ -70,7 +76,7 @@ def verify(folder, mode, manifest, log):
 def verify_tempering(folder, manifest, log):
     mode = run.read(folder / "renderer.txt").strip()
     verify(folder, mode, manifest, log)
-    active = mode not in ("plain", "iris-off")
+    active = shaders_enabled(mode)
     records = re.findall(r"(?m)^FIELD_RENDER (\d+) pack=(\S+) manual=(\w+) soft=(\w+)", log)
     expected = [(str(tick), active_pack(mode), str(tick == 98).lower(), str(active or tick == 98).lower())
                 for tick in (31, 98, 194, 241, 669)]

@@ -1,5 +1,13 @@
 # 武器成长实测 · 1.21.1 NeoForge
 
+## 0.18.1 发行包
+
+场次 1798312629254 使用下方完整命令。真实客户端和集成服进入两个阶段，重开后保留 7 件武器的成长身份，未新增副本。
+
+- 通过 32 次弓杖锻造和 15 次喵刀付费升阶，再次请求未重复消费。普通和暗黑剑灵分别召回可用原刀 1 把，未遗留虚化链接。两条枪械路线共 16 笔付款。普通九阶剩 12 发、半自动，暗黑八阶剩 19 发、自动，重开后两把都保留瞄具和各自的成长记录。
+- 技艺在游戏刻 1135 发动，服务端截止刻 1335。退出前、重开、加载第 60 刻与到期分别余 173、64、5、0 刻。对玩家数据的核对与界面倒计时的编解码测试分开统计。
+- 本轮使用下述辅助装备与目标。研磨菜单、战意进度和 FTB 另在简中 1798312447736 与英文 1798312541245 核对。真实满血目标、经验和野外采集分别见[初阶刀训练](FIRST_TEMPERING_FIELD.md)与[术士生存测试](NATURAL_SUPPLIES.md)。
+
 ## 范围
 
 独立测试模组 `1.21.1NeoForge/src/masteryfield/java/test/local/absfield` 在新建的超平坦世界运行。玩家采用生存模式和简单难度。脚本搭建测试台、提供装备和材料，并把普通目标设置为 1 点生命、移动速度 0、击退抗性 1。敌怪默认保留 AI。另设无 AI 和训练标签两组反例。刀从零战意开始，弓、杖和枪直接设定研磨与战技以核对触发条件。引导任务与界面需要单独验证。
@@ -9,7 +17,7 @@
 先生成候选 JAR 和开发运行参数，依赖使用与 `tools/field/run.py` 相同的本地校验清单。可用 `FIELD_MODS` 指向备好的测试依赖目录。在仓库根执行以下命令，按需替换候选包文件名。
 
 ```powershell
-python -B -X utf8 tools/field/mastery.py --jar 1.21.1NeoForge/build/libs/absmod-neoforge-0.18.0+1.21.1.jar --reopen
+python -B -X utf8 tools/field/mastery.py --jar 1.21.1NeoForge/build/libs/absmod-neoforge-0.18.1+1.21.1.jar --reopen --resonance --arsenal
 ```
 
 只编译夹具时用 `--compile-only`。每次生成独立的 `build/forge18/mastery/<编号>/`。程序只重开当次创建的世界。依赖摘要见 `profile.json`，首轮及重开日志见 `initial.log`、`reopen.log`，保存前的武器身份与成长记录见 `mastery-snapshot.txt`。两次运行分别查找 `FIELD_PASS mastery=initial` 和 `FIELD_PASS mastery=reopen`。

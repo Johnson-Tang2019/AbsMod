@@ -249,7 +249,8 @@ public final class ProgressionVisualTest {
         if(tick>=800 && tick<880 && tick%16==0) {
             final long sequence=tick;
             server.execute(()->{var p=server.getPlayerList().getPlayers().getFirst();net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(p,
-                new com.abyssredemption.absmod.network.BladeSwingPayload(p.getUUID(),java.util.UUID.randomUUID(),sequence,p.serverLevel().getGameTime(),4,BladeSwingStyle.NORMAL));});
+                new com.abyssredemption.absmod.network.BladeSwingPayload(p.getUUID(),java.util.UUID.randomUUID(),sequence,p.serverLevel().getGameTime(),4,
+                        BladeSwingStyle.NORMAL, com.abyssredemption.absmod.network.BladeOrigin.capture(p)));});
         }
         if(tick>=802 && tick<880 && tick%2==0)Screenshot.grab(mc.gameDirectory,"port-motion-"+tick+".png",mc.getMainRenderTarget(),message->{});
         if(tick==900)mc.reloadResourcePacks();

@@ -1,6 +1,6 @@
 # Ab's Mod 文档入口
 
-[0.18.0 · 武器研磨和技艺](TEMPERING.md) · [新手第一次研磨](FIRST_TEMPERING_FIELD.md) · [术士野外备料](NATURAL_SUPPLIES.md) · [击破归属与继承](MASTERY_FIELD.md) · [出刀姿态](BLADE_CHOREOGRAPHY.md) · [光影与双端](BLADE_FIELD.md) · [实拍](../art/validation/0.18/)
+[0.18.1 · 延迟换刀实测](BLADE_FIELD.md#0181-换刀与中途加入) · [武器研磨和技艺](TEMPERING.md) · [新手第一次研磨](FIRST_TEMPERING_FIELD.md) · [术士野外备料](NATURAL_SUPPLIES.md) · [击破归属与继承](MASTERY_FIELD.md) · [出刀姿态](BLADE_CHOREOGRAPHY.md) · [光影与双端](BLADE_FIELD.md) · [实拍](../art/validation/0.18/)
 
 [0.17.0 · 暮色实战](TWILIGHT_FIELD.md) · [灾变实战](CATACLYSM_FIELD.md) · [单人及双人职业对照](PARTY_FIELD.md)
 

@@ -7,6 +7,7 @@ import com.abyssredemption.absmod.client.animation.BladeMotionPreset.Transform;
 import com.abyssredemption.absmod.growth.WeaponMastery;
 import com.abyssredemption.absmod.item.BladeRoute;
 import com.abyssredemption.absmod.item.MeowBladeItem;
+import com.abyssredemption.absmod.network.BladeReleasePayload;
 import com.abyssredemption.absmod.network.BladeWindupPayload;
 import com.abyssredemption.absmod.network.BladeSwingPayload;
 import com.abyssredemption.absmod.network.BladeSwingStyle;
@@ -32,7 +33,7 @@ public final class BladeMotionPlayer {
     private static long generation;
     public static boolean hideEffects;
 
-    private record Playback(long sequence, Cue cue, float interval, BladeSwingStyle style, HeldBlade hand,
+    private record Playback(UUID attackId, long sequence, Cue cue, float interval, BladeSwingStyle style, HeldBlade hand,
                             Pose previous) {}
 
     private record Windup(HeldBlade hand, long received, int remaining) {
@@ -122,7 +123,7 @@ public final class BladeMotionPlayer {
     /** Anticipation is separate from the attack history, including when a heavy strike is interrupted. */
     public static void observeWindup(Minecraft client, BladeWindupPayload packet) {
         syncLevel(client);
-        if (client.level == null || !client.level.dimension().location().equals(packet.dimension())) return;
+        if (client.level == null || !client.level.dimension().location().equals(packet.origin().dimension())) return;
         var id = packet.playerId();
         if (packet.remaining() == 0) {
             WINDUPS.remove(id);
@@ -134,9 +135,15 @@ public final class BladeMotionPlayer {
                 || packet.remaining() < 1 || packet.remaining() > 12 || WINDUPS.containsKey(id)
                 || packet.tick() < now - 18 || packet.tick() > now + 18
                 || !(player.getMainHandItem().getItem() instanceof MeowBladeItem blade)
-                || blade.stage().route() != BladeRoute.DARK || blade.stage().number() != packet.stage()) return;
+                || blade.stage().route() != BladeRoute.DARK || !packet.origin().matches(player, false)) return;
         int remaining = packet.remaining() - Math.clamp(now - packet.tick(), 0, 2);
         WINDUPS.put(id, new Windup(HeldBlade.capture(player, blade, false), now, Math.max(1, remaining)));
+    }
+
+    /** A late release may end the old blade, never the next authorized attack. */
+    public static boolean release(BladeReleasePayload packet) {
+        var active = ACTIVE.get(packet.playerId());
+        return active != null && active.attackId.equals(packet.attackId()) && ACTIVE.remove(packet.playerId(), active);
     }
 
     public static boolean confirm(Minecraft client, BladeSwingPayload packet) {
@@ -153,7 +160,8 @@ public final class BladeMotionPlayer {
         if (player == null || !eligible(player)) return null;
         var stack = player.getMainHandItem();
         if (!(stack.getItem() instanceof MeowBladeItem blade)
-                || !packet.style().matches(blade.stage().route())) return null;
+                || !packet.style().matches(blade.stage().route())
+                || !packet.origin().matches(player, player == client.player)) return null;
         var old = ACTIVE.get(packet.playerId());
         if (old != null && packet.sequence() <= old.sequence) return null;
         long now = client.level.getGameTime();
@@ -161,10 +169,10 @@ public final class BladeMotionPlayer {
         float roll = packet.style().isHeavy() ? HeavyBladeMotion.EFFECT_ROLL
                 : preset != null ? preset.roll(packet.sequence()) : -10;
         var cue = BladeChoreography.cue(now, packet.startedTick(), packet.intervalTicks(), roll,
-                WeaponMastery.read(stack).rank(), packet.style());
+                packet.origin().rank(), packet.style());
         var previous = pose(player, 0);
         WINDUPS.remove(packet.playerId());
-        ACTIVE.put(packet.playerId(), new Playback(packet.sequence(), cue, packet.intervalTicks(), packet.style(),
+        ACTIVE.put(packet.playerId(), new Playback(packet.attackId(), packet.sequence(), cue, packet.intervalTicks(), packet.style(),
                 HeldBlade.capture(player, blade, player == client.player), previous));
         return cue;
     }

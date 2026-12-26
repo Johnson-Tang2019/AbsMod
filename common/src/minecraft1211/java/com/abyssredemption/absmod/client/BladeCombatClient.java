@@ -40,6 +40,8 @@ public final class BladeCombatClient {
             return BladeCombatStatusPayload.EMPTY;
         }
         var snapshot = client.status;
+        if (snapshot.windupTicks() > 0 && (snapshot.windupOrigin().isEmpty()
+                || !snapshot.windupOrigin().get().matches(player, true))) return BladeCombatStatusPayload.EMPTY;
         boolean dark = blade.stage().route() == com.abyssredemption.absmod.item.BladeRoute.DARK;
         return snapshot.slot() == player.getInventory().selected && snapshot.stage() == blade.stage().number()
                 && snapshot.dark() == dark ? snapshot : BladeCombatStatusPayload.EMPTY;
