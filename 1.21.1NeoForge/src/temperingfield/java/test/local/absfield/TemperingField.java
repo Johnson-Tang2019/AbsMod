@@ -47,6 +47,7 @@ public final class TemperingField {
     private static final long OPEN = 0x56D0715C11000044L;
     private static final String[] TASKS = {"open", "first", "rank_1", "awaken", "change", "rank_2", "rank_3", "champion"};
     private final String world = System.getProperty("absmod.temperingField", "");
+    private final boolean compact = Boolean.getBoolean("absfield.compact");
     private boolean launched, done;
     private int age;
     private QuestScreen quests;
@@ -72,7 +73,7 @@ public final class TemperingField {
                 launched = true;
                 mc.options.pauseOnLostFocus = false;
                 mc.options.tutorialStep = net.minecraft.client.tutorial.TutorialSteps.NONE;
-                mc.getWindow().setWindowed(1320, 816);
+                mc.getWindow().setWindowed(compact ? 960 : 1320, compact ? 720 : 816);
                 var rules = new GameRules();
                 rules.getRule(GameRules.RULE_DOMOBLOOT).set(false, null);
                 rules.getRule(GameRules.RULE_DOMOBSPAWNING).set(false, null);
@@ -159,7 +160,11 @@ public final class TemperingField {
 
     private static void click(Minecraft mc, int x, int y) {
         var screen = (AbstractContainerScreen<?>) mc.screen;
-        check(screen.mouseClicked(screen.getGuiLeft() + x, screen.getGuiTop() + y, 0), "not clickable " + x + "," + y);
+        int absoluteX = screen.getGuiLeft() + x;
+        int absoluteY = screen.getGuiTop() + y;
+        check(absoluteX >= 0 && absoluteX < screen.width && absoluteY >= 0 && absoluteY < screen.height,
+                "offscreen button " + x + "," + y);
+        check(screen.mouseClicked(absoluteX, absoluteY, 0), "not clickable " + x + "," + y);
     }
 
     private static void capture(Minecraft mc, String name) {
@@ -262,6 +267,14 @@ public final class TemperingField {
             case 85 -> {
                 server(mc, this::reject);
                 check(menu(mc).position() == 40, "offhand position");
+                var screen = (TemperingScreen) mc.screen;
+                check(screen.getGuiLeft() >= 0 && screen.getGuiLeft() + screen.getXSize() <= screen.width
+                        && screen.getGuiTop() >= 0 && screen.getGuiTop() + screen.getYSize() <= screen.height,
+                        "workshop panel outside viewport");
+                if (compact) check(screen.width == 320 && screen.height == 240, "wrong compact viewport");
+                System.out.println("FIELD_RESULT size=" + screen.width + "x" + screen.height
+                        + " panel=" + screen.getXSize() + "x" + screen.getYSize()
+                        + " left=" + screen.getGuiLeft() + " top=" + screen.getGuiTop());
                 click(mc, 211, 10);
                 check(CombatVisuals.manualSoft() && CombatVisuals.conservative(), "manual soft");
                 click(mc, 270, 73);

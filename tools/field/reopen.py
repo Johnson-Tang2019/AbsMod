@@ -74,7 +74,13 @@ def team(world):
     return {p.name: read_table(p) for p in (world / "ftbquests").glob("*.snbt")}
 
 
-def verify(base):
+def profile_source(instance):
+    if not instance:
+        return "export"
+    return "rehearsal" if (run.ROOT / "build").resolve() in instance.resolve().parents else "instance"
+
+
+def verify(base, instance=None):
     manifest = read_table(base / "reopen.json")
     locale = manifest["locale"]
     export, release = reference(base, manifest.get("baseline"))
@@ -82,6 +88,11 @@ def verify(base):
     actual = {p.name: run.digest(p) for p in (base / "mods").glob("*.jar")}
     check(actual == read_table(base / "profile.json") and
           actual.get(manifest["file"]) == manifest["sha256"], "Test dependency changed")
+    if instance:
+        compared = {p.name: run.digest(p) for p in (instance / "mods").glob("*.jar")}
+        check(compared == actual, f"Profile differs from the completed test in {base}")
+        check_pack(instance / QUESTS, export)
+        print("PROFILE_MATCH", profile_source(instance), f"mods={len(compared)}", instance.name)
     saved = base / "saves" / manifest["name"]
     before = read_table(base / "team-before.json")
     after = team(saved)
@@ -120,7 +131,8 @@ def verify(base):
     check("GUARDIAN_REOPEN 9/9 + finale" in log and "FIELD_PASS reopen" in log and "FIELD_FAIL" not in log,
           "Preparation is not a passed field check")
     check((base / "screenshots/temper.png").is_file(), "Missing client screenshot")
-    print("REOPEN_PASS", base.name, locale, manifest["sha256"][:12], f"quests={len(links)}",
+    print("REOPEN_PASS", base.name, locale, manifest["sha256"][:12],
+          "source=" + manifest.get("source", "unrecorded"), f"quests={len(links)}",
           f"fields={len(fields)} links={deps} multi={counts} teams={len(before)} saved={saved}")
 
 
@@ -146,7 +158,9 @@ def main():
     args = cli.parse_args()
     if args.verify:
         check(re.fullmatch("[0-9]{13}", args.verify), "Invalid ID")
-        verify(BASE / args.verify)
+        if args.claim_on or args.quests or args.source or args.compile_only:
+            cli.error("Recheck saved evidence with --verify and, optionally, --instance")
+        verify(BASE / args.verify, args.instance)
         return
     if not args.source and not args.compile_only:
         cli.error("Supply a completed test world")
@@ -156,6 +170,7 @@ def main():
     base = BASE / stamp
     export, release = reference(base, args.claim_on)
     mode, paid = "off", None
+    origin = "commit" if args.claim_on else "resaved" if args.quests else profile_source(args.instance)
     if args.claim_on:
         check(source is not None, "The claim test requires a source")
         mode = "claim"
@@ -188,7 +203,7 @@ def main():
     run.write(base / "expected.json", json.dumps({"chapters": chapters, "victories": victories,
               "titles": {k: True for k in text if k.startswith("task.")}}))
     run.write(base / "reopen.json", json.dumps({"name": name, "locale": args.lang, "file": release["file"],
-              "sha256": release["sha256"], "copiedFrom": source.name, "installed": bool(args.instance and not args.claim_on),
+              "sha256": release["sha256"], "copiedFrom": source.name, "source": origin,
               "baseline": args.claim_on, "claim": mode, "receipt": paid}))
     run.write(base / "team-before.json", json.dumps(team(source)))
     settings = run.read(base / "options.txt").replace("lang:zh_cn", "lang:" + args.lang)
@@ -203,7 +218,7 @@ def main():
         if entry.startswith(("GUARDIAN_REOPEN", "FIELD_")):
             print(entry)
     check(code == 0, f"Game exited with {code}, see {base / 'qa.log'}")
-    verify(base)
+    verify(base, args.instance if not args.claim_on else None)
 
 
 if __name__ == "__main__":

@@ -166,6 +166,17 @@ final class UpgradeChecks {
     }
 
     static void openBench(ServerPlayer player, ItemStack gun) {
+        var bag = player.getInventory();
+        bag.clearContent();
+        bag.setItem(3, gun);
+        bag.setItem(6, new ItemStack(Items.ECHO_SHARD, 2));
+        bag.setItem(7, new ItemStack(Items.CRYING_OBSIDIAN, 2));
+        bag.setItem(8, new ItemStack(Items.PINK_PETALS));
+        bag.setItem(9, new ItemStack(Items.OBSIDIAN));
+        openBench(player);
+    }
+
+    static void openBench(ServerPlayer player) {
         var level = player.serverLevel();
         var position = new BlockPos(0, 90, 3);
         var stack = BuiltInRegistries.ITEM.getOptional(Petalweaver.BENCH).orElseThrow().getDefaultInstance();
@@ -174,13 +185,6 @@ final class UpgradeChecks {
         level.setBlockAndUpdate(position, state);
         block.setPlacedBy(level, position, state, player, stack);
         ((GunSmithTableBlockEntity)level.getBlockEntity(position)).setId(Petalweaver.BENCH);
-        var bag = player.getInventory();
-        bag.clearContent();
-        bag.setItem(3, gun);
-        bag.setItem(6, new ItemStack(Items.ECHO_SHARD, 2));
-        bag.setItem(7, new ItemStack(Items.CRYING_OBSIDIAN, 2));
-        bag.setItem(8, new ItemStack(Items.PINK_PETALS));
-        bag.setItem(9, new ItemStack(Items.OBSIDIAN));
         player.inventoryMenu.broadcastFullState();
         player.gameMode.useItemOn(player, level, ItemStack.EMPTY, InteractionHand.MAIN_HAND,
                 new BlockHitResult(Vec3.atCenterOf(position), Direction.NORTH, position, false));

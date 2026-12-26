@@ -10,12 +10,13 @@ import time
 import run as field
 
 
-def launch(base, world, libraries, classes, resources, timeout, reopen=False, resonance=False):
+def launch(base, world, libraries, classes, resources, timeout, reopen=False, resonance=False, arsenal=False):
     phase = "reopen" if reopen else "initial"
     vm = [line for line in field.read(field.MD / "clientRunVmArgs.txt").splitlines()
           if "-Dabsmod." not in line and "-Dfml.modFolders=" not in line]
     vm += [f"-Dabsmod.masteryField={world}", f"-Dabsmod.masteryReopen={str(reopen).lower()}",
            f"-Dabsmod.masteryResonance={str(resonance).lower()}",
+           f"-Dabsmod.masteryArsenal={str(arsenal).lower()}",
            "-Xms384m", "-Xmx3584m", "-XX:ActiveProcessorCount=5", "-Dfile.encoding=UTF-8",
            field.quote(f"-Dfml.modFolders=absfield%%{classes};absfield%%{resources}"),
            "-cp", field.quote(os.pathsep.join([*libraries, str(classes), str(resources)]))]
@@ -37,6 +38,9 @@ def launch(base, world, libraries, classes, resources, timeout, reopen=False, re
         raise SystemExit(f"Mastery {phase} failed, inspect {logfile}")
     if resonance and "FIELD_RESULT resonance=normal_IX+dark_VIII unique=2" not in log:
         raise SystemExit(f"Missing resonance checks, inspect {logfile}")
+    if arsenal and ("FIELD_RESULT gunSave=normal_IX+dark_VIII unique=2" not in log or
+                    (not reopen and log.count("FIELD_RESULT gunPayment=") != 16)):
+        raise SystemExit(f"Missing gun workbench checks, inspect {logfile}")
 
 
 def main():
@@ -44,6 +48,7 @@ def main():
     parser.add_argument("--jar", type=Path, help="Packaged candidate with the mastery component")
     parser.add_argument("--compile-only", action="store_true")
     parser.add_argument("--resonance", action="store_true", help="Include paid blade upgrades and spirit handoffs")
+    parser.add_argument("--arsenal", action="store_true", help="Fire two independent guns and upgrade both to their caps")
     parser.add_argument("--reopen", action="store_true", help="Restart once to verify the fresh save")
     parser.add_argument("--timeout", type=int, default=480, help="Per client, in seconds")
     options = parser.parse_args()
@@ -55,9 +60,10 @@ def main():
     if options.compile_only:
         return
     name = f"absmod-mastery-{stamp}"
-    launch(base, name, libraries, classes, resources, options.timeout, resonance=options.resonance)
+    launch(base, name, libraries, classes, resources, options.timeout, resonance=options.resonance, arsenal=options.arsenal)
     if options.reopen:
-        launch(base, name, libraries, classes, resources, options.timeout, reopen=True, resonance=options.resonance)
+        launch(base, name, libraries, classes, resources, options.timeout, reopen=True,
+               resonance=options.resonance, arsenal=options.arsenal)
 
 
 if __name__ == "__main__":

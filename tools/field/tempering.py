@@ -15,6 +15,7 @@ def main():
     parser.add_argument("--jar", type=Path)
     parser.add_argument("--profile", choices=shader_profile.PROFILES, default="plain")
     parser.add_argument("--lang", choices=["zh_cn", "en_us"], default="zh_cn")
+    parser.add_argument("--compact", action="store_true", help="Use a 320 by 240 logical viewport at GUI scale 3")
     parser.add_argument("--compile-only", action="store_true")
     parser.add_argument("--timeout", type=int, default=420)
     options = parser.parse_args()
@@ -30,6 +31,8 @@ def main():
     field.write(base / "options.txt", settings + "guiScale:3\n")
     properties = [f"-Dabsmod.temperingField=absmod-tempering-{stamp}", f"-Dabsmod.testLocale={options.lang}"]
     properties.append(f"-Dabsfield.pack={shader_profile.active_pack(options.profile)}")
+    if options.compact:
+        properties.append("-Dabsfield.compact=true")
     code, log = field.launch_client(base, libs, classes, resources, properties, options.timeout)
     for line in log.splitlines():
         if re.match(r"FIELD_(PASS|FAIL|RESULT|RENDER)\b", line):

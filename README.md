@@ -6,7 +6,7 @@
 
 Finish enemies with the same Meow Blade, fully drawn Blossom Bow, direct staff spell or Petalweaver bullet. After four ordinary kills, bring two pink petals, four amethyst shards and one XP level. Sneak and use a Resonance Heart. Choose the weapon and select Dewfall, Tailwind or Petal Ward. You keep the spirit you earn. Use one more pink petal to retune. The tier guide lists the original upgrade costs, including a blade's bond and mirror requirements.
 
-The blade's grip, player pose and light trail now follow the same attack. Nearby players see the Dark Blade's windup and can tell when the strike is interrupted. Iris shader packs automatically reduce the glow. Find the eight optional quests by searching **Tempering** or open pages 107–112. Prices and durations are provisional. [Steps and costs](docs/TEMPERING.md) · [Blade motion video](art/validation/0.18/blade.mp4) · [Gameplay images](art/validation/0.18/) · [Update an existing quest pack](docs/FTB_1211.md)
+The blade's grip, player pose and light trail now follow the same attack. Nearby players see the Dark Blade's windup and can tell when the strike is interrupted. Iris shader packs automatically reduce the glow. Find the eight optional quests by searching **Tempering** or open pages 107–112. Prices and durations are provisional. [What to gather](docs/TEMPERING.md#开始前备料) · [Steps and costs](docs/TEMPERING.md) · [Blade motion video](art/validation/0.18/blade.mp4) · [Gameplay images](art/validation/0.18/) · [Update an existing quest pack](docs/FTB_1211.md)
 
 **0.17.0 · Boss combat and co-op**
 

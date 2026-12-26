@@ -57,12 +57,14 @@ import net.neoforged.neoforge.network.PacketDistributor;
 public final class MasteryField {
     private enum Phase {
         SETUP, FIRST, SECOND, EARN, TEMPER, RANKED, SWAP, DARK_BLADE, HEAL, FULL, SHORT, AMBIGUOUS, REMOVED,
-        DUMMY, PASSIVE, TRAINING, CANCELLED, SPLASH, STRONGER, GUN, BENCH, CHAMPION, UPGRADE, SAVE
+        DUMMY, PASSIVE, TRAINING, CANCELLED, SPLASH, STRONGER, GUN, DAY_GUN, BENCH, CHAMPION, UPGRADE, SAVE
     }
 
     private final String world = System.getProperty("absmod.masteryField", "");
     private final boolean reopen = Boolean.getBoolean("absmod.masteryReopen");
     private final boolean resonance = Boolean.getBoolean("absmod.masteryResonance");
+    private final boolean arsenal = Boolean.getBoolean("absmod.masteryArsenal");
+    private final GunBranchChecks branches = arsenal ? new GunBranchChecks() : null;
     private final ResonanceChecks blades = new ResonanceChecks();
     private final Path snapshot = Path.of("mastery-snapshot.txt");
     private final Path cooldown = Path.of("mastery-cooldown.txt");
@@ -72,7 +74,7 @@ public final class MasteryField {
     private Phase phase = Phase.SETUP;
     private int age, deaths, arrows, bullets, repeats;
     private Mob target, splash;
-    private ItemStack blade, staff, bow, gun, dark, decoy, darkBlade;
+    private ItemStack blade, staff, bow, gun, dark, decoy, darkBlade, dayGun;
     private ServerPlayer owner;
 
     public MasteryField() {
@@ -122,6 +124,10 @@ public final class MasteryField {
         var me = mc.player;
         if (!launched || me == null || mc.level == null || reopen) return;
         if (bench && me.containerMenu instanceof GunSmithTableMenu table) {
+            if (arsenal) {
+                branches.client(me, table);
+                return;
+            }
             var current = PetalGuns.source(me.getInventory().getItem(3));
             if (menuStep == 0 && Petalweaver.id("blossom_gun").equals(current)) {
                 var request = new PetalUpgradePayload(table.containerId, 3, current, true);
@@ -309,7 +315,7 @@ public final class MasteryField {
                     }
                     if (p.server.overworld().getGameTime() < readyAt) return;
                     verifyCooldown(p, "expired");
-                    System.out.println("FIELD_PASS mastery=reopen weapons=" + (resonance ? 6 : 5)
+                    System.out.println("FIELD_PASS mastery=reopen weapons=" + weaponCount()
                             + " identities=retained cooldown=" + MasteryCombat.cooldownTicks(p));
                     done = true;
                     return;
@@ -452,8 +458,40 @@ public final class MasteryField {
                         "gun projectile, ammunition or speed duration");
                 advance();
             }
+            case DAY_GUN -> {
+                if (!arsenal) {
+                    advance();
+                    return;
+                }
+                if (age == 1) hold(ItemStack.EMPTY);
+                if (age == 12) {
+                    dayGun = GunBranchChecks.secondGun(p, gun);
+                    hold(dayGun);
+                    p.getInventory().setItem(3, gun);
+                    p.inventoryMenu.broadcastFullState();
+                    target = mob(EntityType.HUSK, .5, 6.5);
+                }
+                if (age >= 40 && bullets == 1) shoot = true;
+                if (deaths == 0 || target.deathTime < 2) return;
+                check(bullets == 2, "second gun fired multiple bullets");
+                expect(gun, 1, 1, 2, 2);
+                expect(dayGun, 1, 1, 3, 3);
+                advance();
+            }
             case BENCH -> {
                 if (age < 12) return;
+                if (arsenal) {
+                    if (age == 12) {
+                        branches.begin(p, gun, dayGun);
+                        bench = true;
+                    }
+                    if (!branches.complete(p)) return;
+                    bench = false;
+                    gun = p.getInventory().getItem(3);
+                    dayGun = p.getInventory().getItem(4);
+                    advance();
+                    return;
+                }
                 if (age == 12) {
                     openBench(p, gun);
                     bench = true;
@@ -479,8 +517,12 @@ public final class MasteryField {
                     check(bag.getItem(i + 1).isEmpty(), "save would replace an item");
                     bag.setItem(i + 1, weapons.get(i));
                 }
+                if (arsenal) {
+                    check(bag.getItem(weaponCount() - 1).isEmpty(), "second gun save slot occupied");
+                    bag.setItem(weaponCount() - 1, dayGun);
+                }
                 p.inventoryMenu.broadcastFullState();
-                check(arrows == 5 && bullets == 1 && repeats == 1, "projectile observations");
+                check(arrows == 5 && bullets == (arsenal ? 2 : 1) && repeats == 1, "projectile observations");
                 Files.writeString(snapshot, snapshot(p));
                 verifyCooldown(p, "save");
                 check(MasteryCombat.cooldownTicks(p) > 0, "fixture must save during cooldown");
@@ -492,9 +534,13 @@ public final class MasteryField {
         }
     }
 
+    private int weaponCount() {
+        return 5 + (resonance ? 1 : 0) + (arsenal ? 1 : 0);
+    }
+
     private String snapshot(ServerPlayer p) {
         var result = new StringBuilder();
-        for (int i = 0; i < (resonance ? 6 : 5); i++) {
+        for (int i = 0; i < weaponCount(); i++) {
             var item = p.getInventory().getItem(i);
             var record = item.get(WeaponMastery.COMPONENT);
             var restored = ItemStack.parse(p.registryAccess(), item.save(p.registryAccess())).orElseThrow();
@@ -502,6 +548,7 @@ public final class MasteryField {
             result.append(item.getItem()).append('/').append(PetalGuns.source(item)).append('/').append(record).append('\n');
         }
         if (resonance) result.append(ResonanceChecks.snapshot(p));
+        if (arsenal) result.append(GunBranchChecks.snapshot(p, weaponCount() - 1));
         return result.toString();
     }
 }
