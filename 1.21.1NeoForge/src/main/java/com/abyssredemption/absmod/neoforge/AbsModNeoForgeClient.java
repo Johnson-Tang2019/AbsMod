@@ -39,6 +39,7 @@ public final class AbsModNeoForgeClient {
             }
         }));
         bus.addListener((net.neoforged.neoforge.client.event.RegisterMenuScreensEvent event) -> {
+            event.register(com.abyssredemption.absmod.growth.TemperingMenu.TYPE, TemperingScreen::new);
             event.register(com.abyssredemption.absmod.spirit.ResonanceMenu.TYPE,
                     com.abyssredemption.absmod.client.ResonanceScreen::new);
             event.register(com.abyssredemption.absmod.cat.CatJournalMenu.TYPE,
@@ -81,7 +82,15 @@ public final class AbsModNeoForgeClient {
         ClientPayloadBridge.finish=com.abyssredemption.absmod.client.animation.FinisherMotion::begin;
         ClientPayloadBridge.probe=p->combat.setEnabled(Minecraft.getInstance(),p.enabled());
         ClientPayloadBridge.status = p -> combat.acceptStatus(Minecraft.getInstance(), p);
+        ClientPayloadBridge.windup = p -> com.abyssredemption.absmod.client.animation.BladeMotionPlayer
+                .observeWindup(Minecraft.getInstance(), p);
         ClientPayloadBridge.swing=p->effects.confirm(Minecraft.getInstance(),p);
+        var mastery = new MasteryVisuals();
+        com.abyssredemption.absmod.neoforge.growth.TemperingEvents.receive = mastery::accept;
+        NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) -> mastery.tick());
+        NeoForge.EVENT_BUS.addListener((RenderGuiEvent.Post event) -> mastery.render(event.getGuiGraphics()));
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.ItemTooltipEvent event) ->
+                MasteryVisuals.tooltip(event.getItemStack(), event.getToolTip()));
         NeoForge.EVENT_BUS.addListener(LandmarkTrailClient::onPress);
         NeoForge.EVENT_BUS.addListener(this::tick);
         // Only track guardians the client actually received. Do not search chunk sections each frame.

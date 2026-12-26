@@ -159,16 +159,16 @@ final class TrailChecks {
         if (t == 281) quests = ClientQuestFile.openGui();
         if (t == 285) {
             var chapter = ClientQuestFile.getInstance().getChapter(0x1C4E810187B7DDC2L);
-            check(chapter.getQuests().size() == 191, "chapter size");
+            check(chapter.getQuests().size() == 199, "chapter size");
             // FTB may load every row while discarding links to IDs outside the signed range.
             long links = chapter.getQuests().stream().flatMap(row -> row.streamDependencies()).count();
-            check(links == 158, "loaded FTB dependency count " + links);
+            check(links == 164, "loaded FTB dependency count " + links);
             for (var row : chapter.getQuests()) {
                 check(!row.getTitle().getString().isBlank() &&
                         row.getDescription().stream().anyMatch(line -> !line.getString().isBlank()),
                         "missing FTB text " + row.getCodeString());
             }
-            System.out.println("TRAIL_FTB_PASS titles=191 descriptions=191 dependencies=" + links);
+            System.out.println("TRAIL_FTB_PASS titles=199 descriptions=199 dependencies=" + links);
             quests.selectChapter(chapter);
         }
         if (t == 289) quests.addZoom((16 - quests.getZoom()) / 4.0);
@@ -177,7 +177,7 @@ final class TrailChecks {
         if (t == 309) quests.viewQuest(ClientQuestFile.getInstance().getQuest(BASE + 6));
         if (t == 322) LandmarkClient.photo(mc, "expedition-ftb");
         if (t == 330) {
-            System.out.println("TRAIL_CLIENT_PASS FTB=191");
+            System.out.println("TRAIL_CLIENT_PASS FTB=199");
             mc.stop();
         }
     }

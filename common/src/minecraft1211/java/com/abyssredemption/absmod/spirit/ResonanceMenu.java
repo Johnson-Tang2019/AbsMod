@@ -19,6 +19,7 @@ public final class ResonanceMenu extends AbstractContainerMenu {
     public static final MenuType<ResonanceMenu> TYPE = new MenuType<>(ResonanceMenu::new,
             net.minecraft.world.flag.FeatureFlags.DEFAULT_FLAGS);
     public static final int CONFIRM_BUTTON = 0;
+    public static final int TEMPER_BUTTON = 1;
     public static final int WIDTH = 216;
     public static final int HEIGHT = 226;
     private static final int INPUT_SLOTS = ResonanceEscrow.INPUT_SLOTS;
@@ -188,7 +189,20 @@ public final class ResonanceMenu extends AbstractContainerMenu {
         }
     }
 
+    public boolean canOpenTempering() {
+        if (!getCarried().isEmpty() || isComplete() || (escrow != null && escrow.locked())) return false;
+        if (!(viewer.getMainHandItem().getItem() instanceof ResonanceHeartItem)
+                && !(viewer.getOffhandItem().getItem() instanceof ResonanceHeartItem)) return false;
+        for (int i = 0; i < INPUT_SLOTS; i++) if (!contents.getItem(i).isEmpty()) return false;
+        return true;
+    }
+
     @Override public boolean clickMenuButton(Player player, int button) {
+        if (button == TEMPER_BUTTON && player == viewer && player instanceof ServerPlayer server
+                && player.containerMenu == this && canOpenTempering()) {
+            com.abyssredemption.absmod.growth.TemperingMenu.open(server);
+            return true;
+        }
         if (button != CONFIRM_BUTTON || player != viewer || !(player instanceof ServerPlayer serverPlayer) || isComplete()) {
             return false;
         }

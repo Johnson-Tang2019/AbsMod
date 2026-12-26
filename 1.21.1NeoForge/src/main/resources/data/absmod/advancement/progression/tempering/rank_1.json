@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/tempering/first",
+  "display": {
+    "icon": {
+      "id": "minecraft:pink_petals"
+    },
+    "title": {
+      "translate": "advancement.absmod.tempering.rank_1.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.tempering.rank_1.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

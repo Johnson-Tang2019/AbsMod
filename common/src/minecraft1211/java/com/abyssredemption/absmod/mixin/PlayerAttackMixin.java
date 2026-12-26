@@ -4,6 +4,7 @@ import com.abyssredemption.absmod.combat.BladeAttackScope;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import java.util.List;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -32,6 +33,13 @@ public abstract class PlayerAttackMixin {
             target = "Lnet/minecraft/world/level/Level;getEntitiesOfClass(Ljava/lang/Class;Lnet/minecraft/world/phys/AABB;)Ljava/util/List;"))
     private List<LivingEntity> absmod$excludeStruckBody(List<LivingEntity> candidates, Entity contact) {
         return BladeAttackScope.sweepTargets(this, contact, candidates);
+    }
+
+    // Player.sweepAttack only emits the vanilla white crescent. Keep the original area hit and sound.
+    @WrapOperation(method = "attack", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/world/entity/player/Player;sweepAttack()V"))
+    private void absmod$oneSweepVisual(Player player, Operation<Void> vanilla) {
+        if (!BladeAttackScope.fullStrength(player)) vanilla.call(player);
     }
 
     @Inject(method = "getAttackStrengthScale", at = @At("HEAD"), cancellable = true)

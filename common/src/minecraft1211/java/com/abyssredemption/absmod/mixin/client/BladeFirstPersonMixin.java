@@ -25,14 +25,18 @@ public abstract class BladeFirstPersonMixin {
             ItemStack item,float equip,PoseStack stack,MultiBufferSource collector,int light,CallbackInfo ci) {
         if(!BladeMotionPlayer.isReady() || hand!=InteractionHand.MAIN_HAND || (!(item.getItem() instanceof com.abyssredemption.absmod.item.MeowBladeItem)
                 && (!FinisherMotion.playing(player) || item.isEmpty()))) { return; }
+        // During an equip transition vanilla may still submit the previous item for a frame.
+        if(!player.getMainHandItem().is(item.getItem())) { return; }
         var pose=BladeMotionPlayer.pose(player,partial);
         var client=net.minecraft.client.Minecraft.getInstance();
         if(player.isUsingItem() || client.screen!=null || client.gameMode==null || client.gameMode.isDestroying()) { return; }
         if(pose==null && !com.abyssredemption.absmod.client.BladeCombatClient.isAvailable()) { return; }
         stack.pushPose();
-        // Preserve the equip transition instead of popping the blade into its resting grip.
+        // Attack cooldown and durability updates lower the vanilla hand as if re-equipping.
+        // Blend that offset out only for this blade's pose. Real swaps retain vanilla lowering.
         try {
-            stack.translate(0,-.6F*equip,0);
+            float lowering = pose == null ? equip : equip * (1 - pose.weight());
+            stack.translate(0,-.6F*lowering,0);
             BladeGrip.firstPerson(stack,pose,player.getMainArm());
             renderItem(player,item,ItemDisplayContext.NONE,false,stack,collector,light);
         } finally {

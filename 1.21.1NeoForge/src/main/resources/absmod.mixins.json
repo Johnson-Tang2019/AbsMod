@@ -42,6 +42,7 @@
     "client.BladeAttackIndicatorMixin",
     "client.BladeFirstPersonMixin",
     "client.BladePlayerPoseMixin",
+    "client.BladeWristMixin",
     "client.CookeryRendererMixin",
     "client.PinkDisplayFrameModelMixin",
     "client.PetalModelMixin",

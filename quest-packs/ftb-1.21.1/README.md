@@ -1,5 +1,11 @@
 # Ab's Mod quest export / 任务导出
 
+## 0.18.0 · 199 + 31
+
+**Upgrading from 0.17.0 requires the main chapter and both language tables.** Back up your worlds, mods and FTB configuration. Keep your existing quest IDs and progress. The eight optional steps after the original 191 use vanilla advancements. Search **Tempering**. Sneak-use a Resonance Heart to check a weapon. Earn four spirit, choose an art and confirm the cost. See pages 107–112 and the [migration guide](../../docs/FTB_1211.md). Keep the existing three DaoMod chapters.
+
+**从 0.17.0 更新请合并主章和中英两张语言表。** 先备份世界、模组和任务配置。保留原有任务编号、进度和道途三章。新增的 192–199 全部选做，自动检测原版进度。搜「研磨入门」，潜行使用共鸣之心查原件，攒 4 战意开始选技。手册 107–112 页与[升级说明](../../docs/FTB_1211.md)列出操作、材料与保留本地编号的方法。
+
 ## 0.17.0 · 191 + 31
 
 The four standard chapters are unchanged from 0.16.0. Merge both language tables for five class tips and ten expedition guides. Search for **Expedition 01**. Use a vanilla map offhand to check personal wins. The Twilight Forest Magic Map locates dungeons. Teammates can finish FTB together, but each player needs a finishing blow for their journal. [Boss routes](../../docs/EXPEDITIONS.md)

@@ -39,17 +39,20 @@ def digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def prepare(group: str, base: Path, jar: Path | None = None) -> tuple[list[str], Path, Path]:
+def prepare(group: str, base: Path, jar: Path | None = None, *, mods_from: Path | None = None,
+            quests_from: Path | None = None) -> tuple[list[str], Path, Path]:
     """Build a separate test mod without rewriting production classes or any user profile."""
     base = base.resolve()
     if TESTS.resolve() not in base.parents or not re.fullmatch("[a-z]+", group):
         raise ValueError(f"Use a fresh folder under {TESTS}")
     sources = sorted((MOD / f"src/{group}field/java").rglob("*.java"))
+    if group in ("twilight", "cataclysm"):
+        sources.extend(sorted((MOD / "src/expeditionfield/java").rglob("*.java")))
     if not sources:
         raise FileNotFoundError(f"No {group} field test sources")
     release = json.loads(read(ROOT / "docs/RELEASE_1211.json"))
     dependencies = json.loads(read(MOD / "runtime-mods.json")) + release["local_dependencies"]
-    source = Path(os.getenv("FIELD_MODS", MOD / "build/trail-chosen/mods"))
+    source = mods_from or Path(os.getenv("FIELD_MODS", MOD / "build/trail-chosen/mods"))
     mods, classes, cfg = base / "mods", base / "classes", base / "resources"
     mods.mkdir(parents=True, exist_ok=False)
     classes.mkdir()
@@ -69,7 +72,8 @@ def prepare(group: str, base: Path, jar: Path | None = None) -> tuple[list[str],
     manifest = {p.name: digest(p) for p in sorted(mods.glob("*.jar"))}
     write(base / "profile.json", json.dumps(manifest, indent=2) + "\n")
     print("FIELD_PROFILE", base, jar.name, manifest[jar.name], flush=True)
-    shutil.copytree(ROOT / "quest-packs/ftb-1.21.1/config/ftbquests/quests", base / "config/ftbquests/quests")
+    quest_dir = quests_from or ROOT / "quest-packs/ftb-1.21.1/config/ftbquests/quests"
+    shutil.copytree(quest_dir, base / "config/ftbquests/quests")
     write(base / "options.txt", "lang:zh_cn\npauseOnLostFocus:false\nenableVsync:false\n"
           "maxFps:60\nrenderDistance:6\nsimulationDistance:6\nsoundCategory_master:0.0\n")
     write(cfg / "META-INF/neoforge.mods.toml", '''modLoader="javafml"
@@ -96,6 +100,24 @@ side="BOTH"
     return lib, classes, cfg
 
 
+def launch_client(base, lib, classes, cfg, properties, timeout):
+    """Use ModDev arguments with only the isolated test mod and supplied packaged dependencies."""
+    args = [line for line in read(MD / "clientRunVmArgs.txt").splitlines()
+            if "-Dabsmod." not in line and "-Dfml.modFolders=" not in line]
+    args += [*properties,
+             "-Xms384m", "-Xmx3584m", "-XX:ActiveProcessorCount=5", "-Dfile.encoding=UTF-8",
+             quote(f"-Dfml.modFolders=absfield%%{classes};absfield%%{cfg}"),
+             "-cp", quote(os.pathsep.join([*lib, str(classes), str(cfg)]))]
+    program = read(MD / "clientRunProgramArgs.txt").split("# User Supplied Program Arguments")[0]
+    write(base / "launch.args", "\n".join(args) + "\n" + program + "\n")
+    with (base / "qa.log").open("w", encoding="utf-8") as stream:
+        game = subprocess.run([str(JAVA), "@launch.args"], cwd=base, stdout=stream,
+                              stderr=subprocess.STDOUT, timeout=timeout,
+                              creationflags=subprocess.CREATE_NO_WINDOW if WINDOWS else 0)
+    log = (base / "qa.log").read_text(encoding="utf-8-sig", errors="replace")
+    return game.returncode, log
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("group", choices=["twilight", "cataclysm", "balance"])
@@ -116,24 +138,13 @@ def main():
     if opts.compile_only:
         return
     name = f"absmod-{opts.group}-{stamp}"
-    args = [line for line in read(MD / "clientRunVmArgs.txt").splitlines()
-            if "-Dabsmod." not in line and "-Dfml.modFolders=" not in line]
-    args += [f"-Dabsmod.{opts.group}Field={name}", f"-Dabsmod.fieldRole={opts.role}",
-             f"-Dabsmod.fieldBoss={opts.boss}", *(f"-Dabsmod.{x}" for x in opts.property),
-             "-Xms384m", "-Xmx3584m", "-XX:ActiveProcessorCount=5", "-Dfile.encoding=UTF-8",
-             quote(f"-Dfml.modFolders=absfield%%{classes};absfield%%{cfg}"),
-             "-cp", quote(os.pathsep.join([*lib, str(classes), str(cfg)]))]
-    program = read(MD / "clientRunProgramArgs.txt").split("# User Supplied Program Arguments")[0]
-    write(base / "launch.args", "\n".join(args) + "\n" + program + "\n")
-    with (base / "qa.log").open("w", encoding="utf-8") as stream:
-        game = subprocess.run([str(JAVA), "@launch.args"], cwd=base, stdout=stream,
-                              stderr=subprocess.STDOUT, timeout=opts.timeout,
-                              creationflags=subprocess.CREATE_NO_WINDOW if WINDOWS else 0)
-    log = read(base / "qa.log")
+    properties = [f"-Dabsmod.{opts.group}Field={name}", f"-Dabsmod.fieldRole={opts.role}",
+                  f"-Dabsmod.fieldBoss={opts.boss}", *(f"-Dabsmod.{x}" for x in opts.property)]
+    code, log = launch_client(base, lib, classes, cfg, properties, opts.timeout)
     for line in log.splitlines():
-        if re.search(r"\b(FIELD_PASS|FIELD_FAIL|FIELD_RESULT)\b", line):
+        if re.search(r"\b(FIELD_PASS|FIELD_FAIL|FIELD_RESULT|FIELD_MASTERY|FIELD_LEG)\b", line):
             print(line, flush=True)
-    if game.returncode or re.search(r"(?m)^FIELD_FAIL\b", log) or not re.search(r"(?m)^FIELD_PASS\b", log):
+    if code or re.search(r"(?m)^FIELD_FAIL\b", log) or not re.search(r"(?m)^FIELD_PASS\b", log):
         print(log[-1800:])
         raise SystemExit(f"Field test failed, inspect {base / 'qa.log'}")
 

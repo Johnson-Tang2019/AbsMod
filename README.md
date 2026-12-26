@@ -1,6 +1,12 @@
 # Ab's Mod
 
-**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 106 pages plus three journals for guardians (13 pages), landmarks (8) and expeditions (11). The optional FTB pack contains 191 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
+**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 112 pages plus three journals for guardians (13 pages), landmarks (8) and expeditions (11). The optional FTB pack contains 199 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
+
+**0.18.0 · Weapon tempering and blade motion**
+
+Finish enemies with the same Meow Blade, fully drawn Blossom Bow, direct staff spell or Petalweaver bullet. After four ordinary kills, bring two pink petals, four amethyst shards and one XP level. Sneak and use a Resonance Heart. Choose the weapon and select Dewfall, Tailwind or Petal Ward. You keep the spirit you earn. Use one more pink petal to retune. The tier guide lists the original upgrade costs, including a blade's bond and mirror requirements.
+
+The blade's grip, player pose and light trail now follow the same attack. Nearby players see the Dark Blade's windup and can tell when the strike is interrupted. Iris shader packs automatically reduce the glow. Find the eight optional quests by searching **Tempering** or open pages 107–112. Prices and durations are provisional. [Steps and costs](docs/TEMPERING.md) · [Blade motion video](art/validation/0.18/blade.mp4) · [Gameplay images](art/validation/0.18/) · [Update an existing quest pack](docs/FTB_1211.md)
 
 **0.17.0 · Boss combat and co-op**
 
@@ -21,7 +27,7 @@ Use Chest Whisper to locate unopened landmark chests and Lantern Feather to cush
 
 For your first fight, set cherry planks into the middle of a solid 3×3 floor. Clear four blocks of headroom and leave space to dodge. In non-Peaceful Overworld survival, sneak-use the top face with a Cherry Crystal in your main hand and a carrot in your offhand. Step out of the Bell Hare's landing circle. Watch for the second leap after half health. Any of the four paths can take part. The separate Blossom Court stays melee-only. [All nine encounters and in-game screenshots](docs/GUARDIANS.md) · [Victory journal](art/guardians/validation/journal.png)
 
-For the gunner, install [TaCZ 1.2.0-hotfix2](https://modrinth.com/mod/timeless-and-classics-zero/version/ynVt8gti) on both sides. Craft the rifle at the Gun Smith Table and its charges at the Ammo Workbench. Press **P** at the Gun Smith Table to improve the original weapon. Choose nine regular or eight dusk tiers. Use **H** to inspect, **R** to reload and **V** to switch zoom while aiming. See guide pages 62–66 and 89–106. [Four paths](docs/PETALWEAVER.md) · [In-game inspection](art/petalweaver/validation/inspect.png) · [Moonveil Hart](art/moonveil_hart/validation/quarter.png)
+For the gunner, install [TaCZ 1.2.0-hotfix2](https://modrinth.com/mod/timeless-and-classics-zero/version/ynVt8gti) on both sides. Craft the rifle at the Gun Smith Table and its charges at the Ammo Workbench. Press **P** at the Gun Smith Table to improve the original weapon. Choose nine regular or eight dusk tiers. Use **H** to inspect, **R** to reload and **V** to switch zoom while aiming. See guide pages 62–66 and 89–112. [Four paths](docs/PETALWEAVER.md) · [In-game inspection](art/petalweaver/validation/inspect.png) · [Moonveil Hart](art/moonveil_hart/validation/quarter.png)
 
 **0.14.0 · The Petal Warden.** Follow the lantern bearer at the south gate. Watch the fox mask guard and step aside from the line of petals. After gaining progress on a DaoMod cushion, sneak and talk to RMB empty-handed to spar with the Warden. Back away from the fan of petals. Return standing to collect your first-win lantern. [Court guide and screenshots](docs/CHERRY_GARDEN.md)
 

@@ -10,6 +10,7 @@ import org.joml.Vector3f;
 /** Original downstroke sampled from the confirmed swing tick. */
 public final class HeavyBladeMotion {
     public static final float EFFECT_ROLL = -64;
+    static final float STRIKE_TICKS = 2.5F;
     private static final Map<String, Transform> RAISED = frame(
             blade(-12, 16, 3, 30, 12, -15),
             bone(149, 12, -24), bone(44, 16, 14), bone(-10, 19, 0));
@@ -23,11 +24,11 @@ public final class HeavyBladeMotion {
     private HeavyBladeMotion() {}
 
     static Pose sample(float elapsed) {
-        float progress = elapsed / 2.5F;
+        float progress = elapsed / STRIKE_TICKS;
         Map<String, Transform> from = RAISED;
         Map<String, Transform> to = STRUCK;
         if (progress > 1) {
-            progress = Math.clamp((elapsed - 2.5F) / 5, 0, 1);
+            progress = Math.clamp((elapsed - STRIKE_TICKS) / 5, 0, 1);
             from = STRUCK;
             to = LOWERED;
         }

@@ -6,6 +6,8 @@ import com.abyssredemption.absmod.spirit.ResonanceEscrow;
 import com.abyssredemption.absmod.command.CombatProbeCommands;
 import com.abyssredemption.absmod.network.AttackIntentPayload;
 import com.abyssredemption.absmod.network.BladeCombatStatusPayload;
+import com.abyssredemption.absmod.network.BladeWindupPayload;
+import com.abyssredemption.absmod.network.ClientPayloadBridge;
 import com.abyssredemption.absmod.network.CombatProbePayload;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.IEventBus;
@@ -19,8 +21,10 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 public final class NeoForgeCombatProbe {
     private final SpiritCompanionTravel spirits = new SpiritCompanionTravel();
-    private final BladeCombatServer probe = new BladeCombatServer((player, payload) -> PacketDistributor.sendToPlayer(player, payload),
-            (player, payload) -> PacketDistributor.sendToPlayer(player, payload));
+    private final BladeCombatServer probe = new BladeCombatServer(
+            PacketDistributor::sendToPlayer, PacketDistributor::sendToPlayer, (player, hit) -> true,
+            (source, pose) -> PacketDistributor.sendToPlayersNear(source.serverLevel(), source,
+                    source.getX(), source.getY(), source.getZ(), 32, pose));
 
     public NeoForgeCombatProbe(IEventBus modBus) {
         modBus.addListener(this::payloads);
@@ -33,6 +37,8 @@ public final class NeoForgeCombatProbe {
 
     private void payloads(RegisterPayloadHandlersEvent event) {
         var registrar = event.registrar("6");
+        registrar.playToClient(BladeWindupPayload.TYPE, BladeWindupPayload.CODEC,
+                (payload, context) -> ClientPayloadBridge.windup.accept(payload));
         registrar.playToClient(com.abyssredemption.absmod.network.FinisherPayload.TYPE,
                 com.abyssredemption.absmod.network.FinisherPayload.CODEC,
                 (payload, context) -> com.abyssredemption.absmod.network.ClientPayloadBridge.finish.accept(payload));

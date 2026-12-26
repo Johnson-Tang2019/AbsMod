@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/tempering/rank_1",
+  "display": {
+    "icon": {
+      "id": "minecraft:cherry_sapling"
+    },
+    "title": {
+      "translate": "advancement.absmod.tempering.change.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.tempering.change.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

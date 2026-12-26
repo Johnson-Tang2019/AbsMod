@@ -72,9 +72,20 @@ def expedition(group, stamp, expected):
     progress = read_table(world / "advancements" / stats.name)
     team, = (world / "ftbquests").glob("*.snbt")
     completed = read_table(team)["completed"]
-    lines = (base / "qa.log").read_text(encoding="utf-8-sig").splitlines()
+    lines = (base / "qa.log").read_text(encoding="utf-8-sig", errors="replace").splitlines()
     check(records(lines, "FIELD_PASS") and not records(lines, "FIELD_FAIL"), f"No success in {stamp}")
     rows = records(lines, "FIELD_RESULT")
+    if "-Dabsmod.fieldMastery=true" in (base / "launch.args").read_text(encoding="utf-8-sig").splitlines():
+        mastery = records(lines, "FIELD_MASTERY")
+        check(len(mastery) == len(rows), f"Missing mastery record for {stamp}")
+        for credit, result in zip(mastery, rows):
+            check(credit["boss"] == result["boss"] and credit["role"] == result["role"], credit)
+            check(int(credit["points"]) == int(credit["kills"]) + 4 and int(credit["kills"]) > 0, credit)
+            check(credit["counted"] == credit["first"] == credit["champion"] == "true", credit)
+        for step, suffix in (("first", "45"), ("champion", "4B")):
+            check(progress.get("absmod:progression/tempering/" + step, {}).get("done"), step)
+            check(all(completed.get("56D0715C" + target + "0000" + suffix, 0) > 0 for target in ("11", "22")), step)
+        print(f"FIELD_MASTERY_PASS {stamp} boss_credits={len(mastery)}")
     twilight = group == "twilight"
     starts = records(lines, "FIELD_START" if twilight else "CAT_START")
     check(len(starts) == len(rows) == (4 if twilight else 1), f"Unexpected encounter count in {stamp}")
@@ -199,16 +210,59 @@ def party(stamp, expected):
     print(f"PARTY_SAVED {stamp} {build} rounds={len(rounds)} unique_pairs={len(pairs)}")
 
 
+def tempering(stamp, jar):
+    """Confirm personal, team and child task flags in the closed GUI test world."""
+    check(stamp.isdecimal(), "Expected a numeric tempering session ID")
+    base = ROOT / "build/forge18/tempering" / stamp
+    build = profile(base, None)
+    if jar:
+        file, = (base / "mods").glob("absmod-neoforge-*.jar")
+        check(sha256(file.read_bytes()).digest() == sha256(jar.read_bytes()).digest(), "Tempering JAR mismatch")
+    world = base / "saves" / f"absmod-tempering-{stamp}"
+    personal, = (world / "advancements").glob("*.json")
+    team, = (world / "ftbquests").glob("*.snbt")
+    flags, data = read_table(personal), read_table(team)
+    for index, name in enumerate(("open", "first", "rank_1", "awaken", "change", "rank_2", "rank_3", "champion"), 0x44):
+        check(flags.get("absmod:progression/tempering/" + name, {}).get("done") is True, name)
+        quest = f"56D0715C110000{index:02X}"
+        target = f"56D0715C220000{index:02X}"
+        check(data["task_progress"].get(target) == 1, target)
+        for entry in (quest, target):
+            started = data["started"].get(entry, 0)
+            check(0 < started <= data["completed"].get(entry, 0), f"Missing team completion {entry}")
+    options = (base / "options.txt").read_text(encoding="utf-8-sig").splitlines()
+    locale, = (line[5:] for line in options if line.startswith("lang:"))
+    log = (base / "qa.log").read_text(encoding="utf-8-sig", errors="replace")
+    lines = log.splitlines()
+    check(locale in ("zh_cn", "en_us") and f"received translation table {locale} (with 499 entries)" in log,
+          f"Missing locale {locale}")
+    check("FIELD_PASS tempering" in log and not records(lines, "FIELD_FAIL"), f"Unfinished GUI test {stamp}")
+    # Earlier test worlds predate the explicit graphics profile.
+    if (base / "renderer.txt").is_file():
+        import shader_profile
+        shader_profile.verify_tempering(base, read_table(base / "profile.json"), log)
+    results = records(lines, "FIELD_RESULT")
+    masks = [(int(row["vanilla"]), int(row["ftb"])) for row in results if "vanilla" in row]
+    check(masks == [(n, n) for n in (0, 130, 135, 159, 191, 255)], f"Unexpected unlock order {masks}")
+    pages = [(int(row["page"]), int(row["lines"])) for row in results if "page" in row]
+    check([p for p, _ in pages] == list(range(107, 113)) and all(1 <= n <= 14 for _, n in pages), pages)
+    check("FIELD_RESULT Progress[kills=7, points=31, rank=3, art=3] xp=6" in lines, "Wrong workbench totals")
+    print(f"TEMPERING_SAVED {stamp} {build} {locale} personal=8 quests=8 targets=8 pages=6")
+
+
 def main():
     cli = ArgumentParser(description=__doc__)
     cli.add_argument("--twilight", help="One continuous 01–04 session")
     cli.add_argument("--cataclysm", nargs=4, help="Four sessions in order from 05 to 08")
     cli.add_argument("--party", nargs="+", help="One or more complete four-role matrices")
-    cli.add_argument("--jar", type=Path, help="Require identical release content except for the two locale files")
+    cli.add_argument("--tempering", nargs="+", help="Closed tempering GUI test worlds")
+    cli.add_argument("--jar", type=Path, help="Exact JAR for GUI tests, matching non-locale files for earlier suites")
     args = cli.parse_args()
-    if not (args.twilight or args.cataclysm or args.party):
+    if not (args.twilight or args.cataclysm or args.party or args.tempering):
         cli.error("Pick at least one completed suite")
     expected = code(args.jar) if args.jar else None
+    for stamp in args.tempering or []:
+        tempering(stamp, args.jar)
     if args.twilight:
         check(expedition("twilight", args.twilight, expected) == list(range(4)), "Unexpected order")
     for index, stamp in enumerate(args.cataclysm or [], 4):

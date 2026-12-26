@@ -3,7 +3,9 @@ package com.abyssredemption.absmod.combat;
 import com.abyssredemption.absmod.item.MeowBladeItem;
 import com.abyssredemption.absmod.item.BladeRoute;
 import com.abyssredemption.absmod.network.BladeCombatStatusPayload;
+import com.abyssredemption.absmod.network.BladeSwingPayload;
 import com.abyssredemption.absmod.network.BladeSwingStyle;
+import com.abyssredemption.absmod.network.BladeWindupPayload;
 import net.minecraft.network.chat.Component;
 import com.abyssredemption.absmod.network.AttackIntentPayload;
 import com.abyssredemption.absmod.spirit.BladeSoulComponents;
@@ -15,28 +17,39 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
+import java.util.function.BiConsumer;
+import java.util.function.BiPredicate;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.EntityHitResult;
 
 /** One authoritative attack budget per connected player; optional tracing shares the same pipeline. */
 public final class BladeCombatServer {
     private final Map<UUID, State> players = new HashMap<>();
     private long tick;
-    private final java.util.function.BiPredicate<ServerPlayer, net.minecraft.world.phys.EntityHitResult> attackAllowed;
-    private final java.util.function.BiConsumer<ServerPlayer, com.abyssredemption.absmod.network.BladeSwingPayload> send;
+    private final BiPredicate<ServerPlayer, EntityHitResult> attackAllowed;
+    private final BiConsumer<ServerPlayer, BladeSwingPayload> send;
+    private final BiConsumer<ServerPlayer, BladeCombatStatusPayload> sendStatus;
+    private final BiConsumer<ServerPlayer, BladeWindupPayload> sendWindup;
 
-    private final java.util.function.BiConsumer<ServerPlayer, BladeCombatStatusPayload> sendStatus;
-
-    public BladeCombatServer(java.util.function.BiConsumer<ServerPlayer, com.abyssredemption.absmod.network.BladeSwingPayload> send,
-            java.util.function.BiConsumer<ServerPlayer, BladeCombatStatusPayload> sendStatus) {
+    public BladeCombatServer(BiConsumer<ServerPlayer, BladeSwingPayload> send,
+            BiConsumer<ServerPlayer, BladeCombatStatusPayload> sendStatus) {
         this(send, sendStatus, (player, hit) -> true);
     }
 
-    public BladeCombatServer(java.util.function.BiConsumer<ServerPlayer, com.abyssredemption.absmod.network.BladeSwingPayload> send,
-            java.util.function.BiConsumer<ServerPlayer, BladeCombatStatusPayload> sendStatus,
-            java.util.function.BiPredicate<ServerPlayer, net.minecraft.world.phys.EntityHitResult> attackAllowed) {
+    public BladeCombatServer(BiConsumer<ServerPlayer, BladeSwingPayload> send,
+            BiConsumer<ServerPlayer, BladeCombatStatusPayload> sendStatus,
+            BiPredicate<ServerPlayer, EntityHitResult> attackAllowed) {
+        this(send, sendStatus, attackAllowed, (player, pose) -> {});
+    }
+
+    public BladeCombatServer(BiConsumer<ServerPlayer, BladeSwingPayload> send,
+            BiConsumer<ServerPlayer, BladeCombatStatusPayload> sendStatus,
+            BiPredicate<ServerPlayer, EntityHitResult> attackAllowed,
+            BiConsumer<ServerPlayer, BladeWindupPayload> sendWindup) {
+        this.sendWindup = sendWindup;
         this.send = send;
         this.sendStatus = sendStatus;
         this.attackAllowed = attackAllowed;
@@ -144,10 +157,10 @@ public final class BladeCombatServer {
                 try {
                     if(heavy)damage.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(
                         heavyId,blade.stage().attackDamage()*.8,net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE));
-                    confirmedHit = (!(hit instanceof net.minecraft.world.phys.EntityHitResult entityHit)
+                    confirmedHit = (!(hit instanceof EntityHitResult entityHit)
                             || attackAllowed.test(player, entityHit)) && BladeAttackExecutor.attack(player, hit);
                 } finally { if(heavy){damage.removeModifier(heavyId);state.heavyPending=false;} }
-                var victim = confirmedHit && hit instanceof net.minecraft.world.phys.EntityHitResult entityHit
+                var victim = confirmedHit && hit instanceof EntityHitResult entityHit
                         ? BossPressure.ownerOfHit(entityHit.getEntity()) : null;
                 if (heavy && victim != null) {
                     BladeStun.apply(victim);
@@ -170,24 +183,30 @@ public final class BladeCombatServer {
                 if(heavy)LogUtils.getLogger().info("AbsMod heavy attack player={} attackId={} hit={}",player.getUUID(),state.lastAttackId,confirmedHit);
                 BladeSwingStyle style = BladeSwingStyle.regular(blade.stage().route());
                 if (heavy) {
-                    style = confirmedHit && hit instanceof net.minecraft.world.phys.EntityHitResult
+                    style = confirmedHit && hit instanceof EntityHitResult
                             ? BladeSwingStyle.HEAVY_IMPACT : BladeSwingStyle.HEAVY;
-                    player.sendSystemMessage(net.minecraft.network.chat.Component.translatable(
-                            style == BladeSwingStyle.HEAVY_IMPACT ? "combat.absmod.heavy_hit" : "combat.absmod.heavy_miss"), true);
                 }
-                var swing = new com.abyssredemption.absmod.network.BladeSwingPayload(player.getUUID(), state.lastAttackId,
+                var swing = new BladeSwingPayload(player.getUUID(), state.lastAttackId,
                         state.authorized, player.level().getGameTime(), (float) (20.0 / speed), style);
                 for (var viewer : server.getPlayerList().getPlayers()) {
                     if (viewer.level() == player.level() && viewer.distanceToSqr(player) <= 32 * 32) { send.accept(viewer, swing); }
+                }
+                if (heavy) {
+                    // Queue the impact pose before ending anticipation, and clear the HUD before the result text.
+                    syncStatus(player, state);
+                    player.sendSystemMessage(Component.translatable(style == BladeSwingStyle.HEAVY_IMPACT
+                            ? "combat.absmod.heavy_hit" : "combat.absmod.heavy_miss"), true);
+                    continue;
                 }
             }
             syncStatus(player, state);
         }
     }
 
-    private static void cancelHeavy(ServerPlayer player, State state, String reason) {
+    private void cancelHeavy(ServerPlayer player, State state, String reason) {
         if (state.heavyPending) {
             state.heavyPending = false;
+            syncStatus(player, state);
             player.sendSystemMessage(Component.translatable("combat.absmod.heavy_cancelled." + reason), true);
         }
     }
@@ -205,6 +224,12 @@ public final class BladeCombatServer {
         }
         // Force a refresh on a dimension change even when slot and blade stage match.
         if (!status.equals(state.lastStatus) || state.lastStatusLevel != player.level()) {
+            // Only the two edges are public. The countdown and cooldown remain private to the owner.
+            if ((state.lastStatus.windupTicks() > 0) != (status.windupTicks() > 0)) {
+                var level = player.serverLevel();
+                sendWindup.accept(player, new BladeWindupPayload(player.getUUID(), level.dimension().location(),
+                        level.getGameTime(), status.stage(), status.windupTicks()));
+            }
             state.lastStatus = status;
             state.lastStatusLevel = player.level();
             sendStatus.accept(player, status);

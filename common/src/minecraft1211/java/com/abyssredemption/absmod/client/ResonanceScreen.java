@@ -18,6 +18,7 @@ public final class ResonanceScreen extends AbstractContainerScreen<ResonanceMenu
     private static final int SLOT_FILL = 0xFFFFF6FA;
     private static final Component ACTION = label("action");
     private Button confirmButton;
+    private Button temperButton;
 
     public ResonanceScreen(ResonanceMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
@@ -28,6 +29,11 @@ public final class ResonanceScreen extends AbstractContainerScreen<ResonanceMenu
     @Override
     protected void init() {
         super.init();
+        temperButton = addRenderableWidget(TemperingScreen.button(leftPos + 132, topPos + 4, 74, 17,
+                Component.translatable("container.absmod.tempering"), button -> {
+                    var mode = Minecraft.getInstance().gameMode;
+                    if (mode != null) mode.handleInventoryButtonClick(menu.containerId, ResonanceMenu.TEMPER_BUTTON);
+                }));
         confirmButton = addRenderableWidget(new ResonanceButton(leftPos + 130, topPos + 111, button -> {
             var mode = Minecraft.getInstance().gameMode;
             if (mode != null) {
@@ -45,6 +51,7 @@ public final class ResonanceScreen extends AbstractContainerScreen<ResonanceMenu
 
     private void updateConfirmButton() {
         confirmButton.active = problem() == null;
+        temperButton.visible = menu.canOpenTempering();
     }
 
     private Component problem() {

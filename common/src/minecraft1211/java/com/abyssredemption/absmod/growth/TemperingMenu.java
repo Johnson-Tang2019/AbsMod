@@ -1,0 +1,201 @@
+package com.abyssredemption.absmod.growth;
+
+import com.abyssredemption.absmod.item.ResonanceHeartItem;
+import com.abyssredemption.absmod.spirit.BladeAdvancements;
+import com.abyssredemption.absmod.spirit.BladeSoulComponents;
+import com.abyssredemption.absmod.spirit.BladeSoulService;
+import com.abyssredemption.absmod.spirit.BladeSoulStore;
+import com.abyssredemption.absmod.spirit.ResonanceMenu.Cost;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.SimpleMenuProvider;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.flag.FeatureFlags;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.DataSlot;
+import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+
+/** Read-only inventory view. A button identifies a server-issued preview and an art, never a weapon or cost. */
+public final class TemperingMenu extends AbstractContainerMenu {
+    public static final MenuType<TemperingMenu> TYPE = new MenuType<>(TemperingMenu::new, FeatureFlags.DEFAULT_FLAGS);
+    public static final int PREVIOUS = 0;
+    public static final int NEXT = 1;
+    private static final int OFFHAND = Inventory.SLOT_OFFHAND;
+    private final Inventory inventory;
+    private final DataSlot selected = addDataSlot(DataSlot.standalone());
+    private final DataSlot revision = addDataSlot(DataSlot.standalone());
+    private final DataSlot bond = addDataSlot(DataSlot.standalone());
+    private final DataSlot mirror = addDataSlot(DataSlot.standalone());
+    private final DataSlot flag = addDataSlot(DataSlot.standalone());
+    private final DataSlot completed = addDataSlot(DataSlot.standalone());
+    private ItemStack original = ItemStack.EMPTY;
+    private ItemStack preview = ItemStack.EMPTY;
+
+    public enum State { READY, EMPTY, CHANGED, OWNER, BUSY, POINTS, LEVELS, MATERIAL, FINISHED, SAME, MAX }
+
+    public static void open(ServerPlayer player) {
+        player.openMenu(new SimpleMenuProvider((id, inv, viewer) -> new TemperingMenu(id, inv),
+                Component.translatable("container.absmod.tempering")));
+        if (player.containerMenu instanceof TemperingMenu)
+            BladeAdvancements.award(player, "tempering/open");
+    }
+
+    public TemperingMenu(int id, Inventory inventory) {
+        super(TYPE, id);
+        this.inventory = inventory;
+        for (int i = 0; i <= inventory.items.size(); i++) {
+            addSlot(new Slot(inventory, i == inventory.items.size() ? OFFHAND : i, -1000, -1000) {
+                @Override public boolean isActive() { return false; }
+                @Override public boolean mayPickup(Player player) { return false; }
+                @Override public boolean mayPlace(ItemStack stack) { return false; }
+            });
+        }
+        selected.set(-1);
+        if (inventory.player instanceof ServerPlayer player) {
+            List<Integer> weapons = weapons();
+            int preferred = inventory.getSelected().getItem() instanceof ResonanceHeartItem ? OFFHAND : inventory.selected;
+            select(player, weapons.contains(preferred) ? preferred : weapons.isEmpty() ? -1 : weapons.getFirst());
+        }
+    }
+
+    @Override public void clicked(int slot, int button, ClickType type, Player player) {}
+    @Override public ItemStack quickMoveStack(Player player, int slot) { return ItemStack.EMPTY; }
+
+    @Override public boolean stillValid(Player player) {
+        return player == inventory.player && player.isAlive() && !player.isSpectator()
+                && (player.getMainHandItem().getItem() instanceof ResonanceHeartItem
+                    || player.getOffhandItem().getItem() instanceof ResonanceHeartItem);
+    }
+
+    public List<Integer> weapons() {
+        var ids = new ArrayList<Integer>();
+        for (int i = 0; i < inventory.items.size(); i++) {
+            if (WeaponMastery.supports(inventory.getItem(i))) ids.add(i);
+        }
+        if (WeaponMastery.supports(inventory.getItem(OFFHAND))) ids.add(OFFHAND);
+        return ids;
+    }
+
+    public int position() { return selected.get(); }
+    public int version() { return revision.get(); }
+    public int affectionTenths() { return bond.get(); }
+    public boolean cleared() { return mirror.get() == 1; }
+    public boolean done() { return completed.get() != 0; }
+    public ItemStack weapon() { return position() < 0 ? ItemStack.EMPTY : inventory.getItem(position()); }
+    public int available(Item item) {
+        int count = 0;
+        for (var stack : inventory.items) if (stack.is(item)) count += stack.getCount();
+        return count;
+    }
+
+    private void select(ServerPlayer player, int slot) {
+        selected.set(slot);
+        revision.set(revision.get() + 1);
+        original = weapon();
+        preview = original.copy();
+        readState(player);
+    }
+
+    private void readState(ServerPlayer player) {
+        State state = State.READY;
+        if (original.isEmpty()) state = State.EMPTY;
+        else if (original != weapon() || !ItemStack.matches(preview, original) || !WeaponMastery.supports(original))
+            state = State.CHANGED;
+        else if (WeaponPaths.busy(player)) state = State.BUSY;
+        if (state == State.READY && original.has(BladeSoulComponents.REFERENCE)) {
+            try {
+                var store = BladeSoulStore.find(player.serverLevel().getServer());
+                var soul = store.map(data -> BladeSoulService.requireRecord(data, original));
+                if (soul.isEmpty() || soul.get().ownerId().filter(player.getUUID()::equals).isEmpty()) {
+                    state = State.OWNER;
+                } else {
+                    bond.set(Math.clamp((int) Math.floor(10 * soul.get().affection().orElse(0D)), 0, Short.MAX_VALUE));
+                    mirror.set(soul.get().mirrorCleared() ? 1 : 0);
+                }
+            } catch (IllegalStateException invalidSoul) {
+                state = State.OWNER;
+            }
+        }
+        if (state != State.READY || !original.has(BladeSoulComponents.REFERENCE)) {
+            bond.set(0);
+            mirror.set(0);
+        }
+        flag.set(state.ordinal());
+    }
+
+    @Override public void broadcastChanges() {
+        if (inventory.player instanceof ServerPlayer player && !done()) readState(player);
+        super.broadcastChanges();
+    }
+
+    public State check(boolean change, int art) {
+        if (done()) return State.FINISHED;
+        if (flag.get() != State.READY.ordinal()) return State.values()[flag.get()];
+        if (!WeaponMastery.supports(weapon())) return State.EMPTY;
+        var current = WeaponMastery.read(weapon());
+        if (art < 1 || art > WeaponPaths.ARTS) return State.CHANGED;
+        if (change && (current.rank() == 0 || current.art() == art)) return State.SAME;
+        if (!change && current.rank() >= WeaponPaths.MAX_RANK) return State.MAX;
+        var price = change ? WeaponPaths.changeArt() : WeaponPaths.price(current.rank() + 1);
+        if (current.points() < price.points()) return State.POINTS;
+        if (inventory.player.experienceLevel < price.levels()) return State.LEVELS;
+        for (Cost cost : price.items()) if (available(cost.item()) < cost.count()) return State.MATERIAL;
+        return State.READY;
+    }
+
+    public int action(boolean change, int art) {
+        return version() * 8 + (change ? 4 : 0) + art;
+    }
+
+    @Override public boolean clickMenuButton(Player viewer, int button) {
+        if (!(viewer instanceof ServerPlayer player) || player.containerMenu != this
+                || !stillValid(player) || done() || !getCarried().isEmpty()) return false;
+        if (button == PREVIOUS || button == NEXT) {
+            var weapons = weapons();
+            if (weapons.isEmpty() || version() >= Short.MAX_VALUE) return false;
+            int index = weapons.indexOf(position());
+            int offset = button == NEXT ? 1 : -1;
+            select(player, weapons.get(index < 0 ? 0 : Math.floorMod(index + offset, weapons.size())));
+            broadcastChanges();
+            return true;
+        }
+        if (button < 8 || button / 8 != version()) return false;
+        boolean change = (button & 4) != 0;
+        int art = button & 3;
+        readState(player);
+        if (check(change, art) != State.READY) return false;
+
+        var current = WeaponMastery.read(original);
+        int rank = change ? current.rank() : current.rank() + 1;
+        var price = change ? WeaponPaths.changeArt() : WeaponPaths.price(rank);
+        // All inputs are validated before the first edit. Never take custody of a soul or a gun.
+        if (!WeaponMastery.imprint(original, rank, art)) return false;
+        completed.set(1);
+        for (var cost : price.items()) {
+            int left = cost.count();
+            for (var stack : inventory.items) {
+                if (!stack.is(cost.item())) continue;
+                int amount = Math.min(stack.getCount(), left);
+                stack.shrink(amount);
+                left -= amount;
+                if (left == 0) break;
+            }
+        }
+        if (price.levels() != 0) player.giveExperienceLevels(-price.levels());
+        inventory.setChanged();
+        broadcastChanges();
+        BladeAdvancements.award(player, "tempering/" + (change ? "change" : "rank_" + rank));
+        player.serverLevel().playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME,
+                SoundSource.PLAYERS, .72F, 1F + rank * .16F);
+        return true;
+    }
+}

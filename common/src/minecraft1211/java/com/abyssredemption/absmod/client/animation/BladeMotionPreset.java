@@ -29,7 +29,10 @@ public final class BladeMotionPreset {
         if (!"absmod_motion_v1".equals(json.get("format").getAsString())) { throw new IllegalArgumentException("Unsupported motion preset"); }
         List<Clip> clips=new ArrayList<>();
         for(var entry:json.getAsJsonArray("clips")) {
-            var c=entry.getAsJsonObject();clips.add(new Clip(c.get("id").getAsString(),frames(c.getAsJsonArray("strike")),frames(c.getAsJsonArray("recovery")),c.get("effect_roll").getAsFloat()));
+            var c=entry.getAsJsonObject();
+            float roll=c.get("effect_roll").getAsFloat();
+            if (!Float.isFinite(roll)) throw new IllegalArgumentException("Invalid slash roll");
+            clips.add(new Clip(c.get("id").getAsString(),frames(c.getAsJsonArray("strike")),frames(c.getAsJsonArray("recovery")),roll));
         }
         if(clips.size()!=5) { throw new IllegalArgumentException("Baseline requires five single-strike clips"); }
         return new BladeMotionPreset(clips);
@@ -50,9 +53,15 @@ public final class BladeMotionPreset {
         }
         return List.copyOf(result);
     }
+    private Clip clip(long sequence) {
+        return clips.get(Math.floorMod(sequence - 1, clips.size()));
+    }
+
+    float roll(long sequence) { return clip(sequence).roll(); }
+
     public Pose sample(long sequence,float elapsed,float interval) {
-        var clip=clips.get((int)Math.floorMod(sequence-1,clips.size()));
-        float strikeTime=Math.clamp(interval*.85F,1.5F,6F);
+        var clip=clip(sequence);
+        float strikeTime=BladeChoreography.strikeTicks(interval);
         boolean recovering=elapsed>strikeTime;
         var frames=recovering?clip.recovery:clip.strike;
         // Recovery samples retain 30-fps source timing. A new attack replaces playback, never queues it.

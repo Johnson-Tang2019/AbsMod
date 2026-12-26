@@ -17,6 +17,8 @@ import com.tacz.guns.api.item.gun.FireMode;
 import com.tacz.guns.util.DefaultGunAttachments;
 import dev.ftb.mods.ftbquests.quest.ServerQuestFile;
 import java.nio.file.Files;
+import java.util.ArrayDeque;
+import java.util.HashSet;
 import java.util.Set;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
@@ -32,6 +34,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -109,6 +112,10 @@ public final class CataclysmField {
     private int lastHealthBucket = 5, targetTicks, sightTicks, counterHits, playerHits;
     private volatile int reloads, tacticalRequests, localShots;
     private int previousMagazine = -1, unchangedTicks;
+    private boolean returningToForge;
+    private record ForgeStep(BlockPos next, boolean hold) {}
+    private volatile ForgeStep forgeStep;
+    private int nextForgeSearch;
     private int emptyTicks, reloadStarts, reloadCompletions;
     private int buttons, dry, approachTicks, attacksReceived, contactTicks, idleTicks, blindedTicks;
     private volatile int bladeBlocked, bladeUsing, bladeUnfocused, bladePressed;
@@ -235,20 +242,25 @@ public final class CataclysmField {
         mc.options.keyJump.setDown(p.isInLava() || (p.horizontalCollision && approach && !p.isInWater()));
         if (route == Route.MONSTROSITY && role.equals("gun")) {
             // Stop backing over the furnace rim. If knocked into a lava chute, swim off its wall.
-            if (p.isInLava() && !inSight) {
+            var stepToSight = forgeStep;
+            if (stepToSight != null) {
+                Vec3 direction = stepToSight.next().getBottomCenter().subtract(p.position()).multiply(1, 0, 1);
+                Vec3 forward = p.getLookAngle().multiply(1, 0, 1).normalize();
+                Vec3 left = new Vec3(forward.z, 0, -forward.x);
+                boolean moving = !stepToSight.hold() && direction.lengthSqr() > .04;
+                Vec3 input = moving ? direction.normalize() : Vec3.ZERO;
+                mc.options.keyUp.setDown(input.dot(forward) > .38);
+                mc.options.keyDown.setDown(input.dot(forward) < -.38);
+                mc.options.keyLeft.setDown(input.dot(left) > .38);
+                mc.options.keyRight.setDown(input.dot(left) < -.38);
+                mc.options.keyJump.setDown(moving && (p.horizontalCollision || stepToSight.next().getY() > p.getY() + .4));
+            } else if (p.isInLava() && !inSight) {
                 int step = buttons % 80;
                 mc.options.keyUp.setDown(step < 24);
                 mc.options.keyRight.setDown(step >= 24 && step < 44);
                 mc.options.keyDown.setDown(step >= 44 && step < 60);
                 mc.options.keyLeft.setDown(step >= 60);
-            } else if (p.onGround()) {
-                Vec3 forward = p.getLookAngle().multiply(1, 0, 1).normalize();
-                Vec3 left = new Vec3(forward.z, 0, -forward.x);
-                if (!supported(mc, forward)) mc.options.keyUp.setDown(false);
-                if (!supported(mc, forward.reverse())) mc.options.keyDown.setDown(false);
-                if (!supported(mc, left)) mc.options.keyLeft.setDown(false);
-                if (!supported(mc, left.reverse())) mc.options.keyRight.setDown(false);
-            }
+            } else steerOnForgeFloor(mc);
         }
         switch (role) {
             case "bow" -> {
@@ -321,14 +333,108 @@ public final class CataclysmField {
         }
     }
 
+    private void steerOnForgeFloor(Minecraft mc) {
+        var p = mc.player;
+        Vec3 forward = p.getLookAngle().multiply(1, 0, 1).normalize();
+        Vec3 left = new Vec3(forward.z, 0, -forward.x);
+        // The boss can chase us to the edge. Leave knockback room relative to its original
+        // platform, even while airborne, without changing aim or applying velocity.
+        Vec3 inward = site.getCenter().subtract(p.position()).multiply(1, 0, 1);
+        double leash = returningToForge ? 6 : 8;
+        returningToForge = inward.lengthSqr() > leash * leash;
+        if (returningToForge) {
+            int walk = 0, strafe = 0;
+            double best = 0;
+            for (int w = -1; w <= 1; w++) for (int s = -1; s <= 1; s++) {
+                if (w == 0 && s == 0) continue;
+                Vec3 direction = forward.scale(w).add(left.scale(s)).normalize();
+                double score = inward.dot(direction);
+                if (score <= best || p.onGround() && !supported(mc, direction)) continue;
+                best = score;
+                walk = w;
+                strafe = s;
+            }
+            if (best > 0) {
+                mc.options.keyUp.setDown(walk > 0);
+                mc.options.keyDown.setDown(walk < 0);
+                mc.options.keyLeft.setDown(strafe > 0);
+                mc.options.keyRight.setDown(strafe < 0);
+                mc.options.keyJump.setDown(p.isInLava() || p.horizontalCollision);
+                return;
+            }
+        }
+        if (p.onGround()) {
+            if (!supported(mc, forward)) mc.options.keyUp.setDown(false);
+            if (!supported(mc, forward.reverse())) mc.options.keyDown.setDown(false);
+            if (!supported(mc, left)) mc.options.keyLeft.setDown(false);
+            if (!supported(mc, left.reverse())) mc.options.keyRight.setDown(false);
+        }
+    }
+
     private static boolean supported(Minecraft mc, Vec3 direction) {
         for (double step : new double[]{0.8, 1.6}) {
             BlockPos feet = BlockPos.containing(mc.player.position().add(direction.scale(step)));
             if (!mc.level.getFluidState(feet).isEmpty() || !mc.level.getFluidState(feet.below()).isEmpty()) return false;
+            if (!mc.level.getBlockState(feet.above()).getCollisionShape(mc.level, feet.above()).isEmpty()) return false;
             if (!mc.level.getBlockState(feet.below()).isFaceSturdy(mc.level, feet.below(), Direction.UP)
                     && !mc.level.getBlockState(feet.below(2)).isFaceSturdy(mc.level, feet.below(2), Direction.UP)) return false;
         }
         return true;
+    }
+
+    private void recoverForgeSight(Vec3 aim, boolean blinded) {
+        // A charging boss can fall through the side of the hall. Returning to the upper
+        // platform then hides it behind a two-block ceiling. Hold a clear firing angle.
+        boolean lowerDeck = Math.min(player.getY(), boss.getY()) < entry.getY() - 3;
+        if (inSight || blinded || !lowerDeck && dry < 15) {
+            forgeStep = inSight && lowerDeck ? new ForgeStep(player.blockPosition(), true) : null;
+            nextForgeSearch = 0;
+            return;
+        }
+        if (forgeStep != null && forgeStep.hold()) forgeStep = null;
+        if (time < nextForgeSearch || !player.onGround() && !player.isInLava()) return;
+        nextForgeSearch = time + 5;
+        var level = player.serverLevel();
+        var origin = player.blockPosition();
+        boolean fireproof = player.hasEffect(MobEffects.FIRE_RESISTANCE);
+        // Only follow the boss down a ledge with a visible landing and enough health.
+        int bottom = Math.max(origin.getY() - (player.getHealth() > 12 ? 8 : 2),
+                Math.min(origin.getY(), boss.getBlockY()) - 1);
+        record Node(BlockPos feet, BlockPos first) {}
+        var queue = new ArrayDeque<Node>();
+        var seen = new HashSet<BlockPos>();
+        queue.add(new Node(origin, null));
+        seen.add(origin);
+        forgeStep = null;
+        while (!queue.isEmpty() && seen.size() <= 900) {
+            var pos = queue.removeFirst();
+            Vec3 eyes = pos.feet().getBottomCenter().add(0, player.getEyeHeight(), 0);
+            if (pos.first() != null && boss.getBoundingBox().distanceToSqr(eyes) <= 17 * 17
+                    && clear(level, eyes, aim)) {
+                forgeStep = new ForgeStep(pos.first(), false);
+                if (time % 25 < 5) System.out.println("CAT_FORGE_ROUTE tick=" + time + " from=" + origin
+                        + " next=" + pos.first() + " lookout=" + pos.feet());
+                return;
+            }
+            for (var dir : Direction.Plane.HORIZONTAL) {
+                var next = pos.feet().relative(dir);
+                if (!open(level, next.above(), false)) continue;
+                if (!level.getBlockState(next).getCollisionShape(level, next).isEmpty()) {
+                    if (!open(level, pos.feet().above(2), false) || !open(level, next.above(2), false)) continue;
+                    next = next.above();
+                } else {
+                    while (next.getY() > bottom && open(level, next, false)
+                            && level.getBlockState(next.below()).getCollisionShape(level, next.below()).isEmpty())
+                        next = next.below();
+                }
+                if (seen.contains(next) || !level.getBlockState(next.below()).isFaceSturdy(level, next.below(), Direction.UP))
+                    continue;
+                if (!open(level, next, false) && !(fireproof && level.getBlockState(next).getCollisionShape(level, next).isEmpty()))
+                    continue;
+                seen.add(next);
+                queue.addLast(new Node(next, pos.first() == null ? next : pos.first()));
+            }
+        }
     }
 
     private static void release(Minecraft mc) {
@@ -620,6 +726,7 @@ public final class CataclysmField {
         boolean blinded = player.getEyeInFluidType() == Fluids.LAVA.getFluidType();
         if (blinded) blindedTicks++;
         inSight = !blinded && clear(player.serverLevel(), player.getEyePosition(), aim) && edge <= 17;
+        if (route == Route.MONSTROSITY && role.equals("gun")) recoverForgeSight(aim, blinded);
         boolean ignisRanged = route == Route.IGNIS && !role.equals("blade");
         boolean guardianRanged = route == Route.ENDER_GUARDIAN && !role.equals("blade");
         double far = role.equals("blade") ? 1.6 : ignisRanged ? 12 : guardianRanged ? 9 : 10.5;
@@ -842,6 +949,7 @@ public final class CataclysmField {
                 if (role.equals("gun")) require(fired == spentUnits, "server shots do not match net ammunition use");
                 require(attacksReceived > 0 && counterHits > 0, "no resolved hostile counterattack");
                 require(discovered && quest && personal && nativeKill, "victory checks");
+                ExpeditionMastery.check(player, boss, weapon, name, role);
                 System.out.println("FIELD_PASS route=" + name + " role=" + role + " tier=" + tier
                         + " native=1 personal=1 ftb=1 world=" + world);
                 done = true;

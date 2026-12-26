@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/tempering/rank_1",
+  "display": {
+    "icon": {
+      "id": "minecraft:golden_apple"
+    },
+    "title": {
+      "translate": "advancement.absmod.tempering.awaken.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.tempering.awaken.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

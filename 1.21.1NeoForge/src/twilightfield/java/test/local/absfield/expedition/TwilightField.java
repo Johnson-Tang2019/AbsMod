@@ -1032,6 +1032,7 @@ public final class TwilightField {
                 }
                 if (time < (quest == Expedition.NAGA ? 100 : 60)) return;
                 require(quest.completed(p), "personal record");
+                ExpeditionMastery.check(p, boss, p.getInventory().getItem(0), name, role);
                 var file = ServerQuestFile.INSTANCE;
                 require(file.getTeamData(p).orElseThrow().isCompleted(file.getQuest(questId)), "FTB quest");
                 if (quest == Expedition.NAGA) require(progress(p, "progress_naga"), "Twilight naga advancement");

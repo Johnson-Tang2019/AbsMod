@@ -1,5 +1,7 @@
 # Ab's Mod 文档入口
 
+[0.18.0 · 武器研磨和技艺](TEMPERING.md) · [击破归属与继承](MASTERY_FIELD.md) · [出刀姿态](BLADE_CHOREOGRAPHY.md) · [光影与双端](BLADE_FIELD.md) · [实拍](../art/validation/0.18/)
+
 [0.17.0 · 暮色实战](TWILIGHT_FIELD.md) · [灾变实战](CATACLYSM_FIELD.md) · [单人及双人职业对照](PARTY_FIELD.md)
 
 [首领远征](EXPEDITIONS.md) · [行旅附魔](ENCHANTMENT_LINKS.md) · [职业曲线](BOSS_PRESSURE.md) · [光影对照实拍](SHADER_COMPATIBILITY.md)

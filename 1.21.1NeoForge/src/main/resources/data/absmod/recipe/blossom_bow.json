@@ -1,5 +1,5 @@
 {
-  "type": "minecraft:crafting_shapeless",
+  "type": "absmod:blossom_bow_crafting",
   "category": "equipment",
   "ingredients": [
     {

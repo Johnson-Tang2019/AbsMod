@@ -119,7 +119,7 @@ def plan(previous):
                   f"Unexpected ID change for {key}: {actual}")
             local[canonical] = actual
     check(seen >= {e["tasks"][0]["advancement"] for e in current["quests"][:175]},
-          "Expected the complete 0.15.0 or 0.16.0 chapter")
+          "Expected a complete 0.15.0 or later chapter")
     updated = remap(current, local)
     ids = [updated["id"]]
     for row in updated["quests"]:

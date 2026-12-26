@@ -19,6 +19,7 @@ public final class AbsModNeoForge {
     private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, AbsMod.MOD_ID);
     static {
         MENUS.register("resonance", () -> ResonanceMenu.TYPE);
+        MENUS.register("tempering", () -> com.abyssredemption.absmod.growth.TemperingMenu.TYPE);
         MENUS.register("cat_journal", () -> com.abyssredemption.absmod.cat.CatJournalMenu.TYPE);
     }
 
@@ -113,6 +114,7 @@ public final class AbsModNeoForge {
             com.abyssredemption.absmod.neoforge.arsenal.PetalGuns.register(modEventBus);
         }
         com.abyssredemption.absmod.neoforge.arsenal.BlossomCombat.register();
+        com.abyssredemption.absmod.neoforge.growth.TemperingEvents.register(modEventBus);
         new NeoForgeCombatProbe(modEventBus);
         COMPONENTS.register(modEventBus);
         var structures = DeferredRegister.create(Registries.STRUCTURE_TYPE, AbsMod.MOD_ID);

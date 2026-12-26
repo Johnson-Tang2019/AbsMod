@@ -1,0 +1,163 @@
+package com.abyssredemption.absmod.growth;
+
+import com.abyssredemption.absmod.boss.GuardianEncounter;
+import com.abyssredemption.absmod.combat.BladeAttackScope;
+import com.abyssredemption.absmod.combat.BlossomRelay.Role;
+import com.abyssredemption.absmod.expedition.Expedition;
+import com.abyssredemption.absmod.garden.TrialGuard;
+import java.util.UUID;
+import java.util.function.BooleanSupplier;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
+import net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase;
+import net.minecraft.world.entity.boss.wither.WitherBoss;
+import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.item.ItemStack;
+
+/** A confirmed kill belongs to the original weapon, even if its owner changes hands during flight. */
+public final class MasteryCombat {
+    private static final String FIRED_BY = "absmod:mastery_shooter";
+    private static final String FIRED_FROM = "absmod:mastery_weapon";
+    private static final String COUNTED = "absmod:mastery_counted";
+    private static final String READY = "absmod:mastery_ready";
+    private static final int COOLDOWN = 200;
+    private static final ThreadLocal<Spell> DIRECT = new ThreadLocal<>();
+
+    private record Spell(ItemStack weapon, LivingEntity target, DamageSource source) {}
+
+    private MasteryCombat() {}
+
+    /** Bind the actual projectile once. Arrow.getWeaponItem() is only a copy in vanilla. */
+    public static void fired(ServerPlayer player, ItemStack weapon, Projectile shot) {
+        if (!Expedition.eligible(player) || shot.getOwner() != player || shot.level() != player.level()
+                || player.getMainHandItem() != weapon && player.getOffhandItem() != weapon) return;
+        var role = WeaponMastery.role(weapon);
+        if (shot instanceof AbstractArrow ? role != Role.BOW || !shot.getPersistentData().getBoolean("absmod:full_draw")
+                : role != Role.GUN) return;
+        var data = shot.getPersistentData();
+        if (data.contains(FIRED_FROM)) return;
+        data.putUUID(FIRED_FROM, WeaponMastery.identify(weapon));
+        data.putUUID(FIRED_BY, player.getUUID());
+    }
+
+    /** Scope only the direct staff hit, never its splash, retaliation or particle effects. */
+    public static boolean directSpell(ItemStack staff, LivingEntity target, DamageSource source, BooleanSupplier cast) {
+        var previous = DIRECT.get();
+        DIRECT.set(new Spell(staff, target, source));
+        try {
+            return cast.getAsBoolean();
+        } finally {
+            if (previous == null) DIRECT.remove();
+            else DIRECT.set(previous);
+        }
+    }
+
+    private static int points(ServerPlayer player, LivingEntity target) {
+        if (player.level() != target.level() || target instanceof Player || target instanceof TrialGuard
+                || target instanceof TamableAnimal pet && pet.isTame()
+                || target instanceof Mob mob && mob.isNoAi()
+                || target.isAlliedTo(player) || player.isAlliedTo(target) || target.getTags().contains("absmod:training")
+                || target.getPersistentData().getBoolean(COUNTED)) return 0;
+        // The Twilight Lich and its illusions share an entity type. Never fall through to the ordinary enemy case.
+        if (Expedition.isTarget(target)) return Expedition.identify(target) == null ? 0 : 5;
+        if (target instanceof GuardianEncounter || target instanceof WitherBoss || target instanceof EnderDragon) return 5;
+        return target instanceof Enemy ? 1 : 0;
+    }
+
+    public static Claim capture(ServerPlayer player, LivingEntity victim, DamageSource source, boolean authorizedBlade) {
+        if (!Expedition.eligible(player) || !victim.isDeadOrDying() || source.getEntity() != player) return null;
+        int reward = points(player, victim);
+        if (reward == 0) return null;
+        if (source.getDirectEntity() instanceof Projectile shot) {
+            var data = shot.getPersistentData();
+            if (shot.getOwner() != player || !data.hasUUID(FIRED_FROM) || !data.hasUUID(FIRED_BY)
+                    || !data.getUUID(FIRED_BY).equals(player.getUUID())) return null;
+            Role role = shot instanceof AbstractArrow ? Role.BOW : Role.GUN;
+            return new Claim(player, victim, role, data.getUUID(FIRED_FROM), ItemStack.EMPTY, reward);
+        }
+        if (source.getDirectEntity() != player) return null;
+        var spell = DIRECT.get();
+        boolean direct = spell != null && spell.target == victim && spell.source == source;
+        if (!direct && !authorizedBlade) return null;
+        Object original = direct ? spell.weapon : BladeAttackScope.authorizedWeapon(player, source);
+        if (!(original instanceof ItemStack item)) return null;
+        var role = direct ? Role.STAFF : Role.BLADE;
+        if (WeaponMastery.role(item) != role) return null;
+        var record = item.get(WeaponMastery.COMPONENT);
+        return new Claim(player, victim, role, record == null ? null : record.id(), item, reward);
+    }
+
+    /** The platform completes this after every other death listener has had a chance to cancel. */
+    public record Claim(ServerPlayer player, LivingEntity victim, Role role, UUID id, ItemStack original, int reward) {
+        private ItemStack resolve() {
+            ItemStack match = ItemStack.EMPTY;
+            var inventory = player.getInventory();
+            for (int i = 0; i < inventory.getContainerSize(); i++) {
+                var item = inventory.getItem(i);
+                var record = item.get(WeaponMastery.COMPONENT);
+                if (id == null ? item != original : record == null || !id.equals(record.id())) continue;
+                if (!match.isEmpty() || WeaponMastery.role(item) != role) return ItemStack.EMPTY;
+                match = item;
+            }
+            return match;
+        }
+
+        public void commit(WeaponMastery.OnDefeat feedback) {
+            // A dragon killed in flight temporarily returns to 1 HP on its way to the exit portal.
+            boolean flyingDeath = victim instanceof EnderDragon dragon
+                    && dragon.getPhaseManager().getCurrentPhase().getPhase() == EnderDragonPhase.DYING;
+            if (!victim.isDeadOrDying() && !flyingDeath || victim.getPersistentData().getBoolean(COUNTED)
+                    || player.server.getPlayerList().getPlayer(player.getUUID()) != player
+                    || !Expedition.eligible(player) || player.level() != victim.level()) return;
+            var weapon = resolve();
+            if (weapon.isEmpty()) return;
+            victim.getPersistentData().putBoolean(COUNTED, true);
+            var next = WeaponMastery.read(weapon).defeated(reward);
+            WeaponMastery.write(weapon, next);
+            player.getInventory().setChanged();
+            player.inventoryMenu.broadcastChanges();
+            boolean triggered = activate(player, next);
+            feedback.accept(player, victim, weapon, reward, triggered);
+        }
+    }
+
+    public static int cooldownTicks(ServerPlayer player) {
+        var saved = player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
+        return (int) Math.clamp(saved.getLong(READY) - player.server.overworld().getGameTime(), 0L, COOLDOWN);
+    }
+
+    private static boolean activate(ServerPlayer player, WeaponMastery.Progress progress) {
+        int rank = progress.rank();
+        if (rank <= 0 || progress.art() == 0 || cooldownTicks(player) > 0) return false;
+        boolean applied;
+        if (progress.art() == 1) {
+            float before = player.getHealth();
+            if (before >= player.getMaxHealth()) return false;
+            player.heal(rank);
+            applied = player.getHealth() > before;
+        } else {
+            boolean speed = progress.art() == 2;
+            var effect = speed ? MobEffects.MOVEMENT_SPEED : MobEffects.DAMAGE_RESISTANCE;
+            int duration = 20 * (speed ? rank * 2 + 1 : rank + 1);
+            var previous = player.getEffect(effect);
+            if (previous != null && (previous.getAmplifier() > 0 || previous.isInfiniteDuration()
+                    || previous.getDuration() >= duration)) return false;
+            applied = player.addEffect(new MobEffectInstance(effect, duration, 0, false, false));
+        }
+        if (!applied) return false;
+        var data = player.getPersistentData();
+        var saved = data.getCompound(Player.PERSISTED_NBT_TAG);
+        saved.putLong(READY, player.server.overworld().getGameTime() + COOLDOWN);
+        data.put(Player.PERSISTED_NBT_TAG, saved);
+        return true;
+    }
+}

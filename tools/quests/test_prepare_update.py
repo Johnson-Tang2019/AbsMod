@@ -24,7 +24,19 @@ class QuestUpdateTest(unittest.TestCase):
         self.assertEqual(fixed, self.main)
         self.assertEqual(aliases, {})
         self.assertEqual(len(ALIASES), 29)
-        self.assertEqual(sum(len(q.get("dependencies", [])) for q in fixed["quests"]), 158)
+        self.assertEqual(sum(len(q.get("dependencies", [])) for q in fixed["quests"]), 164)
+
+    def test_tempering_appends_only(self):
+        previous = deepcopy(self.main)
+        old_rows = previous["quests"] = previous["quests"][:191]
+        updated, changed = plan(previous)
+        self.assertEqual(changed, {})
+        self.assertEqual(updated["quests"][:191], old_rows)
+        self.assertEqual(len(updated["quests"]), 199)
+        self.assertEqual(sum(len(q.get("dependencies", [])) for q in old_rows), 158)
+        self.assertTrue(all(row["optional"] and row["tasks"][0]["advancement"].startswith(
+            "absmod:progression/tempering/") for row in updated["quests"][191:]))
+        self.assertEqual(plan(updated), (updated, {}))
 
     def test_previously_loaded_instance(self):
         # FTB assigned different valid IDs and dropped references to unreadable strings.

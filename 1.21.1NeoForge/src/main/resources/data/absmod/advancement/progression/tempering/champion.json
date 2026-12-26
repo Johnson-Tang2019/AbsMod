@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/tempering/first",
+  "display": {
+    "icon": {
+      "id": "minecraft:nether_star"
+    },
+    "title": {
+      "translate": "advancement.absmod.tempering.champion.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.tempering.champion.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

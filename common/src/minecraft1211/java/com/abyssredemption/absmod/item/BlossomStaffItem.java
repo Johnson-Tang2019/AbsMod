@@ -2,6 +2,7 @@ package com.abyssredemption.absmod.item;
 
 import com.abyssredemption.absmod.combat.BlossomRelay;
 import com.abyssredemption.absmod.combat.BossPressure;
+import com.abyssredemption.absmod.growth.MasteryCombat;
 import com.abyssredemption.absmod.spirit.BladeAdvancements;
 import java.util.Comparator;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -55,7 +56,7 @@ public final class BlossomStaffItem extends Item {
         var staff = player.getItemInHand(hand);
         if (player.isSpectator() || player.getCooldowns().isOnCooldown(this)) return InteractionResultHolder.fail(staff);
         if (level instanceof ServerLevel server && player instanceof ServerPlayer caster) {
-            int recovery = cast(server, caster) ? BossPressure.focusedRecovery(stage) : stage.spellRecovery();
+            int recovery = cast(server, caster, staff) ? BossPressure.focusedRecovery(stage) : stage.spellRecovery();
             level.registryAccess().registryOrThrow(Registries.ITEM).getTagOrEmpty(STAVES)
                     .forEach(item -> player.getCooldowns().addCooldown(item.value(), recovery));
             staff.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
@@ -64,7 +65,7 @@ public final class BlossomStaffItem extends Item {
         return InteractionResultHolder.sidedSuccess(staff, level.isClientSide());
     }
 
-    private boolean cast(ServerLevel level, ServerPlayer caster) {
+    private boolean cast(ServerLevel level, ServerPlayer caster, ItemStack staff) {
         boolean focused = false;
         Vec3 start = caster.getEyePosition();
         Vec3 limit = start.add(caster.getLookAngle().scale(16 + stage.number()));
@@ -77,7 +78,9 @@ public final class BlossomStaffItem extends Item {
         if (hit != null && BossPressure.ownerOfHit(hit.getEntity()) instanceof LivingEntity target) {
             end = hit.getLocation();
             float health = target.getHealth();
-            if (canHarm(caster, target) && hit.getEntity().hurt(BossPressure.spell(caster, target), stage.spellDamage())
+            var source = BossPressure.spell(caster, target);
+            if (canHarm(caster, target) && MasteryCombat.directSpell(staff, target, source,
+                    () -> hit.getEntity().hurt(source, stage.spellDamage()))
                     && target.getHealth() < health) {
                 if (target instanceof Enemy) {
                     BlossomRelay.hit(caster, target, BlossomRelay.Role.STAFF);

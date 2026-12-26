@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/tempering/rank_2",
+  "display": {
+    "icon": {
+      "id": "minecraft:echo_shard"
+    },
+    "title": {
+      "translate": "advancement.absmod.tempering.rank_3.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.tempering.rank_3.description"
+    },
+    "frame": "challenge",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

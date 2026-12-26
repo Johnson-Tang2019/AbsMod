@@ -3254,6 +3254,208 @@
       ],
       "rewards": [],
       "optional": true
+    },
+    {
+      "id": "56D0715C11000044",
+      "x": -8,
+      "y": -2,
+      "icon": {
+        "id": "minecraft:amethyst_shard",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C22000044",
+          "type": "advancement",
+          "advancement": "absmod:progression/tempering/open",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:amethyst_shard",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C11000045",
+      "x": -8,
+      "y": 0,
+      "icon": {
+        "id": "minecraft:iron_sword",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C22000045",
+          "type": "advancement",
+          "advancement": "absmod:progression/tempering/first",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:iron_sword",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C11000046",
+      "x": -6,
+      "y": -2,
+      "icon": {
+        "id": "minecraft:pink_petals",
+        "count": 1
+      },
+      "dependencies": [
+        "56D0715C11000044"
+      ],
+      "tasks": [
+        {
+          "id": "56D0715C22000046",
+          "type": "advancement",
+          "advancement": "absmod:progression/tempering/rank_1",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:pink_petals",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C11000047",
+      "x": -4,
+      "y": 0,
+      "icon": {
+        "id": "minecraft:golden_apple",
+        "count": 1
+      },
+      "dependencies": [
+        "56D0715C11000046"
+      ],
+      "tasks": [
+        {
+          "id": "56D0715C22000047",
+          "type": "advancement",
+          "advancement": "absmod:progression/tempering/awaken",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:golden_apple",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C11000048",
+      "x": -6,
+      "y": 0,
+      "icon": {
+        "id": "minecraft:cherry_sapling",
+        "count": 1
+      },
+      "dependencies": [
+        "56D0715C11000046"
+      ],
+      "tasks": [
+        {
+          "id": "56D0715C22000048",
+          "type": "advancement",
+          "advancement": "absmod:progression/tempering/change",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:cherry_sapling",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C11000049",
+      "x": -4,
+      "y": -2,
+      "icon": {
+        "id": "absmod:rose_gold_ingot",
+        "count": 1
+      },
+      "dependencies": [
+        "56D0715C11000046"
+      ],
+      "tasks": [
+        {
+          "id": "56D0715C22000049",
+          "type": "advancement",
+          "advancement": "absmod:progression/tempering/rank_2",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:rose_gold_ingot",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C1100004A",
+      "x": -2,
+      "y": -2,
+      "icon": {
+        "id": "minecraft:echo_shard",
+        "count": 1
+      },
+      "dependencies": [
+        "56D0715C11000049"
+      ],
+      "tasks": [
+        {
+          "id": "56D0715C2200004A",
+          "type": "advancement",
+          "advancement": "absmod:progression/tempering/rank_3",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:echo_shard",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C1100004B",
+      "x": -8,
+      "y": 2,
+      "icon": {
+        "id": "minecraft:nether_star",
+        "count": 1
+      },
+      "dependencies": [
+        "56D0715C11000045"
+      ],
+      "tasks": [
+        {
+          "id": "56D0715C2200004B",
+          "type": "advancement",
+          "advancement": "absmod:progression/tempering/champion",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:nether_star",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
     }
   ]
 }

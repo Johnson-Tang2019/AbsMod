@@ -17,6 +17,7 @@ public final class RoseStandaloneTest {
     public RoseStandaloneTest() { NeoForge.EVENT_BUS.addListener(this::started); }
     private void started(ServerStartedEvent event) {
         var server = event.getServer();
+        TemperingPathsTest.run(server);
         if (ModList.get().isLoaded("curios") || ModList.get().isLoaded("farmersdelight")) throw new IllegalStateException("Expected standalone environment");
         for (String path : java.util.List.of("cherry_blossom_lantern", "blossom_bow_stage_9", "blossom_staff_stage_9",
                 "dark_blossom_bow_stage_8", "dark_blossom_staff_stage_8")) {

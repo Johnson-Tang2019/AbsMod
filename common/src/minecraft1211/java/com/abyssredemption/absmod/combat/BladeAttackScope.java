@@ -14,9 +14,13 @@ public final class BladeAttackScope {
     }
 
     public static boolean runTracked(Object player, Object target, Runnable attack) {
+        return runTracked(player, target, null, attack);
+    }
+
+    public static boolean runTracked(Object player, Object target, Object weapon, Runnable attack) {
         Frame previous = CURRENT.get();
         if (previous != null) { throw new IllegalStateException("Nested blade authorization"); }
-        CURRENT.set(new Frame(player, target));
+        CURRENT.set(new Frame(player, target, weapon));
         try { attack.run(); return CURRENT.get().successful; } finally { CURRENT.remove(); }
     }
 
@@ -52,6 +56,18 @@ public final class BladeAttackScope {
                 && frame.target == target && frame.source == source;
     }
 
+    /** A vanilla dragon part forwards damage to its parent without claiming a living primary hit. */
+    public static Object authorizedContact(Object player, Object source) {
+        Frame frame = CURRENT.get();
+        return frame != null && frame.depth == 1 && frame.player == player && frame.source == source
+                ? frame.target : null;
+    }
+
+    /** An earlier death listener can move the blade out of the selected slot. Keep the original stack. */
+    public static Object authorizedWeapon(Object player, Object source) {
+        return authorizedContact(player, source) == null ? null : CURRENT.get().weapon;
+    }
+
     public static boolean claimPrimary(Object target, Object source) {
         Frame frame = CURRENT.get();
         if (frame == null || frame.depth != 1 || frame.claimed || frame.target != target || frame.source != source) { return false; }
@@ -61,10 +77,15 @@ public final class BladeAttackScope {
     private static final class Frame {
         final Object player;
         final Object target;
+        final Object weapon;
         Object source;
         int depth;
         boolean claimed;
         boolean successful;
-        Frame(Object player, Object target) { this.player = player; this.target = target; }
+        Frame(Object player, Object target, Object weapon) {
+            this.player = player;
+            this.target = target;
+            this.weapon = weapon;
+        }
     }
 }

@@ -25,9 +25,14 @@ public final class BladeCombatClient {
     }
 
     public static BladeCombatStatusPayload visibleStatus(Minecraft minecraft) {
+        return instance != null && instance.hudVisible ? motionStatus(minecraft) : BladeCombatStatusPayload.EMPTY;
+    }
+
+    /** Server-reported windup remains visible on the weapon with the combat HUD disabled. */
+    public static BladeCombatStatusPayload motionStatus(Minecraft minecraft) {
         var player = minecraft.player;
         var client = instance;
-        if (client == null || !client.enabled || !client.hudVisible || client.connection != minecraft.getConnection()
+        if (client == null || !client.enabled || client.connection != minecraft.getConnection()
                 || client.statusLevel != minecraft.level || player == null || !player.isAlive()
                 || player.isSpectator() || player.isSleeping()
                 || minecraft.screen != null
@@ -62,6 +67,7 @@ public final class BladeCombatClient {
         // A full menu sync can send an unchanged, unbound sword a second time.
         // Matching components keep the existing epoch only. A real swap ends it on the server.
         if (ItemStack.isSameItemSameComponents(previous, current)) return true;
+        if (com.abyssredemption.absmod.growth.WeaponMastery.synchronizedKill(previous, current)) return true;
         if (!previous.is(current.getItem()) || current.getDamageValue() <= previous.getDamageValue()) return false;
         var worn = previous.copy();
         worn.setDamageValue(current.getDamageValue());

@@ -1,0 +1,351 @@
+"""Opt-in 1.21.1 loopback blade tests. Use local development shader files, never a launcher profile."""
+
+import argparse
+from collections import Counter
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import socket
+import subprocess
+import time
+
+import run
+from shader_profile import PROFILES, active_pack, configure, verify as verify_shader
+
+BASE = run.ROOT / "build/forge18"
+# run.prepare enforces its test sandbox. Select this test series for the current Python process.
+run.TESTS = BASE
+DUELIST, VIEWER = "PetalBlade", "PetalView"
+SCENES = ["START", "POSE", "FLOW", "FAST", "DARK", "HEAVY", "COVER", "SWAP"]
+
+
+def stage(base, name, mode, plan, classes, resources):
+    folder = base / name
+    folder.mkdir()
+    server = name == "server"
+    side = "server" if server else "client"
+    for sub in ("config", "mods"):
+        shutil.copytree(base / sub, folder / sub)
+    if server:
+        eula = run.MOD / "build/standalone-test/eula.txt"
+        if "eula=true" not in run.read(eula).splitlines():
+            raise ValueError("Missing local development server acceptance")
+        shutil.copy2(eula, folder / "eula.txt")
+        run.write(folder / "server.properties",
+                  f"server-ip=127.0.0.1\nserver-port={plan['port']}\nmax-players={len(plan['profiles'])}\n"
+                  "online-mode=false\nenforce-secure-profile=false\nenable-query=false\nenable-rcon=false\n"
+                  "pvp=false\ndifficulty=easy\nspawn-protection=0\nview-distance=4\nsimulation-distance=4\n"
+                  "level-type=minecraft:flat\ngenerate-structures=false\nlevel-seed=314159\nmax-tick-time=180000\n"
+                  f"level-name=absmod-blade-{base.name}\n")
+    else:
+        configure(folder, mode)
+        # A clean Curios installation also opens its menu on G. Keep the blade binding intact.
+        keys = "" if plan["defaultKeys"] else "key_key.curios.open.desc:key.keyboard.f8\n"
+        run.write(folder / "options.txt", "version:3955\nonboardAccessibility:false\n" + keys
+                  + "lang:zh_cn\nenableVsync:false\npauseOnLostFocus:false\n"
+                  "skipMultiplayerWarning:true\nfullscreen:false\nsoundCategory_master:0.0\n"
+                  f"graphicsMode:1\nrenderDistance:5\nguiScale:2\nmaxFps:{plan['fps']}\n")
+    vm = run.read(run.MD / f"{side}RunVmArgs.txt").splitlines()
+    vm = [s for s in vm if "-Dabsmod." not in s and "-Dfml.modFolders=" not in s]
+    libs = run.read(run.MD / f"{side}LegacyClasspath.txt").splitlines()
+    if any("classes/java/main" in s.replace("\\", "/") for s in libs):
+        raise ValueError("Refusing shared dev classes")
+    libs += [str(run.MD / "artifacts/neoforge-21.1.265.jar"), str(classes), str(resources)]
+    heap = 2048 if server else (3328 if len(plan["profiles"]) == 2 else 4096)
+    vm += ["-Xms256m", f"-Xmx{heap}m", "-XX:ActiveProcessorCount=4", "-Dfile.encoding=UTF-8",
+           "-Duser.language=zh", "-Duser.country=CN",
+           f"-Dabsfield.port={plan['port']}", f"-Dabsfield.session={base.name}",
+           f"-Dabsfield.pair={str(len(plan['profiles']) == 2).lower()}",
+           f"-Dabsfield.legacy={str(plan['legacy']).lower()}", f"-Dabsfield.pack={active_pack(mode)}",
+           f"-Dabsfield.viewer={str(name == VIEWER).lower()}",
+           f"-Dabsfield.heavyFirst={str(plan['heavyFirst'] and name == DUELIST).lower()}",
+           f"-Dabsfield.windupCheck={str(plan['windupCheck']).lower()}",
+           f"-Dabsfield.sweepCheck={str(plan['sweepCheck']).lower()}",
+           run.quote(f"-Dfml.modFolders=absfield%%{classes};absfield%%{resources}"),
+           "-cp", run.quote(os.pathsep.join(libs))]
+    program = run.read(run.MD / f"{side}RunProgramArgs.txt").split("# User Supplied Program Arguments")[0]
+    tail = ["--nogui"] if server else ["--username", name, "--width", "1080", "--height", "660"]
+    run.write(folder / "launch.args", "\n".join([*vm, program, *tail, ""]))
+
+
+def log(base, name):
+    return (base / name / "session.log").read_text("utf8", errors="replace")
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def check_capture(file):
+    with file.open("rb") as image:
+        header = image.read(24)
+        image.seek(-12, 2)
+        tail = image.read()
+    require(header.startswith(b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR")
+            and tail == b"\0\0\0\0IEND\xaeB\x60\x82", f"Incomplete image {file}")
+    return [int.from_bytes(header[pos:pos + 4], "big") for pos in (16, 20)]
+
+
+def report_sequence(name, frames, label, first, last):
+    """Describe actual captures, independently of combat and packet validation."""
+    sequence = []
+    for scene, file, _, _, pose, ms in frames:
+        if scene == label:
+            tick = int(Path(file).stem.rsplit("-", 1)[1])
+            if first <= tick <= last:
+                sequence.append((tick, pose == "true", int(ms)))
+    missing = sorted(set(range(first, last + 1)) - {tick for tick, _, _ in sequence})
+    longest = max((b[2] - a[2] for a, b in zip(sequence, sequence[1:])), default=None)
+    active = [tick for tick, pose, _ in sequence if pose]
+    print(f"BLADE_{label}_FRAMES", name, "captured", len(sequence), "missing", missing,
+          "max_gap_ms", longest, "active_ticks", active, flush=True)
+
+
+def validate_windup(client, name):
+    """Require real pre-impact captures and a shorter, cancelled windup with no swing."""
+    viewer = str(name == VIEWER).lower()
+    for scene in ("HEAVY", "INTERRUPT"):
+        logged = re.findall(fr"(?m)^BLADE_WINDUP {scene} from=(\d+) through=(\d+) viewer={viewer} privateLeaks=0$", client)
+        require(len(logged) == 1, f"Missing windup or leaked cooldown on {name} in {scene}")
+        before, ack, after = client.partition(f"BLADE_ACK {scene} ")
+        require(bool(ack) == (scene == "HEAVY"), f"Unexpected impact state on {name} in {scene}")
+        raised = [int(tick) for tick in re.findall(
+            fr"(?m)^BLADE_FRAME {scene} name=\d+-\w+-(\d+)\.png .+?pose=true ", before)]
+        require(len(raised) >= 2 and tuple(map(int, logged[0])) == (raised[0], raised[-1]),
+                f"No matching windup captures on {name} in {scene}")
+        if scene == "HEAVY":
+            require("style=HEAVY_IMPACT " in after.splitlines()[0], f"Missing heavy hit on {name}")
+        else:
+            require(raised[-1] < 20 and raised[-1] - raised[0] < 10, f"Late cancellation on {name}")
+            if name == DUELIST:
+                require(re.search(r"(?m)^BLADE_USE tick=12 down=true pending=[1-9]\d*$", client)
+                        and "BLADE_USE tick=15 down=false" in client, "Missing interruption input")
+        print("BLADE_PREVIEW", name, scene, "raised", raised, "impact", bool(ack), flush=True)
+
+
+def validate_sweeps(server):
+    for scene in ("START", "HEAVY", "VANILLA"):
+        sweeps = re.findall(fr"(?m)^BLADE_SWEEP {scene} tick=(\d+) strength=1\.0 vanilla=true sweeping=true$", server)
+        secondary = re.findall(fr"(?m)^BLADE_SECONDARY {scene} tick=(\d+) amount=([\d.]+)", server)
+        hits = re.findall(fr"(?m)^BLADE_HIT {scene} tick=(\d+)", server)
+        summary = re.findall(fr"(?m)^BLADE_SPLASH {scene} fullSweeps=(\d+) hits=(\d+) healthLoss=([\d.]+)", server)
+        require(sweeps and secondary and len(summary) == 1, f"Missing full sweep {scene}")
+        count, events, loss = summary[0]
+        require(int(count) == len(sweeps) and int(events) == len(secondary)
+                and abs(sum(float(n) for _, n in secondary) - float(loss)) < .001
+                and all(t in hits for t, _ in secondary), f"Invalid secondary damage in {scene}")
+        if scene == "VANILLA":
+            require(len(sweeps) == len(secondary) == 1 and float(loss) == 1, "Missing vanilla control")
+        print("BLADE_SPLASH_CHECK", scene, count, "full", events, "secondary hits", loss, "loss", flush=True)
+
+
+def validate(base, plan):
+    scenes = SCENES + (["INTERRUPT"] if plan.get("windupCheck") else [])
+    if plan.get("sweepCheck"):
+        scenes.append("VANILLA")
+    manifest = json.loads(run.read(base / "profile.json"))
+    verify_shader(base / "server", "plain", manifest, "")
+    server = log(base, "server")
+    trace = re.findall(r"AbsMod blade attack .*?attackId=(\S+).*?primaryHit=(true|false)", server)
+    ids = [uuid for uuid, _ in trace]
+    require(ids and len(set(ids)) == len(ids), "Server trace missing or duplicate")
+    require("BLADE_SERVER_PASS " in server and "BLADE_FAIL " not in server, "Server did not pass")
+    rows = re.findall(r"(?m)^BLADE_RESULT (\w+) hits=(\d+) healthLoss=([\d.]+) wear=(\d+).*", server)
+    require([row[0] for row in rows] == scenes, "Missing scenes")
+    if plan.get("windupCheck"):
+        require(("INTERRUPT", "0", "0.0", "0") in rows, "Interrupted heavy changed health or durability")
+    if plan.get("sweepCheck"):
+        require(rows[-1] == ("VANILLA", "1", "7.0", "1"), "Wrong diamond sword strength or wear")
+        validate_sweeps(server)
+    require(sum(int(row[1]) for row in rows if row[0] != "VANILLA")
+            == sum(hit == "true" for _, hit in trace), "Mismatched primary hits")
+    for scene, hits, loss, wear in rows:
+        hit_events = re.findall(fr"(?m)^BLADE_HIT {scene} tick=(\d+) count=\d+ amount=([\d.]+)", server)
+        require(len(hit_events) == int(hits) == int(wear), f"Damage events or wear mismatch in {scene}")
+        require(abs(sum(float(amount) for _, amount in hit_events) - float(loss)) < .001, f"Health mismatch in {scene}")
+    landed = re.findall(r"AbsMod blade attack .*? tick=(\d+) .*?primaryHit=true", server)
+    require(landed == re.findall(r"(?m)^BLADE_HIT (?!VANILLA )\w+ tick=(\d+)", server), "Damage tick mismatch")
+    print("BLADE_SUMMARY", base.name, "authorizations", len(ids), "scenes", rows, flush=True)
+    summary = {"server": [list(row) for row in rows], "actions": ids, "clients": {}}
+    for name, mode in plan["profiles"].items():
+        client = log(base, name)
+        pack = active_pack(mode)
+        require("BLADE_FAIL " not in client and "BLADE_RELOADED FAST" in client, f"Client failed {name}")
+        require(re.findall(r"(?m)^BLADE_VIEW_PASS (\w+)", client) == scenes, f"Missing client scenes on {name}")
+        require(re.findall(r"(?m)^BLADE_ACK \w+ id=(\S+)", client) == ids, f"Missing or duplicate swing {name}")
+        timing = re.findall(r"(?m)^BLADE_ACK \w+ .*?delta=(-?\d+).*?sampled=(true|false)(?: armed=(true|false))?", client)
+        require(len(timing) == len(ids), f"Missing first sample data on {name}")
+        offsets = dict(Counter(delta for delta, _, _ in timing))
+        unsampled = sum(sample == "false" for _, sample, _ in timing)
+        swapped = sum(armed == "false" for _, _, armed in timing) if all(row[2] for row in timing) else None
+        require(client.count(" pack=" + pack + " hand=") == len(scenes) * 2, "Pipeline checks")
+        verify_shader(base / name, mode, manifest, client)
+        if not plan["legacy"]:
+            require(swapped is not None and all((sample == "true") == (armed == "true") for _, sample, armed in timing),
+                    f"Incorrect first pose on confirmation for {name}")
+            modes = re.findall(r"(?m)^BLADE_VISUALS (\w+) conservative=(true|false) reduced=(true|false)", client)
+            active = "true" if mode in ("prism", "unbound") else "false"
+            require(modes == [(scene, active, str(i >= scenes.index("FAST")).lower())
+                              for i, scene in enumerate(scenes) for _ in range(2)], f"Wrong visual modes on {name}")
+        frames = re.findall(r"(?m)^BLADE_FRAME (\w+) name=(\S+) sequence=(\d+) frame=(\d+) pose=(\w+) millis=(\d+)", client)
+        if plan.get("windupCheck"):
+            validate_windup(client, name)
+        if plan.get("sweepCheck"):
+            counts = re.findall(r"(?m)^BLADE_PARTICLES (\w+) packets=(\d+) spawned=(\d+) overlays=(\d+)", client)
+            require(counts == [(scene, str(int(scene == "VANILLA")), str(int(scene == "VANILLA")),
+                                str(int(name == DUELIST and scene in ("HEAVY", "INTERRUPT"))))
+                               for scene in scenes], f"Sweep particle or overlay mismatch on {name}")
+            spawned = re.findall(r"(?m)^BLADE_SWEEP_PARTICLE (\w+) tick=(\d+) count=(\d+)", client)
+            require(len(spawned) == 1 and spawned[0][0] == "VANILLA" and (name == VIEWER or int(spawned[0][1]) >= 6),
+                    f"Unexpected white sweep timing on {name}")
+            results = re.findall(r"(?m)^BLADE_OVERLAY (\w+) key=(\S+) pending=0 cooldown=[1-9]\d*$", client)
+            require(results == ([("HEAVY", "combat.absmod.heavy_hit"),
+                                 ("INTERRUPT", "combat.absmod.heavy_cancelled.interrupted")]
+                                if name == DUELIST else []), f"Out-of-sync result on {name}")
+            print("BLADE_SWEEP_CHECK", name, counts[-1], results, flush=True)
+        if name == DUELIST and "heavyFirst" in plan:
+            first = str(plan["heavyFirst"]).lower()
+            detached = str(not plan["heavyFirst"]).lower()
+            recorded = re.findall(r"(?m)^BLADE_HEAVY_CAMERA tick=(\d+) first=(\w+) detached=(\w+) hud=(\w+)", client)
+            expected = [(str(int(Path(file).stem.rsplit("-", 1)[1])), first, detached, first)
+                        for scene, file, *_ in frames if scene == "HEAVY"]
+            require(recorded == expected, "Heavy camera or HUD differs from the requested view")
+            print("BLADE_HEAVY_VIEW", name, "first", first, "hud", first, "checked", len(recorded), flush=True)
+        files = [base / name / "screenshots" / row[1] for row in frames]
+        require(len(set(files)) == len(files) and {row[0] for row in frames} == set(scenes), "Missing image sequence")
+        dimensions = check_capture(files[0])
+        require(all(check_capture(f) == dimensions for f in files), f"Inconsistent resolution on {name}")
+        require(all(int(b[3]) > int(a[3]) for a, b in zip(frames, frames[1:])), "Duplicate rendered frame")
+        summary["clients"][name] = {"pack": pack, "frames": [list(frame) for frame in frames], "resolution": dimensions,
+                                    "offsets": offsets, "unsampled": unsampled, "swapped": swapped}
+        print("BLADE_FRAMES", name, pack, len(files), "matched", len(ids), dimensions,
+              "offsets", offsets, "unsampled", unsampled, "already_swapped", swapped, flush=True)
+        report_sequence(name, frames, "FLOW", 71, 106)
+        report_sequence(name, frames, "HEAVY", 5, 37)
+        if plan.get("windupCheck"):
+            report_sequence(name, frames, "INTERRUPT", 5, 37)
+    return summary
+
+
+def monitor(base, plan, timeout):
+    handles, procs, streams, partial = [], {}, {}, {}
+
+    def start(name):
+        folder = base / name
+        output = (folder / "session.log").open("w", encoding="utf-8")
+        handles.append(output)
+        procs[name] = subprocess.Popen([str(run.JAVA), "@launch.args"], cwd=folder, stdout=output,
+                                       stderr=subprocess.STDOUT, stdin=subprocess.PIPE if name == "server" else subprocess.DEVNULL,
+                                       creationflags=subprocess.CREATE_NO_WINDOW if run.WINDOWS else 0)
+        streams[name] = (folder / "session.log").open(encoding="utf8", errors="replace")
+        print("BLADE_LAUNCH", base.name, name, flush=True)
+
+    begin = time.monotonic()
+    passed = False
+    try:
+        start("server")
+        while not passed:
+            if time.monotonic() - begin > timeout:
+                raise TimeoutError(base)
+            for name, stream in list(streams.items()):
+                for raw in stream:
+                    raw = partial.pop(name, "") + raw
+                    if not raw.endswith("\n"):
+                        partial[name] = raw
+                        continue
+                    line = raw.strip()
+                    if name == "server" and "Done (" in line and DUELIST not in procs:
+                        for side in plan["profiles"]:
+                            start(side)
+                    if line.startswith(("BLADE_SETUP ", "BLADE_RESULT ", "BLADE_VIEW_PASS ", "BLADE_RELOADED ",
+                                        "BLADE_BUFFERS ", "BLADE_SERVER_PASS ", "BLADE_FAIL ")) or any(
+                            marker in line for marker in ("Using shaderpack:", "Shaders are disabled because")):
+                        print(name, line[:340], flush=True)
+                    if "BLADE_FAIL " in line or "[minecraft/Options]: Failed to load options" in line:
+                        raise RuntimeError(f"{name} failure, inspect {base}")
+                    if name == "server" and line.startswith("BLADE_SERVER_PASS "):
+                        passed = True
+            if not passed:
+                for name, proc in procs.items():
+                    if proc.poll() is not None:
+                        raise RuntimeError(f"{name} ended {proc.returncode}, inspect {base}")
+            time.sleep(.25)
+    finally:
+        server = procs.get("server")
+        if not passed and server and server.poll() is None:
+            try:
+                server.stdin.write(b"stop\n")
+                server.stdin.flush()
+            except OSError:
+                pass
+        for proc in procs.values():
+            try:
+                proc.wait(timeout=25)
+            except subprocess.TimeoutExpired:
+                proc.terminate()
+                proc.wait(timeout=15)
+        for handle in [*streams.values(), *handles]:
+            handle.close()
+    codes = {name: p.returncode for name, p in procs.items()}
+    if any(codes.values()):
+        raise RuntimeError(f"Abnormal shutdown {codes}")
+    result = validate(base, plan)
+    result["exits"] = codes
+    run.write(base / "summary.json", json.dumps(result, indent=2) + "\n")
+    print("BLADE_FINISHED", base.name, codes, flush=True)
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("profile", nargs="?", choices=PROFILES, default="plain")
+    cli.add_argument("--viewer", choices=PROFILES)
+    cli.add_argument("--fps", type=int, default=60, choices=[30, 40, 60, 90, 120])
+    cli.add_argument("--timeout", type=int, default=600)
+    cli.add_argument("--jar", type=Path)
+    cli.add_argument("--compile-only", action="store_true")
+    cli.add_argument("--default-keys", action="store_true", help="Reproduce the clean Curios / G key setup")
+    cli.add_argument("--heavy-first", action="store_true", help="Show the heavy strike in first person with the HUD")
+    cli.add_argument("--windup-check", action="store_true", help="Require windup poses and play the interruption scene")
+    cli.add_argument("--sweep-check", action="store_true", help="Include windup, overlay and vanilla sweep controls")
+    cli.add_argument("--verify", metavar="ID")
+    opts = cli.parse_args()
+    parent = BASE / "blade"
+    if opts.verify:
+        if not re.fullmatch("[0-9]{13}", opts.verify):
+            cli.error("Invalid session")
+        root = parent / opts.verify
+        plan = json.loads(run.read(root / "plan.json"))
+        previous = json.loads(run.read(root / "summary.json"))
+        require(previous["exits"] == {name: 0 for name in ["server", *plan["profiles"]]}, "Abnormal exit status")
+        current = validate(root, plan)
+        require(all(current[key] == previous[key] for key in ("server", "actions")), "Changed server trace")
+        for name in plan["profiles"]:
+            require(all(current["clients"][name][key] == previous["clients"][name][key] for key in ("pack", "frames")),
+                    f"Changed frame log for {name}")
+        return
+    base = parent / str(time.time_ns() // 1_000_000)
+    _, classes, resources = run.prepare("blade", base, opts.jar)
+    if opts.compile_only:
+        return
+    profiles = {DUELIST: opts.profile}
+    if opts.viewer:
+        profiles[VIEWER] = opts.viewer
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        port = s.getsockname()[1]
+    release = next((base / "mods").glob("absmod-neoforge-*.jar"))
+    plan = {"profiles": profiles, "port": port, "fps": opts.fps, "legacy": "-0.17." in release.name,
+            "defaultKeys": opts.default_keys, "heavyFirst": opts.heavy_first,
+            "windupCheck": opts.windup_check or opts.sweep_check, "sweepCheck": opts.sweep_check}
+    run.write(base / "plan.json", json.dumps(plan, indent=2) + "\n")
+    stage(base, "server", "plain", plan, classes, resources)
+    for name, mode in profiles.items():
+        stage(base, name, mode, plan, classes, resources)
+    monitor(base, plan, opts.timeout)
+
+
+if __name__ == "__main__":
+    main()

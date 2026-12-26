@@ -31,6 +31,6 @@ public final class BladeAttackExecutor {
                 || !player.level().getWorldBorder().isWithinBounds(target.blockPosition())
                 || !player.canInteractWithEntity(target,0)) { return false; }
         Entity body = BossPressure.ownerOfHit(target);
-        return body.isAlive() && BladeAttackScope.runTracked(player, body, () -> player.attack(target));
+        return body.isAlive() && BladeAttackScope.runTracked(player, body, player.getMainHandItem(), () -> player.attack(target));
     }
 }

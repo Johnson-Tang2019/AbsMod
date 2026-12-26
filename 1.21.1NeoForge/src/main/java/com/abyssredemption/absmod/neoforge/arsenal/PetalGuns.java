@@ -3,6 +3,7 @@ package com.abyssredemption.absmod.neoforge.arsenal;
 import com.abyssredemption.absmod.arena.CherryArena;
 import com.abyssredemption.absmod.combat.BlossomRelay;
 import com.abyssredemption.absmod.combat.BossPressure;
+import com.abyssredemption.absmod.growth.MasteryCombat;
 import com.abyssredemption.absmod.item.Petalweaver;
 import com.abyssredemption.absmod.spirit.BladeAdvancements;
 import com.tacz.guns.api.TimelessAPI;
@@ -13,6 +14,7 @@ import com.tacz.guns.api.item.IGun;
 import com.tacz.guns.api.item.builder.AmmoItemBuilder;
 import com.tacz.guns.api.item.builder.GunItemBuilder;
 import com.tacz.guns.api.item.gun.FireMode;
+import com.tacz.guns.entity.EntityKineticBullet;
 import com.tacz.guns.util.DefaultGunAttachments;
 import com.tacz.guns.block.AbstractGunSmithTableBlock;
 import com.tacz.guns.block.entity.GunSmithTableBlockEntity;
@@ -37,6 +39,7 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerContainerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
@@ -74,6 +77,13 @@ public final class PetalGuns {
                 event.accept(AmmoItemBuilder.create().setId(Petalweaver.AMMO).setCount(1).build());
         });
         var bus = NeoForge.EVENT_BUS;
+        bus.addListener(EventPriority.HIGHEST, (EntityJoinLevelEvent event) -> {
+            if (event.getLevel().isClientSide() || event.loadedFromDisk()
+                    || !(event.getEntity() instanceof EntityKineticBullet bullet)
+                    || !(bullet.getOwner() instanceof ServerPlayer player) || !Petalweaver.owns(bullet.getGunId())) return;
+            var weapon = player.getMainHandItem();
+            if (bullet.getGunId().equals(source(weapon))) MasteryCombat.fired(player, weapon, bullet);
+        });
         bus.addListener((net.neoforged.neoforge.event.entity.player.ItemTooltipEvent event) ->
                 Petalweaver.stage(source(event.getItemStack())).filter(stage -> !stage.dark()).ifPresent(stage ->
                         event.getToolTip().add(com.abyssredemption.absmod.boss.GuardianJournal.challenge(stage.number()))));

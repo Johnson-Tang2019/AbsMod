@@ -1,9 +1,11 @@
 package com.abyssredemption.absmod.item;
 
+import com.abyssredemption.absmod.growth.MasteryCombat;
 import com.abyssredemption.absmod.mixin.ArrowPiercingInvoker;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -36,7 +38,10 @@ public final class BlossomBowItem extends BowItem {
         var projectile = super.createProjectile(level, shooter, bow, ammo, fullDraw);
         if (projectile instanceof AbstractArrow arrow) {
             arrow.setBaseDamage(arrow.getBaseDamage() + stage.arrowBonus(fullDraw));
-            if (fullDraw && !level.isClientSide()) arrow.getPersistentData().putBoolean("absmod:full_draw", true);
+            if (fullDraw && !level.isClientSide()) {
+                arrow.getPersistentData().putBoolean("absmod:full_draw", true);
+                if (shooter instanceof ServerPlayer player) MasteryCombat.fired(player, bow, arrow);
+            }
             if (fullDraw && stage.dark() && !level.isClientSide())
                 arrow.getPersistentData().putBoolean("absmod:dark_full_draw", true);
             if (fullDraw && stage.dark() && arrow.getPierceLevel() < 1) ((ArrowPiercingInvoker)arrow).absmod$setPierceLevel((byte)1);

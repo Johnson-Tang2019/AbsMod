@@ -224,7 +224,7 @@ public final class LandmarkClient {
         if (t == 89) quests = ClientQuestFile.openGui();
         if (t == 93) {
             var chapter = ClientQuestFile.getInstance().getChapter(0x1C4E810187B7DDC2L);
-            check(chapter.getQuests().size() == 191, "chapter size");
+            check(chapter.getQuests().size() == 199, "chapter size");
             quests.selectChapter(chapter);
         }
         if (t == 96) quests.addZoom((16 - quests.getZoom()) / 4.0);
@@ -271,14 +271,14 @@ public final class LandmarkClient {
                 if (lines > 14) overflows.add("journal-" + (i + 1) + "=" + lines);
                 i++;
             }
-            for (int page = 62; page <= 106; ++page) {
+            for (int page = 62; page <= 112; ++page) {
                 if (page > 66 && page < 89) continue;
                 String value = translations.get("guide.absmod.page." + page).getAsString();
                 int lines = mc.font.split(Component.literal(value), 114).size();
                 if (lines > 14) overflows.add("manual-" + page + "=" + lines);
             }
             check(overflows.isEmpty(), "English page overflows " + overflows);
-            System.out.println("LANDMARK_ENGLISH confirmed 19+23 text heights with the active game font");
+            System.out.println("LANDMARK_ENGLISH confirmed 19+29 text heights with the active game font");
         } catch (java.io.IOException failure) {
             throw new AssertionError("English language file unavailable", failure);
         }
@@ -295,7 +295,7 @@ public final class LandmarkClient {
             System.out.println("LANDMARK_PAGE " + (++page) + " lines=" + height);
             check(!text.getString().startsWith("guide.") && height <= 14, "guide " + page + " " + text.getString());
         }
-        for (int i = 100; i <= 106; i++) {
+        for (int i = 100; i <= 112; i++) {
             var tip = Component.translatable("guide.absmod.page." + i);
             check(!tip.getString().startsWith("guide.") && mc.font.split(tip, 114).size() <= 14, "guide page " + i);
         }
