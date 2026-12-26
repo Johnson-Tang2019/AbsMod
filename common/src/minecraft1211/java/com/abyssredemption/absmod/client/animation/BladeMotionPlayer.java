@@ -4,6 +4,7 @@ import com.abyssredemption.absmod.client.BladeCombatClient;
 import com.abyssredemption.absmod.client.animation.BladeChoreography.Cue;
 import com.abyssredemption.absmod.client.animation.BladeMotionPreset.Pose;
 import com.abyssredemption.absmod.client.animation.BladeMotionPreset.Transform;
+import com.abyssredemption.absmod.combat.BladeTiming;
 import com.abyssredemption.absmod.growth.WeaponMastery;
 import com.abyssredemption.absmod.item.BladeRoute;
 import com.abyssredemption.absmod.item.MeowBladeItem;
@@ -132,7 +133,7 @@ public final class BladeMotionPlayer {
         var player = client.level.getPlayerByUUID(id);
         long now = client.level.getGameTime();
         if (player == null || player == client.player || !eligible(player)
-                || packet.remaining() < 1 || packet.remaining() > 12 || WINDUPS.containsKey(id)
+                || packet.remaining() < 1 || packet.remaining() > BladeTiming.WINDUP_TICKS || WINDUPS.containsKey(id)
                 || packet.tick() < now - 18 || packet.tick() > now + 18
                 || !(player.getMainHandItem().getItem() instanceof MeowBladeItem blade)
                 || blade.stage().route() != BladeRoute.DARK || !packet.origin().matches(player, false)) return;

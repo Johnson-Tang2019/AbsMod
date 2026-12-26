@@ -2,6 +2,12 @@
 
 本页记录 0.18 的客户端实现。原有动作来源、样本选取和许可见[基础动作记录](IMPLEMENTATION_SLASHBLADE_BASELINE.md)。本轮继续读已有的 `slashblade_baseline.json`，沿用原来的九阶贴图、暗黑贴图与原版手持模型。未导入新素材。下列动作时长与角度是表现参数，服务端的攻击次数、攻速、命中、眩晕、冷却和位移仍按[持续战斗规格](CONTINUOUS_COMBAT.md)处理。
 
+## 0.18.2 的显示时机
+
+[战斗状态](../common/src/minecraft1211/java/com/abyssredemption/absmod/client/BladeCombatHud.java)和战意提示共用左侧基线。上行固定在下行上方 20 个界面像素，战意淡出时上行不跳动。基线根据当前窗口和聊天框高度上移，并设置顶部边界。全高聊天框、聊天输入界面及其他模组叠层仍需按实际配置检查。
+
+蓄势线按剩余刻数绘制，冷却线按服务器发来的剩余整秒绘制。暗黑就绪时显示当前绑定按键，重击结果留在原版动作栏。镜头、上臂、握点、动作片段和刃光的取样保持 0.18.1 的版本。低帧率或网络延迟下显示可跳过中间刻，不补播攻击。旁观者只应看到动作。对照见[双端复测](BLADE_FIELD.md)。
+
 ## 从确认到收招
 
 1. [BladeMotionPlayer](../common/src/minecraft1211/java/com/abyssredemption/absmod/client/animation/BladeMotionPlayer.java) 按 `attackId` 去重，检查玩家、主手、路线和序号。0.18.1 在服务端消耗耐久前读取 [BladeOrigin](../common/src/minecraft1211/java/com/abyssredemption/absmod/network/BladeOrigin.java)，记录维度、持有槽、阶位、研磨等级、已有器魂与已有武器记录编号。没有记录时保持空值。动作和蓄力通知到达时再和当前主手核对。旁观者收到的槽位固定为 −1。主手喵刀有战斗通道时跳过原版挥手监听。副手及无通道场景保留原监听。重载资源时清除动作、刀光和处决状态，保留当前世界最近 512 个确认编号。换世界另起记录。

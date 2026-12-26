@@ -2,6 +2,7 @@ package com.abyssredemption.absmod.client.animation;
 
 import com.abyssredemption.absmod.client.animation.BladeMotionPreset.Pose;
 import com.abyssredemption.absmod.client.animation.BladeMotionPreset.Transform;
+import com.abyssredemption.absmod.combat.BladeTiming;
 import com.abyssredemption.absmod.network.BladeSwingStyle;
 import java.util.HashMap;
 import java.util.Map;
@@ -41,7 +42,7 @@ public final class BladeChoreography {
     static Pose windup(int remaining, float partial, int rank) {
         var raised = HeavyBladeMotion.sample(0);
         var cue = cue(0, 0, 1, raised.effectRoll(), rank, BladeSwingStyle.HEAVY);
-        float t = Math.clamp((12 - remaining + partial) / 9, 0, 1);
+        float t = Math.clamp((BladeTiming.WINDUP_TICKS - remaining + partial) / 9, 0, 1);
         return retarget(new Pose(raised.bones(), .06F + .94F * t * t * (3 - 2 * t), cue.roll()), cue, 0);
     }
 

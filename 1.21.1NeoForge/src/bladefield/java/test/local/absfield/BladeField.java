@@ -25,6 +25,7 @@ public final class BladeField {
     static final boolean SWAP_TEST = Boolean.getBoolean("absmod.swapTest");
     static final boolean FRESH_TEST = SWAP_TEST && Boolean.getBoolean("absmod.freshSwap");
     static final boolean WINDUP_EDGE = Boolean.getBoolean("absmod.windupEdge");
+    static final boolean RELEASE_CHECK = Boolean.getBoolean("absfield.releaseCheck");
     static final int JOIN = -1;
     static final int ENTER_WINDUP = -100, EXIT_WINDUP = -200;
     static BiConsumer<Player, Integer> receive;

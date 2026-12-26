@@ -3,7 +3,7 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.146'
 }
 group = 'com.abyssredemption.absmod'
-version = '0.18.1+1.21.1'
+version = '0.18.2+1.21.1'
 base.archivesName = 'absmod-neoforge'
 java {
     toolchain.languageVersion = JavaLanguageVersion.of(21)
@@ -51,6 +51,13 @@ processResources {
     inputs.dir 'src/main/language'
     inputs.file 'src/main/compat/dao_faces.json'
     inputs.property 'version', project.version
+    // Keep packed text identical even in older Windows worktrees that still have CRLF resources.
+    filteringCharset = 'UTF-8'
+    filesMatching(['**/*.json', '**/*.mcmeta', '**/*.cfg', '**/*.toml']) {
+        filter(org.apache.tools.ant.filters.FixCrLfFilter,
+                eol: org.apache.tools.ant.filters.FixCrLfFilter.CrLf.newInstance('lf'),
+                fixlast: false, eof: org.apache.tools.ant.filters.FixCrLfFilter.AddAsisRemove.newInstance('asis'))
+    }
     filesMatching('META-INF/neoforge.mods.toml') { expand version: project.version }
     doLast {
         def swords = 'data/minecraft/tags/item/swords.json'

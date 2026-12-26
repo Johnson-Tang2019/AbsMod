@@ -53,11 +53,12 @@ public final class BladeFieldServer {
     private ItemStack replacement = ItemStack.EMPTY;
     private BladeFieldEdge edge;
     private BladeFieldWindup windupEdge;
+    private final BladeFieldInput input = RELEASE_CHECK ? new BladeFieldInput() : null;
 
     public BladeFieldServer() {
         receive = this::approval;
-        // In the edge probe, sample after the normal-priority combat tick has dispatched the swing.
-        NeoForge.EVENT_BUS.addListener(EDGE_TEST ? EventPriority.LOWEST : EventPriority.NORMAL,
+        // Edge and release probes run after the normal-priority combat tick has dispatched the swing.
+        NeoForge.EVENT_BUS.addListener(EDGE_TEST || RELEASE_CHECK ? EventPriority.LOWEST : EventPriority.NORMAL,
                 ServerTickEvent.Post.class, this::server);
         if (SWEEP_CHECK) NeoForge.EVENT_BUS.addListener((SweepAttackEvent event) -> {
             if (event.getEntity() != player || event.getTarget() != dummy || !scene.sweepTarget()) return;
@@ -99,6 +100,7 @@ public final class BladeFieldServer {
             check(server.isDedicatedServer() && server.getPort() == PORT
                     && server.getWorldData().getLevelName().equals("absmod-blade-" + RUN)
                     && ++ticks < 10000, "wrong server or timeout");
+            if (input != null && scene != null && expected == scene.begin()) input.observe(server, scene);
             if (edge != null) edge.observe();
             if (windupEdge != null) windupEdge.observe();
             if (ready.size() != (PAIR ? 2 : 1)) return;

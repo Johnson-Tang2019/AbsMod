@@ -166,10 +166,7 @@ public final class MasteryVisuals {
                 : label("art." + recent.art());
         var line = label("hit", recent.gain(), recent.points(), state);
         int width = mc.font.width(line);
-        // Keep feedback above the chat area, including the kill and advancement announcements.
-        var chat = mc.gui.getChat();
-        int chatHeight = (int) Math.ceil(chat.getHeight() * chat.getScale());
-        int x = 11, y = Math.max(46, g.guiHeight() - 58 - chatHeight);
+        int x = BladeCombatHud.TEXT_X, y = BladeCombatHud.feedbackY(mc, g.guiHeight());
         float opacity = Mth.clamp(remaining / 8F, 0F, 1F);
         int alpha = (int) (255 * opacity) << 24;
         g.fill(x - 5, y - 4, x + width + 5, y + 12, ((int) (180 * opacity) << 24) | 0x382034);

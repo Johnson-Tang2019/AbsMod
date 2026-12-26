@@ -84,7 +84,9 @@ public final class BladeCombatServer {
             || !payload.dimension().equals(player.level().dimension().location())
             || !(player.getMainHandItem().getItem() instanceof MeowBladeItem blade)
             || blade.stage().route()!=com.abyssredemption.absmod.item.BladeRoute.DARK)return;
-        state.heavyPending=true;state.heavyAt=tick+12;state.nextHeavy=tick+160;
+        state.heavyPending = true;
+        state.heavyAt = tick + BladeTiming.WINDUP_TICKS;
+        state.nextHeavy = tick + BladeTiming.COOLDOWN_TICKS;
         state.heavyWeapon=player.getMainHandItem();state.heavySoul=state.heavyWeapon.get(BladeSoulComponents.REFERENCE);
         state.heavyLevel=player.level();state.heavySlot=payload.slot();
 

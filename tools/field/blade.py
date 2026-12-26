@@ -45,9 +45,9 @@ def stage(base, name, mode, plan, classes, resources):
         # A clean Curios installation also opens its menu on G. Keep the blade binding intact.
         keys = "" if plan["defaultKeys"] else "key_key.curios.open.desc:key.keyboard.f8\n"
         run.write(folder / "options.txt", "version:3955\nonboardAccessibility:false\n" + keys
-                  + "lang:zh_cn\nenableVsync:false\npauseOnLostFocus:false\n"
+                  + f"lang:{plan.get('lang', 'zh_cn')}\nenableVsync:false\npauseOnLostFocus:false\n"
                   "skipMultiplayerWarning:true\nfullscreen:false\nsoundCategory_master:0.0\n"
-                  f"graphicsMode:1\nrenderDistance:5\nguiScale:2\nmaxFps:{plan['fps']}\n")
+                  f"graphicsMode:1\nrenderDistance:5\nguiScale:{3 if plan.get('compact') else 2}\nmaxFps:{plan['fps']}\n")
     vm = run.read(run.MD / f"{side}RunVmArgs.txt").splitlines()
     vm = [s for s in vm if "-Dabsmod." not in s and "-Dfml.modFolders=" not in s]
     libs = run.read(run.MD / f"{side}LegacyClasspath.txt").splitlines()
@@ -57,6 +57,8 @@ def stage(base, name, mode, plan, classes, resources):
     heap = 2048 if server else (3328 if len(plan["profiles"]) == 2 else 4096)
     vm += ["-Xms256m", f"-Xmx{heap}m", "-XX:ActiveProcessorCount=4", "-Dfile.encoding=UTF-8",
            "-Duser.language=zh", "-Duser.country=CN",
+           f"-Dabsfield.releaseCheck={str(plan.get('releaseCheck', False)).lower()}",
+           f"-Dabsmod.hudCheck={str(plan.get('hudCheck', False)).lower()}",
            f"-Dabsmod.windupEdge={str(plan.get('windupEdge', False)).lower()}",
            f"-Dabsmod.edgeSwap={str(plan.get('edge', False)).lower()}",
            f"-Dabsmod.freshSwap={str(plan.get('fresh', False)).lower()}",
@@ -72,7 +74,8 @@ def stage(base, name, mode, plan, classes, resources):
            run.quote(f"-Dfml.modFolders=absfield%%{classes};absfield%%{resources}"),
            "-cp", run.quote(os.pathsep.join(libs))]
     program = run.read(run.MD / f"{side}RunProgramArgs.txt").split("# User Supplied Program Arguments")[0]
-    tail = ["--nogui"] if server else ["--username", name, "--width", "1080", "--height", "660"]
+    width, height = (960, 720) if plan.get("compact") else (1080, 660)
+    tail = ["--nogui"] if server else ["--username", name, "--width", str(width), "--height", str(height)]
     run.write(folder / "launch.args", "\n".join([*vm, program, *tail, ""]))
 
 
@@ -110,7 +113,7 @@ def report_sequence(name, frames, label, first, last):
           "max_gap_ms", longest, "active_ticks", active, flush=True)
 
 
-def validate_windup(client, name):
+def validate_windup(client, name, release_check):
     """Require real pre-impact captures and a shorter, cancelled windup with no swing."""
     viewer = str(name == VIEWER).lower()
     for scene in ("HEAVY", "INTERRUPT"):
@@ -127,9 +130,133 @@ def validate_windup(client, name):
         else:
             require(raised[-1] < 20 and raised[-1] - raised[0] < 10, f"Late cancellation on {name}")
             if name == DUELIST:
-                require(re.search(r"(?m)^BLADE_USE tick=12 down=true pending=[1-9]\d*$", client)
-                        and "BLADE_USE tick=15 down=false" in client, "Missing interruption input")
+                use = re.findall(r"(?m)^BLADE_USE tick=(\d+) down=(true|false) pending=(\d+)$", client)
+                press = max(12, raised[0] + 1) if release_check else 12
+                require(press <= 14 and len(use) == 2 and int(use[0][2]) > 0
+                        and [(int(t), d) for t, d, _ in use] == [(press, "true"), (press + 3, "false")],
+                        f"Missing interruption input on the raised blade at {press}")
         print("BLADE_PREVIEW", name, scene, "raised", raised, "impact", bool(ack), flush=True)
+
+
+def validate_hud(client, plan, frames, dimensions):
+    """Link visible owner states to the actual first and third person screenshots."""
+    rows = re.findall(r"(?m)^BLADE_HUD (\w+) tick=(\d+) width=(\d+) height=(\d+) slot=(-?\d+) "
+                      r"stacks=(\d+) windup=(\d+) cooldown=(\d+)$", client)
+    needed = {"START", "FLOW", "HEAVY", "INTERRUPT", "VANILLA"}
+    captures = [(s, int(Path(f).stem.rsplit("-", 1)[1])) for s, f, *_ in frames if s in needed]
+    require([(row[0], int(row[1])) for row in rows] == captures, "HUD samples do not match screenshot ticks")
+    compact = plan.get("compact", False)
+    scale = 3 if compact else 2
+    expected = [960, 720] if compact else [1080, 660]
+    require(dimensions == expected and all([int(r[2]) * scale, int(r[3]) * scale] == expected for r in rows),
+            "Wrong HUD viewport")
+    groups = {s: [list(map(int, row[1:])) for row in rows if row[0] == s] for s in needed}
+    for scene, maximum in (("START", 3), ("FLOW", 20)):
+        samples = groups[scene]
+        require(max(r[4] for r in samples) == maximum and all(r[5:] == [0, 0] for r in samples)
+                and all(r[3] == 0 for r in samples if r[4]), f"Missing combo feedback in {scene}")
+    for scene in ("HEAVY", "INTERRUPT"):
+        samples = groups[scene]
+        preparation = [r for r in samples if r[5]]
+        require(len(preparation) >= 2 and all(r[3] == 0 and r[4] == 0 and 0 < r[5] <= 12 for r in preparation)
+                and preparation[0][5] > preparation[-1][5], f"Missing or static windup in {scene}")
+        require(any(r[0] > preparation[-1][0] and r[5] == 0 and 0 < r[6] <= 8 for r in samples),
+                f"Missing cooldown in {scene}")
+    require(all(r[3:] == [-1, 0, 0, 0] for r in groups["VANILLA"]), "Blade state visible on a diamond sword")
+    print("BLADE_HUD_PASS", plan["lang"], dimensions, len(rows), "combo=3+20 windup=2 vanilla=clear", flush=True)
+    return groups
+
+
+def check_release(server, viewer, frames):
+    """Correlate the post-combat inspect command with actual damage and player input transitions."""
+    visible = re.findall(r"(?m)^BLADE_OBSERVER (\w+) tick=(\d+) gui=true private=0$", viewer)
+    require(visible and [(s, int(t)) for s, t in visible] ==
+            [(s, int(Path(f).stem.rsplit("-", 1)[1])) for s, f, *_ in frames], "Unexpected observer GUI state")
+    for scene in ("START", "FLOW"):
+        rows = re.findall(fr"(?m)^BLADE_INPUT {scene} tick=(\d+) tracing=true, held=(true|false), "
+                          r"epoch=(\d+), sequence=(\d+), .*?authorized=(\d+), lastAttackId=(\S+), "
+                          r"automaticDamage=true$", server)
+        require(rows and len(rows) == server.count(f"BLADE_INPUT {scene} "), f"Missing input telemetry for {scene}")
+        ticks = [int(row[0]) for row in rows]
+        active = [i for i, row in enumerate(rows) if row[1] == "true"]
+        require(ticks == list(range(ticks[0], ticks[-1] + 1)) and active and
+                active == list(range(active[0], active[-1] + 1)), f"Input gap during {scene}")
+        start, stop = active[0], active[-1] + 1
+        require(start > 0 and len(rows) - stop >= 20 and
+                int(rows[stop][3]) > int(rows[stop - 1][3]) and len({r[2] for r in rows[start:]}) == 1,
+                f"{scene} did not end with an explicit stop on the held epoch")
+        hit_ticks = [int(t) for t in re.findall(fr"(?m)^BLADE_HIT {scene} tick=(\d+) ", server)]
+        issued = [int(row[4]) for row in rows]
+        changes = [i for i in range(1, len(rows)) if issued[i] != issued[i - 1]]
+        require(hit_ticks and [ticks[i] for i in changes] == hit_ticks and set(changes).issubset(active) and
+                all(issued[i] == issued[i - 1] + 1 for i in changes) and
+                len({rows[i][5] for i in changes}) == len(hit_ticks) and len({r[5] for r in rows[stop-1:]}) == 1,
+                f"Authorization or hit outside the recorded hold in {scene}")
+        print("BLADE_INPUT_PASS", scene, "held", ticks[start], "stop", ticks[stop], "hits", len(hit_ticks),
+              "last_hit", hit_ticks[-1], "stopped_ticks", len(rows) - stop, "observer", len(visible), flush=True)
+
+
+def check_hud_pixels(root, clients):
+    """Read the real opaque meter line from each PNG independently of the state trace."""
+    from PIL import Image
+
+    owner = clients[DUELIST]
+    rows = {(scene, tick): data for scene, samples in owner["hud"].items() for tick, *data in samples}
+    track, combo, dim, charge, cool = [bytes.fromhex(rgb) for rgb in
+                                      ("70526c", "ffa4c9", "d6bdd0", "e4acff", "c9b2e7")]
+    colors = {track, combo, dim, charge, cool}
+    width, height = next(iter(rows.values()))[:2]
+    counts = Counter()
+    positions = set()
+    for name, result in clients.items():
+        for scene, filename, *_ in result["frames"]:
+            if scene not in owner["hud"]:
+                continue
+            file = root / name / "screenshots" / filename
+            visible = False
+            if name == DUELIST:
+                tick = int(file.stem.rsplit("-", 1)[1])
+                _, _, slot, stacks, windup, seconds = rows[scene, tick]
+                visible = slot >= 0 and (scene in ("HEAVY", "INTERRUPT") or stacks > 0)
+            with Image.open(file) as image:
+                scale = image.width // width
+                require(image.size == (width * scale, height * scale), f"Unexpected scale in {file}")
+                pixels = image.load()
+                x = 11 * scale
+                lines = []
+                for y in range(0, image.height // 2, scale):
+                    if bytes(pixels[x, y][:3]) not in colors:
+                        continue
+                    stripe = []
+                    for column in range(x, image.width, scale):
+                        sample = bytes(pixels[column, y][:3])
+                        if sample not in colors:
+                            break
+                        stripe.append(sample)
+                    if len(stripe) >= 94:
+                        lines.append((y, stripe))
+            require(len(lines) == int(visible), f"Expected visible={visible}, saw {len(lines)} meters in {file}")
+            if not visible:
+                counts["viewer" if name == VIEWER else "hidden"] += 1
+                continue
+            y, stripe = lines[0]
+            positions.add(y // scale)
+            if stacks:
+                kind, fraction, valid = "combo", stacks / (5 if scene == "START" else 20), (combo, dim)
+            elif windup:
+                kind, fraction, valid = "windup", 1 - windup / 12, (charge,)
+            elif seconds:
+                kind, fraction, valid = "cooldown", 1 - seconds / 8, (cool,)
+            else:
+                kind, fraction, valid = "ready", 1, (charge,)
+            filled = len(stripe) - stripe.count(track)
+            require(abs(filled - len(stripe) * fraction) <= .501 and any(
+                stripe == [color] * filled + [track] * (len(stripe) - filled) for color in valid),
+                f"{file} shows {filled}/{len(stripe)}, expected {kind} at {fraction}")
+            counts[kind] += 1
+    require(len(positions) == 1 and all(counts[k] for k in ("combo", "windup", "cooldown", "ready", "hidden")),
+            f"Incomplete or moving HUD in {root.name} {positions} {counts}")
+    print("BLADE_PIXEL_PASS", root.name, "logical_y", positions.pop(), "frames", sum(counts.values()), dict(counts))
 
 
 def validate_windup_edge(server, owner, observer):
@@ -325,7 +452,7 @@ def validate(base, plan):
                               for i, scene in enumerate(scenes) for _ in range(2)], f"Wrong visual modes on {name}")
         frames = re.findall(r"(?m)^BLADE_FRAME (\w+) name=(\S+) sequence=(\d+) frame=(\d+) pose=(\w+) millis=(\d+)", client)
         if plan.get("windupCheck"):
-            validate_windup(client, name)
+            validate_windup(client, name, plan.get("releaseCheck"))
         if plan.get("sweepCheck"):
             counts = re.findall(r"(?m)^BLADE_PARTICLES (\w+) packets=(\d+) spawned=(\d+) overlays=(\d+)", client)
             require(counts == [(scene, str(int(scene == "VANILLA")), str(int(scene == "VANILLA")),
@@ -368,6 +495,8 @@ def validate(base, plan):
                                     "offsets": offsets, "unsampled": unsampled, "swapped": swapped}
         print("BLADE_FRAMES", name, pack, len(files), "matched", len(ids), dimensions,
               "offsets", offsets, "unsampled", unsampled, "already_swapped", swapped, flush=True)
+        if plan.get("hudCheck") and name == DUELIST:
+            summary["clients"][name]["hud"] = validate_hud(client, plan, frames, dimensions)
         if plan.get("swapCheck"):
             summary["clients"][name]["swap"] = [list(row) for row in swap]
         if replacement:
@@ -379,6 +508,8 @@ def validate(base, plan):
         report_sequence(name, frames, "HEAVY", 5, 37)
         if plan.get("windupCheck"):
             report_sequence(name, frames, "INTERRUPT", 5, 37)
+    if plan.get("releaseCheck"):
+        check_release(server, log(base, VIEWER), summary["clients"][VIEWER]["frames"])
     return summary
 
 
@@ -473,6 +604,11 @@ def main():
     cli.add_argument("--compile-only", action="store_true")
     cli.add_argument("--default-keys", action="store_true", help="Reproduce the clean Curios / G key setup")
     cli.add_argument("--heavy-first", action="store_true", help="Show the heavy strike in first person with the HUD")
+    cli.add_argument("--hud-check", action="store_true", help="Show combat state on combo and first-person charge captures")
+    cli.add_argument("--release-check", action="store_true",
+                     help="Inspect every server hold tick, enable the viewer GUI and check for private status data")
+    cli.add_argument("--compact", action="store_true", help="Use a 320 by 240 logical viewport")
+    cli.add_argument("--lang", choices=["zh_cn", "en_us"], help="Game language for both clients (default zh_cn)")
     cli.add_argument("--windup-edge", action="store_true", help="Enter during a charge and leave before cancellation")
     cli.add_argument("--windup-check", action="store_true", help="Require windup poses and play the interruption scene")
     cli.add_argument("--sweep-check", action="store_true", help="Include windup, overlay and vanilla sweep controls")
@@ -483,7 +619,10 @@ def main():
     cli.add_argument("--replacement", choices=["baseline", "check"],
                      help="Isolate late swaps with a second client and a 75 to 100 ms per-direction delay")
     cli.add_argument("--verify", metavar="ID")
+    cli.add_argument("--pixels", action="store_true", help="Compare recorded HUD and PNG bars with --verify (Pillow)")
     opts = cli.parse_args()
+    if opts.pixels and (not opts.verify or opts.wire):
+        cli.error("--pixels requires a --verify session recorded with --hud-check")
     if opts.wire:
         wire_check(opts.jar)
         return
@@ -493,10 +632,19 @@ def main():
             cli.error("Invalid session")
         root = parent / opts.verify
         plan = json.loads(run.read(root / "plan.json"))
+        for requested, key in ((opts.release_check, "releaseCheck"), (opts.hud_check or opts.pixels, "hudCheck"),
+                               (opts.compact, "compact")):
+            require(not requested or plan.get(key), f"Session was not recorded with {key}")
+        require(not opts.lang or opts.lang == plan.get("lang", "zh_cn"), "Session language differs")
         previous = json.loads(run.read(root / "summary.json"))
         require(previous["exits"] == {name: 0 for name in ["server", *plan["profiles"]]}, "Abnormal exit status")
         current = validate(root, plan)
         require(all(current[key] == previous[key] for key in ("server", "actions")), "Changed server trace")
+        if plan.get("hudCheck"):
+            require(previous["clients"][DUELIST]["hud"] == current["clients"][DUELIST]["hud"],
+                    "Changed HUD snapshots")
+        if opts.pixels:
+            check_hud_pixels(root, current["clients"])
         if plan.get("windupEdge"):
             require(previous["windupEdge"] == current["windupEdge"], "Changed windup boundary observations")
         if plan.get("oneWayMillis"):
@@ -510,6 +658,17 @@ def main():
             require(all(current["clients"][name][key] == previous["clients"][name][key] for key in ("pack", "frames")),
                     f"Changed frame log for {name}")
         return
+    if not opts.lang:
+        opts.lang = "zh_cn"
+    if opts.release_check:
+        if not opts.viewer or opts.windup_edge:
+            cli.error("--release-check requires a viewer on the standard test range")
+        opts.hud_check = True
+    if opts.hud_check:
+        if opts.replacement:
+            cli.error("--hud-check requires the standard combo, impact and cancellation scenes")
+        opts.heavy_first = True
+        opts.sweep_check = True
     if opts.windup_edge:
         if opts.profile != "plain" or opts.viewer != "plain" or opts.one_way_ms or opts.replacement:
             cli.error("--windup-edge requires two plain clients, no delay and no replacement scenes")
@@ -534,6 +693,8 @@ def main():
     plan = {"profiles": profiles, "port": port, "fps": opts.fps, "legacy": "-0.17." in release.name,
             "defaultKeys": opts.default_keys, "heavyFirst": opts.heavy_first, "oneWayMillis": opts.one_way_ms,
             "fresh": opts.fresh, "edge": opts.edge, "swapCheck": not opts.replacement,
+            "hudCheck": opts.hud_check, "lang": opts.lang, "compact": opts.compact,
+            "releaseCheck": opts.release_check,
             "windupEdge": opts.windup_edge,
             "replacement": opts.replacement,
             "windupCheck": opts.windup_check or opts.sweep_check, "sweepCheck": opts.sweep_check}

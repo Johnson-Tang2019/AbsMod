@@ -43,6 +43,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 /** Local inputs on the action client. The optional second client only watches the tracked player. */
 @Mod(value = "absfield", dist = Dist.CLIENT)
 public final class BladeFieldClient {
+    private static final boolean HUD_CHECK = Boolean.getBoolean("absmod.hudCheck");
     private final String pack = System.getProperty("absfield.pack", "none");
     private final boolean viewer = Boolean.getBoolean("absfield.viewer");
     private final boolean heavyFirst = !viewer && Boolean.getBoolean("absfield.heavyFirst");
@@ -50,7 +51,7 @@ public final class BladeFieldClient {
     private Scene scene;
     private int title, joined, age, action, lastCapture, shots, lastShots, lastRender, rendered;
     private int received, afterStop, poseFrames, combo, windup, cooldown;
-    private int raisedFrom, raisedThrough, privateStatuses;
+    private int raisedFrom, raisedThrough, privateStatuses, useAt;
     private int edgePackets, edgeTail, edgeWrong;
     private long sequence;
     private boolean sent, playing, interrupted, failed;
@@ -76,6 +77,7 @@ public final class BladeFieldClient {
             sent = playing = interrupted = false;
             age = action = received = poseFrames = combo = windup = cooldown = raisedFrom = raisedThrough = 0;
             lastCapture = afterStop = -1;
+            useAt = 12;
             lastShots = shots;
             mc.options.keyAttack.setDown(false);
             if (!viewer && (scene == Scene.INTERRUPT || scene.swapProbe())) mc.player.getInventory().selected = 0;
@@ -85,7 +87,8 @@ public final class BladeFieldClient {
                 case HEAVY, INTERRUPT -> heavyFirst ? CameraType.FIRST_PERSON : CameraType.THIRD_PERSON_BACK;
                 default -> CameraType.FIRST_PERSON;
             });
-            mc.options.hideGui = viewer || !mc.options.getCameraType().isFirstPerson();
+            mc.options.hideGui = viewer ? !RELEASE_CHECK
+                    : !mc.options.getCameraType().isFirstPerson() && !(HUD_CHECK && scene == Scene.FLOW);
             mc.options.particles().set(scene.left() ? ParticleStatus.MINIMAL : ParticleStatus.ALL);
             if (!viewer) {
                 mc.options.mainHand().set(scene.left() ? HumanoidArm.LEFT : HumanoidArm.RIGHT);
@@ -241,7 +244,8 @@ public final class BladeFieldClient {
                         var statusHandler = ClientPayloadBridge.status;
                         ClientPayloadBridge.status = p -> {
                             statusHandler.accept(p);
-                            if (p.windupTicks() != 0 || p.cooldownSeconds() != 0) ++privateStatuses;
+                            if (p.windupTicks() != 0 || p.cooldownSeconds() != 0 || RELEASE_CHECK && p.slot() >= 0)
+                                ++privateStatuses;
                         };
                     }
                     BladeDelay.install(mc.getConnection().getConnection(), viewer ? VIEWER : DUELIST);
@@ -316,10 +320,15 @@ public final class BladeFieldClient {
                 KeyMapping.click(BladeKeys.HEAVY.getKey());
             }
             // Interrupt through the ordinary use key. Keep the same sword visible on both clients.
-            if (scene == Scene.INTERRUPT && (action == 12 || action == 15)) {
+            if (scene == Scene.INTERRUPT && (action == useAt || action == useAt + 3)) {
                 int pending = BladeCombatClient.visibleStatus(mc).windupTicks();
-                if (action == 12) check(pending > 0 && raisedFrom > 0, "no active windup to interrupt");
-                mc.options.keyUse.setDown(action == 12);
+                // In the delayed release probe, allow up to two more ticks to see the actual raised blade.
+                if (action == useAt && RELEASE_CHECK && raisedFrom == 0 && action < 14) {
+                    useAt++;
+                    return;
+                }
+                if (action == useAt) check(pending > 0 && raisedFrom > 0, "no active windup to interrupt");
+                mc.options.keyUse.setDown(action == useAt);
                 System.out.println("BLADE_USE tick=" + action + " down=" + mc.options.keyUse.isDown() + " pending=" + pending);
             }
         } else {
@@ -446,6 +455,19 @@ public final class BladeFieldClient {
             var status = BladeCombatClient.visibleStatus(mc);
             System.out.println("BLADE_HEAVY_CAMERA tick=" + action + " first=" + first + " detached=" + detached
                     + " hud=" + hud + " windup=" + status.windupTicks() + " cooldown=" + status.cooldownSeconds());
+        }
+        if (RELEASE_CHECK && viewer) {
+            check(!mc.options.hideGui && privateStatuses == 0 && BladeCombatClient.visibleStatus(mc).slot() < 0,
+                    "unexpected observer status or hidden GUI");
+            System.out.println("BLADE_OBSERVER " + scene + " tick=" + action + " gui=true private=0");
+        }
+        if (HUD_CHECK && !viewer && (scene == Scene.START || scene == Scene.FLOW || scene.heavy() || scene == Scene.VANILLA)) {
+            check(!mc.options.hideGui, "combat HUD is hidden in " + scene);
+            var info = BladeCombatClient.visibleStatus(mc);
+            var viewport = mc.getWindow();
+            System.out.println("BLADE_HUD " + scene + " tick=" + action + " width=" + viewport.getGuiScaledWidth()
+                    + " height=" + viewport.getGuiScaledHeight() + " slot=" + info.slot() + " stacks=" + info.comboStacks()
+                    + " windup=" + info.windupTicks() + " cooldown=" + info.cooldownSeconds());
         }
         lastCapture = action;
         ++shots;
