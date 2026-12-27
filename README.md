@@ -12,6 +12,10 @@ Stand and use the Field Guide with a Cherry Crystal in your offhand. Open the so
 
 Each guardian keeps its own last solo report. Older victories stay in the log. Their damage breakdown appears after your next solo victory. TaCZ is optional. [How the shares work](docs/GUARDIAN_ROLES.md)
 
+**Offline guide** · Run `python -B tools/quests/solo_guide.py` after building the recorded release. Open the resulting HTML in `build/`. Search in either language, enter `#173`, filter 54 new quests or save a bookmark. The guide reads no game saves.
+
+**Upgrading a custom pack** · [Preview a three-way quest update](docs/FTB_1211.md) with `tools/quests/merge_upgrade.py`. It stops if a translation was changed differently in both copies. Run `python -B tools/field/inspect_trophies.py "path/to/solo-backup" --lang en_us` to compare the host's pending guardian trophies and held trophy slots in both backup files. [Recovery notes](docs/GUARDIAN_RETRY.md)
+
 ## 0.42.0 · Two mining enchantments
 
 Bring an iron pick to an Overworld cave near Y 8. Keep two neighboring Dawn Opal ores exposed. With one book and one Dawn Opal each, craft **Vein Echo** by adding a copper ingot and an amethyst shard, or **Glimmer Gathering** with an iron ingot and string.

@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Ab's Mod · 单人行旅手册</title>
+<style>
+:root{--text:#352936;--muted:#77606c;--paper:#fffefa;--pink:#f9e5ec;--berry:#922957;--rule:#eadce1;--teal:#315f5f}
+*{box-sizing:border-box}
+body{margin:0;background:#fbf3f4;color:var(--text);font:16px/1.65 "Microsoft YaHei","PingFang SC",sans-serif}
+main{max-width:1320px;padding:0 4vw 28px;margin:auto}
+button,input,select{font:inherit;color:inherit;border:none;background:transparent;min-width:0}
+button,select{cursor:pointer}
+button,a,select{border-radius:9px;transition:background .12s}
+a{color:var(--berry);text-decoration:none}
+button:hover,a:hover{background:#f8e8ee}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #bd5881;outline-offset:2px}
+header,nav,.line,.actions,.search,.lead{display:flex;align-items:center;gap:10px}
+header{padding:26px 0 19px;justify-content:space-between}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(21px,2.1vw,29px);font-weight:700;line-height:1.3}
+img{width:58px;height:58px;image-rendering:pixelated}
+aside small,header small,.hint,footer,.meta{color:var(--muted);font-size:13px}
+nav{border-bottom:1px solid var(--rule);gap:clamp(8px,2vw,32px)}
+nav button{position:relative;padding:11px 4px;font-weight:600;color:var(--muted);border-radius:0}
+nav button[aria-pressed=true]{color:var(--berry);box-shadow:inset 0 -3px var(--berry)}
+.action,select{background:var(--paper);border:1px solid var(--rule);padding:6px 12px;font-size:14px;line-height:1.85}
+.search{margin:18px 0}
+.search label{display:flex;align-items:center;flex:1;min-width:0;background:var(--paper);border-radius:11px;border:1px solid #ddcbd3;padding:3px 12px;gap:8px}
+input{width:100%;padding:6px 0}
+input::placeholder{color:#87717e}
+svg{width:20px;flex:none;color:var(--berry)}
+.layout{display:grid;grid-template-columns:minmax(260px,33%) 1fr;gap:20px;align-items:start}
+aside,article{background:var(--paper);border:1px solid var(--rule);border-radius:17px;min-width:0}
+aside{padding:14px 8px 9px}
+#total{padding:0 10px 11px;display:block}
+#rows{overflow:auto;max-height:calc(100vh - 324px);min-height:148px;scrollbar-width:thin;scrollbar-color:#d8b8c5 transparent}
+#rows a{display:block;padding:10px 12px;margin:0 3px 3px;line-height:1.45;color:var(--text);overflow-wrap:anywhere}
+#rows a[aria-current=true]{background:var(--pink);color:#732041}
+#rows small{display:block;margin-bottom:4px;font-size:12px}
+#rows strong{font-size:15px}
+article{padding:clamp(20px,3.2vw,42px)}
+#detail{min-height:294px}
+h2{font-size:clamp(23px,2.35vw,32px);line-height:1.45;margin:10px 0 19px;overflow-wrap:anywhere}
+h3{font-size:15px;margin:25px 0 9px;color:var(--teal)}
+#copy p{margin:0 0 10px;line-height:1.85;overflow-wrap:anywhere}
+#copy p:last-child{margin-bottom:0}
+#copy{border-left:3px solid #e59bb3;padding-left:18px}
+.line{justify-content:space-between;gap:8px;flex-wrap:wrap}
+.meta{font-weight:600;color:var(--berry);overflow-wrap:anywhere}
+.links a{display:inline-block;background:#edf5f1;color:#245854;padding:7px 12px;margin:0 7px 7px 0;font-size:14px}
+.links a:hover{background:#dcebe4}
+.actions{margin-top:24px;border-top:1px solid var(--rule);padding-top:16px;flex-wrap:wrap;justify-content:space-between}
+.actions a{padding:6px 10px;font-size:14px;max-width:100%;overflow-wrap:anywhere}
+.hint{margin-top:12px}
+footer{margin:20px 1px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:720px){
+ main{padding:0 14px 10px} header{padding:17px 0 9px} img{width:39px;height:39px}
+ header small{font-size:11px} nav{flex-wrap:wrap;justify-content:space-between;gap:4px} nav button{font-size:14px}
+ .layout{grid-template-columns:1fr;gap:13px}#rows{min-height:0;max-height:188px}
+ aside{padding:8px}#total{padding:2px 10px 6px} .search{flex-wrap:wrap;margin:13px 0}
+ .search label{flex-basis:100%}select{max-width:100%}#copy{padding-left:12px}
+ .action{padding:5px 10px}#detail{min-height:0}footer{font-size:12px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="lead"><img alt="" src="data:image/png;base64,@@EMBLEM@@"><div><h1 id="name"></h1><small id="version"></small></div></div>
+ <button class="action" id="lang" type="button"></button>
+</header>
+<nav id="nav"></nav>
+<div class="search">
+ <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><input id="query" type="search" autocomplete="off"></label>
+ <select id="chapter" hidden></select><button id="reset" type="button" class="action"></button>
+</div>
+<div class="layout">
+ <aside><small id="total" role="status"></small><div id="rows"></div></aside>
+ <article id="detail">
+  <div class="line"><div class="meta" id="meta"></div><button id="save" class="action"></button></div>
+  <h2 id="title"></h2><div id="copy"></div><div id="related"></div><div class="actions" id="actions"></div><p class="hint" id="help"></p>
+ </article>
+</div>
+<footer><span id="privacy"></span><span id="digest"></span></footer>
+</main>
+<script id="source" type="application/json">@@DATA@@</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("source").textContent);
+const $=id=>document.getElementById(id);
+const entries=[...data.pages,...data.quests];
+const book=new Map(entries.map(row=>[row.id,row]));
+const groups=[["单人路线","Solo route"],["FTB 任务","Quests"],["观察手册","Guide"],["收藏","Saved"]];
+const storage="absmod-local-guide-1";
+const bookmarks=new Set();
+let lang=0, tab=0, active="p1", scope="all", canSave=true;
+try{
+ const options=JSON.parse(localStorage.getItem(storage)||"{}");
+ for(const id of options.saved||[]) if(book.has(id)) bookmarks.add(id);
+ if(options.lang===1) lang=1;
+}catch{canSave=false}
+function persist(){
+ try{localStorage.setItem(storage,JSON.stringify({lang,saved:[...bookmarks]}))}
+ catch{canSave=false}
+}
+const say=(zh,en)=>lang?en:zh;
+const title=row=>row.title[lang];
+const plain=value=>value.normalize("NFKC").toLowerCase().replace(/\s+/g,"");
+const index=new Map(entries.map(row=>[row.id,plain([row.id,...row.title,...row.body.flat()].join(" "))]));
+function element(type,text){
+ const node=document.createElement(type);
+ if(text!==undefined) node.textContent=text;
+ return node;
+}
+function label(row){
+ return row.page?say("观察手册 · 第 "+row.page+" 页","Field Guide · p. "+row.page):data.chapters[row.chapter][lang]+" · "+row.id.slice(-4);
+}
+function link(id,text){
+ const a=element("a",text);
+ a.href="#"+id;
+ return a;
+}
+function header(){
+ document.documentElement.lang=lang?"en":"zh-CN";
+ $("name").textContent=say("单人行旅手册","Solo field guide");
+ $("version").textContent="Ab's Mod   /   "+data.version+"   /   NeoForge";
+ $("lang").textContent=say("English","简体中文");
+ $("nav").replaceChildren(...groups.map((titles,n)=>{
+  const b=element("button",titles[lang]);
+  b.setAttribute("aria-pressed",n===tab);
+  b.onclick=()=>{tab=n;scope="all";$("query").value="";render(true)};
+  return b;
+ }));
+ $("reset").textContent=say("重置","Reset");
+ $("query").placeholder=say("搜索全部 · 听锋、#173 或 Bow","Search all · Bow, #173 or 听锋");
+ $("query").setAttribute("aria-label",$("query").placeholder);
+ $("chapter").setAttribute("aria-label",say("按章节筛选","Filter by chapter"));
+ const filters=[[say("全部章节","All chapters"),"all"],[say("新增 54 项","54 new quests"),"new"],
+ ...data.chapters.map((t,i)=>[t[lang],String(i)])];
+ $("chapter").replaceChildren(...filters.map(([t,v])=>new Option(t,v)));
+ $("chapter").value=scope;
+ $("privacy").textContent=canSave?say("离线查阅 · 收藏只保存在当前浏览器，不读取游戏进度。","Offline only. Bookmarks stay in this browser. Game progress is never read."):
+ say("浏览器禁用了本地存储，收藏只在本次打开时保留。","Browser storage is unavailable. Bookmarks last for this visit.");
+ $("digest").textContent="JAR  "+data.hash.slice(0,12);
+}
+function selection(){
+ const raw=plain($("query").value);
+ if(raw) {
+  if(/^#\d+$/.test(raw))return data.pages.filter(p=>p.page===Number(raw.slice(1)));
+  const words=$("query").value.trim().split(/\s+/).map(plain);
+  return entries.filter(r=>words.every(word=>index.get(r.id).includes(word)))
+   .sort((a,b)=>Number(plain(b.title.join(" ")).includes(raw))-Number(plain(a.title.join(" ")).includes(raw)));
+ }
+ if(tab===0)return data.stops.map(id=>book.get(id));
+ if(tab===1)return data.quests.filter(q=>scope==="all"||(scope==="new"?q.chapter===0&&q.guide&&Number(q.guide.slice(1))>=173:String(q.chapter)===scope));
+ if(tab===2)return data.pages;
+ return Array.from(bookmarks,id=>book.get(id));
+}
+function relations(row){
+ const dest=$("related");dest.replaceChildren();
+ function group(heading,ids){
+  if(!ids||!ids.length)return;
+  const div=element("div");div.className="links";
+  div.append(element("h3",heading));
+  for(const id of ids){
+   const target=book.get(id);
+   div.append(link(id,(target.page?"#"+target.page+" · ":"")+title(target)));
+  }
+  dest.append(div);
+ }
+ if(row.page)group(say("对应 FTB 任务","Matching FTB quests"),row.links);
+ else{
+  if(row.guide)group(say("手册原页","Read in the guide"),[row.guide]);
+  group(say("前置任务","Prerequisites"),row.deps);
+  group(say("后续任务","Leads to"),row.following);
+ }
+}
+function render(first=false,reveal=false){
+ const results=selection();
+ if(first||!results.some(row=>row.id===active))active=results[0]?.id||"";
+ const row=book.get(active),position=results.indexOf(row);
+ header();
+ $("chapter").hidden=tab!==1||Boolean(plain($("query").value));
+ $("total").textContent=(plain($("query").value)?say("全部搜索","All results"):groups[tab][lang])+"   /   "+results.length+say(" 条",results.length===1?" entry":" entries");
+ $("rows").replaceChildren(...results.map(item=>{
+  const a=link(item.id);
+  a.setAttribute("aria-current",item===row);
+  a.append(element("small",(bookmarks.has(item.id)?"★  ":"")+label(item)),element("strong",title(item)));
+  return a;
+ }));
+ const current=$("rows").querySelector("[aria-current=true]");
+ if(first)$("rows").scrollTop=0;
+ if(current&&reveal)current.scrollIntoView({block:"nearest"});
+ $("save").hidden=!row;
+ $("meta").textContent=row?label(row):"";
+ $("title").textContent=row?title(row):say("暂无条目","No entries");
+ document.title=$("title").textContent+" · Ab's Mod";
+ $("actions").replaceChildren();$("copy").replaceChildren();$("related").replaceChildren();
+ if(!row){
+  $("help").textContent=tab===3&&!$("query").value?say("打开一条手册或任务，点击「收藏」。","Open a guide page or quest and press Save."):
+   say("试试更短的词，或输入 #173 查看第 173 页。","Try a shorter term or enter #173 for page 173.");
+  return;
+ }
+ $("save").textContent=bookmarks.has(active)?say("★ 已收藏","★ Saved"):say("☆ 收藏","☆ Save");
+ $("save").setAttribute("aria-pressed",bookmarks.has(active));
+ for(const text of row.body[lang])$("copy").append(element("p",text));
+ relations(row);
+ if(position>0)$("actions").append(link(results[position-1].id,say("‹ 上一条","‹ Previous")));
+ $("actions").append(element("span",(position+1)+" / "+results.length));
+ if(position+1<results.length)$("actions").append(link(results[position+1].id,say("下一条 ›","Next ›")));
+ $("help").textContent=row.page?say("游戏内打开观察手册，按 Ctrl+F 搜索 #"+row.page+"，回车翻页。","In the Field Guide press Ctrl+F, search #"+row.page+" and press Enter."):
+  "FTB  "+row.id.slice(1)+say(" · 用标题在游戏内查找。"," · Search the title in game.");
+}
+function navigate(){
+ const id=location.hash.slice(1);
+ if(!book.has(id))return;
+ if(!selection().some(row=>row.id===id)){
+  tab=book.get(id).page?2:1;scope="all";$("query").value="";
+ }
+ active=id;render(false,true);
+}
+window.addEventListener("hashchange",navigate);
+window.addEventListener("resize",()=>{
+ const current=$("rows").querySelector("[aria-current=true]");
+ if(current)$("rows").scrollTop=current.offsetTop-$("rows").offsetTop;
+});
+document.addEventListener("click",e=>{
+ const a=e.target.closest("a");
+ if(a&&a.hash===location.hash){e.preventDefault();navigate()}
+});
+$("save").onclick=()=>{
+ if(bookmarks.has(active))bookmarks.delete(active);else bookmarks.add(active);
+ persist();render();
+};
+$("lang").onclick=()=>{lang=1-lang;persist();render(false,true)};
+$("query").oninput=()=>render(true);
+$("query").onkeydown=e=>{if(e.key==="Enter"&&active&&!e.isComposing){location.hash=active;$("title").scrollIntoView({block:"nearest"})}};
+$("chapter").onchange=e=>{scope=e.target.value;$("query").value="";render(true)};
+$("reset").onclick=()=>{$("query").value="";scope="all";render(true)};
+if(book.has(location.hash.slice(1)))navigate();else render();
+</script>
+</body>
+</html>

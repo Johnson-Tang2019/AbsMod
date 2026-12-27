@@ -1,7 +1,5 @@
 """Two boots of a disposable solo workshop. Use real menus, combat, owner cues and saved inventory."""
 import argparse
-import gzip
-import io
 import json
 from pathlib import Path
 import re
@@ -12,6 +10,7 @@ from uuid import UUID
 from PIL import Image
 
 import run
+from field_nbt import read_player
 from ore_mining import java_tools
 from verify import check, read_table
 
@@ -34,53 +33,6 @@ KILLS = {"cancel-primary": (1, 0, 18, 18), "primary": (1, 1, 18, 20), "cooldown"
 AURAS = ("NONE", "RISE", "TRAIL", "HALO")
 STATES = {"empty": 0, "denied": 0, "fit": 1, "transfer": 1, "refilled": 5, "ready": 5, "cancel-primary": 5,
           "primary": 5, "cooldown": 5, "tide": 39, "changed": 39, "dormant": 39, "cancel-dawn": 39, "dawn": 47, "ember": 63}
-
-
-def read_player(path):
-    """Bounded NBT reader for the four test slots, retaining the original 16-byte UUID fields."""
-    with gzip.open(path, "rb") as f:
-        raw = f.read(2**22)
-    check(len(raw) < 2**22, "Unexpected player size")
-    source = io.BytesIO(raw)
-
-    def take(count):
-        check(0 <= count <= len(raw), "Bad data length")
-        data = source.read(count)
-        check(len(data) == count, "Truncated player data")
-        return data
-
-    def number(size):
-        return int.from_bytes(take(size), "big", signed=True)
-
-    def text():
-        return take(int.from_bytes(take(2), "big")).decode("utf8", "replace")
-
-    def tag(kind, depth):
-        check(depth < 64, "Unexpected player nesting")
-        if 1 <= kind <= 4:
-            return number(1 << (kind-1))
-        if kind in (5, 6):
-            return take(4 << (kind-5))
-        if kind in (7, 11, 12):
-            return take(number(4) * {7: 1, 11: 4, 12: 8}[kind])
-        if kind == 8:
-            return text()
-        if kind == 9:
-            subtype, size = number(1), number(4)
-            check(0 <= size <= len(raw), "Bad list length")
-            return [tag(subtype, depth+1) for _ in range(size)]
-        check(kind == 10, "Unknown NBT kind")
-        value = {}
-        while subtype := number(1):
-            name = text()
-            check(name not in value, "Duplicate NBT key")
-            value[name] = tag(subtype, depth+1)
-        return value
-
-    check(number(1) == 10 and text() == "", "Bad NBT header")
-    result = tag(10, 0)
-    check(source.tell() == len(raw), "Trailing player data")
-    return result
 
 
 def persisted(world, player, team, ids, deadline):

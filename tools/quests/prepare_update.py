@@ -22,12 +22,28 @@ def check(ok, message):
 def read_table(path):
     """Read exported JSON or the subset of SNBT written by FTB Quests 2101.1.37."""
     source = path.read_text(encoding="utf-8-sig")
+
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            check(key not in result, f"Duplicate key {key} in {path}")
+            result[key] = value
+        return result
+
     try:
-        return json.loads(source)
+        return json.loads(source, object_pairs_hook=unique)
     except json.JSONDecodeError:
         pass
 
-    tokens = iter(TOKEN.finditer(source))
+    def matches():
+        index = 0
+        for token in TOKEN.finditer(source):
+            check(not source[index:token.start()].strip(), f"Invalid SNBT in {path}")
+            index = token.end()
+            yield token
+        check(not source[index:].strip(), f"Invalid SNBT in {path}")
+
+    tokens = matches()
     current = next(tokens, None)
 
     def peek():
@@ -71,6 +87,9 @@ def read_table(path):
 
 def comparable(value):
     """Ignore only default fields FTB adds or omits when saving these chapters."""
+    # Numeric SNBT suffixes may change on save, but a flag must never equal a count.
+    if isinstance(value, bool):
+        return ("boolean", value)
     if isinstance(value, list):
         return [comparable(item) for item in value]
     if not isinstance(value, dict):
@@ -81,9 +100,14 @@ def comparable(value):
             continue
         if key == "default_hide_dependency_lines" and field is False:
             continue
-        if key == "icon" and isinstance(field, dict) and field.get("count") == 1:
+        if (key == "icon" and isinstance(field, dict)
+                and not isinstance(field.get("count"), bool) and field.get("count") == 1):
             field = {k: v for k, v in field.items() if k != "count"}
-        result[key] = sorted(field) if key == "dependencies" else comparable(field)
+        if key == "dependencies":
+            check(isinstance(field, list) and all(isinstance(key, str) for key in field),
+                  "Expected a dependency ID list")
+            field = sorted(field)
+        result[key] = comparable(field)
     return result
 
 
@@ -93,6 +117,7 @@ def remap(chapter, ids):
         for obj in [row, *row["tasks"]]:
             obj["id"] = ids.get(obj["id"], obj["id"])
         if "dependencies" in row:
+            check(isinstance(row["dependencies"], list), "Expected a dependency ID list")
             row["dependencies"] = [ids.get(k, k) for k in row["dependencies"]]
     return result
 

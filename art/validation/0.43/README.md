@@ -95,3 +95,12 @@
 | 腾出第一个位置 | 腾出第二个位置 |
 | --- | --- |
 | ![一枚](trophy-first.png) | ![两枚](trophy-both.png) |
+
+## 弓与织霞铳的备技
+
+[原件、弹体及存档核对](../../../docs/RESERVE_ARTS_FIELD.md)。场次 `1798397825298`。同一角色先用弓，再等共享冷却结束后开枪。
+
+| 已付材料 | 出手前 | 命中后 |
+| --- | --- | --- |
+| ![弓装逐风](reserve-bow-paid.png) | ![准备射箭](reserve-bow-ready.png) | ![触发逐风](reserve-bow-active.png) |
+| ![织霞铳装护樱](reserve-gun-paid.png) | ![准备开火](reserve-gun-ready.png) | ![触发护樱](reserve-gun-active.png) |

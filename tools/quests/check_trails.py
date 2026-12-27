@@ -316,6 +316,6 @@ if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--jar", required=True, type=Path)
     parser.add_argument("--baseline", type=Path, help="Previous installed JAR for image and content checks")
-    parser.add_argument("--previous", type=Path, help="Previous 0.15.0 through 0.21.0 absmod_progression.snbt for ID checks")
+    parser.add_argument("--previous", type=Path, help="Existing 0.15.0 or later absmod_progression.snbt for ID checks")
     args = parser.parse_args()
     verify(args.jar, args.baseline, args.previous)

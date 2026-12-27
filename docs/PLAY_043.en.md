@@ -62,3 +62,16 @@ Make a [Vein Lens](VEIN_LENS.md) with a copper ingot, glass pane, amethyst shard
 **Reading the report.** Switch to a blade after firing and the arrow still counts under Bow. Short draws count here, but only full-draw kills earn bow spirit. The gun total combines normal and armor-piercing damage. The hit count cannot tell you how many rounds you fired. Vanilla weapons and unconfirmed sources fall under Other. Each column rounds independently, so the displayed numbers may add up to slightly more or less than the total.
 
 For Twilight Forest or Cataclysm, use **guide + map** to see [optional expeditions](EXPEDITIONS.md). The nine guardians work without either mod.
+
+## Jump from a quest to its own page
+
+These descriptions refer to preparation steps or explain the action without a page number. Use **Ctrl+F** in the Field Guide and enter the number with `#`. Press Enter to open the selected result. Pick the drill you want.
+
+| FTB quest | Page | What counts |
+| --- | --- | --- |
+| First Footfall · 93 | `#173` | Complete a realm trial on pp. 167–172. Select a form, equip a tempered weapon, then tap X on the ground. |
+| Listen · 99 | `#179` | Normal Temper I+ blade, offhand empty. Release attack, then tap use once. Look for the pink bar. |
+| Turn a Blow · 9A | `#180` | Face an ordinary hostile mob and take its melee hit within the six-tick guard window. |
+| Moonrise · 9C | `#182` | Practice on p. 180 first. Parry at night under an open Overworld sky. No kill needed. |
+| Step In · 9D | `#183` | Count the step as tick 0. Land and parry on ticks 6–59 with the same blade in the same slot. |
+| Twice · 9E | `#184` | Parry twice within 10 seconds using the same blade and slot. Wait for the 2-second cooldown and avoid a missed guard. |

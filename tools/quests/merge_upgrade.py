@@ -1,0 +1,139 @@
+"""Prepare a three-way 1.21.1 FTB upgrade without writing to an instance or a world."""
+
+from argparse import ArgumentParser
+from collections import Counter
+from itertools import chain
+import json
+from pathlib import Path
+import re
+
+if __package__:
+    from .prepare_update import ALIASES, MAIN, QUESTS, check, comparable, localized, plan, read_table, remap
+else:
+    from prepare_update import ALIASES, MAIN, QUESTS, check, comparable, localized, plan, read_table, remap
+
+
+LOCALES = ("zh_cn", "en_us")
+MISSING = object()
+
+
+def objects(chapter):
+    """Return owned IDs, never item IDs, labels, or dependency references."""
+    result = [chapter["id"]]
+    for quest in chapter["quests"]:
+        result.append(quest["id"])
+        for section in ("tasks", "rewards"):
+            result.extend(obj["id"] for obj in quest.get(section, []))
+    result.extend(link["id"] for link in chapter.get("quest_links", []))
+    check(all(isinstance(key, str) and re.fullmatch(r"[0-7][0-9a-fA-F]{15}", key)
+              and int(key, 16) > 1 for key in result),
+          "Missing or unsupported FTB object ID")
+    return [key.upper() for key in result]
+
+
+def owned(table, chapter):
+    """Only the localized title and description fields of this one chapter are distributed."""
+    required = {f"chapter.{chapter['id']}.title"}
+    for quest in chapter["quests"]:
+        required.update(f"quest.{quest['id']}.{suffix}" for suffix in ("title", "quest_desc"))
+    check(required <= table.keys(), f"Missing reference keys {sorted(required - table.keys())[:3]}")
+    return {key: table[key] for key in table if key in required}
+
+
+def merge_table(original, local, update):
+    """Never undo local edits, create missing old fields, or overwrite an unrelated chapter."""
+    for table in (original, local, update):
+        check(isinstance(table, dict), "Expected a language table")
+    check(original.keys() <= update.keys(), "Retired keys require manual review")
+    for val in chain(original.values(), local.values(), update.values()):
+        check(isinstance(val, str) or isinstance(val, list) and all(isinstance(line, str) for line in val),
+              "Unsupported language value. Review the original file manually")
+    merged = dict(local)
+    counts = Counter()
+    conflicts = []
+    for key, incoming in update.items():
+        old, existing = original.get(key, MISSING), local.get(key, MISSING)
+        if existing == incoming:
+            counts["current"] += 1
+        elif existing == old:
+            merged[key] = incoming
+            counts["added" if old is MISSING else "updated"] += 1
+        elif incoming == old and existing is not MISSING:
+            counts["custom"] += 1
+        else:
+            conflicts.append(key)
+    counts["unmanaged"] = len(local.keys() - update.keys())
+    return merged, dict(counts), conflicts
+
+
+def prepare(installed, baseline, output):
+    installed, baseline, output = (Path(p).resolve() for p in (installed, baseline, output))
+    check(installed != baseline, "A separate untouched baseline is required")
+    for folder in (installed, baseline, QUESTS.resolve()):
+        check(folder != output and folder not in output.parents, "Choose an output outside all inputs")
+    check(not output.exists(), "Output must be new")
+    current = read_table(installed / "chapters" / MAIN)
+    original = read_table(baseline / "chapters" / MAIN)
+    chapter, retained = plan(current)
+    expected = remap(remap(original, ALIASES), retained)
+    check(comparable(expected) == comparable(remap(current, ALIASES)),
+          "Local chapter differs from the reference. Review quest IDs, rewards and dependencies manually")
+    prefix = {**chapter, "quests": chapter["quests"][:len(expected["quests"])]}
+    check(comparable(expected) == comparable(prefix), "The baseline is not an unchanged chapter prefix")
+    ids = objects(chapter)
+    for other in sorted((installed / "chapters").glob("*.snbt")):
+        if other.name != MAIN:
+            ids.extend(objects(read_table(other)))
+    duplicates = [key for key, amount in Counter(ids).items() if amount > 1]
+    check(not duplicates, "FTB object ID collision " + ", ".join(duplicates[:5]))
+    canonical = read_table(QUESTS / "chapters" / MAIN)
+    tables = {}
+    report = {"before": len(current["quests"]), "after": len(chapter["quests"]),
+              "local_ids": retained, "languages": {}}
+    conflicts = []
+    for locale in LOCALES:
+        relative = Path("lang") / (locale + ".snbt")
+        previous = owned(read_table(baseline / relative), original)
+        reference = localized(localized(previous, ALIASES), retained)
+        additions = localized(owned(read_table(QUESTS / relative), canonical), retained)
+        live = read_table(installed / relative)
+        # Noncanonical, unloaded exports can still have old translation IDs.
+        # Never leave an alias behind, shadow a translation, or reassign someone else's key.
+        fields = owned(live, current)
+        check(fields.keys() == reference.keys(),
+              f"{locale} contains legacy translations. Resolve the alias keys manually")
+        for key, value in fields.items():
+            valid = (isinstance(value, str) and value.strip() if key.endswith(".title") else
+                     isinstance(value, list) and any(isinstance(line, str) and line.strip() for line in value))
+            check(valid, f"Empty or incompatible {locale} translation {key}")
+        tables[locale], counts, keys = merge_table(reference, live, additions)
+        report["languages"][locale] = counts
+        conflicts.extend(locale + " " + key for key in keys)
+    check(not conflicts, "Conflicting translations, no files written\n" + "\n".join(conflicts))
+
+    # All conflict checks finish before even the output directory is created.
+    output.mkdir(parents=True, exist_ok=False)
+    payloads = {Path("chapters") / MAIN: chapter, Path("review.json"): report}
+    payloads.update({Path("lang") / (locale + ".snbt"): table for locale, table in tables.items()})
+    for relative, data in payloads.items():
+        file = output / relative
+        file.parent.mkdir(parents=True, exist_ok=True)
+        with file.open("x", encoding="utf-8", newline="\n") as stream:
+            json.dump(data, stream, indent=2, ensure_ascii=False, allow_nan=False)
+            stream.write("\n")
+        check(read_table(file) == data, "Failed read-back " + str(relative))
+    return report
+
+
+if __name__ == "__main__":
+    cli = ArgumentParser(description=__doc__)
+    cli.add_argument("installed", type=Path, help="Existing config/ftbquests/quests directory")
+    cli.add_argument("baseline", type=Path, help="Untouched matching old export, including chapters/ and lang/")
+    cli.add_argument("output", type=Path, help="New review directory outside all inputs")
+    args = cli.parse_args()
+    try:
+        report = prepare(args.installed, args.baseline, args.output)
+    except (OSError, KeyError, TypeError, ValueError, AttributeError) as error:
+        cli.error(str(error))
+    print(json.dumps(report, indent=2))
+    print("Prepared a review copy only. No installation or saved progress was changed.")
