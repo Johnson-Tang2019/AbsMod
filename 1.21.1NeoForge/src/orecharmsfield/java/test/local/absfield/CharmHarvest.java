@@ -6,11 +6,15 @@ import static test.local.absfield.OreCharmField.check;
 import com.abyssredemption.absmod.enchantment.OreCharms;
 import java.util.UUID;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.event.ClientChatReceivedEvent;
@@ -46,7 +50,7 @@ final class CharmHarvest {
     void begin(ServerPlayer p, CharmLode lane) {
         check(trial == null && p.blockPosition().equals(lane.feet()) && p.onGround() && p.gameMode.isSurvival()
                 && p.canInteractWithBlock(lane.source, 0), "Bad trial start " + lane);
-        lane.checkOre(p);
+        lane.checkOre(p.level());
         var world = p.serverLevel();
         if (lane == CARPET) {
             check(world.getBlockState(lane.feet()).is(Blocks.PINK_CARPET)
@@ -54,11 +58,26 @@ final class CharmHarvest {
             System.out.println("ORE_CHARMS_GUARD CARPET supported=true air=false");
         }
         var pick = p.getMainHandItem();
-        check(p.hasCorrectToolForDrops(world.getBlockState(lane.source), world, lane.source) == (lane != WRONG),
+        check(p.hasCorrectToolForDrops(world.getBlockState(lane.source), world, lane.source) == !lane.weak(),
                 "Invalid pick category");
         int trace = OreCharms.traceLevel(p, pick), gather = OreCharms.gatherLevel(p);
-        check(trace == (lane == LAST ? 0 : lane.rose() ? 2 : 1) && gather == (lane.rose() ? 2 : 1),
+        check(trace == (lane == LAST ? 0 : lane.rose() ? 2 : 1) && gather == (lane.patternedArmor() ? 2 : 1),
                 "Wrong enchantment level " + trace + "/" + gather);
+        if (lane.otherRealm()) {
+            var registry = p.registryAccess().registryOrThrow(Registries.ENCHANTMENT);
+            int silk = pick.getEnchantmentLevel(registry.getHolderOrThrow(Enchantments.SILK_TOUCH));
+            int fortune = pick.getEnchantmentLevel(registry.getHolderOrThrow(Enchantments.FORTUNE));
+            var tool = lane == SILVER_WEAK ? Items.STONE_PICKAXE
+                    : lane == TIDE_WEAK || lane == SILVER_RAW ? Items.IRON_PICKAXE : Items.DIAMOND_PICKAXE;
+            var biome = world.getBiome(lane.source).unwrapKey().orElseThrow().location();
+            check(pick.is(tool) && silk == (lane.silk() ? 1 : 0) && fortune == (tool == Items.IRON_PICKAXE ? 3 : 0)
+                    && p.getInventory().countItem(lane.drop()) == 0, "Wrong realm tool or old sample " + lane);
+            boolean crossing = (lane.source.getX() >> 4) != (lane.second().getX() >> 4);
+            check(crossing == (lane == TIDE_CRYSTAL), "Wrong cross-chunk sample");
+            System.out.println("ORE_CHARMS_REALM " + lane + " world=" + world.dimension().location() + " biome=" + biome
+                    + " tool=" + BuiltInRegistries.ITEM.getKey(tool) + " silk=" + silk + " fortune=" + fortune
+                    + " cross=" + crossing + " drops=" + BuiltInRegistries.ITEM.getKey(lane.drop()));
+        }
         owner = p;
         trial = lane;
         broken = events = joined = notices = amount = distance = 0;
@@ -151,6 +170,9 @@ final class CharmHarvest {
                 || !key.getKey().equals("ore_charms.absmod.trace")) return;
         ++notices;
         var args = key.getArgs();
+        if (OreCharmField.REALMS && args.length == 2 && args[0] instanceof Component mineral
+                && mineral.getContents() instanceof TranslatableContents translated)
+            System.out.println("ORE_CHARMS_TARGET " + translated.getKey());
         distance = args.length == 2 ? Integer.parseInt(args[1].toString()) : -1;
         System.out.println("ORE_CHARMS_MESSAGE distance=" + distance + " text=" + event.getMessage().getString());
     }
@@ -159,16 +181,22 @@ final class CharmHarvest {
         var lane = trial;
         int elapsed = p.server.getTickCount() - begin;
         int delta = p.getInventory().countItem(lane.drop()) - before;
-        boolean spawned = lane != WRONG && lane != CANCEL;
+        boolean spawned = !lane.weak() && lane != CANCEL;
         boolean worn = lane == LAST ? p.getMainHandItem().isEmpty() || p.getMainHandItem().is(lane.drop())
                 : p.getMainHandItem().getDamageValue() == wear + 1;
         check(error == null && owner == p && broken == 1 && elapsed > 10 && worn && p.level().isEmptyBlock(lane.source),
                 "Harvest changed " + lane + " " + error + " count=" + broken);
-        check(events == (lane == WRONG ? 0 : 1) && joined == (spawned ? 1 : 0) && observed == spawned,
+        check(events == (lane.weak() ? 0 : 1) && joined == (spawned ? 1 : 0) && observed == spawned,
                 "Entity lifecycle " + lane + " events=" + events + " joined=" + joined + " observed=" + observed);
         check(distance == lane.message && notices == (distance > 0 ? 1 : 0), "Bad hint " + lane
                 + " distance=" + distance + " received=" + notices);
-        if (lane != WRONG) check(amount > 0 && amount <= (lane.rose() ? 1 : 4), "Excessive harvest");
+        if (!lane.weak()) check(amount > 0 && amount <= (lane.tool() == 9 ? 4 : 1), "Excessive harvest");
+        if (lane.otherRealm()) {
+            var neighbor = p.level().getBlockState(lane.second());
+            check(neighbor.getBlock().asItem() == lane.block()
+                    && neighbor.getValue(com.abyssredemption.absmod.survey.VeinOreBlock.NATURAL),
+                    "Neighbor changed during mining " + lane);
+        }
         if (lane == ROSE) {
             check(p.getInventory().getFreeSlot() == -1 && delta == 0 && entity.isAlive() && !entity.hasPickUpDelay()
                     && entity.distanceToSqr(p) < 1 && entity.getItem().getCount() == amount, "Full inventory bypass");

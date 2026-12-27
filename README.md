@@ -2,7 +2,15 @@
 
 English | [简体中文](README.zh-CN.md)
 
-**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 226 pages plus five journals for guardians (33 pages), landmarks (15), expeditions (22), patrols (6) and trial scores (8). The optional FTB pack contains 319 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
+**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 226 pages plus five journals for guardians (42 pages), landmarks (15), expeditions (22), patrols (6) and trial scores (8). The optional FTB pack contains 319 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
+
+## 0.43.0 · Solo guardian reports
+
+[Play the solo route](docs/PLAY_043.en.md) · [中文路线](docs/PLAY_043.md) · [Combat screenshots](art/validation/0.43/README.md) · [Blade and observer in the same fight](art/validation/0.43/blade-duo.mp4)
+
+Stand and use the Field Guide with a Cherry Crystal in your offhand. Open the solo log, choose a guardian on page 24 and select **Role report**. Try an opening shot with a bow and finish with a blade. Your report shows the boss HP that each weapon actually removed. Switching to the blade while an arrow is in flight keeps that arrow under Bow.
+
+Each guardian keeps its own last solo report. Older victories stay in the log. Their damage breakdown appears after your next solo victory. TaCZ is optional. [How the shares work](docs/GUARDIAN_ROLES.md)
 
 ## 0.42.0 · Two mining enchantments
 
@@ -14,13 +22,13 @@ Use an anvil to enchant the pick with Echo and a chestplate with Glimmer. Wear i
 
 ## 0.41.0 · Five blade returns
 
-Try one cut at a time in first person. The blade picks up from its last visible position and each of the five cuts returns along a different path. Press **]** at rest to adjust the grip. A tracked, unsummoned blade can now keep attacking through an ordinary Mending repair.
+In first person, tap and release. Let the blade settle before trying the next cut. The blade picks up from its last visible position and each of the five cuts returns along a different path. Press **]** at rest to adjust the grip. A tracked, unbound blade can now keep attacking through an ordinary Mending repair.
 
 [Controls](docs/BLADE_WRIST.md) · [In-game comparison](art/validation/0.41/blade-motion.mp4) · [Test notes](docs/BLADE_WRIST_FIELD.md)
 
 ## 0.40.0 · Reserve Arts
 
-Reach Temper II on your own weapon, sneak-use a Resonance Heart in air and open **Reserve Arts**. For a first try choose healing as your main art and socket a spare defense with one Ember Silver Ingot. Defeat an enemy at full health after the shared cooldown. Check the remaining charges in the workshop.
+Reach Temper II on your own weapon, sneak-use a Resonance Heart in air and select the weapon and open **Reserve**. For a first try choose healing as your main art and socket a spare defense with one Ember Silver Ingot. Defeat an enemy at full health after the shared cooldown. Check the remaining charges in the workshop.
 
 [Materials and conditions](docs/RESERVE_ARTS.md) · [Gameplay](art/validation/0.40/README.md) · Guide pages 215–220
 
@@ -134,7 +142,7 @@ Stand and use the field guide in air with paper offhand. In My journal, pin an o
 **0.22.0 · Solo records and boss checklists**
 
 - Stand and use the field guide in air. Hold a cherry crystal offhand for the guardian journal. Page 14 checks altars, supplies and pending rewards. An empty or filled vanilla map opens the expedition journal. Page 12 checks mod availability, progression and gear. Reopen to refresh. [Boss checklists](docs/BOSS_PREFLIGHT.md)
-- Summon a guardian, deal the damage yourself and stay within 32 blocks until you win. Page 24 lists solo records, including your best and latest times, hits and clean wins. Direct hits that cost absorption count. Leaving, dying or receiving damage assistance disqualifies the attempt. Older wins remain intact. Guide pages 147–152 and optional FTB main quests 242–247 explain the goals. [Solo records](docs/SOLO_REVIEW.md)
+- Summon a guardian, deal the damage yourself and stay within 32 blocks until you win. Page 24 lists solo records, including your best and latest times, hits and clean wins. Direct loss of health or absorption counts as taking a hit. A full shield block does not. Leaving, dying or receiving damage assistance disqualifies the attempt. Older wins remain intact. Guide pages 147–152 and optional FTB main quests 242–247 explain the goals. [Solo records](docs/SOLO_REVIEW.md)
 
 **0.21.0 · Blade practice and field trips**
 

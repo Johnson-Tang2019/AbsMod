@@ -40,7 +40,9 @@ final class OreCharmRoute {
         var bench = new CharmWorkshop(run);
         bench.open();
         for (int slot = 9; slot <= 13; ++slot) bench.craft(slot, proof);
+        if (OreCharmField.REALMS) bench.craft(21, proof);
         for (var lane : CharmLode.values()) {
+            if (lane.otherRealm() != OreCharmField.REALMS) continue;
             if (lane == PLACED) place();
             mine(lane);
         }
@@ -52,6 +54,26 @@ final class OreCharmRoute {
 
     private static void checkGear(ServerPlayer p) {
         var inv = p.getInventory();
+        if (OreCharmField.REALMS) {
+            check(p.level().dimension() == TIDE_SILK.realm && p.blockPosition().equals(TIDE_SILK.feet())
+                    && inv.getItem(9).is(Items.IRON_PICKAXE) && inv.getItem(9).getDamageValue() == 2
+                    && inv.getItem(13).is(Items.STONE_PICKAXE) && inv.getItem(13).getDamageValue() == 1
+                    && inv.getItem(21).is(Items.DIAMOND_PICKAXE) && inv.getItem(21).getDamageValue() == 1
+                    && inv.getItem(7).is(Items.DIAMOND_PICKAXE) && inv.getItem(7).getDamageValue() == 2
+                    && inv.getItem(10).is(Items.IRON_CHESTPLATE) && inv.getItem(12).isEmpty()
+                    && p.getItemBySlot(EquipmentSlot.CHEST).is(item("rose_chestplate"))
+                    && OreCharms.gatherLevel(p) == 2 && inv.countItem(Items.ENCHANTED_BOOK) == 0,
+                    "Realm tool durability or armor changed");
+            for (int slot : new int[]{7, 9, 13, 21})
+                check(OreCharms.traceLevel(p, inv.getItem(slot)) == 1, "Lost Vein Echo " + slot);
+            for (var lane : new CharmLode[]{SILVER_RAW, SILVER_SILK, TIDE_CRYSTAL, TIDE_SILK}) {
+                var sample = inv.getItem(sampleSlot(lane));
+                check(sample.is(lane.drop()) && sample.getCount() == inv.countItem(lane.drop()),
+                        "Missing or duplicate mineral " + lane);
+                System.out.println("ORE_CHARMS_KEPT " + lane + " count=" + sample.getCount());
+            }
+            return;
+        }
         check(inv.getItem(9).getDamageValue() == 9 && inv.getItem(11).getDamageValue() == 2
                 && inv.getItem(13).getDamageValue() == 1 && inv.getItem(14).isEmpty()
                 && inv.countItem(Items.COBBLESTONE) == 0 && inv.countItem(Items.ENCHANTED_BOOK) == 0
@@ -72,8 +94,8 @@ final class OreCharmRoute {
     }
 
     private void equip(ServerPlayer p, CharmLode lane) {
-        int next = lane == WRONG ? 13 : lane.rose() ? 11 : lane == LAST ? 14 : 9;
-        int armor = lane.rose() ? 12 : 10;
+        int next = lane.tool();
+        int armor = lane.patternedArmor() ? 12 : 10;
         var inv = p.getInventory();
         if (next != pick) {
             if (pick >= 0) {
@@ -108,14 +130,36 @@ final class OreCharmRoute {
         p.inventoryMenu.broadcastFullState();
     }
 
+    private static int sampleSlot(CharmLode lane) {
+        return switch (lane) {
+            case SILVER_RAW -> 24;
+            case SILVER_SILK -> 25;
+            case TIDE_CRYSTAL -> 26;
+            case TIDE_SILK -> 27;
+            default -> throw new IllegalArgumentException("No realm sample for " + lane);
+        };
+    }
+
+    private static void keepSample(ServerPlayer p, CharmLode lane) {
+        // Only after the native delayed pickup, keep each specimen out of the gear return slots.
+        var inv = p.getInventory();
+        int slot = inv.findSlotMatchingItem(new ItemStack(lane.drop()));
+        int target = sampleSlot(lane);
+        check(slot >= 0 && inv.getItem(target).isEmpty(), "No sample or occupied slot " + lane);
+        inv.setItem(target, inv.removeItemNoUpdate(slot));
+        p.inventoryMenu.broadcastFullState();
+    }
+
     private void mine(CharmLode lane) {
         if (lane != PLACED) run.step("access " + lane, 10, lane::travel);
-        run.until("ground " + lane, mc -> mc.player.onGround() && mc.player.blockPosition().equals(lane.feet())
+        run.until("ground " + lane, mc -> mc.level.dimension() == lane.realm
+                && mc.player.onGround() && mc.player.blockPosition().equals(lane.feet())
                 && mc.level.getBlockState(lane.source).getBlock().asItem() == lane.block());
         run.slot(7);
         run.step("equipment " + lane, 5, p -> equip(p, lane));
         run.act("aim " + lane, 3, mc -> aim(mc, Vec3.atCenterOf(lane.source)));
         run.until("ray " + lane, mc -> target(mc, lane.source) && !mc.player.getMainHandItem().isEmpty());
+        if (lane.otherRealm()) run.photo("ore-" + lane.name().toLowerCase(java.util.Locale.ROOT));
         run.step("observe " + lane, 0, p -> harvest.begin(p, lane));
         run.act("break " + lane, 0, mc -> {
             mc.options.keyAttack.setDown(true);
@@ -131,6 +175,7 @@ final class OreCharmRoute {
         run.act("natural pickup delay", 13, OreCharmField::release);
         run.step("result " + lane, 2, p -> {
             harvest.finish(p);
+            if (lane.otherRealm() && lane.moved) keepSample(p, lane);
             proof.state(p, lane.name(), lane.mask);
         });
     }
@@ -156,7 +201,7 @@ final class OreCharmRoute {
                 && ((BlockHitResult) mc.hitResult).getDirection() == Direction.UP);
         run.act("replace", 6, mc -> KeyMapping.click(mc.options.keyUse.getKey()));
         run.step("placement flag", 1, p -> {
-            PLACED.checkOre(p);
+            PLACED.checkOre(p.level());
             check(p.getInventory().countItem(PLACED.block()) == 0, "Unconsumed ore");
         });
     }

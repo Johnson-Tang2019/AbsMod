@@ -7,6 +7,7 @@ import re
 import time
 
 import run
+from journey_layout import GUARDIAN_PAGES, guardian_pages
 
 BASE = run.ROOT / "build/season22/preflight"
 SCENES = "DAY SAME NIGHT READY FULL PEACE ADVENTURE TRIPS REOPEN KIT BACK".split()
@@ -43,7 +44,7 @@ def observations(path):
     return records
 
 
-def audit(lines, locale):
+def audit(lines, locale, guardians=GUARDIAN_PAGES):
     def fields(name):
         prefix = "PREFLIGHT_" + name + " "
         return [line[len(prefix):] for line in lines if line.startswith(prefix)]
@@ -64,7 +65,7 @@ def audit(lines, locale):
         check(m and m[1] == scene and m[5] == locale, f"Wrong view or locale {row}")
         n = int(m[2])
         expedition = scene in TRIPS
-        check(n >= (22 if expedition else 23) and counts.setdefault(expedition, n) == n
+        check(n == (22 if expedition else guardians) and counts.setdefault(expedition, n) == n
               and 1 <= int(m[3]) <= 14 and (m[4] == "true") == (not expedition and n >= 33),
               f"Wrong journal or clipped text {row}")
     check(fields("READ") == [f"{s} pages={counts[s in TRIPS]} server=true slot=0 paid=0" for s in SCENES],
@@ -80,7 +81,11 @@ def audit(lines, locale):
         name, text = row.split(" ", 1)
         check(name == key and text and ".absmod." not in text and "\ufffd" not in text
               and bool(re.search(r"[\u4e00-\u9fff]", text)) == (locale == "zh_cn"), f"Wrong feedback {row}")
-    views = VIEWS[:5] + (HISTORY if counts[False] >= 33 else []) + VIEWS[5:]
+    history = HISTORY.copy() if counts[False] >= 33 else []
+    if guardians == GUARDIAN_PAGES:
+        history.insert(2, ("first-roles", 34))
+        history.append(("last-roles", 42))
+    views = VIEWS[:5] + history + VIEWS[5:]
     check(fields("VIEW") == [f"{name} page={page}" for name, page in views], "Wrong screenshot sequence")
     return players[0], counts, views
 
@@ -93,7 +98,8 @@ def verify(session, jar, requested=None):
     profile = json.loads(run.read(base / "profile.json"))
     check(profile == {p.name: run.digest(p) for p in (base / "mods").glob("*.jar")}, "Profile changed")
     check(not jar or profile.get(jar.name) == run.digest(jar), "Wrong mod build")
-    owner, counts, views = audit(observations(base / "qa.log"), locale)
+    package, = (base / "mods").glob("absmod-neoforge-*.jar")
+    owner, counts, views = audit(observations(base / "qa.log"), locale, guardian_pages(package))
     for name, _ in views:
         check((base / "screenshots" / f"{name}.png").stat().st_size > 5000, f"No image for {name}")
     save = base / "saves" / f"absmod-preflight-{session}"

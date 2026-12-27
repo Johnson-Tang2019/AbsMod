@@ -2,8 +2,10 @@ package test.local.absfield;
 
 import static test.local.absfield.NineArena.*;
 
+import com.abyssredemption.absmod.boss.GuardianDamage.Source;
 import com.abyssredemption.absmod.boss.GuardianJournal;
 import com.abyssredemption.absmod.boss.GuardianRewards;
+import com.abyssredemption.absmod.boss.GuardianRoleReviews;
 import com.abyssredemption.absmod.item.Petalweaver;
 import dev.ftb.mods.ftbquests.quest.ServerQuestFile;
 import java.util.ArrayList;
@@ -30,7 +32,7 @@ final class NineLog {
         var file = ServerQuestFile.INSTANCE;
         var quest = file.getQuest(0x56D0715C11000000L + suffix);
         check(quest != null && quest.getRewards().isEmpty() && quest.getTasks().size() == 1
-                && quest.getTasks().iterator().next().getId() == 0x56D0715C22600000L + suffix
+                && quest.getTasks().iterator().next().getId() == 0x56D0715C22000000L + suffix
                 && file.getTeamData(p).orElseThrow().isCompleted(quest) == expected, "wrong task " + path);
     }
 
@@ -43,8 +45,10 @@ final class NineLog {
         check(bag.countItem(item("cherry_crystal")) == 10 - count && bag.countItem(Items.GOLDEN_APPLE) == 9 - count
                 && bag.countItem(item("field_guide")) == 1 && bag.countItem(Items.GLASS_BOTTLE) == (count == 9 ? 1 : 0)
                 && p.getStats().getValue(Stats.ITEM_USED.get(Items.GOLDEN_APPLE)) == count, "kit not conserved");
-        var root = p.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG).getCompound("absmod:guardian_reviews");
-        check(root.size() == count, "wrong record count " + root);
+        var persisted = p.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
+        var root = persisted.getCompound("absmod:guardian_reviews");
+        var roles = persisted.getCompound("absmod:guardian_roles");
+        check(root.size() == count && roles.getAllKeys().equals(root.getAllKeys()), "wrong record count " + root);
         int clean = 0;
         var entries = new ArrayList<Entry>();
         for (var kind : KINDS) {
@@ -54,7 +58,19 @@ final class NineLog {
                     && bag.countItem(kind.offering()) == (won ? 0 : 1)
                     && bag.countItem(staff(kind)) == 1 && root.contains(kind.id(), Tag.TAG_COMPOUND) == won,
                     "wrong inventory or missing record " + kind);
-            if (!won) continue;
+            var report = GuardianRoleReviews.snapshot(p, kind);
+            if (!won) {
+                check(report == null, "premature breakdown " + kind);
+                continue;
+            }
+            double measured = reopen ? kind.health() : audit.staffLoss[kind.ordinal()];
+            check(measured == kind.health() && report != null && report.total() == measured,
+                    "missing or partial staff damage " + kind);
+            for (var source : Source.values()) {
+                boolean authorized = source == Source.STAFF;
+                check(report.amount(source) == (authorized ? measured : 0)
+                        && report.shareTenths(source) == (authorized ? 1000 : 0), "role mismatch " + kind + " " + source);
+            }
             var data = root.getCompound(kind.id());
             for (String key : List.of("wins", "best", "last", "hits", "losses", "clean"))
                 check(data.contains(key, Tag.TAG_INT), "missing field " + kind + "/" + key);
@@ -67,9 +83,13 @@ final class NineLog {
             int casts = p.getStats().getValue(Stats.ITEM_USED.get(staff(kind)));
             check(casts >= entry.hits, "missing cast statistics " + kind);
             entries.add(entry);
-            if (reopen || kind.tier() == count)
+            if (reopen || kind.tier() == count) {
                 System.out.println("NINE_ROW rank=" + kind.tier() + " ticks=" + entry.ticks + " hits=" + entry.hits
                         + " losses=" + entry.losses + " clean=" + flawless + " casts=" + casts + " crests=1 pending=0");
+                System.out.println("NINE_REPORT rank=" + kind.tier() + " key=" + kind.id()
+                        + " blade=" + report.blade() + " bow=" + report.bow() + " staff=" + report.staff()
+                        + " gun=" + report.gun() + " other=" + report.other() + " share=" + report.shareTenths(Source.STAFF));
+            }
         }
         flag(p, "nine_guardians", 0x26, count == 9);
         check(GuardianJournal.complete(p) == (count == 9), "wrong finale");

@@ -8,19 +8,19 @@ from zipfile import ZipFile
 
 import index
 import run as field
-from journey_layout import LAST_PAGE, layout, viewport
+from journey_layout import GUARDIAN_PAGES, LAST_PAGE, guardian_pages, layout, viewport
 from verify import check
 
 
 LANGUAGES = ("zh_cn", "en_us")
-BOOKS = {"handbook": LAST_PAGE, "landmarks": 15, "trips": 22, "guardians": 33}
+BOOKS = {"handbook": LAST_PAGE, "landmarks": 15, "trips": 22, "guardians": GUARDIAN_PAGES}
 
 
-def audit(log, locale, lang, last=LAST_PAGE):
+def audit(log, locale, lang, last=LAST_PAGE, guardians=GUARDIAN_PAGES):
     """Read in-game Font results. Do not infer rendered widths from Python strings."""
     rows = [json.loads(line.removeprefix("INDEX_FIT ")) for line in log.splitlines()
             if line.startswith("INDEX_FIT ")]
-    books = BOOKS | {"handbook": last}
+    books = BOOKS | {"handbook": last, "guardians": guardians}
     expected = [(book, n) for book, count in books.items() for n in range(1, count + 1)]
     actual = [(row["book"], row["page"]) for row in rows]
     if actual != expected:
@@ -61,11 +61,13 @@ def verify(base, jar=None, *, compact=False, locale=None):
     actual = viewport(log, locale=locale, compact=compact)
     with ZipFile(package) as archive:
         lang = json.loads(archive.read(f"assets/absmod/lang/{actual}.json"))
-    maxima = audit(log, actual, lang, last)
+    guardians = guardian_pages(package)
+    maxima = audit(log, actual, lang, last, guardians)
+    count = sum((BOOKS | {"handbook": last, "guardians": guardians}).values())
     index.verify(base, jar, archived=True, compact=compact)
-    print("GUIDE_FIT_PASS", base.name, actual, "pages=" + str(sum(BOOKS.values()) - LAST_PAGE + last), "max_lines=" + str(maxima),
+    print("GUIDE_FIT_PASS", base.name, actual, f"pages={count}", "max_lines=" + str(maxima),
           "states=fresh", flush=True)
-    return actual, field.digest(package), last
+    return actual, field.digest(package), count
 
 
 def main():
@@ -103,7 +105,7 @@ def main():
         check(None not in results, "Cannot combine legacy sessions into a full bilingual audit")
         check({r[0] for r in results} == set(LANGUAGES) and len({r[1] for r in results}) == 1,
               "Expected both languages from the same packaged JAR")
-        total = sum(sum(BOOKS.values()) - LAST_PAGE + last for _, _, last in results)
+        total = sum(count for _, _, count in results)
         print("GUIDE_FIT_BILINGUAL", results[0][1][:12], f"pages={total}", flush=True)
 
 

@@ -13,6 +13,7 @@ import tempfile
 import time
 
 import run
+from journey_layout import GUARDIAN_PAGES, guardian_pages
 from verify import check, profile, read_table, records
 
 
@@ -147,6 +148,8 @@ def combat(lines, owner):
 
 
 def validate(base, owner):
+    package, = (base / "mods").glob("absmod-neoforge-*.jar")
+    guardians = guardian_pages(package)
     books = {}
     rows = []
     for phase in PHASES:
@@ -175,9 +178,11 @@ def validate(base, owner):
         for name, view in pages:
             text = base64.b64decode(view["text64"], validate=True).decode("utf-8")
             wins = VIEWS[name]
-            check(view["pages"] == "33" and view["links"] == "9" and int(view["wins"]) == wins and text
+            check(view["pages"] == str(guardians) and view["links"] == "9" and int(view["wins"]) == wins and text
                   and (not wins or all(f"{n / 20:.2f}" in text for n in rows[wins][1:3])), "Wrong book " + name)
             books[name] = text
+        expected = [f"REVIEW_ROLES {name} page=34 return=25" for name, _ in pages] if guardians == GUARDIAN_PAGES else []
+        check([line for line in lines if line.startswith("REVIEW_ROLES ")] == expected, "Missing role links " + phase)
     check(books["reopen"] == books["again"] and len(set(books.values())) == 3, "Wrong reopened journal")
     return rows, books
 

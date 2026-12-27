@@ -63,6 +63,7 @@ public abstract class GuardianEncounter extends PathfinderMob implements Enemy {
     private Vec3 anchor;
     private boolean finished;
     private SoloAttempt solo;
+    private GuardianDamage.Track roleDamage;
     private TreasureHunt.Duel treasure;
     protected Vec3 direction = Vec3.ZERO;
     protected int sequence, turn;
@@ -149,6 +150,7 @@ public abstract class GuardianEncounter extends PathfinderMob implements Enemy {
 
     void start(ServerPlayer player) {
         solo = new SoloAttempt(player.getUUID());
+        roleDamage = new GuardianDamage.Track(getHealth());
         treasure = TreasureHunt.summoned(player, this);
         participants.add(player);
         bar.addPlayer(player);
@@ -207,7 +209,11 @@ public abstract class GuardianEncounter extends PathfinderMob implements Enemy {
     @Override
     protected void actuallyHurt(DamageSource source, float amount) {
         float before = getHealth();
+        var track = roleDamage;
+        if (track != null) track.begin(before);
         super.actuallyHurt(source, amount);
+        if (track != null) track.end(getHealth(), getHealth() < before
+                ? GuardianRoleReviews.source(this, source) : GuardianDamage.Source.OTHER);
         if (getHealth() >= before || !(source.getEntity() instanceof ServerPlayer player)) return;
         if (solo != null) solo.strike(player.getUUID());
         if (participants.add(player)) bar.addPlayer(player);
@@ -244,7 +250,7 @@ public abstract class GuardianEncounter extends PathfinderMob implements Enemy {
             if (solo != null && !source.is(DamageTypes.GENERIC_KILL) && source.getEntity() instanceof ServerPlayer winner) {
                 var result = solo.finish(winner.getUUID(), tickCount);
                 if (result != null && treasure != null) treasure.won(winner);
-                GuardianReviews.record(winner, kind, result);
+                GuardianReviews.record(winner, kind, result, roleDamage);
             }
             MoonveilSigns.bloom((ServerLevel) level(), position());
             sound(SoundEvents.AMETHYST_BLOCK_RESONATE, 1.5F);
@@ -256,6 +262,7 @@ public abstract class GuardianEncounter extends PathfinderMob implements Enemy {
     public void endEncounter() {
         finished = true;
         solo = null;
+        roleDamage = null;
         bar.removeAllPlayers();
         participants.clear();
         contributors.clear();

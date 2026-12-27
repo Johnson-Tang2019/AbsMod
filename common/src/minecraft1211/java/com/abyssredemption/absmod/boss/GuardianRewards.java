@@ -1,6 +1,8 @@
 package com.abyssredemption.absmod.boss;
 
+import javax.annotation.Nullable;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
@@ -51,6 +53,17 @@ public final class GuardianRewards {
         GuardianJournal.onVictory(player, kind);
     }
 
+    /** A type mismatch also makes getList return an empty list. Never treat it as a delivered queue. */
+    @Nullable
+    static ListTag retryQueue(CompoundTag saved) {
+        if (!(saved.get(PENDING) instanceof ListTag prizes)) return null;
+        if (!prizes.isEmpty()) return prizes.getElementType() == Tag.TAG_STRING ? prizes : null;
+        if (prizes.getElementType() == Tag.TAG_END || prizes.getElementType() == Tag.TAG_STRING) {
+            saved.remove(PENDING);
+        }
+        return null;
+    }
+
     /** Called once per second. Process only one token per call, even for unusually large saved lists. */
     public static void retry(ServerPlayer player) {
         if (!MoonveilRitual.survival(player) || player.isChangingDimension() || player.isSleeping()
@@ -58,12 +71,8 @@ public final class GuardianRewards {
         var data = player.getPersistentData();
         if (!data.contains(Player.PERSISTED_NBT_TAG, Tag.TAG_COMPOUND)) return;
         var saved = data.getCompound(Player.PERSISTED_NBT_TAG);
-        if (!saved.contains(PENDING)) return;
-        var prizes = saved.getList(PENDING, Tag.TAG_STRING);
-        if (prizes.isEmpty()) {
-            saved.remove(PENDING);
-            return;
-        }
+        var prizes = retryQueue(saved);
+        if (prizes == null) return;
         // Popping the tail keeps the work constant even if a save contains many bogus entries.
         int last = prizes.size() - 1;
         String id = prizes.getString(last);

@@ -1806,21 +1806,16 @@
   ],
   "quest.56D0715C1100007B.title": "Solo victory",
   "quest.56D0715C1100007B.quest_desc": [
-    "Try the Bell Hare. Combine a book and a raw cod to make the Field Guide. Craft a Cherry Crystal with an amethyst shard, a Fragrant Cherry Blossom and two pink petals. Take two crystals, one cherry plank block and one carrot. Save a crystal to read the journal.",
-    "Stand upright with the guide in your main hand and a crystal offhand. Right-click air. Choose Trip check on page 14 of the guardian journal and select Bell Hare. Reopen the guide after changing gear.",
-    "Use Survival on a non-Peaceful difficulty. In the Overworld set cherry planks flush in the center of a solid 3×3 floor. Clear four blocks above it, including mobs and fluids. Stand outside the square. Hold a crystal in your main hand and a carrot offhand. Sneak-use the top of the planks. A successful summon spends one of each.",
-    "Switch to your weapon. Leave the landing circle and back off for the pulse. At half health wait for the second leap before closing in. All four classes can take part.",
-    "Summon it yourself. Win within five minutes and stay within 32 blocks of the altar. Only your own attacks may take health from the guardian. Leaving, disconnecting or having someone else damage it invalidates this solo attempt.",
-    "Reopen the guardian journal for the review on page 24. Earlier wins and prizes stay intact. Solo records start with new wins and leave the usual rewards and weapon upgrades unchanged.",
-    "Optional help. Stand and use the guide in air with paper offhand. In My journal, open the Solo tab. Pin an unfinished goal, then close the book to see the next step."
+    "Overworld Survival, not Peaceful. Bell Hare needs cherry planks, a carrot and a crystal. Keep a spare crystal.",
+    "Read the guide with crystal offhand. Check p.14. Set planks in a solid 3×3 floor. Clear 4 blocks above.",
+    "Stand outside. Crystal in hand, carrot offhand. Sneak-use plank top. Summon and win alone within 32 blocks in 5 min.",
+    "Reopen. Pick the Hare on p.24 for the Role report."
   ],
   "quest.56D0715C1100007C.title": "Rematch",
   "quest.56D0715C1100007C.quest_desc": [
-    "Use the guide with a Cherry Crystal offhand and open the review on page 24. Choose a guardian you already defeated solo. Borrowing a crest or winning as a group gives no solo credit.",
-    "For a second Bell Hare in non-Peaceful Survival, keep the cherry planks in the center of the solid 3×3 Overworld floor. Clear four blocks above it. Once the previous fight ends, stand outside, hold a fresh crystal and put a carrot offhand. Sneak-use the top of the planks.",
-    "To practice first, see guide pages 141–143. Set a target on separate cherry planks. Stand upright and use a normal Meow Blade on the target. Practice sidestepping and recovering. Exit the drill before fighting and keep the altar clear.",
-    "Summon the same kind again and win within five minutes. For each fight stay within 32 blocks, deal all damage yourself and stay until the end. A helper taking health off the boss or an interruption invalidates that attempt.",
-    "Keep a spare crystal for the journal. Opening it again, changing gear or carrying duplicate trophies cannot add a win."
+    "On journal p.24, pick a boss you beat solo. Clear the target. Use a new crystal and the same offering.",
+    "Stand outside. Sneak-use the altar with crystal in hand and offering offhand. Win both alone in 5 min within 32.",
+    "Reopen p.24. Pick the boss and Role report. Only its last solo win counts. Gun hits add actual damage. No backfill."
   ],
   "quest.56D0715C1100007D.title": "Clean solo win",
   "quest.56D0715C1100007D.quest_desc": [

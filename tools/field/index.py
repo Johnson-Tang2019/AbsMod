@@ -7,7 +7,7 @@ import re
 import time
 
 import run as field
-from journey_layout import layout, viewport
+from journey_layout import GUARDIAN_PAGES, guardian_pages, layout, viewport
 from verify import check, read_table
 
 
@@ -18,6 +18,7 @@ def verify(base, supplied, *, archived=False, compact=False):
     if supplied:
         check(field.digest(supplied) == profile[jar.name], "Different candidate")
     last, _ = layout(jar, archived=archived)
+    guardians = guardian_pages(jar) if last >= 152 else 0
     log = field.read(base / "qa.log")
     check(f"FIELD_PASS index pages={last} search=2 saved=117 last={last} links=4 board=1" in log
           and "FIELD_FAIL" not in log, "Incomplete index check")
@@ -33,18 +34,23 @@ def verify(base, supplied, *, archived=False, compact=False):
         check(("INDEX_TITLES_PASS 203 209" + (" 220" if last >= 220 else "")) in log, "Missing title search")
         check((base / "screenshots/19-alias.png").is_file(), "Missing alias search")
         expected_pictures += 1
+    if guardians == GUARDIAN_PAGES:
+        check((base / "screenshots/20-role-end.png").is_file(), "Missing last guardian role report")
+        expected_pictures += 1
     check(len(pictures) == expected_pictures and all(p.stat().st_size for p in pictures),
           "Missing handbook photographs")
     if last >= 146:
         check((base / "screenshots/14-last.png").is_file(), "Missing last page")
     if last >= 152:
         viewport(log, compact=compact)
-        for name, count in (("landmarks", 15), ("trips", 22), ("guardians", 33)):
+        for name, count in (("landmarks", 15), ("trips", 22), ("guardians", guardians)):
             details = re.findall(rf"(?m)^INDEX_BOOK {name} page=(\d+) lines=(\d+)$", log)
             check([int(page) for page, _ in details] == list(range(1, count + 1))
                   and all(1 <= int(lines) <= 14 for _, lines in details), "Missing or overflowing " + name)
-        check(re.findall(r"(?m)^INDEX_LINK book=(\w+) link=(\d+)$", log)
-              == [("trips", "12"), ("guardians", "14"), ("guardians", "24"), ("guardians", "33")],
+        links = [("trips", "12"), ("guardians", "14"), ("guardians", "24"), ("guardians", "33")]
+        if guardians == GUARDIAN_PAGES:
+            links.extend([("guardians", "42"), ("guardians", "33")])
+        check(re.findall(r"(?m)^INDEX_LINK book=(\w+) link=(\d+)$", log) == links,
               "Wrong preflight or review links")
         check({p.stem for p in pictures} >= {"15-trip-check", "16-guardian-check", "17-review", "18-review-end"},
               "Missing compact journal photographs")

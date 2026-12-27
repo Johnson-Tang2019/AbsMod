@@ -29,7 +29,7 @@ final class PreflightPages {
         this.scene = scene;
         var screen = (GuideBookAccessor) mc.screen;
         pages = screen.absmod$getBook().pages();
-        check(screen.absmod$getPage() == 0 && pages.size() >= (scene.expedition() ? 22 : 23),
+        check(screen.absmod$getPage() == 0 && pages.size() == (scene.expedition() ? 22 : 42),
                 "Missing synchronized pages " + scene + " count=" + pages.size());
         var content = mc.player.getMainHandItem().get(DataComponents.WRITTEN_BOOK_CONTENT);
         check(content != null && visible().equals(content.pages().stream().map(p -> p.raw().getString()).toList()),
@@ -131,6 +131,14 @@ final class PreflightPages {
                 link(24, log);
                 one(log, REVIEW + "empty");
                 link(log, 24);
+                int report = 33 + kind.tier();
+                one(log, "guide.absmod.roles.open");
+                link(log, report);
+                one(report, "entity.absmod." + kind.id());
+                one(report, "guide.absmod.roles.empty");
+                one(report, "guide.absmod.roles.start");
+                link(report, log);
+                link(report, 24);
             }
         }
     }

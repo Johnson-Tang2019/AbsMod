@@ -49,13 +49,21 @@ final class ReviewBook {
     boolean tick(Minecraft mc, BookViewScreen book, String name, ReviewChecks.Record row) {
         var pages = ((GuideBookAccessor)book).absmod$getBook().pages();
         if (++frames == 5) {
-            check(page(book) == 1 && pages.size() == 33, "unexpected guardian book " + pages.size());
-            for (int number = 24; number <= 33; number++) {
+            check(page(book) == 1 && pages.size() == 42, "unexpected guardian book " + pages.size());
+            for (int number = 24; number <= pages.size(); number++) {
                 var page = pages.get(number - 1);
                 int lines = mc.font.split(page, 114).size();
                 check(lines > 0 && lines <= 14 && !page.getString().contains("guide.absmod.")
                         && !page.getString().contains("entity.absmod."), "bad layout " + number + " " + lines);
-                if (number > 24) {
+                if (number > 33) {
+                    var kind = GuardianKind.values()[number - 34];
+                    String title = Component.translatable("entity.absmod." + kind.id()).getString();
+                    var role = number == 34 && row.wins() > 0
+                            ? Component.translatable("guide.absmod.roles.blade", "96.0", "100.0%")
+                            : Component.translatable("guide.absmod.roles.empty");
+                    check(page.getString().contains(title) && page.getString().contains(role.getString()),
+                            "wrong role breakdown " + number);
+                } else if (number > 24) {
                     var kind = GuardianKind.values()[number - 25];
                     String title = Component.translatable("entity.absmod." + kind.id()).getString();
                     check(page.getString().contains(title), "wrong rank " + number);
@@ -82,10 +90,15 @@ final class ReviewBook {
                         && text.contains(label("hits", row.hits(), row.losses())), "wrong battle record " + text);
             }
             photo(mc, name + "-hare");
-            System.out.println("REVIEW_BOOK " + name + " pages=33 links=9 wins=" + row.wins() + " text64="
+            System.out.println("REVIEW_BOOK " + name + " pages=" + pages.size() + " links=9 wins=" + row.wins() + " text64="
                     + Base64.getEncoder().encodeToString(text.getBytes(StandardCharsets.UTF_8)));
-            check(link(book, 24, true), "missing return link");
-        } else if (frames == 26) {
+            check(link(book, 34, true), "missing Bell Hare role link");
+        } else if (frames == 23) {
+            check(page(book) == 34 && link(book, 24, false) && link(book, 25, true), "bad role return links");
+        } else if (frames == 27) {
+            check(page(book) == 25 && link(book, 24, true), "missing return link");
+            System.out.println("REVIEW_ROLES " + name + " page=34 return=25");
+        } else if (frames == 33) {
             check(page(book) == 24, "did not return to the review index");
             photo(mc, name + "-back");
             book.onClose();

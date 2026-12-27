@@ -1,5 +1,7 @@
 # Ab's Mod 文档入口
 
+[0.43 单人生存路线](PLAY_043.md) · [English](PLAY_043.en.md) · [职业战报](GUARDIAN_ROLES.md) · [独战实测](GUARDIAN_ROLES_FIELD.md) · [旧档待领与恢复](GUARDIAN_RETRY.md)
+
 [循脉与拾辉](ORE_CHARMS.md) · [天然矿位与旧档核对](ORE_CHARMS_FIELD.md) · [游戏原图](../art/validation/0.42/README.md)
 
 [第一人称起手与回腕](BLADE_WRIST.md) · [经验修补、光影和动作实测](BLADE_WRIST_FIELD.md) · [同机位录像](../art/validation/0.41/blade-motion.mp4)

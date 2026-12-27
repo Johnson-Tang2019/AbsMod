@@ -105,7 +105,12 @@ public final class NineReviewField {
                     && name.equals(integrated.getWorldData().getLevelName()), "unexpected world");
             if (!mc.isWindowActive()) mc.setWindowActive(true);
             check(audit.problem == null, audit.problem);
-            check(++age < 23000 && age - since < (phase == Phase.BATTLE ? 2500 : 400), "phase timeout");
+            int timeout = switch (phase) {
+                case BATTLE -> 2500;
+                case SWAP -> 1200;
+                default -> 400;
+            };
+            check(++age < 23000 && age - since < timeout, "phase timeout");
             if (phase == Phase.TRAVEL && mc.screen != null) return;
             if (mc.screen != null && !(mc.screen instanceof BookViewScreen))
                 throw new AssertionError("unexpected screen " + mc.screen);
@@ -291,7 +296,7 @@ public final class NineReviewField {
                         && player.getOffhandItem().is(item("cherry_crystal")), "guide changed kit");
                 done = true;
                 System.out.println("FIELD_PASS nine reopen=" + reopen
-                        + " wins=9 records=9 regions=3 crests=9 handbook=226 journal=33 chapter=319");
+                        + " wins=9 records=9 regions=3 crests=9 " + screens.sizes());
                 mc.stop();
             }
         }

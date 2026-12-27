@@ -67,7 +67,7 @@ public final class ReadingRoutesField extends RouteProbe {
         index();
         reopen();
         alternate("landmarks", () -> Items.COMPASS.getDefaultInstance(), 15);
-        alternate("guardians", () -> item("cherry_crystal"), 33);
+        alternate("guardians", () -> item("cherry_crystal"), 42);
         alternate("expeditions", () -> Items.MAP.getDefaultInstance(), 22);
         alternate("techniques", () -> Items.FEATHER.getDefaultInstance(), 8);
         finish("topics=8 steps=48 unique=47 side=4");

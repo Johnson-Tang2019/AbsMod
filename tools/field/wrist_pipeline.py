@@ -4,12 +4,30 @@ import argparse
 from pathlib import Path
 import re
 import subprocess
+from zipfile import ZipFile
 
 from blade_wrist import tool
 import run
 import shader_profile as shaders
 import wrist_showcase as wrist
 from verify import check
+
+
+def hand_passes(base, renderer, offhand):
+    """Read the glass layer override from the verified pack. Stained glass is already translucent."""
+    check(offhand in ("glass", "pink_stained_glass"), "Unrecognized glass sample")
+    if not shaders.shaders_enabled(renderer):
+        return 1
+    if offhand == "pink_stained_glass":
+        return 2
+    with ZipFile(base / "shaderpacks" / shaders.active_pack(renderer)) as pack:
+        text = pack.read("shaders/block.properties").decode("utf-8-sig")
+    # The pinned Complementary packs override clear glass. MakeUp keeps its vanilla layer.
+    layers = re.sub(r"\\\r?\n", " ", text)
+    names = re.findall(r"(?m)^[ \t]*layer\.translucent[ \t]*=[ \t]*([^#\r\n]*)", layers)
+    translucent = any(block in ("glass", "minecraft:glass") for line in names for block in line.split())
+    check(translucent == (renderer in ("prism", "unbound")), "Unexpected clear glass layer in shader pack")
+    return 2 if translucent else 1
 
 
 def inspect(jar, identity, negative):
@@ -47,10 +65,13 @@ def inspect(jar, identity, negative):
               "Not the requested original double-draw failure")
         label = "WRIST_DUPLICATE_REPRODUCED"
     else:
-        wrist.verify(base, jar, renderer, True)
+        take = wrist.verify(base, jar, renderer, True)
         rows = wrist.rows(log.splitlines(), "HAND_PASS")
-        required = 2 if shaders.shaders_enabled(renderer) else 1
-        check(all(int(row["hand_events"]) == required for row in rows), "Glass did not exercise expected passes")
+        offhand = take["setup"]["offhand"]
+        required = hand_passes(base, renderer, offhand)
+        check(len(rows) == len(wrist.SHOTS) and all(int(row["hand_events"]) == required for row in rows),
+              "Glass did not exercise expected passes")
+        print("WRIST_CHECKED_HANDS", identity, offhand, "per_shot", required, "samples", len(rows))
         label = "WRIST_PASS_ORDER_OK"
     print(label, identity, renderer, "iris", gate, "blade", draw, "class", run.digest(binary), flush=True)
 

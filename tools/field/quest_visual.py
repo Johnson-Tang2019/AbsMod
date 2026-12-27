@@ -22,7 +22,8 @@ GUN_PRACTICE = RANGED + "B1 B2 B3 B4 B5 B6".split()
 ORIGINAL_GEOLOGY = GUN_PRACTICE + "B7 B8 B9 BA BB BC".split()
 GEOLOGY = ["01"] + ORIGINAL_GEOLOGY
 RESERVE = GEOLOGY + "BD BE BF C0 C1 C2".split()
-IDS = RESERVE + "C3 C4 C5 C6 C7 C8".split()
+ORIGINAL_BOOKS = RESERVE + "C3 C4 C5 C6 C7 C8".split()
+IDS = ORIGINAL_BOOKS[:3] + ['7B', '7C'] + ORIGINAL_BOOKS[3:]
 BASE = run.ROOT / "build/field/quest-visual"
 QUESTS = run.ROOT / "quest-packs/ftb-1.21.1/config/ftbquests/quests"
 
@@ -132,6 +133,8 @@ def verify(root, jar, original, *, reviewing):
         ids = GEOLOGY
     if reviewing and installed.name.startswith(("absmod-neoforge-0.40.", "absmod-neoforge-0.41.")):
         ids = RESERVE
+    if reviewing and installed.name.startswith("absmod-neoforge-0.42."):
+        ids = ORIGINAL_BOOKS
     locale, = re.findall(r"(?m)^lang:(en_us|zh_cn)$", run.read(root / "options.txt"))
     lang, sha = verify_pack(root, original, locale)
     verify_text(run.read(root / "qa.log"), lang, locale, ids)

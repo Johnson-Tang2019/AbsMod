@@ -143,14 +143,19 @@ def receipt(log, mode):
     return {"level": end, "timestamp": stamp}
 
 
-def verify_pair(first_id, second_id, instance):
-    """Check an installed upgrade and its bilingual replay against the same original team."""
-    check(instance is not None and profile_source(instance) == "instance", "Expected a live installation")
+def verify_pair(first_id, second_id, instance, *, rehearsal=False):
+    """Verify either an isolated rehearsal or a live profile without mixing their evidence."""
+    expected = "rehearsal" if rehearsal else "instance"
+    check(instance is not None and profile_source(instance) == expected,
+          "Expected an isolated build profile" if rehearsal else "Expected a live installation")
     check(first_id != second_id and all(re.fullmatch(r"[0-9]{13}", key) for key in (first_id, second_id)),
           "Expected two different numeric session IDs")
     first, second = BASE / first_id, BASE / second_id
     start, end = (read_table(folder / "reopen.json") for folder in (first, second))
-    check(start["source"] == "instance" and end["source"] == "resaved", "Expected an installed run then a resave")
+    check(start["source"] == expected and end["source"] == "resaved", "Wrong source for initial run or resave")
+    check(start.get("baseline") is None and end.get("baseline") is None,
+          "Both passes must use the current release")
+    check(start["sha256"] == end["sha256"] and start["file"] == end["file"], "Release changed during replay")
     check({start["locale"], end["locale"]} == {"zh_cn", "en_us"}, "Expected both languages")
     check(start["name"] == "absmod-guardians-" + first_id and end["name"] == "absmod-guardians-" + second_id
           and end["copiedFrom"] == start["name"], "Replays are not consecutive")
@@ -170,7 +175,8 @@ def verify_pair(first_id, second_id, instance):
         verify(folder, instance)
     check(read_table(first / "rendered-links.json") == read_table(second / "rendered-links.json"),
           "Quest links changed after resaving")
-    print("REOPEN_PAIR_PASS", source[1], first_id, second_id, "teams=" + str(len(before)),
+    label = "REOPEN_REHEARSAL_PAIR_PASS" if rehearsal else "REOPEN_PAIR_PASS"
+    print(label, source[1], first_id, second_id, "teams=" + str(len(before)),
           "level=" + str(start["receipt"]["level"]), "timestamp=" + str(start["receipt"]["timestamp"]))
 
 
@@ -185,14 +191,18 @@ def main():
                          help="Claim the test XP on a copy, using the source test's matching older JAR and chapter")
     cli.add_argument("--compile-only", action="store_true")
     cli.add_argument("--verify", help="Read a completed numeric test ID without starting another client")
-    cli.add_argument("--verify-pair", nargs=2, metavar=("INSTALLED", "RESAVED"),
-                     help="Check two linked bilingual reward replays against --instance and the original team")
+    pairs = cli.add_mutually_exclusive_group()
+    pairs.add_argument("--verify-pair", nargs=2, metavar=("INSTALLED", "RESAVED"),
+                       help="Require a pair recorded against a live installation and the original team")
+    pairs.add_argument("--verify-rehearsal", nargs=2, metavar=("PREPARED", "RESAVED"),
+                       help="Check a prepared profile under build/ and its bilingual replay, never a live installation")
     cli.add_argument("--timeout", type=int, default=420)
     args = cli.parse_args()
-    if args.verify_pair:
+    if args.verify_pair or args.verify_rehearsal:
         if not args.instance or args.verify or args.source or args.compile_only:
-            cli.error("Use --verify-pair INSTALLED RESAVED with --instance only")
-        verify_pair(*args.verify_pair, args.instance)
+            cli.error("Supply one pair of session IDs with --instance only")
+        verify_pair(*(args.verify_pair or args.verify_rehearsal), args.instance,
+                    rehearsal=args.verify_rehearsal is not None)
         return
     if args.verify:
         check(re.fullmatch("[0-9]{13}", args.verify), "Invalid ID")

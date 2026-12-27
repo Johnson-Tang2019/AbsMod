@@ -36,6 +36,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Husk;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameRules;
@@ -65,6 +66,8 @@ public final class WristShowcaseField {
     private record Action(String name, int delay, Predicate<Minecraft> run) {}
     private static final BlockPos HOME = new BlockPos(1000, 174, 1000);
     private static final int LIFE = 800;
+    private static final boolean STAINED = Boolean.getBoolean("absmod.wristStained");
+    private static final Item OFF_HAND_BLOCK = STAINED ? Items.PINK_STAINED_GLASS : Items.GLASS;
     private final String world = System.getProperty("absmod.wristWorld", "");
     private final String pack = System.getProperty("absmod.wristPack", "");
     private final ArrayDeque<Action> queue = new ArrayDeque<>();
@@ -155,7 +158,7 @@ public final class WristShowcaseField {
         bag.setItem(0, blade);
         bag.setItem(1, Items.DIAMOND_SWORD.getDefaultInstance());
         bag.setItem(2, item("dark_meow_blade_stage_8"));
-        player.setItemInHand(InteractionHand.OFF_HAND, Items.GLASS.getDefaultInstance());
+        player.setItemInHand(InteractionHand.OFF_HAND, OFF_HAND_BLOCK.getDefaultInstance());
         player.inventoryMenu.broadcastFullState();
         target = EntityType.HUSK.create(level);
         target.moveTo(feet.x, feet.y, feet.z + 2.5, 180, 0);
@@ -169,7 +172,7 @@ public final class WristShowcaseField {
         check(level.addFreshEntity(target), "Spawn failed");
         targetId = target.getId();
         System.out.println("WRIST_SETUP owner=" + player.getUUID() + " dummy=" + target.getUUID()
-                + " assisted=true health=" + LIFE + " temper=1 offhand=glass");
+                + " assisted=true health=" + LIFE + " temper=1 offhand=" + (STAINED ? "pink_stained_glass" : "glass"));
     }
 
     private void damage(LivingDamageEvent.Post event) {
@@ -208,7 +211,7 @@ public final class WristShowcaseField {
     private void equip(int slot) {
         act("hotbar " + slot, 10, mc -> KeyMapping.click(mc.options.keyHotbarSlots[slot].getKey()));
         waitFor("selected " + slot, mc -> mc.player.getInventory().selected == slot
-                && mc.player.getOffhandItem().is(Items.GLASS) && BladeMotionPlayer.pose(mc.player, .5F) == null);
+                && mc.player.getOffhandItem().is(OFF_HAND_BLOCK) && BladeMotionPlayer.pose(mc.player, .5F) == null);
     }
 
     private void schedule() {
@@ -222,7 +225,7 @@ public final class WristShowcaseField {
             };
         });
         waitFor("ready", mc -> BladeMotionPlayer.isReady() && BladeCombatClient.isAvailable() && mc.player.onGround()
-                && mc.player.blockPosition().equals(HOME) && mc.player.getOffhandItem().is(Items.GLASS));
+                && mc.player.blockPosition().equals(HOME) && mc.player.getOffhandItem().is(OFF_HAND_BLOCK));
         for (var arm : new HumanoidArm[]{HumanoidArm.RIGHT, HumanoidArm.LEFT}) {
             act("change hand " + arm, 14, mc -> {
                 mc.options.mainHand().set(arm);
@@ -321,7 +324,7 @@ public final class WristShowcaseField {
             } else check(WristFrames.draws == 1 && pose != null,
                     "Expected one hand draw " + WristFrames.problem + " " + WristFrames.diagnostic());
             if (shot.count == 0) System.out.println("WRIST_HAND_PASS shot=" + shot.name + " " + WristFrames.diagnostic());
-            check(mc.player.getMainArm() == shot.arm && mc.player.getOffhandItem().is(Items.GLASS), "Hands changed");
+            check(mc.player.getMainArm() == shot.arm && mc.player.getOffhandItem().is(OFF_HAND_BLOCK), "Hands changed");
             boolean active = shot.received >= 0;
             float age = active ? mc.level.getGameTime() - shot.received + pose.partial() + shot.catchUp : -1;
             // The first two real draws are mandatory even if both arrived within the same game tick.

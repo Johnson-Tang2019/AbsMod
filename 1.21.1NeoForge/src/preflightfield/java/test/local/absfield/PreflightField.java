@@ -140,9 +140,12 @@ public final class PreflightField {
                     if (reading.history()) click((BookViewScreen) mc.screen, 24);
                 });
                 history(24, "battle-log", 25);
-                history(25, "first-empty", 24);
+                history(25, "first-empty", 34);
+                history(34, "first-roles", 25);
+                history(25, null, 24);
                 history(24, null, 33);
-                history(33, "last-empty", 24);
+                history(33, "last-empty", 42);
+                history(42, "last-roles", 24);
             }
             case NIGHT, READY, FULL, PEACE, ADVENTURE -> {
                 follow(6);

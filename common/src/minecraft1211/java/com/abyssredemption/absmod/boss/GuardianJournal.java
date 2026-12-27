@@ -24,6 +24,7 @@ public final class GuardianJournal {
     private static final int JADE = 0x126449;
     private static final int CHECKLIST = 14;
     private static final int REVIEW = 24;
+    private static final int ROLES = 33;
 
     private GuardianJournal() {}
 
@@ -95,6 +96,7 @@ public final class GuardianJournal {
         if (player instanceof ServerPlayer server) {
             addChecklist(server, pages);
             addReviews(server, pages);
+            addRoles(server, pages);
         }
         return pages;
     }
@@ -163,6 +165,35 @@ public final class GuardianJournal {
         return Component.translatable("guide.absmod.review." + key, args);
     }
 
+    private static MutableComponent roles(String key, Object... args) {
+        return Component.translatable("guide.absmod.roles." + key, args);
+    }
+
+    private static void addRoles(ServerPlayer owner, List<Filterable<Component>> pages) {
+        for (var kind : GuardianKind.values()) {
+            var page = Component.literal(kind.rankLabel() + " ")
+                    .append(Component.translatable("entity.absmod." + kind.id())).withColor(INK)
+                    .append("\n").append(roles("title").withColor(ROSE));
+            var damage = GuardianRoleReviews.snapshot(owner, kind);
+            if (damage == null) {
+                boolean won = GuardianReviews.snapshot(owner, kind).wins() > 0;
+                page.append("\n").append(roles(won ? "old" : "empty"))
+                        .append("\n").append(roles("start"));
+            } else {
+                page.append("\n").append(roles("total", String.format(java.util.Locale.ROOT, "%.1f", damage.total())));
+                for (var source : GuardianDamage.Source.values()) {
+                    var key = source.name().toLowerCase(java.util.Locale.ROOT);
+                    page.append("\n").append(roles(key, damage.points(source), damage.share(source))
+                            .withColor(damage.amount(source) > 0 ? JADE : INK));
+                }
+                page.append("\n").append(roles("note"));
+            }
+            page.append("\n").append(link(roles("back"), REVIEW + kind.tier(), ROSE))
+                    .append("  ").append(link(review("back"), REVIEW, ROSE));
+            pages.add(Filterable.passThrough(page));
+        }
+    }
+
     private static void addReviews(ServerPlayer owner, List<Filterable<Component>> pages) {
         var index = review("title").withColor(ROSE);
         pages.add(Filterable.passThrough(index));
@@ -185,6 +216,7 @@ public final class GuardianJournal {
                         .append("\n").append(review(record.losses() == 0 ? "steady" : "evade").withColor(JADE));
             }
             page.append("\n").append(review("tip." + kind.id()))
+                    .append("\n").append(link(roles("open"), ROLES + kind.tier(), ROSE))
                     .append("\n").append(link(review("back"), REVIEW, ROSE))
                     .append("  ").append(link(label("tactics"), kind.tier() + 2, ROSE))
                     .append("  ").append(link(label("check"), CHECKLIST + kind.tier(), ROSE));

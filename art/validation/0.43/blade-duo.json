@@ -1,0 +1,3930 @@
+{
+  "session": "1798396160086",
+  "release": "absmod-neoforge-0.43.0+1.21.1.jar",
+  "sha256": "ddfef392b154d3e65628b545443525d4d34dc41981809cad2fbcce61344775db",
+  "fps": 10,
+  "sources": [
+    "MakeUp-UltraFast-9.6a.zip",
+    "none"
+  ],
+  "captures": 327,
+  "chapters": [
+    {
+      "scene": "START",
+      "title": "右手一阶",
+      "start": 0,
+      "end": 34
+    },
+    {
+      "scene": "POSE",
+      "title": "右手正面，关闭刀光",
+      "start": 35,
+      "end": 69
+    },
+    {
+      "scene": "FLOW",
+      "title": "右手九阶，背面连斩",
+      "start": 70,
+      "end": 105
+    },
+    {
+      "scene": "FAST",
+      "title": "左手九阶",
+      "start": 106,
+      "end": 140
+    },
+    {
+      "scene": "DARK",
+      "title": "左手暗黑",
+      "start": 141,
+      "end": 175
+    },
+    {
+      "scene": "HEAVY",
+      "title": "左手重击",
+      "start": 176,
+      "end": 208
+    },
+    {
+      "scene": "INTERRUPT",
+      "title": "左手中断蓄力",
+      "start": 209,
+      "end": 241
+    }
+  ],
+  "frames": [
+    {
+      "scene": "START",
+      "tick": 4,
+      "own": {
+        "file": "01-start-004.png",
+        "sha256": "7ea375a636ecf84c04633b7dacced799fc7993783861481cd9f9afdfe7419cc9",
+        "sequence": 0,
+        "millis": 553288100
+      },
+      "other": {
+        "file": "01-start-004.png",
+        "sha256": "956ecde3db899e2ef97d126ada527096f6d1656c0d75b7a6517ea474bb3a46a5",
+        "sequence": 0,
+        "millis": 553288098
+      }
+    },
+    {
+      "scene": "START",
+      "tick": 5,
+      "own": {
+        "file": "01-start-005.png",
+        "sha256": "43433b064836178d7669c864f3d6c8a04c690197db2df12140d95d0768b87fcf",
+        "sequence": 0,
+        "millis": 553288151
+      },
+      "other": {
+        "file": "01-start-005.png",
+        "sha256": "9a75a7e5387881bdeffb493bf328d5b893ce265bc82fbf064ef53c7529d097f8",
+        "sequence": 0,
+        "millis": 553288149
+      }
+    },
+    {
+      "scene": "START",
+      "tick": 6,
+      "own": {
+        "file": "01-start-006.png",
+        "sha256": "2302524c32bbc7e7306ca28b6c46e23614e10a16f2e97c053cb354fba178fa13",
+        "sequence": 0,
+        "millis": 553288201
+      },
+      "other": {
+        "file": "01-start-006.png",
+        "sha256": "155d5158bce6c940533b8f990d7d3f639e6b5a3dafb93f4ab72eb81c20f9e416",
+        "sequence": 0,
+        "millis": 553288199
+      }
+    },
+    {
+      "scene": "START",
+      "tick": 7,
+      "own": {
+        "file": "01-start-007.png",
+        "sha256": "84621e6580f264ebebcf4f52402535051be6624178a554714804fd71959f4516",
+        "sequence": 0,
+        "millis": 553288252
+      },
+      "other": {
+        "file": "01-start-007.png",
+        "sha256": "e1693085744e9e0c6d766663e782f7795df6f0789adf689117871919d02bbe3d",
+        "sequence": 0,
+        "millis": 553288250
+      }
+    },
+    {
+      "scene": "START",
+      "tick": 8,
+      "own": {
+        "file": "01-start-008.png",
+        "sha256": "182d6610dd661a1812592bcde105d92d4bf09c698e79e97ecd26f13be833539a",
+        "sequence": 0,
+        "millis": 553288304
+      },
+      "other": {
+        "file": "01-start-008.png",
+        "sha256": "e875682a95e4b7f1cdf50a6db1de61a17e795d5264e4a17ae468554a794fe608",
+        "sequence": 0,
+        "millis": 553288301
+      }
+    },
+    {
+      "scene": "START",
+      "tick": 9,
+      "own": {
+        "file": "01-start-009.png",
+        "sha256": "eafe15d51eee58b139535fbbc7d9da4bb54d80b775d77792db1b3778c9414bb0",
+        "sequence": 1,
+        "millis": 553288357
+      },
+      "other": {
+        "file": "01-start-009.png",
+        "sha256": "baab93e0ac614ea4a0727146f38a4278254d089b4a015a58e05bce2fafb7c9f3",
+        "sequence": 1,
+        "millis": 553288351
+      }
+    },
+    {
+      "scene": "START",
+      "tick": 10,
+      "own": {
+        "file": "01-start-010.png",
+        "sha256": "848b92e589924389dc5af5dcbe09ee7afa14bfada42b473279326df7f181b853",
+        "sequence": 1,
+        "millis": 553288391
+      },
+      "other": {
+        "file": "01-start-010.png",
+        "sha256": "9a3e9d8adf08126acd517bba334cc3e87c6163078e71606fea2c6acebe42452d",
+        "sequence": 1,
+        "millis": 553288401
+      }
+    },
+    {
+      "scene": "START",
+      "tick": 11,
+      "own": {
+        "file": "01-start-011.png",
+        "sha256": "e0c65dbc32b3d2b26923f77f15a7fe6a350b1a0cad607492bef6c7ccd9a742fb",
+        "sequence": 1,
+        "millis": 553288440
+      },
+      "other": {
+        "file": "01-start-011.png",
+        "sha256": "b32f49c91fb7807384651ab69cd2cbd85a426e8a17e437b89587a7d057bdc893",
+        "sequence": 1,
+        "millis": 553288452
+      }
+    },
+    {
+      "scene": "START",
+      "tick": 12,
+      "own": {
+        "file": "01-start-012.png",
+        "sha256": "f474d9a20814842e38161b31e4678643255fdb774bcf7e318171ce177b2b1e11",
+        "sequence": 1,
+        "millis": 553288489
+      },
+      "other": {
+        "file": "01-start-012.png",
+        "sha256": "1d194c834768092ea6cf46ffccdaf0b590fc97a2d4b43c73b031b691c476f3af",
+        "sequence": 1,
+        "millis": 553288503
+      }
+    },
+    {
+      "scene": "START",
+      "tick": 13,
+      "own": {
+        "file": "01-start-013.png",
+        "sha256": "e8cf0fe37e1811b21cb8f36740ec6a2d7c6219bc7093d72452ca007c842aae9b",
+        "sequence": 1,
+        "millis": 553288541
+      },
+      "other": {
+        "file": "01-start-013.png",
+        "sha256": "7816e29b1566193e175e6ccb090672cb1419211a65d9f5edb035b0c769b36c5a",
+        "sequence": 1,
+        "millis": 553288553
+      }
+    },
+    {
+      "scene": "START",
+      "tick": 14,
+      "own": {
+        "file": "01-start-014.png",
+        "sha256": "326864cdc11e8fcfc0b9685405320ccfa32c0ddaa3d979c654d718664076a783",
+        "sequence": 1,
+        "millis": 553288590
+      },
+      "other": {
+        "file": "01-start-014.png",
+        "sha256": "a2b5b5916cfc97a672b9d6819320daddf58fef2ff27eabfa8a0a0ecbaa816ad9",
+        "sequence": 1,
+        "millis": 553288605
+      }
+    },
+    {
+      "scene": "START",
+      "tick": 15,
+      "own": {
+        "file": "01-start-015.png",
+        "sha256": "9f4e599e36fd506c75cecc78e573f383fe83ce58f6724e987592f6d0efbb267b",
+        "sequence": 1,
+        "millis": 553288641
+      },
+      "other": {
+        "file": "01-start-015.png",
+        "sha256": "0c01014e12b170e8e2bfed631c96b742520c613a316b20c16d9f037c1a3c845e",
+        "sequence": 1,
+        "millis": 553288658
+      }
+    },
+    {
+      "scene": "START",
+      "tick": 16,
+      "own": {
+        "file": "01-start-016.png",
+        "sha256": "d4dca8aadb6f318b4d03201074042494252b05a78eebba73c66acffcaef94643",
+        "sequence": 1,
+        "millis": 553288693
+      },
+      "other": {
+        "file": "01-start-016.png",
+        "sha256": "03b9eae051ea29226da8c532b9d4f181ff0ce15fb7bc547f00c778f9f8852dd2",
+        "sequence": 1,
+        "millis": 553288705
+      }
+    },
+    {
+      "scene": "START",
+      "tick": 17,
+      "own": {
+        "file": "01-start-017.png",
+        "sha256": "aa91437d10a26d051648af815c6d1ef37019e5960c987cee404036df8b10f9ad",
+        "sequence": 1,
+        "millis": 553288742
+      },
+      "other": {
+        "file": "01-start-017.png",
+        "sha256": "0a993723f6e5618523332a8166cd3739e4df1da161202aa75524faf7ccc2369f",
+        "sequence": 1,
+        "millis": 553288755
+      }
+    },
+    {
+      "scene": "START",
+      "tick": 18,
+      "own": {
+        "file": "01-start-018.png",
+        "sha256": "5ef5ff144a51a2268ba7adfafcee5489cdde3d4ce0c553fe690389e09f07287c",
+        "sequence": 1,
+        "millis": 553288792
+      },
+      "other": {
+        "file": "01-start-018.png",
+        "sha256": "796411bd7dac2097a956057a2e65d4ed919602f73b654b12c40651ce49a37807",
+        "sequence": 1,
+        "millis": 553288806
+      }
+    },
+    {
+      "scene": "START",
+      "tick": 19,
+      "own": {
+        "file": "01-start-019.png",
+        "sha256": "17c62d50a5c82e12039b5a5ca0d806244bdc8bffae97cfcd52a17ea4477dd55f",
+        "sequence": 1,
+        "millis": 553288842
+      },
+      "other": {
+        "file": "01-start-019.png",
+        "sha256": "45164784a1fcb80db27b125fa22c58884ea36ddea17c9bc7ecfbc8c493ac17cd",
+        "sequence": 1,
+        "millis": 553288855
+      }
+    },
+    {
+      "scene": "START",
+      "tick": 20,
+      "own": {
+        "file": "01-start-020.png",
+        "sha256": "870e9ea8dc83c836bb97afa009cbb0cbca39c267a8538b224c5798218cf25b06",
+        "sequence": 1,
+        "millis": 553288892
+      },
+      "other": {
+        "file": "01-start-020.png",
+        "sha256": "e1f8368b735473b93de48244055c1b6950d84e8e3f7842fb09562a47fc62480d",
+        "sequence": 2,
+        "millis": 553288907
+      }
+    },
+    {
+      "scene": "START",
+      "tick": 21,
+      "own": {
+        "file": "01-start-021.png",
+        "sha256": "39ba877ebf47194b7b855681630ab5dc18d9d7f75021a1a6ac245b770e373d9e",
+        "sequence": 2,
+        "millis": 553288943
+      },
+      "other": {
+        "file": "01-start-021.png",
+        "sha256": "8ba929642d2246e3b19107336da0c2699a4dc2f4de5fe1337e699157d7dbaf94",
+        "sequence": 2,
+        "millis": 553288956
+      }
+    },
+    {
+      "scene": "START",
+      "tick": 22,
+      "own": {
+        "file": "01-start-022.png",
+        "sha256": "fed76d77a5d01e4880959aa9b312a0fe9d08f5fd7cd982e14dde672abd3e2c37",
+        "sequence": 2,
+        "millis": 553288994
+      },
+      "other": {
+        "file": "01-start-022.png",
+        "sha256": "b9e78fa62ad15c951f0fc279eb310245408d4606cfc35394fdf8338f30ba336c",
+        "sequence": 2,
+        "millis": 553289006
+      }
+    },
+    {
+      "scene": "START",
+      "tick": 23,
+      "own": {
+        "file": "01-start-023.png",
+        "sha256": "63641c54f2cb4bd03962bbd4939bf5298ca784189d5e551dbc9e3a024c205ce0",
+        "sequence": 2,
+        "millis": 553289045
+      },
+      "other": {
+        "file": "01-start-023.png",
+        "sha256": "bc4532678e038d03ff719354559bdacd5b9c9b070b1536d73a4268e44ca567d6",
+        "sequence": 2,
+        "millis": 553289056
+      }
+    },
+    {
+      "scene": "START",
+      "tick": 24,
+      "own": {
+        "file": "01-start-024.png",
+        "sha256": "db3a3e93dcad21a26bdc328c1eba334e5b02dd47ba16c71327f5587c132d01ca",
+        "sequence": 2,
+        "millis": 553289094
+      },
+      "other": {
+        "file": "01-start-024.png",
+        "sha256": "9154f4e76d919674c9d78711ced71dd7906aa81ad1f7157f7b10359803a183ac",
+        "sequence": 2,
+        "millis": 553289108
+      }
+    },
+    {
+      "scene": "START",
+      "tick": 25,
+      "own": {
+        "file": "01-start-025.png",
+        "sha256": "fd2ef9a32702ffd7f4077f944d8a9a5680857c89be224eec81fc11eb13951445",
+        "sequence": 2,
+        "millis": 553289144
+      },
+      "other": {
+        "file": "01-start-025.png",
+        "sha256": "f623f22d5c41311c501c64036f8bdb568ad84061084c0fa1ad042d35be05c998",
+        "sequence": 2,
+        "millis": 553289158
+      }
+    },
+    {
+      "scene": "START",
+      "tick": 26,
+      "own": {
+        "file": "01-start-026.png",
+        "sha256": "eda03cbdba78bb444f345b4007675dc84e0cab6a9158ce61c489885d5ab8ca7f",
+        "sequence": 2,
+        "millis": 553289195
+      },
+      "other": {
+        "file": "01-start-026.png",
+        "sha256": "57ec2eec57264239973d19eb59cbce2c90950f23422d3d581662ac6cba47cbc1",
+        "sequence": 2,
+        "millis": 553289207
+      }
+    },
+    {
+      "scene": "START",
+      "tick": 27,
+      "own": {
+        "file": "01-start-027.png",
+        "sha256": "e6979bd4002b14c4766f576d94b70f3c3c7f645bbbaa63fa2028477de828b561",
+        "sequence": 2,
+        "millis": 553289245
+      },
+      "other": {
+        "file": "01-start-027.png",
+        "sha256": "c206627a3557e57f1b4a50ce5d66ca4ec8a47a25f4b2550ffa50c363f35c73df",
+        "sequence": 2,
+        "millis": 553289258
+      }
+    },
+    {
+      "scene": "START",
+      "tick": 28,
+      "own": {
+        "file": "01-start-028.png",
+        "sha256": "427b00cb7854e848d048276dc1c6a9c43f8cf66d734ebc470f1e9124cb402042",
+        "sequence": 2,
+        "millis": 553289296
+      },
+      "other": {
+        "file": "01-start-028.png",
+        "sha256": "4401513fbf5b7fcdff2685c725678615f7670663a05e7e6e15e3e3d9a8972781",
+        "sequence": 2,
+        "millis": 553289308
+      }
+    },
+    {
+      "scene": "START",
+      "tick": 29,
+      "own": {
+        "file": "01-start-029.png",
+        "sha256": "22441567bcd700499953295864e1cddea679f2b57249b81adc9a8fe7d37fb8f7",
+        "sequence": 2,
+        "millis": 553289345
+      },
+      "other": {
+        "file": "01-start-029.png",
+        "sha256": "263eaa0dfa7764a126855c126c023173b2bf976ce6421b69b9b9c2b79b3e55e9",
+        "sequence": 2,
+        "millis": 553289357
+      }
+    },
+    {
+      "scene": "START",
+      "tick": 30,
+      "own": {
+        "file": "01-start-030.png",
+        "sha256": "bfac1d1d8bc3f56a914815cd836084ae0f84a917e26bed683e17ccd17f35879d",
+        "sequence": 2,
+        "millis": 553289396
+      },
+      "other": {
+        "file": "01-start-030.png",
+        "sha256": "912251c2fde6b05a7d8df137b7a1a46670de2ca708c60768a6737c30e8e0ccad",
+        "sequence": 2,
+        "millis": 553289407
+      }
+    },
+    {
+      "scene": "START",
+      "tick": 31,
+      "own": {
+        "file": "01-start-031.png",
+        "sha256": "04102b603d044272b5f0f224824922045bb1b0d604b8cf5f0bc885d1d6819e27",
+        "sequence": 2,
+        "millis": 553289445
+      },
+      "other": {
+        "file": "01-start-031.png",
+        "sha256": "98ebbc15cdacac2190dabdd9c7476e77aa545ebb428ed018a9e1e3efade00773",
+        "sequence": 2,
+        "millis": 553289458
+      }
+    },
+    {
+      "scene": "START",
+      "tick": 32,
+      "own": {
+        "file": "01-start-032.png",
+        "sha256": "8408fdbf6c6de03e33e46489013e6d73489460264985c370155384581b30ede6",
+        "sequence": 3,
+        "millis": 553289496
+      },
+      "other": {
+        "file": "01-start-032.png",
+        "sha256": "3a52182ef39637349c9e2321bbeefbceea1b7b6905fcc25ced5140d777dfe708",
+        "sequence": 3,
+        "millis": 553289508
+      }
+    },
+    {
+      "scene": "START",
+      "tick": 33,
+      "own": {
+        "file": "01-start-033.png",
+        "sha256": "f200989ed15918b922feb5e736fa7ede820edba28721088c7969dc0d797f1d22",
+        "sequence": 3,
+        "millis": 553289546
+      },
+      "other": {
+        "file": "01-start-033.png",
+        "sha256": "928c471d9258c9fc24cd408b299d1443403c92aaeed984dc0814439cd61d1d66",
+        "sequence": 3,
+        "millis": 553289560
+      }
+    },
+    {
+      "scene": "START",
+      "tick": 34,
+      "own": {
+        "file": "01-start-034.png",
+        "sha256": "2b204d09e9215c0164adcf24db832c07eaf3c56892f95da55b2a3cc82340fefe",
+        "sequence": 3,
+        "millis": 553289596
+      },
+      "other": {
+        "file": "01-start-034.png",
+        "sha256": "1ac2568c8a025707a6280f7954fb0fb849f7a794d43fcd9b1d6fff0aeceeca23",
+        "sequence": 3,
+        "millis": 553289608
+      }
+    },
+    {
+      "scene": "START",
+      "tick": 35,
+      "own": {
+        "file": "01-start-035.png",
+        "sha256": "8b816dda850c5b0352399ae8d3de68fc239b5f8aced2242c3622a20badb54714",
+        "sequence": 3,
+        "millis": 553289646
+      },
+      "other": {
+        "file": "01-start-035.png",
+        "sha256": "9d42140b4e8f1cf51bc59ddc43c5975b4045ccbc8df4c069f2558efb46f93227",
+        "sequence": 3,
+        "millis": 553289658
+      }
+    },
+    {
+      "scene": "START",
+      "tick": 36,
+      "own": {
+        "file": "01-start-036.png",
+        "sha256": "6f365b4e1adb1fd5126861c3689fa35fa80a4a65bd8af407122b51098cc077cb",
+        "sequence": 3,
+        "millis": 553289697
+      },
+      "other": {
+        "file": "01-start-036.png",
+        "sha256": "20428eed9010f30db8448eb136ec75e03c04a374efe5d2e6df7e8f1cfe2c9ebf",
+        "sequence": 3,
+        "millis": 553289709
+      }
+    },
+    {
+      "scene": "START",
+      "tick": 37,
+      "own": {
+        "file": "01-start-037.png",
+        "sha256": "a99d613b7af15dd49063b30f59bacb077069eb853f86a10e6922385b514ecbe5",
+        "sequence": 3,
+        "millis": 553289747
+      },
+      "other": {
+        "file": "01-start-037.png",
+        "sha256": "ced0df25ba9e3de10c31d31b5f0b313e54ab9dcc7942920dd6ff01ae325b8137",
+        "sequence": 3,
+        "millis": 553289758
+      }
+    },
+    {
+      "scene": "START",
+      "tick": 38,
+      "own": {
+        "file": "01-start-038.png",
+        "sha256": "d9bf7893688f9e2ce011471fa23c8aa3b2d74325a4f75d3d9a4970421a31fb03",
+        "sequence": 3,
+        "millis": 553289798
+      },
+      "other": {
+        "file": "01-start-038.png",
+        "sha256": "d8452b0aa95b164403a7b55bf1026098c706093b541daa563b862247ef20c8aa",
+        "sequence": 3,
+        "millis": 553289810
+      }
+    },
+    {
+      "scene": "POSE",
+      "tick": 4,
+      "own": {
+        "file": "02-pose-004.png",
+        "sha256": "a8d0d35d1cd3930e6c9ae54a7b79f6d4668075bbb2ff56ce2de4b4e5cda1aa3e",
+        "sequence": 3,
+        "millis": 553292645
+      },
+      "other": {
+        "file": "02-pose-004.png",
+        "sha256": "585c671b3ca22cfb352cc224bd89efb8c09e455bec94563a48ad0def82073e48",
+        "sequence": 3,
+        "millis": 553292661
+      }
+    },
+    {
+      "scene": "POSE",
+      "tick": 5,
+      "own": {
+        "file": "02-pose-005.png",
+        "sha256": "9962bbe79697bd499c9e0db4930572d1641bb321656d554ae7ae993a48fc1346",
+        "sequence": 3,
+        "millis": 553292696
+      },
+      "other": {
+        "file": "02-pose-005.png",
+        "sha256": "d3e6792c1071e30b8f32baf8eb935aff9cb7f67b58a3847440ab679343009ca1",
+        "sequence": 3,
+        "millis": 553292711
+      }
+    },
+    {
+      "scene": "POSE",
+      "tick": 6,
+      "own": {
+        "file": "02-pose-006.png",
+        "sha256": "bfdd16cbd63fba00def60e9c738104a4f88f8f6c98f743cb339c5286801224fc",
+        "sequence": 3,
+        "millis": 553292746
+      },
+      "other": {
+        "file": "02-pose-006.png",
+        "sha256": "79ef381a477cb1c80aa05f4cd5b7de768501ef6c6625422675418da5a492cb76",
+        "sequence": 3,
+        "millis": 553292762
+      }
+    },
+    {
+      "scene": "POSE",
+      "tick": 7,
+      "own": {
+        "file": "02-pose-007.png",
+        "sha256": "ed2954ef8b211b3a039485e917473da97ff176ef2bd3ed6769f76587bdce69a2",
+        "sequence": 3,
+        "millis": 553292798
+      },
+      "other": {
+        "file": "02-pose-007.png",
+        "sha256": "bdd6493e98ea3481ca5ede285745934c5e19a8c5db10e15294af207cdb7d50c3",
+        "sequence": 3,
+        "millis": 553292796
+      }
+    },
+    {
+      "scene": "POSE",
+      "tick": 8,
+      "own": {
+        "file": "02-pose-008.png",
+        "sha256": "9818d5829eec43ecb62329627a69845c97e4a4246c998298ce28d4e61940b9ed",
+        "sequence": 4,
+        "millis": 553292847
+      },
+      "other": {
+        "file": "02-pose-008.png",
+        "sha256": "e29a890e5a1bc4ab8c00eedcc9b7d1a6de5f584998d573e269e2b69539249138",
+        "sequence": 4,
+        "millis": 553292846
+      }
+    },
+    {
+      "scene": "POSE",
+      "tick": 9,
+      "own": {
+        "file": "02-pose-009.png",
+        "sha256": "293300bec7310867dbcfdcd3c3161f782b30fad0ad378bbea2123fd1bd6266ff",
+        "sequence": 4,
+        "millis": 553292898
+      },
+      "other": {
+        "file": "02-pose-009.png",
+        "sha256": "70554a432f5c1567aeedba417fdc351f1fa6639675165b8cf592ccbfce5bdd9d",
+        "sequence": 4,
+        "millis": 553292897
+      }
+    },
+    {
+      "scene": "POSE",
+      "tick": 10,
+      "own": {
+        "file": "02-pose-010.png",
+        "sha256": "fc930d6c50eab7fc2068a31fecbf3125b90ae99e42956b9b78c5235e91a9ccb3",
+        "sequence": 4,
+        "millis": 553292949
+      },
+      "other": {
+        "file": "02-pose-010.png",
+        "sha256": "35f926c304c1da82646086eb3fb5ffc8a4edab191feee33fdb41e8521b465f36",
+        "sequence": 4,
+        "millis": 553292947
+      }
+    },
+    {
+      "scene": "POSE",
+      "tick": 11,
+      "own": {
+        "file": "02-pose-011.png",
+        "sha256": "85f1164fde59fd32908fb4f3f1e67092cb725f2653eaaa7b348ce446ffe596a0",
+        "sequence": 4,
+        "millis": 553292999
+      },
+      "other": {
+        "file": "02-pose-011.png",
+        "sha256": "52dfe2f99ea823e9bb7ed2c988f81ac309de7a7176f54ee7acecaf07b91bd035",
+        "sequence": 4,
+        "millis": 553292997
+      }
+    },
+    {
+      "scene": "POSE",
+      "tick": 12,
+      "own": {
+        "file": "02-pose-012.png",
+        "sha256": "b3b267fc64e48b06aa9cd75b80b6432c67fffcea4fcedd4a20e58c367b5a2475",
+        "sequence": 5,
+        "millis": 553293049
+      },
+      "other": {
+        "file": "02-pose-012.png",
+        "sha256": "a2d48e8ad6e08f3e676886ec5f4cbf723dd05f19f5ea6430f6cac52af5d368b7",
+        "sequence": 5,
+        "millis": 553293048
+      }
+    },
+    {
+      "scene": "POSE",
+      "tick": 13,
+      "own": {
+        "file": "02-pose-013.png",
+        "sha256": "df10814e88270c1e6561720572ad80fb643bfe9d933540ac65a05f3ecb479a58",
+        "sequence": 5,
+        "millis": 553293099
+      },
+      "other": {
+        "file": "02-pose-013.png",
+        "sha256": "6fec0c1adca22dee892908eb678640e5099efec2eed269a75417047bba861df2",
+        "sequence": 5,
+        "millis": 553293098
+      }
+    },
+    {
+      "scene": "POSE",
+      "tick": 14,
+      "own": {
+        "file": "02-pose-014.png",
+        "sha256": "944c68a969950fb45f1b6184c29642ea6f59d64bdddb7a5a81b7d53b5bb21099",
+        "sequence": 5,
+        "millis": 553293150
+      },
+      "other": {
+        "file": "02-pose-014.png",
+        "sha256": "2ebebb8b2f45d269fef49dda06a12a874c359214514a55d3a5eeab8f64c33591",
+        "sequence": 5,
+        "millis": 553293148
+      }
+    },
+    {
+      "scene": "POSE",
+      "tick": 15,
+      "own": {
+        "file": "02-pose-015.png",
+        "sha256": "cd708f41fb5c50c1915a5bea9038646ace9f1f51a65763465ef1d28282100d58",
+        "sequence": 5,
+        "millis": 553293199
+      },
+      "other": {
+        "file": "02-pose-015.png",
+        "sha256": "9c40dc9bf16c21e7aeacaf762ab1e6394af0f41bf98736872c668b7cef8af934",
+        "sequence": 5,
+        "millis": 553293198
+      }
+    },
+    {
+      "scene": "POSE",
+      "tick": 16,
+      "own": {
+        "file": "02-pose-016.png",
+        "sha256": "96c3828a0541d7b36a94ba94c8f8910bea8123fe02910f0490ccbe45720eca6c",
+        "sequence": 6,
+        "millis": 553293249
+      },
+      "other": {
+        "file": "02-pose-016.png",
+        "sha256": "6d711dfec77bf116d95f41f9ba4d1ac3eebe38db38cd2bdd7293f38f78a58768",
+        "sequence": 6,
+        "millis": 553293248
+      }
+    },
+    {
+      "scene": "POSE",
+      "tick": 17,
+      "own": {
+        "file": "02-pose-017.png",
+        "sha256": "27767a44ab8cbcfadedbc2e9972e43f9cb7e3cada61c4c7dfbda5ec20925483b",
+        "sequence": 6,
+        "millis": 553293300
+      },
+      "other": {
+        "file": "02-pose-017.png",
+        "sha256": "7f06e34cc1995c775f375c3bc38d92240d2afce7b87bce768e5fcbe7a4cb8f1b",
+        "sequence": 6,
+        "millis": 553293299
+      }
+    },
+    {
+      "scene": "POSE",
+      "tick": 18,
+      "own": {
+        "file": "02-pose-018.png",
+        "sha256": "4a9ed582b7c8d1a76a77b72bc6ea21f904f724d6ee95a5b87681deb47d7ec3a8",
+        "sequence": 6,
+        "millis": 553293350
+      },
+      "other": {
+        "file": "02-pose-018.png",
+        "sha256": "5d57f5b5bfa324d14a854de020b43130f5521a959ed54ac6cca5ac6f143b1c8b",
+        "sequence": 6,
+        "millis": 553293349
+      }
+    },
+    {
+      "scene": "POSE",
+      "tick": 19,
+      "own": {
+        "file": "02-pose-019.png",
+        "sha256": "6f317a2609902c605feffa33b6b7b7adf61951c9d7b77f46bc193ce67e48bc18",
+        "sequence": 6,
+        "millis": 553293400
+      },
+      "other": {
+        "file": "02-pose-019.png",
+        "sha256": "56543b9f25428fc21b46a7680c4df71b460207c95682e947eca8a36d8dd8ba43",
+        "sequence": 6,
+        "millis": 553293399
+      }
+    },
+    {
+      "scene": "POSE",
+      "tick": 20,
+      "own": {
+        "file": "02-pose-020.png",
+        "sha256": "10ebd62783d8a03313372ab69c188aee2fd812d1af3710a36a51bc7f094dbaba",
+        "sequence": 7,
+        "millis": 553293450
+      },
+      "other": {
+        "file": "02-pose-020.png",
+        "sha256": "c9c6a399c013d83e7f5b19844438a438d10eaac201ce4f87add9f61bd078cac0",
+        "sequence": 7,
+        "millis": 553293450
+      }
+    },
+    {
+      "scene": "POSE",
+      "tick": 21,
+      "own": {
+        "file": "02-pose-021.png",
+        "sha256": "9b3507e20ed719d9753ad2d52be5ab7cea758aa1a976c174903d3fb1160992e5",
+        "sequence": 7,
+        "millis": 553293500
+      },
+      "other": {
+        "file": "02-pose-021.png",
+        "sha256": "50185fa28a6291318bc0ec5595936f59351eb261cc8a786d927bc0829b6ac6ed",
+        "sequence": 7,
+        "millis": 553293500
+      }
+    },
+    {
+      "scene": "POSE",
+      "tick": 22,
+      "own": {
+        "file": "02-pose-022.png",
+        "sha256": "1cfebde3e4be592979af010c7617d48df8aadcad03e4864550d510d8cb48e7ec",
+        "sequence": 7,
+        "millis": 553293550
+      },
+      "other": {
+        "file": "02-pose-022.png",
+        "sha256": "0e18a97348ec6e82bddff2090ce6568a0da64ceb08932b83f696308678be31df",
+        "sequence": 7,
+        "millis": 553293550
+      }
+    },
+    {
+      "scene": "POSE",
+      "tick": 23,
+      "own": {
+        "file": "02-pose-023.png",
+        "sha256": "ff2aa650a5fd355003a88d326f93ebf06a17081bdc9d34072293303a361bf6c4",
+        "sequence": 7,
+        "millis": 553293600
+      },
+      "other": {
+        "file": "02-pose-023.png",
+        "sha256": "c6c79b2f2565c4027b6da7d1bb16058f2916472a541c81fb801bf4a3165f3b58",
+        "sequence": 7,
+        "millis": 553293600
+      }
+    },
+    {
+      "scene": "POSE",
+      "tick": 24,
+      "own": {
+        "file": "02-pose-024.png",
+        "sha256": "5742332c4d79de421a9d931bf6544e5a4214ae6f0dcc877b56317d30af6c22c9",
+        "sequence": 8,
+        "millis": 553293651
+      },
+      "other": {
+        "file": "02-pose-024.png",
+        "sha256": "43fb902301fbe0e3c7118d6e880cc2243fc1c101be7e3abac108683dca0e6aae",
+        "sequence": 8,
+        "millis": 553293650
+      }
+    },
+    {
+      "scene": "POSE",
+      "tick": 25,
+      "own": {
+        "file": "02-pose-025.png",
+        "sha256": "627e326e935dd57c695c9dab8245d2a482d20ca4f41ea3abb5b0a2f386573e68",
+        "sequence": 8,
+        "millis": 553293700
+      },
+      "other": {
+        "file": "02-pose-025.png",
+        "sha256": "37ae0d79353d8616bf243526a94c3099ed519f32a8089925fbf1630648f31dc1",
+        "sequence": 8,
+        "millis": 553293700
+      }
+    },
+    {
+      "scene": "POSE",
+      "tick": 26,
+      "own": {
+        "file": "02-pose-026.png",
+        "sha256": "4a2495549eed08e2fb13c5a4da815f02ac84b4f18f9312fbf9b7095201092151",
+        "sequence": 8,
+        "millis": 553293751
+      },
+      "other": {
+        "file": "02-pose-026.png",
+        "sha256": "39e91bcfc7a6f0ce78d363df84582a753a9a6cb34f43330de9d9254e7ee19a6a",
+        "sequence": 8,
+        "millis": 553293750
+      }
+    },
+    {
+      "scene": "POSE",
+      "tick": 27,
+      "own": {
+        "file": "02-pose-027.png",
+        "sha256": "be181b886f90668acf5bd2a8160b4f0bec2fddb1eee6e78798da01b12c249902",
+        "sequence": 8,
+        "millis": 553293802
+      },
+      "other": {
+        "file": "02-pose-027.png",
+        "sha256": "4e0c91a71cb226717c285e0c539bf0caf978c31159cf6bd46a96358ecc68642a",
+        "sequence": 8,
+        "millis": 553293801
+      }
+    },
+    {
+      "scene": "POSE",
+      "tick": 28,
+      "own": {
+        "file": "02-pose-028.png",
+        "sha256": "3bb09975cdf215aabdd14e8fb76457d307d635b34fded982b91bbbde5fc03e76",
+        "sequence": 9,
+        "millis": 553293851
+      },
+      "other": {
+        "file": "02-pose-028.png",
+        "sha256": "2da96f65d011cf6eb5ac1958412cef1f484a5a84f21b8e9669937d8192ffadf5",
+        "sequence": 9,
+        "millis": 553293851
+      }
+    },
+    {
+      "scene": "POSE",
+      "tick": 29,
+      "own": {
+        "file": "02-pose-029.png",
+        "sha256": "dea06ff028a297d039e434749c3fac687fb69e0db2e15f44e9161dea7289e2d3",
+        "sequence": 9,
+        "millis": 553293901
+      },
+      "other": {
+        "file": "02-pose-029.png",
+        "sha256": "06b9bdc60d2d11e5d337dc79583aac0a116bdf28801948c1fe37cbdb3adff2c1",
+        "sequence": 9,
+        "millis": 553293902
+      }
+    },
+    {
+      "scene": "POSE",
+      "tick": 30,
+      "own": {
+        "file": "02-pose-030.png",
+        "sha256": "05ee703f4797a8b6845319f0202b9520c3a80998dd38e651f701df7ec0308fa3",
+        "sequence": 9,
+        "millis": 553293953
+      },
+      "other": {
+        "file": "02-pose-030.png",
+        "sha256": "55aab71278b536dd46a13e4a985a911c77ea9e08789334a8ecd4035b818b56ac",
+        "sequence": 9,
+        "millis": 553293952
+      }
+    },
+    {
+      "scene": "POSE",
+      "tick": 31,
+      "own": {
+        "file": "02-pose-031.png",
+        "sha256": "59ed5fd2837fb43cd870ab9f333fd29914f1b1fb63eaa2be51a4e695f7b2819e",
+        "sequence": 9,
+        "millis": 553294002
+      },
+      "other": {
+        "file": "02-pose-031.png",
+        "sha256": "b27013a1980df7a037bacec915c18e71099dca4d176c797742f93979c925a589",
+        "sequence": 9,
+        "millis": 553294002
+      }
+    },
+    {
+      "scene": "POSE",
+      "tick": 32,
+      "own": {
+        "file": "02-pose-032.png",
+        "sha256": "ef313ce511f4daaa078cc08a09678e9d7cb03b4d7122afc0789754b01057d06b",
+        "sequence": 9,
+        "millis": 553294053
+      },
+      "other": {
+        "file": "02-pose-032.png",
+        "sha256": "8a8f73f37ac5a0759c0e04fd9c8f37415d4bb6744436f87dd9667342c3ed8456",
+        "sequence": 9,
+        "millis": 553294053
+      }
+    },
+    {
+      "scene": "POSE",
+      "tick": 33,
+      "own": {
+        "file": "02-pose-033.png",
+        "sha256": "31b247d7642e56d8b18d3d2d7851584abfbb1caa42d4cd99d303e7f42f9a1046",
+        "sequence": 9,
+        "millis": 553294102
+      },
+      "other": {
+        "file": "02-pose-033.png",
+        "sha256": "a96e18df243cd3af94ed79818d51ea107cc1ccf44855aaca4fea05b8b3c6f8e8",
+        "sequence": 9,
+        "millis": 553294102
+      }
+    },
+    {
+      "scene": "POSE",
+      "tick": 34,
+      "own": {
+        "file": "02-pose-034.png",
+        "sha256": "f5f78b34470185187d58fbc987c6b6a44e08694d47a2580e8228f6aef994ab8e",
+        "sequence": 9,
+        "millis": 553294153
+      },
+      "other": {
+        "file": "02-pose-034.png",
+        "sha256": "b07b7b8765f10cae829952cfaa9d4674eb108c130c64141674b39bbdf9c04df4",
+        "sequence": 9,
+        "millis": 553294152
+      }
+    },
+    {
+      "scene": "POSE",
+      "tick": 35,
+      "own": {
+        "file": "02-pose-035.png",
+        "sha256": "00691376aa8be9026ec66e6c00303d11f4a443a0b3b620d62eb8884258a65ee8",
+        "sequence": 9,
+        "millis": 553294203
+      },
+      "other": {
+        "file": "02-pose-035.png",
+        "sha256": "315675304ed8c2b42ad45c637fc409aca99831146ab4f843540b915b9f155678",
+        "sequence": 9,
+        "millis": 553294203
+      }
+    },
+    {
+      "scene": "POSE",
+      "tick": 36,
+      "own": {
+        "file": "02-pose-036.png",
+        "sha256": "c7b66825df48bb11de46139390ac92dcc12a654c64561b70a995304114b19bd9",
+        "sequence": 9,
+        "millis": 553294253
+      },
+      "other": {
+        "file": "02-pose-036.png",
+        "sha256": "4f5c555d4d100abf623c2c46ce68d69feab2be3aaa71f757fbb015c7a69dab7e",
+        "sequence": 9,
+        "millis": 553294253
+      }
+    },
+    {
+      "scene": "POSE",
+      "tick": 37,
+      "own": {
+        "file": "02-pose-037.png",
+        "sha256": "845b58037ac902b8236b558e80a06e7a169403f40ae31d3c60f8365dffaac0f6",
+        "sequence": 9,
+        "millis": 553294304
+      },
+      "other": {
+        "file": "02-pose-037.png",
+        "sha256": "db98b7d1b649df238588e85aae67cb6a1cb55db17d36f440965bec1cd9709551",
+        "sequence": 9,
+        "millis": 553294303
+      }
+    },
+    {
+      "scene": "POSE",
+      "tick": 38,
+      "own": {
+        "file": "02-pose-038.png",
+        "sha256": "6a404b370867ca8b000ad796649636acbe877c0fa4348b0887a89ec720ccc8f1",
+        "sequence": 9,
+        "millis": 553294353
+      },
+      "other": {
+        "file": "02-pose-038.png",
+        "sha256": "51f58257a81f63ea223a6fa2f67f62050e566cf1315a6bc81db0ac4bf0743966",
+        "sequence": 9,
+        "millis": 553294353
+      }
+    },
+    {
+      "scene": "FLOW",
+      "tick": 71,
+      "own": {
+        "file": "03-flow-071.png",
+        "sha256": "6f0f3a252871ac110af967018775f55af9378934f53fc8e7b36435aaf328d5d8",
+        "sequence": 27,
+        "millis": 553300297
+      },
+      "other": {
+        "file": "03-flow-071.png",
+        "sha256": "9e17e6a378d696fad2ff11062e933a164cdaca78217d65940c0a48744d0a5663",
+        "sequence": 27,
+        "millis": 553300308
+      }
+    },
+    {
+      "scene": "FLOW",
+      "tick": 72,
+      "own": {
+        "file": "03-flow-072.png",
+        "sha256": "40bce12671e5cf4ccb53b5cc4ae39b4d1ec5b67d73f947dc317d3148af4430d8",
+        "sequence": 27,
+        "millis": 553300349
+      },
+      "other": {
+        "file": "03-flow-072.png",
+        "sha256": "8569ee4b91d41c60244488dbdb4ca79a832da5cab16a89004a54b99d005c9d15",
+        "sequence": 27,
+        "millis": 553300361
+      }
+    },
+    {
+      "scene": "FLOW",
+      "tick": 73,
+      "own": {
+        "file": "03-flow-073.png",
+        "sha256": "97117864dc14011317a46bf9e6bf2da8493f2b55758ca4f49e27a23d2f1e9201",
+        "sequence": 28,
+        "millis": 553300398
+      },
+      "other": {
+        "file": "03-flow-073.png",
+        "sha256": "8055d11eddacf17597be0abf9b1ff84c739fc01206455212c8fedf4c3dced995",
+        "sequence": 28,
+        "millis": 553300408
+      }
+    },
+    {
+      "scene": "FLOW",
+      "tick": 74,
+      "own": {
+        "file": "03-flow-074.png",
+        "sha256": "73de3d46292243e08c165b0ea0e530bdeb3007b6fcc4dbca3297168cf23a3601",
+        "sequence": 28,
+        "millis": 553300448
+      },
+      "other": {
+        "file": "03-flow-074.png",
+        "sha256": "84e8c0df3556550ddf5554f9ff918eb4f52d829302c1d7d26af5a59d65302784",
+        "sequence": 28,
+        "millis": 553300458
+      }
+    },
+    {
+      "scene": "FLOW",
+      "tick": 75,
+      "own": {
+        "file": "03-flow-075.png",
+        "sha256": "5ff2e2377dc8d31b7787d263b4f2ec1d801a432e9fe2fa19d38db3291feee36d",
+        "sequence": 28,
+        "millis": 553300498
+      },
+      "other": {
+        "file": "03-flow-075.png",
+        "sha256": "6b8521357d2dcec189a60fe739c9ebb9fee65b73c1274affe2181513c18be1e6",
+        "sequence": 28,
+        "millis": 553300508
+      }
+    },
+    {
+      "scene": "FLOW",
+      "tick": 76,
+      "own": {
+        "file": "03-flow-076.png",
+        "sha256": "253ddbf40c9245bf7d48f801898a81ed92a3e34d679e0b40773e0e1025366a11",
+        "sequence": 28,
+        "millis": 553300549
+      },
+      "other": {
+        "file": "03-flow-076.png",
+        "sha256": "d0e5dab48de2b738972b11c6f05ef8c05cf04bcbd56766482e117eb47427a054",
+        "sequence": 28,
+        "millis": 553300559
+      }
+    },
+    {
+      "scene": "FLOW",
+      "tick": 77,
+      "own": {
+        "file": "03-flow-077.png",
+        "sha256": "f65f613c175b8d7e3dec59cf218868b67c3c45617c000be5c3b911a0f77cc72c",
+        "sequence": 29,
+        "millis": 553300600
+      },
+      "other": {
+        "file": "03-flow-077.png",
+        "sha256": "605b427a79c73e47a72df331bd1c932eec105028ded5bdc69beaffef3d67bae5",
+        "sequence": 29,
+        "millis": 553300610
+      }
+    },
+    {
+      "scene": "FLOW",
+      "tick": 78,
+      "own": {
+        "file": "03-flow-078.png",
+        "sha256": "c4b7b503ef6068ba7c6b5970204ef07c5a7494d80e7fefac8e26a43cec449054",
+        "sequence": 29,
+        "millis": 553300652
+      },
+      "other": {
+        "file": "03-flow-078.png",
+        "sha256": "facb284777a9dfade5c38ddabee6fd226d9d12af156308dcd1cfe71f5e11010b",
+        "sequence": 29,
+        "millis": 553300660
+      }
+    },
+    {
+      "scene": "FLOW",
+      "tick": 79,
+      "own": {
+        "file": "03-flow-079.png",
+        "sha256": "9281a639e00a4c4dc95cb1521685b32f3d0dfe16ce5465960e8387f2ca2f1a5d",
+        "sequence": 29,
+        "millis": 553300700
+      },
+      "other": {
+        "file": "03-flow-079.png",
+        "sha256": "613fa97efcfcddfd082080b7f0172ac1b5e4965504a9fc2ed8d0c7538b882d0a",
+        "sequence": 29,
+        "millis": 553300711
+      }
+    },
+    {
+      "scene": "FLOW",
+      "tick": 80,
+      "own": {
+        "file": "03-flow-080.png",
+        "sha256": "60def7c267221ff81457db9ac4ba328f015cba9c449af7dcedecc9658994d070",
+        "sequence": 30,
+        "millis": 553300751
+      },
+      "other": {
+        "file": "03-flow-080.png",
+        "sha256": "2e6747c060eca1e5ed0edd03b3dda155aeb7dfe5e24cd3dff8f155beaf9531d5",
+        "sequence": 30,
+        "millis": 553300764
+      }
+    },
+    {
+      "scene": "FLOW",
+      "tick": 81,
+      "own": {
+        "file": "03-flow-081.png",
+        "sha256": "249c45525e0afd39db32b80f50d89838562d531fe628d3aac7b90267f7a1128f",
+        "sequence": 30,
+        "millis": 553300801
+      },
+      "other": {
+        "file": "03-flow-081.png",
+        "sha256": "5af6f39cfb6b93cfc885ac9c76fb7614dd687af205835314cd4f231b6d543b90",
+        "sequence": 30,
+        "millis": 553300812
+      }
+    },
+    {
+      "scene": "FLOW",
+      "tick": 82,
+      "own": {
+        "file": "03-flow-082.png",
+        "sha256": "9f74bab3a902c05599e77efa8c3dd8d6734493edfd10a42a790586a185188be3",
+        "sequence": 30,
+        "millis": 553300851
+      },
+      "other": {
+        "file": "03-flow-082.png",
+        "sha256": "c6f2336cf32bfd6d14440487c03610a73e36fb294c34f07f02037191fb7fbca0",
+        "sequence": 30,
+        "millis": 553300862
+      }
+    },
+    {
+      "scene": "FLOW",
+      "tick": 83,
+      "own": {
+        "file": "03-flow-083.png",
+        "sha256": "1999ecbe39612cb6790148f8956a5ce3d1a01ef1e41152ed33eff767533c44a8",
+        "sequence": 30,
+        "millis": 553300901
+      },
+      "other": {
+        "file": "03-flow-083.png",
+        "sha256": "de0825c59ff93fad3280d2335c0201e932ebf070d1f8915a5f713a68b00c98f0",
+        "sequence": 30,
+        "millis": 553300912
+      }
+    },
+    {
+      "scene": "FLOW",
+      "tick": 84,
+      "own": {
+        "file": "03-flow-084.png",
+        "sha256": "93686c98245e09d799403d7563c12a3f32bf8c64203dc0f81367ebfd9f5cb1f2",
+        "sequence": 31,
+        "millis": 553300952
+      },
+      "other": {
+        "file": "03-flow-084.png",
+        "sha256": "95d0633333313bea2e2d59639effb44a1f37de6164d00b12b27539e6c8874fb2",
+        "sequence": 31,
+        "millis": 553300962
+      }
+    },
+    {
+      "scene": "FLOW",
+      "tick": 85,
+      "own": {
+        "file": "03-flow-085.png",
+        "sha256": "a4874a75cef74163da3f1d84abf8953e4703927d15b6bec910b81631f748feda",
+        "sequence": 31,
+        "millis": 553301001
+      },
+      "other": {
+        "file": "03-flow-085.png",
+        "sha256": "c0110751491f70fc7a46cf045609aee727abd5b75b33fd25cccb76f5b998ca4a",
+        "sequence": 31,
+        "millis": 553301012
+      }
+    },
+    {
+      "scene": "FLOW",
+      "tick": 86,
+      "own": {
+        "file": "03-flow-086.png",
+        "sha256": "df7840220a7582fd347c2485610afc3161062a8cc1854af233c1d38b8420c07d",
+        "sequence": 31,
+        "millis": 553301051
+      },
+      "other": {
+        "file": "03-flow-086.png",
+        "sha256": "efc5234b0d7aee23dbf292b429c37c73cba0d7174d3b5251dcd6a65fc69bdc16",
+        "sequence": 31,
+        "millis": 553301063
+      }
+    },
+    {
+      "scene": "FLOW",
+      "tick": 87,
+      "own": {
+        "file": "03-flow-087.png",
+        "sha256": "06bf3b42797f2976c91e97975b51e17fa6a159c429f29c4ac29a4ec0a529b50a",
+        "sequence": 32,
+        "millis": 553301102
+      },
+      "other": {
+        "file": "03-flow-087.png",
+        "sha256": "46789a3d9da8350e11e97d6175e91a06f01ada2e5b46cd149b6627cdbc1ffd38",
+        "sequence": 32,
+        "millis": 553301113
+      }
+    },
+    {
+      "scene": "FLOW",
+      "tick": 88,
+      "own": {
+        "file": "03-flow-088.png",
+        "sha256": "c557ee45497399415ac972f08aa9cb6b7626cd836366d10c2a278e394c10ea7d",
+        "sequence": 32,
+        "millis": 553301152
+      },
+      "other": {
+        "file": "03-flow-088.png",
+        "sha256": "af9b83f9650c2d526f59e213c69b49496bf2fe97aea4dc6d077bb31d4633a94e",
+        "sequence": 32,
+        "millis": 553301163
+      }
+    },
+    {
+      "scene": "FLOW",
+      "tick": 89,
+      "own": {
+        "file": "03-flow-089.png",
+        "sha256": "f5fb35a3e980619de0f65ac5f7ea7a18d6d4f121c53d0137aa462acfc1afca2e",
+        "sequence": 32,
+        "millis": 553301202
+      },
+      "other": {
+        "file": "03-flow-089.png",
+        "sha256": "04e23bf62eb61a87422e418a9dcdfc23a7bde9b1963c6dd7df6778abe4173c54",
+        "sequence": 32,
+        "millis": 553301214
+      }
+    },
+    {
+      "scene": "FLOW",
+      "tick": 90,
+      "own": {
+        "file": "03-flow-090.png",
+        "sha256": "b6414649cad26366ecbe6c28f9076b607f7876a39600734ac912bc517d88dd35",
+        "sequence": 33,
+        "millis": 553301252
+      },
+      "other": {
+        "file": "03-flow-090.png",
+        "sha256": "452291f671b444657e34789a518de1393882c7fb95972074476d79457a42ee7c",
+        "sequence": 33,
+        "millis": 553301248
+      }
+    },
+    {
+      "scene": "FLOW",
+      "tick": 91,
+      "own": {
+        "file": "03-flow-091.png",
+        "sha256": "9d49db80b17851129ebfcf4608b9f9d0aaf6317ef9264de5ca2db606f4289a8a",
+        "sequence": 33,
+        "millis": 553301304
+      },
+      "other": {
+        "file": "03-flow-091.png",
+        "sha256": "d8a76a14ffb59b9b6e57d850290cc974a3faf95820c9382f63907e630e1662f2",
+        "sequence": 33,
+        "millis": 553301299
+      }
+    },
+    {
+      "scene": "FLOW",
+      "tick": 92,
+      "own": {
+        "file": "03-flow-092.png",
+        "sha256": "7fd9e62ef5553f1f9629546c96a19437ec444060fbb4b9e2e6d816b4d73bbfd6",
+        "sequence": 33,
+        "millis": 553301353
+      },
+      "other": {
+        "file": "03-flow-092.png",
+        "sha256": "0719721122be2a579d295ac03e1b90164afc79987c1179c1bfa9417824f3be4e",
+        "sequence": 33,
+        "millis": 553301349
+      }
+    },
+    {
+      "scene": "FLOW",
+      "tick": 93,
+      "own": {
+        "file": "03-flow-093.png",
+        "sha256": "b7669cf2810babb3033f82fd975981ee22977ef1075d4338fc616609db72cc6f",
+        "sequence": 33,
+        "millis": 553301402
+      },
+      "other": {
+        "file": "03-flow-093.png",
+        "sha256": "fc79f561b77da0bf0e296089123b0d707c154bb9dde3d5e3fd2d55c9321444d6",
+        "sequence": 33,
+        "millis": 553301400
+      }
+    },
+    {
+      "scene": "FLOW",
+      "tick": 94,
+      "own": {
+        "file": "03-flow-094.png",
+        "sha256": "34d5a653280f1fbe3e4e5d980497e0ae4fbf792380e53d33285280212f71de58",
+        "sequence": 34,
+        "millis": 553301453
+      },
+      "other": {
+        "file": "03-flow-094.png",
+        "sha256": "235f0fba9c1cf42e611ae00e8f117ae5124ff1fbb275f2284fd1ba8dffe6ab2e",
+        "sequence": 34,
+        "millis": 553301451
+      }
+    },
+    {
+      "scene": "FLOW",
+      "tick": 95,
+      "own": {
+        "file": "03-flow-095.png",
+        "sha256": "5804db65998b523ada530ce2e7af55a757da6f7d7683b83a3de0718cc815f0bd",
+        "sequence": 34,
+        "millis": 553301503
+      },
+      "other": {
+        "file": "03-flow-095.png",
+        "sha256": "89197d55c11382f331f89d8d9b466a3295a622b8491271b6fd7ba87787c31fb9",
+        "sequence": 34,
+        "millis": 553301501
+      }
+    },
+    {
+      "scene": "FLOW",
+      "tick": 96,
+      "own": {
+        "file": "03-flow-096.png",
+        "sha256": "9b72911ba40c97a8fa10ef6f677690d67cd917fc30fbe6b02a5e6e219306b0b2",
+        "sequence": 34,
+        "millis": 553301553
+      },
+      "other": {
+        "file": "03-flow-096.png",
+        "sha256": "921f4004e319a5666b873ec17ed77ad83e576b0d73764381855c021bbc10ee22",
+        "sequence": 34,
+        "millis": 553301552
+      }
+    },
+    {
+      "scene": "FLOW",
+      "tick": 97,
+      "own": {
+        "file": "03-flow-097.png",
+        "sha256": "7c53a6e7cc4915a429a12aa263516137c6436db1e7096e15e51a0d77474b619e",
+        "sequence": 35,
+        "millis": 553301603
+      },
+      "other": {
+        "file": "03-flow-097.png",
+        "sha256": "9ef94fa37e76cf90c22836187172be5d96332d44dccb07fa755e680fddcd933a",
+        "sequence": 35,
+        "millis": 553301605
+      }
+    },
+    {
+      "scene": "FLOW",
+      "tick": 98,
+      "own": {
+        "file": "03-flow-098.png",
+        "sha256": "89a9eaebdd17ebb55e7e229e4a9bce85634ae6349705fd61a749fcfa63fd50a2",
+        "sequence": 35,
+        "millis": 553301653
+      },
+      "other": {
+        "file": "03-flow-098.png",
+        "sha256": "6dbe703161a5521548c529757bff55507face202ee2baee8ac2e306f98c3233c",
+        "sequence": 35,
+        "millis": 553301654
+      }
+    },
+    {
+      "scene": "FLOW",
+      "tick": 99,
+      "own": {
+        "file": "03-flow-099.png",
+        "sha256": "784fe03edc7c65480caea8a71072e0a43be4fddfa0d460fc9fa10b751f7d9820",
+        "sequence": 35,
+        "millis": 553301703
+      },
+      "other": {
+        "file": "03-flow-099.png",
+        "sha256": "47cdfff146e38f8ee27151e9bd6fce93d1919247a503017b44bb60db6e79afe6",
+        "sequence": 35,
+        "millis": 553301704
+      }
+    },
+    {
+      "scene": "FLOW",
+      "tick": 100,
+      "own": {
+        "file": "03-flow-100.png",
+        "sha256": "d4e526a6c15d57a10e423d46ea5d21bbf556a4aedf8268e2fa6a336f6cacb54c",
+        "sequence": 35,
+        "millis": 553301753
+      },
+      "other": {
+        "file": "03-flow-100.png",
+        "sha256": "6d3e50c6cb20e9d76eb69d2ece498c7545956a88abe3573bd1b950b9f9d4c2b9",
+        "sequence": 35,
+        "millis": 553301755
+      }
+    },
+    {
+      "scene": "FLOW",
+      "tick": 101,
+      "own": {
+        "file": "03-flow-101.png",
+        "sha256": "1f9ff96af85fecff6d0675e614ef373001e232555ad4b82da22c4669d885aa73",
+        "sequence": 35,
+        "millis": 553301804
+      },
+      "other": {
+        "file": "03-flow-101.png",
+        "sha256": "1fab75e2894ed3893bb495436eaf661ce9d822a1547fa0a0f86cee6561cbfae7",
+        "sequence": 35,
+        "millis": 553301806
+      }
+    },
+    {
+      "scene": "FLOW",
+      "tick": 102,
+      "own": {
+        "file": "03-flow-102.png",
+        "sha256": "bc30215233a96cb55734c5e003d049ca9070cb6b59f1a799ccf79c68c30eb956",
+        "sequence": 35,
+        "millis": 553301854
+      },
+      "other": {
+        "file": "03-flow-102.png",
+        "sha256": "328a200fbb852ffcccb2688b4651a97b9abdb3fb09cff8c1f2fcc3a6a0d301a1",
+        "sequence": 35,
+        "millis": 553301855
+      }
+    },
+    {
+      "scene": "FLOW",
+      "tick": 103,
+      "own": {
+        "file": "03-flow-103.png",
+        "sha256": "9da7d92610f247ab1d6c34c88e55829a1006210a6b512571c1fe91d5a88081b7",
+        "sequence": 35,
+        "millis": 553301906
+      },
+      "other": {
+        "file": "03-flow-103.png",
+        "sha256": "358de0c6a57bf78160ad6650491ee9a3318daa08c31e5f7ac24188048150f251",
+        "sequence": 35,
+        "millis": 553301905
+      }
+    },
+    {
+      "scene": "FLOW",
+      "tick": 104,
+      "own": {
+        "file": "03-flow-104.png",
+        "sha256": "d286d53b2e7b66af31e6120957f8114ec3c8fa1ba10e1b75eebd93da31e0bcb7",
+        "sequence": 35,
+        "millis": 553301954
+      },
+      "other": {
+        "file": "03-flow-104.png",
+        "sha256": "572563c10f4fb49e3e2046687f7bf2f4e726aa9345f72fc84ea9ed598ef20ff8",
+        "sequence": 35,
+        "millis": 553301955
+      }
+    },
+    {
+      "scene": "FLOW",
+      "tick": 105,
+      "own": {
+        "file": "03-flow-105.png",
+        "sha256": "762715ba41babe93eb4096a21ddd9a75c705771581efb55d0de1b3452039f01d",
+        "sequence": 35,
+        "millis": 553302004
+      },
+      "other": {
+        "file": "03-flow-105.png",
+        "sha256": "abf06bf275de74fa65a09e8a4e1df9cd3c0d222c4a3c04415c861f33228327ae",
+        "sequence": 35,
+        "millis": 553302006
+      }
+    },
+    {
+      "scene": "FLOW",
+      "tick": 106,
+      "own": {
+        "file": "03-flow-106.png",
+        "sha256": "d17597fe86f8e1f776841d2be3fbe2971e8fe05630176b6b1e449fb129f40af8",
+        "sequence": 35,
+        "millis": 553302054
+      },
+      "other": {
+        "file": "03-flow-106.png",
+        "sha256": "af061c5c9d8d8594b71e1c4ea5e994ac14a8561ac58cae85aae243c65960f555",
+        "sequence": 35,
+        "millis": 553302057
+      }
+    },
+    {
+      "scene": "FAST",
+      "tick": 4,
+      "own": {
+        "file": "04-fast-004.png",
+        "sha256": "f3c19c27053eafa4df7c6ed020ab2a0ff4eb943674f5e640fc4b628f926caa02",
+        "sequence": 35,
+        "millis": 553312144
+      },
+      "other": {
+        "file": "04-fast-004.png",
+        "sha256": "a79ed406778263d1b6ac1086707acba8d4dcd12ca7a314197484056ca3e3c290",
+        "sequence": 35,
+        "millis": 553312156
+      }
+    },
+    {
+      "scene": "FAST",
+      "tick": 5,
+      "own": {
+        "file": "04-fast-005.png",
+        "sha256": "f9fb08641769f1a3fa24547c7b880514a164d9245310f440b672bd091811c9e4",
+        "sequence": 35,
+        "millis": 553312194
+      },
+      "other": {
+        "file": "04-fast-005.png",
+        "sha256": "4a2e76ea1482940ea1b821f1df48a32cd67b7e2ca35627cc036be93db4971636",
+        "sequence": 35,
+        "millis": 553312205
+      }
+    },
+    {
+      "scene": "FAST",
+      "tick": 6,
+      "own": {
+        "file": "04-fast-006.png",
+        "sha256": "768b330ba0085e998d9725bf5d0c2f3778d726a9aa56f0e37ea9b546e6489f4f",
+        "sequence": 35,
+        "millis": 553312244
+      },
+      "other": {
+        "file": "04-fast-006.png",
+        "sha256": "77f08246647860c677a8b80187d486ec0bc5c3c88e66b46897f3c970dfa00b63",
+        "sequence": 35,
+        "millis": 553312255
+      }
+    },
+    {
+      "scene": "FAST",
+      "tick": 7,
+      "own": {
+        "file": "04-fast-007.png",
+        "sha256": "4ca0eb4397845b7381ab2e24e4e8b7cd57e07e81dcce4df465f15b66baa4be47",
+        "sequence": 35,
+        "millis": 553312295
+      },
+      "other": {
+        "file": "04-fast-007.png",
+        "sha256": "63c9a159a8dd8e2fb3718672e2e22e56ddea9806c419cb8e930848cd901cd3a4",
+        "sequence": 35,
+        "millis": 553312306
+      }
+    },
+    {
+      "scene": "FAST",
+      "tick": 8,
+      "own": {
+        "file": "04-fast-008.png",
+        "sha256": "f0997892cb3d9405cebc0bd15755fdf17975c11f2edf35b7f796bc620969a552",
+        "sequence": 36,
+        "millis": 553312345
+      },
+      "other": {
+        "file": "04-fast-008.png",
+        "sha256": "fdd25f5e781bf0abe6685547a08d5a7061fe825d8489422848ada24641876344",
+        "sequence": 36,
+        "millis": 553312356
+      }
+    },
+    {
+      "scene": "FAST",
+      "tick": 9,
+      "own": {
+        "file": "04-fast-009.png",
+        "sha256": "e1e940fcfc97ec37aaca927aa3b50c0e480b7783b706de592a044cf82039f87e",
+        "sequence": 36,
+        "millis": 553312396
+      },
+      "other": {
+        "file": "04-fast-009.png",
+        "sha256": "500c4ee52647d43ae2bc65bae7ee49312f91ccd16b942480cc5ccbfd704477a1",
+        "sequence": 36,
+        "millis": 553312407
+      }
+    },
+    {
+      "scene": "FAST",
+      "tick": 10,
+      "own": {
+        "file": "04-fast-010.png",
+        "sha256": "5ff9c95179e6f5bb5de6a81475e0e09f97c8c5c4c280a419999e65de9f156d09",
+        "sequence": 36,
+        "millis": 553312446
+      },
+      "other": {
+        "file": "04-fast-010.png",
+        "sha256": "f624f2981d72e0ef33471a2f8ca29932417bd2d2da92fbebecfcfb58863cd71f",
+        "sequence": 36,
+        "millis": 553312457
+      }
+    },
+    {
+      "scene": "FAST",
+      "tick": 11,
+      "own": {
+        "file": "04-fast-011.png",
+        "sha256": "0daabab9690bb4da30309f44899a1ef9b50c64ec5de27277c09a134cbfe761bf",
+        "sequence": 37,
+        "millis": 553312496
+      },
+      "other": {
+        "file": "04-fast-011.png",
+        "sha256": "a0d912ee8afd77ced33bbf156209df72e21d8ae589309547652841c597080512",
+        "sequence": 37,
+        "millis": 553312507
+      }
+    },
+    {
+      "scene": "FAST",
+      "tick": 12,
+      "own": {
+        "file": "04-fast-012.png",
+        "sha256": "8001caa49e326189f73e16a2b0e72765bca1d9ee5e4f816bc591487c2a6cdc15",
+        "sequence": 37,
+        "millis": 553312546
+      },
+      "other": {
+        "file": "04-fast-012.png",
+        "sha256": "e809f6dab26d5228f1bab54996ff4598d8039faf2433513e97d709c39c9b594f",
+        "sequence": 37,
+        "millis": 553312557
+      }
+    },
+    {
+      "scene": "FAST",
+      "tick": 13,
+      "own": {
+        "file": "04-fast-013.png",
+        "sha256": "a0c2864bf33095a863a25361a93e9fd5ea7a58678805108b2d096fb80e78a6d3",
+        "sequence": 37,
+        "millis": 553312596
+      },
+      "other": {
+        "file": "04-fast-013.png",
+        "sha256": "fdddfd98f8154715760265b616bf637c136434aee25791eb4e7ff15e5d875def",
+        "sequence": 37,
+        "millis": 553312608
+      }
+    },
+    {
+      "scene": "FAST",
+      "tick": 14,
+      "own": {
+        "file": "04-fast-014.png",
+        "sha256": "e44f79e4e36eb4fb52ce1dc25e696d0dfb95ba210c18b976269ca8cc5eda795f",
+        "sequence": 37,
+        "millis": 553312647
+      },
+      "other": {
+        "file": "04-fast-014.png",
+        "sha256": "bf34cb3f6132b1a816c2cca1801076549886b2ef81f8f3b6a89d5aefc3f05989",
+        "sequence": 37,
+        "millis": 553312659
+      }
+    },
+    {
+      "scene": "FAST",
+      "tick": 15,
+      "own": {
+        "file": "04-fast-015.png",
+        "sha256": "1a93fcb031ed5a11b9945a0a22bcc58bb48ed1a34076cac88f1e35fc2263bfca",
+        "sequence": 38,
+        "millis": 553312698
+      },
+      "other": {
+        "file": "04-fast-015.png",
+        "sha256": "563af1b42d3d5fe34d94d51d7dab6fb1ba49167b485e994e76ab7fadab0c1920",
+        "sequence": 38,
+        "millis": 553312709
+      }
+    },
+    {
+      "scene": "FAST",
+      "tick": 16,
+      "own": {
+        "file": "04-fast-016.png",
+        "sha256": "26e1ca972e2267143a04d1070b12d34112d3f0fdd132c9ec0bcb90350bc6fc81",
+        "sequence": 38,
+        "millis": 553312749
+      },
+      "other": {
+        "file": "04-fast-016.png",
+        "sha256": "45d5e0d15ed2cf579e7f1ab259de282aedd8f20d06b1f2394cf66ced40d6c122",
+        "sequence": 38,
+        "millis": 553312759
+      }
+    },
+    {
+      "scene": "FAST",
+      "tick": 17,
+      "own": {
+        "file": "04-fast-017.png",
+        "sha256": "f62b69d334fef72002cf478b026a55ba5144e0a93aadde497c467350e6d0eebb",
+        "sequence": 38,
+        "millis": 553312799
+      },
+      "other": {
+        "file": "04-fast-017.png",
+        "sha256": "735695b406abdf7b68c856c9c3bce2f9593c0eff98fbb6e1c51e3ff4a2e41308",
+        "sequence": 38,
+        "millis": 553312810
+      }
+    },
+    {
+      "scene": "FAST",
+      "tick": 18,
+      "own": {
+        "file": "04-fast-018.png",
+        "sha256": "61c5f61246796226f510e94ef4ba3836011171461e0cd453f31ff64ffdbcf1ed",
+        "sequence": 38,
+        "millis": 553312849
+      },
+      "other": {
+        "file": "04-fast-018.png",
+        "sha256": "59bf962eb1b9153b540a3da98bf1e5be4e642759ccc9d62cf3236e934b3cf7bc",
+        "sequence": 38,
+        "millis": 553312859
+      }
+    },
+    {
+      "scene": "FAST",
+      "tick": 19,
+      "own": {
+        "file": "04-fast-019.png",
+        "sha256": "f35524a77acc8e27d9951d4aeedbb17cc81198a6d519bb6a599689511822f7a1",
+        "sequence": 39,
+        "millis": 553312900
+      },
+      "other": {
+        "file": "04-fast-019.png",
+        "sha256": "1436c800afde04e3196ae301fb6f4cf2fcf3769d44a98788722b6770d167e343",
+        "sequence": 39,
+        "millis": 553312909
+      }
+    },
+    {
+      "scene": "FAST",
+      "tick": 20,
+      "own": {
+        "file": "04-fast-020.png",
+        "sha256": "020d0185731a4aea0a543727843f451ea97b788fba59366f4e9644235c048abb",
+        "sequence": 39,
+        "millis": 553312950
+      },
+      "other": {
+        "file": "04-fast-020.png",
+        "sha256": "4bbf1134c5a43f2ff9103ff59b9584d4088006604927dec4a78c63a4446331dd",
+        "sequence": 39,
+        "millis": 553312959
+      }
+    },
+    {
+      "scene": "FAST",
+      "tick": 21,
+      "own": {
+        "file": "04-fast-021.png",
+        "sha256": "f026fc68ac22a264065770867d516d1d6aef701aefed834e7d6cf5d6c30ecb0d",
+        "sequence": 39,
+        "millis": 553313001
+      },
+      "other": {
+        "file": "04-fast-021.png",
+        "sha256": "e26bb602cc68cfbc477f5a6b00682343bd9dc74331aad8360e56f896bf962049",
+        "sequence": 39,
+        "millis": 553313009
+      }
+    },
+    {
+      "scene": "FAST",
+      "tick": 22,
+      "own": {
+        "file": "04-fast-022.png",
+        "sha256": "d7d2113878eb68fcf75c1e3e2d28385b20ca71a3acacf24047c3aa85e6f6fa86",
+        "sequence": 39,
+        "millis": 553313051
+      },
+      "other": {
+        "file": "04-fast-022.png",
+        "sha256": "5ecb627d032a5fed697280922590a1a3ce39b603ef7ae09110de68c7591a9d4f",
+        "sequence": 39,
+        "millis": 553313059
+      }
+    },
+    {
+      "scene": "FAST",
+      "tick": 23,
+      "own": {
+        "file": "04-fast-023.png",
+        "sha256": "015c4881b731ddef9946cd91b6f4132e9880328753d6b12c305f3a14283e2227",
+        "sequence": 40,
+        "millis": 553313102
+      },
+      "other": {
+        "file": "04-fast-023.png",
+        "sha256": "ca1a25ff7025164285be2ca39eea7faa7e11bcc93d7a09031ef7173a9207d895",
+        "sequence": 40,
+        "millis": 553313109
+      }
+    },
+    {
+      "scene": "FAST",
+      "tick": 24,
+      "own": {
+        "file": "04-fast-024.png",
+        "sha256": "ead717ace9dfedfa94ff6a7649ed6840591a4cd67ff6d7bf778de50696fc0f1f",
+        "sequence": 40,
+        "millis": 553313152
+      },
+      "other": {
+        "file": "04-fast-024.png",
+        "sha256": "2d6567baadbfc4460de5baf002a459f39503ab3d2cfae6df5b3a243dc2c69e0c",
+        "sequence": 40,
+        "millis": 553313161
+      }
+    },
+    {
+      "scene": "FAST",
+      "tick": 25,
+      "own": {
+        "file": "04-fast-025.png",
+        "sha256": "25d79268483e719d0fd7f9cdee632bcd97e6f3b24bb05d22a52a5f89ac2ec1e3",
+        "sequence": 40,
+        "millis": 553313202
+      },
+      "other": {
+        "file": "04-fast-025.png",
+        "sha256": "406741c975333807d4decdd9c3be7e937677fcbccfbfac9e55da1eaf101ff586",
+        "sequence": 40,
+        "millis": 553313211
+      }
+    },
+    {
+      "scene": "FAST",
+      "tick": 26,
+      "own": {
+        "file": "04-fast-026.png",
+        "sha256": "ad8778e81e70078235b96c403b992d70ba89463d1ae64a2023e805946c82dff1",
+        "sequence": 40,
+        "millis": 553313252
+      },
+      "other": {
+        "file": "04-fast-026.png",
+        "sha256": "172afa5b283a01c4c741c98c31b346d1673c26330ae273966e2d9c96b8852d0c",
+        "sequence": 40,
+        "millis": 553313261
+      }
+    },
+    {
+      "scene": "FAST",
+      "tick": 27,
+      "own": {
+        "file": "04-fast-027.png",
+        "sha256": "2887e0d9108bd6437e9099a106b1a33d059862e06f06a08173a6b0aaa75a3b2d",
+        "sequence": 41,
+        "millis": 553313303
+      },
+      "other": {
+        "file": "04-fast-027.png",
+        "sha256": "1ee0bb3f96883f73ae82d76a3d4fbf18d2c0c1bb7ac56e424cd242ec50b90257",
+        "sequence": 41,
+        "millis": 553313311
+      }
+    },
+    {
+      "scene": "FAST",
+      "tick": 28,
+      "own": {
+        "file": "04-fast-028.png",
+        "sha256": "2935d93f3fbe2dbfa9d39474c3f2984fee1466a928a66e96774ebeaef473c336",
+        "sequence": 41,
+        "millis": 553313352
+      },
+      "other": {
+        "file": "04-fast-028.png",
+        "sha256": "8f46bac5bc5a181f086e082321921a939c1ea7bdd913d4d304e93cd9d30d5320",
+        "sequence": 41,
+        "millis": 553313362
+      }
+    },
+    {
+      "scene": "FAST",
+      "tick": 29,
+      "own": {
+        "file": "04-fast-029.png",
+        "sha256": "07ad55ee054b041ffb028b1134fa4d796e185e9e5b4826cb4aec9c60ec5fe002",
+        "sequence": 41,
+        "millis": 553313403
+      },
+      "other": {
+        "file": "04-fast-029.png",
+        "sha256": "547716f4f7c8b250ae53ee32841d1d5a90404dc7c21916b962d154b27b408372",
+        "sequence": 41,
+        "millis": 553313395
+      }
+    },
+    {
+      "scene": "FAST",
+      "tick": 30,
+      "own": {
+        "file": "04-fast-030.png",
+        "sha256": "8fe012c9d3dbde9a4e4432466292d5cb89a4646f83e7ad827e2ae0d312ceab35",
+        "sequence": 41,
+        "millis": 553313454
+      },
+      "other": {
+        "file": "04-fast-030.png",
+        "sha256": "0edb7d20d7d3cf94266627115bd0b5c8366eb14953539ff6cab88f616d9d1870",
+        "sequence": 41,
+        "millis": 553313445
+      }
+    },
+    {
+      "scene": "FAST",
+      "tick": 31,
+      "own": {
+        "file": "04-fast-031.png",
+        "sha256": "ba19fc889261d480990d9b3b3b104b7e5b7c2cd0aa0c104a3d8460f41ec15a1a",
+        "sequence": 42,
+        "millis": 553313505
+      },
+      "other": {
+        "file": "04-fast-031.png",
+        "sha256": "0619c8633854aaa5862529c9526c3905a1fdda3c0db2b2245dc24600f4be8b0d",
+        "sequence": 42,
+        "millis": 553313495
+      }
+    },
+    {
+      "scene": "FAST",
+      "tick": 32,
+      "own": {
+        "file": "04-fast-032.png",
+        "sha256": "efc9ee079bcdbeedb2fff1457c56cd8ed6a4494c2117909fb8fe1dfebef3c7e2",
+        "sequence": 42,
+        "millis": 553313538
+      },
+      "other": {
+        "file": "04-fast-032.png",
+        "sha256": "5b13bb9c2c35df0e46bf8a7973449ded0255d036c24b167b3c25c275bb3f52f2",
+        "sequence": 42,
+        "millis": 553313545
+      }
+    },
+    {
+      "scene": "FAST",
+      "tick": 33,
+      "own": {
+        "file": "04-fast-033.png",
+        "sha256": "789a6699b16a044aef9f8bae5616f01eac4d05e5fa179c24e6335542c135dac2",
+        "sequence": 42,
+        "millis": 553313588
+      },
+      "other": {
+        "file": "04-fast-033.png",
+        "sha256": "9490d495fff747163dda3ca09dafe35a90ffebe7acf8b8d90da75073fa7d1966",
+        "sequence": 42,
+        "millis": 553313595
+      }
+    },
+    {
+      "scene": "FAST",
+      "tick": 34,
+      "own": {
+        "file": "04-fast-034.png",
+        "sha256": "8ea5a582dbafb0b8b116eb20d9a7f16285f8e49c7d80711596506ced6d246b17",
+        "sequence": 42,
+        "millis": 553313638
+      },
+      "other": {
+        "file": "04-fast-034.png",
+        "sha256": "5a8c6bf4a9eb52eb5e8911fe7e138392bc7d0512121838bccdda3869d7b18d87",
+        "sequence": 42,
+        "millis": 553313645
+      }
+    },
+    {
+      "scene": "FAST",
+      "tick": 35,
+      "own": {
+        "file": "04-fast-035.png",
+        "sha256": "77f0345acd584461166cbbef34a581356ec13298e1071212c40c7430c2f9b123",
+        "sequence": 42,
+        "millis": 553313688
+      },
+      "other": {
+        "file": "04-fast-035.png",
+        "sha256": "7e5a366428f55923c21301d19490c684e64fffd2f475dafe61fe5a8b62d3939f",
+        "sequence": 42,
+        "millis": 553313696
+      }
+    },
+    {
+      "scene": "FAST",
+      "tick": 36,
+      "own": {
+        "file": "04-fast-036.png",
+        "sha256": "8ab94a48ac7ca29ec37a28be92b4e563af750cbc85c2dabc1f7d68dd19ec47b3",
+        "sequence": 42,
+        "millis": 553313737
+      },
+      "other": {
+        "file": "04-fast-036.png",
+        "sha256": "4a789ff2c68ac8f2adaf68063e65c56a6bc5943fccc6b99d5b6de119fb5d4e08",
+        "sequence": 42,
+        "millis": 553313745
+      }
+    },
+    {
+      "scene": "FAST",
+      "tick": 37,
+      "own": {
+        "file": "04-fast-037.png",
+        "sha256": "84fca0fb90c3d6056ce2aaf1382760d17f0a3b9ed5bbaa1fc7b21dc7a251b4a4",
+        "sequence": 42,
+        "millis": 553313788
+      },
+      "other": {
+        "file": "04-fast-037.png",
+        "sha256": "0e079340747472febe1a0528fcff2afd2ef14dcd74bbe5188ee0496844bea282",
+        "sequence": 42,
+        "millis": 553313796
+      }
+    },
+    {
+      "scene": "FAST",
+      "tick": 38,
+      "own": {
+        "file": "04-fast-038.png",
+        "sha256": "c39d01712fc1500d154fc5a61a6f4ada7f2bd75dcd7ce9fdcf2646f13a6ad3e3",
+        "sequence": 42,
+        "millis": 553313838
+      },
+      "other": {
+        "file": "04-fast-038.png",
+        "sha256": "778480055279840aab730d9a09ec6ccc9c9bebb36638c3de0574b29ad956d614",
+        "sequence": 42,
+        "millis": 553313846
+      }
+    },
+    {
+      "scene": "DARK",
+      "tick": 4,
+      "own": {
+        "file": "05-dark-004.png",
+        "sha256": "52e237392c252eda8dc120a944152408b2480f3dd951e9c22da719f146aad222",
+        "sequence": 42,
+        "millis": 553316439
+      },
+      "other": {
+        "file": "05-dark-004.png",
+        "sha256": "07d3e31c6dfba75c6ba5d4664b8ba3f64922e044409edda49be6a63fd451881e",
+        "sequence": 42,
+        "millis": 553316449
+      }
+    },
+    {
+      "scene": "DARK",
+      "tick": 5,
+      "own": {
+        "file": "05-dark-005.png",
+        "sha256": "26c503866a7b5c4930b10e1bec8f65b805866e2527ee1932f78f7a0d65eb7949",
+        "sequence": 42,
+        "millis": 553316489
+      },
+      "other": {
+        "file": "05-dark-005.png",
+        "sha256": "fb17adf1be2c47d1dfc442140df74e422637edbdcdfb0305d099e9d7c6270dda",
+        "sequence": 42,
+        "millis": 553316502
+      }
+    },
+    {
+      "scene": "DARK",
+      "tick": 6,
+      "own": {
+        "file": "05-dark-006.png",
+        "sha256": "70c14b2872af23e82aebec5ad6f02fa910ec05161aa107c314dd0fbb23741eac",
+        "sequence": 42,
+        "millis": 553316539
+      },
+      "other": {
+        "file": "05-dark-006.png",
+        "sha256": "ccaaa9b9e3d1170afc55415984af42f77522e349433e43cc4825bd2e2ba77ba1",
+        "sequence": 42,
+        "millis": 553316549
+      }
+    },
+    {
+      "scene": "DARK",
+      "tick": 7,
+      "own": {
+        "file": "05-dark-007.png",
+        "sha256": "c5b26f9a09b99eb1cf7bdf58ee5c512eb95c867cebb25ebb5b0594c79c82f937",
+        "sequence": 42,
+        "millis": 553316589
+      },
+      "other": {
+        "file": "05-dark-007.png",
+        "sha256": "5fb5b83fbd16d9d06bfaa2e435f5a4d5ea80de2cb9b39199b54f7345aec9045d",
+        "sequence": 42,
+        "millis": 553316599
+      }
+    },
+    {
+      "scene": "DARK",
+      "tick": 8,
+      "own": {
+        "file": "05-dark-008.png",
+        "sha256": "dfd737dc415ab06c9b3ffc8682d0a9c4dc5a3fd6e7172b29ecea6091e9b0bb91",
+        "sequence": 43,
+        "millis": 553316641
+      },
+      "other": {
+        "file": "05-dark-008.png",
+        "sha256": "56df66d8fd8a8ea0e3b1efc5d1d9dca017e4320df4d052e0f2c98d8ac105aded",
+        "sequence": 43,
+        "millis": 553316649
+      }
+    },
+    {
+      "scene": "DARK",
+      "tick": 9,
+      "own": {
+        "file": "05-dark-009.png",
+        "sha256": "1245e458aeaff649137b13f8857d8db1cca3132d7795d0334a9f49e6b81292d9",
+        "sequence": 43,
+        "millis": 553316690
+      },
+      "other": {
+        "file": "05-dark-009.png",
+        "sha256": "e8ee10d4d904ffbdd0d54c68f7dcaf6fbb669ce0c3c770b5b08f18879f311362",
+        "sequence": 43,
+        "millis": 553316699
+      }
+    },
+    {
+      "scene": "DARK",
+      "tick": 10,
+      "own": {
+        "file": "05-dark-010.png",
+        "sha256": "e4971d96d8cd61a86e8a1bdf0a5637ac689b0a663de052c0a64f78ee75e11309",
+        "sequence": 43,
+        "millis": 553316741
+      },
+      "other": {
+        "file": "05-dark-010.png",
+        "sha256": "e53f608aa4ba70f52fec874e54ba6075ed382f8c7bdb51426326dc9dce5fcbb4",
+        "sequence": 43,
+        "millis": 553316749
+      }
+    },
+    {
+      "scene": "DARK",
+      "tick": 11,
+      "own": {
+        "file": "05-dark-011.png",
+        "sha256": "8b83b22b36ca476a024f8889839a4cc5d87e384987a78f2166d5d529bc5fb36f",
+        "sequence": 43,
+        "millis": 553316792
+      },
+      "other": {
+        "file": "05-dark-011.png",
+        "sha256": "90939d520748a1bb608ca4c1476dadee065c05a20d52f660df0b21b6210d5f9c",
+        "sequence": 43,
+        "millis": 553316801
+      }
+    },
+    {
+      "scene": "DARK",
+      "tick": 12,
+      "own": {
+        "file": "05-dark-012.png",
+        "sha256": "7a1e3de1580fe48ba31fd2cad871f385f1234e9bb2a46ce850ac788e654f5171",
+        "sequence": 43,
+        "millis": 553316841
+      },
+      "other": {
+        "file": "05-dark-012.png",
+        "sha256": "9ce90b58be3ab1b9cd7bd51282a03e01a29f414503f5e87c9c491353f91ade42",
+        "sequence": 43,
+        "millis": 553316851
+      }
+    },
+    {
+      "scene": "DARK",
+      "tick": 13,
+      "own": {
+        "file": "05-dark-013.png",
+        "sha256": "16277dc32bebdf94c3d049aeb1e100bf2e1344b9873ce5a8af9a90e80c760020",
+        "sequence": 43,
+        "millis": 553316891
+      },
+      "other": {
+        "file": "05-dark-013.png",
+        "sha256": "6b9afe4527d1f9f6b003591ae4f1d2ac1d52d5a7bcb23a315321ef7f686c02c2",
+        "sequence": 43,
+        "millis": 553316901
+      }
+    },
+    {
+      "scene": "DARK",
+      "tick": 14,
+      "own": {
+        "file": "05-dark-014.png",
+        "sha256": "0f67c46d46a96febf396cf22f9bcd4410932f1b8047be1f29828049032f54eed",
+        "sequence": 43,
+        "millis": 553316942
+      },
+      "other": {
+        "file": "05-dark-014.png",
+        "sha256": "ac6f8473f8af209ccbfcaf33eb83ab50d252e4a9251bbc750b6460d50dab45bf",
+        "sequence": 43,
+        "millis": 553316951
+      }
+    },
+    {
+      "scene": "DARK",
+      "tick": 15,
+      "own": {
+        "file": "05-dark-015.png",
+        "sha256": "0a3fa7bab798c6c823df47a5e873d0a71e2ad747b3f00e053a8a7cbff22d2b0e",
+        "sequence": 43,
+        "millis": 553316992
+      },
+      "other": {
+        "file": "05-dark-015.png",
+        "sha256": "b7ad82ee44b4e5fcf0968acbe6da44cc7866558060970dcaa51ba3acbcb266aa",
+        "sequence": 43,
+        "millis": 553317001
+      }
+    },
+    {
+      "scene": "DARK",
+      "tick": 16,
+      "own": {
+        "file": "05-dark-016.png",
+        "sha256": "1c300fad118d6780d0aa5193279f3956cad1cbe62b6df13580de13d2804aeb9a",
+        "sequence": 43,
+        "millis": 553317043
+      },
+      "other": {
+        "file": "05-dark-016.png",
+        "sha256": "4f57c0ec809da40b07f459db194c5cc09b85d7d0f8f9f153a3a2208a07904563",
+        "sequence": 43,
+        "millis": 553317051
+      }
+    },
+    {
+      "scene": "DARK",
+      "tick": 17,
+      "own": {
+        "file": "05-dark-017.png",
+        "sha256": "a3f1c61e5bd004bcd8309f247f0e21bc5081ad40d425427c8d9bfe3c6c3e5bdc",
+        "sequence": 43,
+        "millis": 553317094
+      },
+      "other": {
+        "file": "05-dark-017.png",
+        "sha256": "c2a50b9b543b8d070d5b83f0e134987e6c304fbee80113ec25e38500a6e78db0",
+        "sequence": 43,
+        "millis": 553317101
+      }
+    },
+    {
+      "scene": "DARK",
+      "tick": 18,
+      "own": {
+        "file": "05-dark-018.png",
+        "sha256": "7a992c8d939daddd0aa9a9e2719229a0cb88a8f568ba1cee077f7b09c2a2bcba",
+        "sequence": 43,
+        "millis": 553317144
+      },
+      "other": {
+        "file": "05-dark-018.png",
+        "sha256": "6dcfa241411b15a60b489ee8f39716186e54772024a576e5d04b261cfc07c01f",
+        "sequence": 43,
+        "millis": 553317152
+      }
+    },
+    {
+      "scene": "DARK",
+      "tick": 19,
+      "own": {
+        "file": "05-dark-019.png",
+        "sha256": "eb5c15d5bdc93ef617daf6cec879eba7810d2122f746b0e815fa8461b0b5b13e",
+        "sequence": 43,
+        "millis": 553317195
+      },
+      "other": {
+        "file": "05-dark-019.png",
+        "sha256": "a9d48a68a993b2ef911e62619df05b2f974866f115ac9ca3f8626a78f128725b",
+        "sequence": 43,
+        "millis": 553317202
+      }
+    },
+    {
+      "scene": "DARK",
+      "tick": 20,
+      "own": {
+        "file": "05-dark-020.png",
+        "sha256": "e05ddf003d0055f3435f29ccfc0473db44d426d94dd3d7d1cf3c7e8ba4cefab3",
+        "sequence": 44,
+        "millis": 553317245
+      },
+      "other": {
+        "file": "05-dark-020.png",
+        "sha256": "30024150252f9b13c11c009e02dd53be268d55b71b8ace78901a508ccabe9151",
+        "sequence": 44,
+        "millis": 553317252
+      }
+    },
+    {
+      "scene": "DARK",
+      "tick": 21,
+      "own": {
+        "file": "05-dark-021.png",
+        "sha256": "9f46769a3a8f2d57dcf3f974746f28afdd2457312d0548b94901a26303cd7264",
+        "sequence": 44,
+        "millis": 553317296
+      },
+      "other": {
+        "file": "05-dark-021.png",
+        "sha256": "74fd7b6a58a324f3f4357963c8dfcee9970a17e86ac47c8bb96e3b383751182e",
+        "sequence": 44,
+        "millis": 553317303
+      }
+    },
+    {
+      "scene": "DARK",
+      "tick": 22,
+      "own": {
+        "file": "05-dark-022.png",
+        "sha256": "0ed26cd67e84e0b731f50177e797e34b4631da3f03197b40f3fb30b17cb728af",
+        "sequence": 44,
+        "millis": 553317346
+      },
+      "other": {
+        "file": "05-dark-022.png",
+        "sha256": "7fdf2ac79c6053704079aa8dbabc7fe67d6c249fd7f4d51781a99feb2af3e3ec",
+        "sequence": 44,
+        "millis": 553317352
+      }
+    },
+    {
+      "scene": "DARK",
+      "tick": 23,
+      "own": {
+        "file": "05-dark-023.png",
+        "sha256": "f5f4645dc805cb632ffc5be9aea40be140fe6f7f559d0e460f1f682c564d7713",
+        "sequence": 44,
+        "millis": 553317397
+      },
+      "other": {
+        "file": "05-dark-023.png",
+        "sha256": "04c867be99f18142298e76b178cfc454e43cb2b3e2c9006ee21d760023b517bf",
+        "sequence": 44,
+        "millis": 553317402
+      }
+    },
+    {
+      "scene": "DARK",
+      "tick": 24,
+      "own": {
+        "file": "05-dark-024.png",
+        "sha256": "699042b1d8c87346a89e2354cc451835c64992b3f6815aa232112e5ccef2bcbb",
+        "sequence": 44,
+        "millis": 553317448
+      },
+      "other": {
+        "file": "05-dark-024.png",
+        "sha256": "615db5ec4a82e43b3e5588dd47d4a4c570c6213e190366fa0edb80c196db5231",
+        "sequence": 44,
+        "millis": 553317453
+      }
+    },
+    {
+      "scene": "DARK",
+      "tick": 25,
+      "own": {
+        "file": "05-dark-025.png",
+        "sha256": "5094887581c1086f47fe3a2b5d4e01db563e6987b418924a5eee5bd2dbf93b57",
+        "sequence": 44,
+        "millis": 553317498
+      },
+      "other": {
+        "file": "05-dark-025.png",
+        "sha256": "e21348a5f8ec1b7d3546e33e9bfa47b8f3a7bdcf5f3a916f036ecf6996796c99",
+        "sequence": 44,
+        "millis": 553317503
+      }
+    },
+    {
+      "scene": "DARK",
+      "tick": 26,
+      "own": {
+        "file": "05-dark-026.png",
+        "sha256": "30c88e626fb8861c0d1eaed4232cce92c16e5c943aab49515ac25fe7167cdda5",
+        "sequence": 44,
+        "millis": 553317549
+      },
+      "other": {
+        "file": "05-dark-026.png",
+        "sha256": "77d82c06a596d591db7ad5ab6cad3286e6b095551b9288ff4860748af7410500",
+        "sequence": 44,
+        "millis": 553317553
+      }
+    },
+    {
+      "scene": "DARK",
+      "tick": 27,
+      "own": {
+        "file": "05-dark-027.png",
+        "sha256": "c70aa658195987af012d46043e059dc1d082bc997a64c9a567f55cab2ec1ba62",
+        "sequence": 44,
+        "millis": 553317599
+      },
+      "other": {
+        "file": "05-dark-027.png",
+        "sha256": "3326613d6b1f6679762b8e1dcf956cf5630f3fad5a6f22fe53a418af7ac1a811",
+        "sequence": 44,
+        "millis": 553317604
+      }
+    },
+    {
+      "scene": "DARK",
+      "tick": 28,
+      "own": {
+        "file": "05-dark-028.png",
+        "sha256": "c6f82ee63cd7ef4a8e16aa060bd78d92208c82a8a3087fda801fd989038e564b",
+        "sequence": 44,
+        "millis": 553317650
+      },
+      "other": {
+        "file": "05-dark-028.png",
+        "sha256": "ca390cf9ac1228675a0d978715095119ab7ced63ceea9dd329363f72e126859a",
+        "sequence": 44,
+        "millis": 553317654
+      }
+    },
+    {
+      "scene": "DARK",
+      "tick": 29,
+      "own": {
+        "file": "05-dark-029.png",
+        "sha256": "cee0625c5f8bbf11ae8eb75d5d1c7758e46abe7edf4035efcef2bd9054f39433",
+        "sequence": 44,
+        "millis": 553317701
+      },
+      "other": {
+        "file": "05-dark-029.png",
+        "sha256": "b5f3e2f7827d587b60267a94920aac7143269a89c9607e182faabbd299139152",
+        "sequence": 44,
+        "millis": 553317705
+      }
+    },
+    {
+      "scene": "DARK",
+      "tick": 30,
+      "own": {
+        "file": "05-dark-030.png",
+        "sha256": "bf6ffb653ce497acf17a1853c8e45ee14ed8f4d315c29b74cd6a6a7e0c943064",
+        "sequence": 44,
+        "millis": 553317751
+      },
+      "other": {
+        "file": "05-dark-030.png",
+        "sha256": "c8e8b91e21ea215286ff894a08d1f338757231d3651fdab914dae0c599749670",
+        "sequence": 44,
+        "millis": 553317755
+      }
+    },
+    {
+      "scene": "DARK",
+      "tick": 31,
+      "own": {
+        "file": "05-dark-031.png",
+        "sha256": "617bfcdddf52fce5b208fd6c49402352a97ec4eea467497cc1cfe829c86d96cb",
+        "sequence": 44,
+        "millis": 553317801
+      },
+      "other": {
+        "file": "05-dark-031.png",
+        "sha256": "fbd4dba3b5f1124a55df495b4f3dc83af323ad3f58bd18546b46bad66720539b",
+        "sequence": 44,
+        "millis": 553317805
+      }
+    },
+    {
+      "scene": "DARK",
+      "tick": 32,
+      "own": {
+        "file": "05-dark-032.png",
+        "sha256": "9ca7ffe00a62d1af89dcb65388b101fd788fd2bf07b2e899ddcd17afbc441fd5",
+        "sequence": 44,
+        "millis": 553317852
+      },
+      "other": {
+        "file": "05-dark-032.png",
+        "sha256": "8d07a1539113c5812683f5a7a4ad4bf053a7692025e962659f587ab4f052dd71",
+        "sequence": 44,
+        "millis": 553317856
+      }
+    },
+    {
+      "scene": "DARK",
+      "tick": 33,
+      "own": {
+        "file": "05-dark-033.png",
+        "sha256": "2c3c70fcff0dfcfca0987080a9c9787f3bf3a54efb5bd15222284bd017a524f3",
+        "sequence": 44,
+        "millis": 553317885
+      },
+      "other": {
+        "file": "05-dark-033.png",
+        "sha256": "0ce003e5275281038fb31ca3d4beb28456814dfdefa914524e1c2ed519aa8e29",
+        "sequence": 44,
+        "millis": 553317906
+      }
+    },
+    {
+      "scene": "DARK",
+      "tick": 34,
+      "own": {
+        "file": "05-dark-034.png",
+        "sha256": "70aa9ce06bf435a473798b1cef4c0e50bdc6f8a6a16807c81486f3e2674a23b7",
+        "sequence": 44,
+        "millis": 553317935
+      },
+      "other": {
+        "file": "05-dark-034.png",
+        "sha256": "16b612bb7b5a86eab278c6f097f97c1615bc80b9254d3f810c595c475b729d03",
+        "sequence": 44,
+        "millis": 553317956
+      }
+    },
+    {
+      "scene": "DARK",
+      "tick": 35,
+      "own": {
+        "file": "05-dark-035.png",
+        "sha256": "e1a8efd6fad3082b4c497bdd99888b8fcc0a8d141946201b2dde6afd22dc7f74",
+        "sequence": 44,
+        "millis": 553317985
+      },
+      "other": {
+        "file": "05-dark-035.png",
+        "sha256": "eda28c0bc7840658649819637c19232632f641cebde557505aaee1d98de1325f",
+        "sequence": 44,
+        "millis": 553318007
+      }
+    },
+    {
+      "scene": "DARK",
+      "tick": 36,
+      "own": {
+        "file": "05-dark-036.png",
+        "sha256": "ed254dafc4785fc338c5934c7cb6d6cec46eff96b91bfc1d924deeb82be8083c",
+        "sequence": 44,
+        "millis": 553318035
+      },
+      "other": {
+        "file": "05-dark-036.png",
+        "sha256": "ee3b59808df1bf50e5f36dd31c407e9ad1f2173c3d89783e325741e0cd2deadd",
+        "sequence": 44,
+        "millis": 553318057
+      }
+    },
+    {
+      "scene": "DARK",
+      "tick": 37,
+      "own": {
+        "file": "05-dark-037.png",
+        "sha256": "3a99ae722ab2d2e5cfd737479231790a638f3baa7a1cdb644f805814dd8b13fa",
+        "sequence": 44,
+        "millis": 553318085
+      },
+      "other": {
+        "file": "05-dark-037.png",
+        "sha256": "a740dad7e017990e697cf9a178c2cc89427cc763291e3511dc08afb091369107",
+        "sequence": 44,
+        "millis": 553318107
+      }
+    },
+    {
+      "scene": "DARK",
+      "tick": 38,
+      "own": {
+        "file": "05-dark-038.png",
+        "sha256": "576e92fe5633ec33bc998ab9cbc599127aeb036accbf06f82d5943384f826eca",
+        "sequence": 44,
+        "millis": 553318136
+      },
+      "other": {
+        "file": "05-dark-038.png",
+        "sha256": "1be122d357495b166e6bc842e3dac7b90ffbe775fe24e9b92a6cd893b17f2b3d",
+        "sequence": 44,
+        "millis": 553318157
+      }
+    },
+    {
+      "scene": "HEAVY",
+      "tick": 5,
+      "own": {
+        "file": "06-heavy-005.png",
+        "sha256": "e3f573bdfa0223bef4c7519b16a4e2554e72383cbdb00c9185e737548b0107eb",
+        "sequence": 44,
+        "millis": 553320648
+      },
+      "other": {
+        "file": "06-heavy-005.png",
+        "sha256": "19e30ef3a2165b736937c16fa2e559e9c933bd1800a34d04f13b9491be1d89ef",
+        "sequence": 44,
+        "millis": 553320656
+      }
+    },
+    {
+      "scene": "HEAVY",
+      "tick": 6,
+      "own": {
+        "file": "06-heavy-006.png",
+        "sha256": "8f3d7a198feeb1245a243addc1594c3c43f8fd52aa55768c0e74826b9331860d",
+        "sequence": 44,
+        "millis": 553320698
+      },
+      "other": {
+        "file": "06-heavy-006.png",
+        "sha256": "b4009b7fb59be92ffe3851a8155ff238492e7679640cb016fdb6b2d9cf820ee9",
+        "sequence": 44,
+        "millis": 553320707
+      }
+    },
+    {
+      "scene": "HEAVY",
+      "tick": 7,
+      "own": {
+        "file": "06-heavy-007.png",
+        "sha256": "f173b2ed50f234c4dc71b413785d904e60bd7e9e595eb48960ea3dee998d1eed",
+        "sequence": 44,
+        "millis": 553320748
+      },
+      "other": {
+        "file": "06-heavy-007.png",
+        "sha256": "c671e2dcebb984385e3da01905e3d8e9097777910507360ced6138b38fcaba2e",
+        "sequence": 44,
+        "millis": 553320757
+      }
+    },
+    {
+      "scene": "HEAVY",
+      "tick": 8,
+      "own": {
+        "file": "06-heavy-008.png",
+        "sha256": "6c627ab243888ba54d6895459271bc00b53745995293ba0da18c58344b293c51",
+        "sequence": 44,
+        "millis": 553320800
+      },
+      "other": {
+        "file": "06-heavy-008.png",
+        "sha256": "6ca4fe01739cf3124a2668381bd728787907c2369b2edd363122efceaea79a82",
+        "sequence": 44,
+        "millis": 553320808
+      }
+    },
+    {
+      "scene": "HEAVY",
+      "tick": 9,
+      "own": {
+        "file": "06-heavy-009.png",
+        "sha256": "3ccccd59839ff7486f1cea9eabc89dab24d6f7a91f248a3afee75aca2ca20e68",
+        "sequence": 44,
+        "millis": 553320849
+      },
+      "other": {
+        "file": "06-heavy-009.png",
+        "sha256": "30a7ab64aeb5ee0df21d35cb9a570788d28af0560290f5b06506454835e0f769",
+        "sequence": 44,
+        "millis": 553320857
+      }
+    },
+    {
+      "scene": "HEAVY",
+      "tick": 10,
+      "own": {
+        "file": "06-heavy-010.png",
+        "sha256": "801d244820682026656949358090256b7e91c2e1b980e6d0753ee281f4d845dd",
+        "sequence": 44,
+        "millis": 553320899
+      },
+      "other": {
+        "file": "06-heavy-010.png",
+        "sha256": "bd9767ad85fab576e403c3400c522f3d61f23531d994374a511c2ea8a3478a19",
+        "sequence": 44,
+        "millis": 553320907
+      }
+    },
+    {
+      "scene": "HEAVY",
+      "tick": 11,
+      "own": {
+        "file": "06-heavy-011.png",
+        "sha256": "586d74204155d6bb8106faa23e4eb1efcb30aef3a378091a2dbab8fd65ff03bd",
+        "sequence": 44,
+        "millis": 553320950
+      },
+      "other": {
+        "file": "06-heavy-011.png",
+        "sha256": "4f5d6bddf70adda9396be4753a98b0e25709d8bb2ca510f316e5c9ce6d9c4216",
+        "sequence": 44,
+        "millis": 553320957
+      }
+    },
+    {
+      "scene": "HEAVY",
+      "tick": 12,
+      "own": {
+        "file": "06-heavy-012.png",
+        "sha256": "0168d004b29346d826b77d9f39791b63c7a3680bd586abb6e104b330f9dea117",
+        "sequence": 44,
+        "millis": 553321000
+      },
+      "other": {
+        "file": "06-heavy-012.png",
+        "sha256": "c7be1e97429417d533206e3d9e30d81cc359433cc88323a59b4ba9d67c096b39",
+        "sequence": 44,
+        "millis": 553321007
+      }
+    },
+    {
+      "scene": "HEAVY",
+      "tick": 13,
+      "own": {
+        "file": "06-heavy-013.png",
+        "sha256": "1ca0500518fd015d6b3262552e501011bb55fb14928c1631a430fc02991504c4",
+        "sequence": 44,
+        "millis": 553321051
+      },
+      "other": {
+        "file": "06-heavy-013.png",
+        "sha256": "b7ce352d8cf40d1372bdb2bf1849bad048fb83218dc1b60bfe32eaf5d30eb96e",
+        "sequence": 44,
+        "millis": 553321057
+      }
+    },
+    {
+      "scene": "HEAVY",
+      "tick": 14,
+      "own": {
+        "file": "06-heavy-014.png",
+        "sha256": "4e3a1622c5b1ea40c3b0c52d76e5e9b3560e662e232edaf264fcee30ee0ffa77",
+        "sequence": 44,
+        "millis": 553321101
+      },
+      "other": {
+        "file": "06-heavy-014.png",
+        "sha256": "f31e07bcdc248645612e0692f9d9b63cd9c7a0d57ccaab856ee0fdab5a910ac8",
+        "sequence": 44,
+        "millis": 553321108
+      }
+    },
+    {
+      "scene": "HEAVY",
+      "tick": 15,
+      "own": {
+        "file": "06-heavy-015.png",
+        "sha256": "d2f1e3768e0872224705c6d6e6f921e8615ada1290857137c1cd6757d42cca15",
+        "sequence": 44,
+        "millis": 553321151
+      },
+      "other": {
+        "file": "06-heavy-015.png",
+        "sha256": "477a0f515965bd32380202e0e775db2d56ef54eceb4282b5df25b7148b84907d",
+        "sequence": 44,
+        "millis": 553321158
+      }
+    },
+    {
+      "scene": "HEAVY",
+      "tick": 16,
+      "own": {
+        "file": "06-heavy-016.png",
+        "sha256": "363c64f5d3a7edb32faa5cfc9e842938bf7dd333cfb19a60f0190c24d7da07d7",
+        "sequence": 44,
+        "millis": 553321201
+      },
+      "other": {
+        "file": "06-heavy-016.png",
+        "sha256": "e00f18538224dda2b5ccb9c58f363ee7af1d2a3ecae157f37ab64a453897689f",
+        "sequence": 44,
+        "millis": 553321208
+      }
+    },
+    {
+      "scene": "HEAVY",
+      "tick": 17,
+      "own": {
+        "file": "06-heavy-017.png",
+        "sha256": "937e1f75e41cdb14121d9ab61d3aebd896f35c7dc4510748893027e01bb162c9",
+        "sequence": 44,
+        "millis": 553321251
+      },
+      "other": {
+        "file": "06-heavy-017.png",
+        "sha256": "975b2f54a9b9884501b7de079f8ee6acd80908da1e07a777cff4731c9f853eba",
+        "sequence": 44,
+        "millis": 553321260
+      }
+    },
+    {
+      "scene": "HEAVY",
+      "tick": 18,
+      "own": {
+        "file": "06-heavy-018.png",
+        "sha256": "1472b8922aabad87dd58fa757b4eeaa02aecc0d0aa3f53200d392746cb9d53b6",
+        "sequence": 44,
+        "millis": 553321302
+      },
+      "other": {
+        "file": "06-heavy-018.png",
+        "sha256": "3492f012be942fa0f3c7a593da364a665b4d0cab02d53fb53bc9bdbe9829d181",
+        "sequence": 44,
+        "millis": 553321310
+      }
+    },
+    {
+      "scene": "HEAVY",
+      "tick": 19,
+      "own": {
+        "file": "06-heavy-019.png",
+        "sha256": "30ea97581c9c444f88114ec180d43ac20e877600e2ab96f76fa69e21278b1cb5",
+        "sequence": 44,
+        "millis": 553321336
+      },
+      "other": {
+        "file": "06-heavy-019.png",
+        "sha256": "5827737ccfc45e197f38898ec13f0503f5a8462ab37f85ca8d2fe4e5e2d7e337",
+        "sequence": 45,
+        "millis": 553321360
+      }
+    },
+    {
+      "scene": "HEAVY",
+      "tick": 20,
+      "own": {
+        "file": "06-heavy-020.png",
+        "sha256": "b4b697ef6baaeed75714529381e7dfb4f1db2acbb1e19c88eac9b7993a13deb4",
+        "sequence": 45,
+        "millis": 553321386
+      },
+      "other": {
+        "file": "06-heavy-020.png",
+        "sha256": "ea9cd9e071da85d69bf726c9f71c4d40a15419bd7fb2f37a375261fa2d295651",
+        "sequence": 45,
+        "millis": 553321395
+      }
+    },
+    {
+      "scene": "HEAVY",
+      "tick": 21,
+      "own": {
+        "file": "06-heavy-021.png",
+        "sha256": "bff7a858d07a6bb55a1b69bd4ab348bc7c99c15a5a4391dde746f512833707dc",
+        "sequence": 45,
+        "millis": 553321436
+      },
+      "other": {
+        "file": "06-heavy-021.png",
+        "sha256": "9c16f839c6cc735378298aa00e337e93bff3feeff6506d823070b823dcb7a433",
+        "sequence": 45,
+        "millis": 553321444
+      }
+    },
+    {
+      "scene": "HEAVY",
+      "tick": 22,
+      "own": {
+        "file": "06-heavy-022.png",
+        "sha256": "46c5e007a9aea2170dea76c5d272318df5ffcca7e0040d385a92dbccf3bccb72",
+        "sequence": 45,
+        "millis": 553321486
+      },
+      "other": {
+        "file": "06-heavy-022.png",
+        "sha256": "d1a082a2d4c646ba1d26d3e01fb717e729af36aedd1894da2cd98cba831ff264",
+        "sequence": 45,
+        "millis": 553321494
+      }
+    },
+    {
+      "scene": "HEAVY",
+      "tick": 23,
+      "own": {
+        "file": "06-heavy-023.png",
+        "sha256": "c2cabb24663f66e5490cf42c859ac63b9287ccd06bcbce5cd5d60e561ac4e508",
+        "sequence": 45,
+        "millis": 553321536
+      },
+      "other": {
+        "file": "06-heavy-023.png",
+        "sha256": "027fa64ade2a31b30f53f96cb539b35dfe330257fe917db01815ce32874ccac7",
+        "sequence": 45,
+        "millis": 553321544
+      }
+    },
+    {
+      "scene": "HEAVY",
+      "tick": 24,
+      "own": {
+        "file": "06-heavy-024.png",
+        "sha256": "97dc3e8ad320b8183b60e15a555582e92f554bdd8c2f6177c4ab812d09f12293",
+        "sequence": 45,
+        "millis": 553321587
+      },
+      "other": {
+        "file": "06-heavy-024.png",
+        "sha256": "8a02cf097845215ffcb3fae0fee986c5d0eaae6185b67c59088a99cade486a80",
+        "sequence": 45,
+        "millis": 553321594
+      }
+    },
+    {
+      "scene": "HEAVY",
+      "tick": 25,
+      "own": {
+        "file": "06-heavy-025.png",
+        "sha256": "bc17abacd2e2784360889819b05e5f404d9466c3eda8acd3567f8f5257411758",
+        "sequence": 45,
+        "millis": 553321637
+      },
+      "other": {
+        "file": "06-heavy-025.png",
+        "sha256": "23391d26aef7eb6d01151889881b90ce0794ba0d99f6780e87557b77d3eb9ff2",
+        "sequence": 45,
+        "millis": 553321644
+      }
+    },
+    {
+      "scene": "HEAVY",
+      "tick": 26,
+      "own": {
+        "file": "06-heavy-026.png",
+        "sha256": "c74d66b7c5cc9ab365ec04ae6c16deea6c9c1c1dcc77af371bf25398fd424f09",
+        "sequence": 45,
+        "millis": 553321687
+      },
+      "other": {
+        "file": "06-heavy-026.png",
+        "sha256": "bd7802cea96ec9f0a20c50e3a76f417953588be5dea73e41f0dc1cf0ef006dab",
+        "sequence": 45,
+        "millis": 553321695
+      }
+    },
+    {
+      "scene": "HEAVY",
+      "tick": 27,
+      "own": {
+        "file": "06-heavy-027.png",
+        "sha256": "6dd1c3c78090355de56a7d72d45ee0d3c0facbbb0f57ec10218c41b2818565bc",
+        "sequence": 45,
+        "millis": 553321737
+      },
+      "other": {
+        "file": "06-heavy-027.png",
+        "sha256": "7ead92a045dc83dc3b43f86d16a5cf3dd474f417a000a7f222b4e41c733f1cd9",
+        "sequence": 45,
+        "millis": 553321744
+      }
+    },
+    {
+      "scene": "HEAVY",
+      "tick": 28,
+      "own": {
+        "file": "06-heavy-028.png",
+        "sha256": "91b85dd2cf8f5c9551383a472ba2cf977f9730ea90305d82f48ba2e265677865",
+        "sequence": 45,
+        "millis": 553321788
+      },
+      "other": {
+        "file": "06-heavy-028.png",
+        "sha256": "5220f843c8708c7a9e7ff57af3d8150816a17f3840e7b388afabb3f753f1e743",
+        "sequence": 45,
+        "millis": 553321795
+      }
+    },
+    {
+      "scene": "HEAVY",
+      "tick": 29,
+      "own": {
+        "file": "06-heavy-029.png",
+        "sha256": "7e45141a0e2798f1f9906976c4cecce8c61840c12251e4e36b0ec15efa432ff5",
+        "sequence": 45,
+        "millis": 553321838
+      },
+      "other": {
+        "file": "06-heavy-029.png",
+        "sha256": "3e061db37b259775e4c9e6aa3736359280649d13a465f2256de7c8f2093bffd8",
+        "sequence": 45,
+        "millis": 553321844
+      }
+    },
+    {
+      "scene": "HEAVY",
+      "tick": 30,
+      "own": {
+        "file": "06-heavy-030.png",
+        "sha256": "d26f33eb6ab3cb1376aae95fe655319461157dfdc78594bb3effcbf1fa6081fe",
+        "sequence": 45,
+        "millis": 553321888
+      },
+      "other": {
+        "file": "06-heavy-030.png",
+        "sha256": "68371fe867481179a98a58f17ed4ff2f40a7f7ecf4fadf4cb6ed955b1a2b743a",
+        "sequence": 45,
+        "millis": 553321894
+      }
+    },
+    {
+      "scene": "HEAVY",
+      "tick": 31,
+      "own": {
+        "file": "06-heavy-031.png",
+        "sha256": "b1252208567d411b689e68259bef30578bd6ccbbb45e41c27ca236b29dae7813",
+        "sequence": 45,
+        "millis": 553321939
+      },
+      "other": {
+        "file": "06-heavy-031.png",
+        "sha256": "a5be8bdc91ecfe38de813de66be335ddb7d3d6c81cb0b8b2a6ef3630bf22d890",
+        "sequence": 45,
+        "millis": 553321945
+      }
+    },
+    {
+      "scene": "HEAVY",
+      "tick": 32,
+      "own": {
+        "file": "06-heavy-032.png",
+        "sha256": "b3304e3853724e2329f21081a18092c8cb5e861aaf678559c3acb5dacba11cb5",
+        "sequence": 45,
+        "millis": 553321989
+      },
+      "other": {
+        "file": "06-heavy-032.png",
+        "sha256": "9da85e65f1cb11b5dae06bdee1f77c3b865a560dd594cd8a323d3008b523ed75",
+        "sequence": 45,
+        "millis": 553321995
+      }
+    },
+    {
+      "scene": "HEAVY",
+      "tick": 33,
+      "own": {
+        "file": "06-heavy-033.png",
+        "sha256": "646c62a123624ffc146a46dda9e66b33b3c9bad71afb99bdb8643496ef0c1648",
+        "sequence": 45,
+        "millis": 553322040
+      },
+      "other": {
+        "file": "06-heavy-033.png",
+        "sha256": "080d8e7a841d1c216815b9cfa0607060a8eabaf47669d86bdc6fc031044f36d3",
+        "sequence": 45,
+        "millis": 553322045
+      }
+    },
+    {
+      "scene": "HEAVY",
+      "tick": 34,
+      "own": {
+        "file": "06-heavy-034.png",
+        "sha256": "69abe1e9daab84575690c79e843835006e94c1659efafcf9cd728b4775daa795",
+        "sequence": 45,
+        "millis": 553322091
+      },
+      "other": {
+        "file": "06-heavy-034.png",
+        "sha256": "13ffa5eaeb4a89878c1499a565c4c57e63739ffbfac79901f428ac6b1ecf62aa",
+        "sequence": 45,
+        "millis": 553322095
+      }
+    },
+    {
+      "scene": "HEAVY",
+      "tick": 35,
+      "own": {
+        "file": "06-heavy-035.png",
+        "sha256": "abbe669788b99656cf87c9c30fa7e896cf5a0d1bc32c19325f5a89ef64b3b368",
+        "sequence": 45,
+        "millis": 553322140
+      },
+      "other": {
+        "file": "06-heavy-035.png",
+        "sha256": "f413286d2b20dec23c1ed1b9cc3f48732b790bf9f47cfbb9254ce4cc1b390242",
+        "sequence": 45,
+        "millis": 553322154
+      }
+    },
+    {
+      "scene": "HEAVY",
+      "tick": 36,
+      "own": {
+        "file": "06-heavy-036.png",
+        "sha256": "9338060b96ec4529703114f6050081095c5a1f139a4f2adbe7b3e78f1ac2cb88",
+        "sequence": 45,
+        "millis": 553322190
+      },
+      "other": {
+        "file": "06-heavy-036.png",
+        "sha256": "4fe1f0a7d7f445b7c55287f67d9c0b145a400f0882fd25428700634ce22e4a13",
+        "sequence": 45,
+        "millis": 553322204
+      }
+    },
+    {
+      "scene": "HEAVY",
+      "tick": 37,
+      "own": {
+        "file": "06-heavy-037.png",
+        "sha256": "d668f00b642735ec79f96a5b2ca295f0b980edb053523a8b4bb120a0fde5ab01",
+        "sequence": 45,
+        "millis": 553322241
+      },
+      "other": {
+        "file": "06-heavy-037.png",
+        "sha256": "8709a607db8ca396f6b4868f695e9930c7ecdf2defa1b86dbe2795540e3159fc",
+        "sequence": 45,
+        "millis": 553322255
+      }
+    },
+    {
+      "scene": "INTERRUPT",
+      "tick": 5,
+      "own": {
+        "file": "09-interrupt-005.png",
+        "sha256": "9a5f58a8ef8b3ddc32d399074353cce5b1087a9a0dedd39868c887f00abff79a",
+        "sequence": 48,
+        "millis": 553333987
+      },
+      "other": {
+        "file": "09-interrupt-005.png",
+        "sha256": "6cc8c0af15cbaede5c094cc07ebb6eed393d0a6a384af17ad1a757a2ad4add35",
+        "sequence": 48,
+        "millis": 553333960
+      }
+    },
+    {
+      "scene": "INTERRUPT",
+      "tick": 6,
+      "own": {
+        "file": "09-interrupt-006.png",
+        "sha256": "a066b4712082e8a3a9b47679b1561f0f13a9cf66857c82c3eef2416ef4cad9b2",
+        "sequence": 48,
+        "millis": 553334037
+      },
+      "other": {
+        "file": "09-interrupt-006.png",
+        "sha256": "6d616cabc0da4476d63ce9b11a318938b783113bc13f5de10639b44f381101b0",
+        "sequence": 48,
+        "millis": 553334010
+      }
+    },
+    {
+      "scene": "INTERRUPT",
+      "tick": 7,
+      "own": {
+        "file": "09-interrupt-007.png",
+        "sha256": "e3c1b33b45c03cb18c10c925c6e29c175ffdb98e67e108f1f933b21d42b9b038",
+        "sequence": 48,
+        "millis": 553334087
+      },
+      "other": {
+        "file": "09-interrupt-007.png",
+        "sha256": "e1dd3fc02f3191d5262e5d3b3de2f5745705d12073b00cc14c0cdbf521697f35",
+        "sequence": 48,
+        "millis": 553334060
+      }
+    },
+    {
+      "scene": "INTERRUPT",
+      "tick": 8,
+      "own": {
+        "file": "09-interrupt-008.png",
+        "sha256": "48601e8e2dcae7193a3da4bd67c9759bc0db68c4404a77027b56aba941734394",
+        "sequence": 48,
+        "millis": 553334137
+      },
+      "other": {
+        "file": "09-interrupt-008.png",
+        "sha256": "0b4881173dec1f75334cdc15542fafc6ea326dd0bae669007967d8a5c0b73fec",
+        "sequence": 48,
+        "millis": 553334110
+      }
+    },
+    {
+      "scene": "INTERRUPT",
+      "tick": 9,
+      "own": {
+        "file": "09-interrupt-009.png",
+        "sha256": "e4dc0fe61fc812d1ac129a178a10a5410a8107418d7bd6ec530e1c1018925191",
+        "sequence": 48,
+        "millis": 553334187
+      },
+      "other": {
+        "file": "09-interrupt-009.png",
+        "sha256": "f37b6b3497b6d9cd852fb1fb82ab1142e5e866e28d7cc69b9c0e692944904413",
+        "sequence": 48,
+        "millis": 553334160
+      }
+    },
+    {
+      "scene": "INTERRUPT",
+      "tick": 10,
+      "own": {
+        "file": "09-interrupt-010.png",
+        "sha256": "39cb9df62607443ecb39324c6d38e9fe27747ea6b691ccc57179b5c66badc517",
+        "sequence": 48,
+        "millis": 553334237
+      },
+      "other": {
+        "file": "09-interrupt-010.png",
+        "sha256": "6d8038ad138160c18098df90600334c04dc337c558a980092dfcdf71ca5194a6",
+        "sequence": 48,
+        "millis": 553334210
+      }
+    },
+    {
+      "scene": "INTERRUPT",
+      "tick": 11,
+      "own": {
+        "file": "09-interrupt-011.png",
+        "sha256": "fc147db6582a7c28eab8ffd8bbb3876d4150a844bc6e38760fcc71abc7477da4",
+        "sequence": 48,
+        "millis": 553334288
+      },
+      "other": {
+        "file": "09-interrupt-011.png",
+        "sha256": "a0e8a365b6c867ebae5dd8c247a7d3223f305f35c9ad6d1ba50fa1d112637c0a",
+        "sequence": 48,
+        "millis": 553334260
+      }
+    },
+    {
+      "scene": "INTERRUPT",
+      "tick": 12,
+      "own": {
+        "file": "09-interrupt-012.png",
+        "sha256": "1644fa61ac7b1e273cdae4a896f894fbee6f89899020f6a63c5d1f17a5247a0c",
+        "sequence": 48,
+        "millis": 553334339
+      },
+      "other": {
+        "file": "09-interrupt-012.png",
+        "sha256": "8594552ed76cda330b9fcabc6531c375a36ff3fb04c4790d3df085aba7be0afe",
+        "sequence": 48,
+        "millis": 553334311
+      }
+    },
+    {
+      "scene": "INTERRUPT",
+      "tick": 13,
+      "own": {
+        "file": "09-interrupt-013.png",
+        "sha256": "a6c4dde8ce2079f6cc787dd7d2299f687f422dee564ee6f74b96595beeb285bb",
+        "sequence": 48,
+        "millis": 553334391
+      },
+      "other": {
+        "file": "09-interrupt-013.png",
+        "sha256": "5fd957e4cfe089eca9be14a1b6116e82802a37e6c99c9666b50f33608df213da",
+        "sequence": 48,
+        "millis": 553334360
+      }
+    },
+    {
+      "scene": "INTERRUPT",
+      "tick": 14,
+      "own": {
+        "file": "09-interrupt-014.png",
+        "sha256": "93a57ef9cbd18a8dec1573513a61e0b74f5977cd467126b9f39231be1df2ec39",
+        "sequence": 48,
+        "millis": 553334439
+      },
+      "other": {
+        "file": "09-interrupt-014.png",
+        "sha256": "fef2c9d85aab6dc75bdbfd8d0dd690878b9cb7a09858de0e50d689bc9e126d14",
+        "sequence": 48,
+        "millis": 553334410
+      }
+    },
+    {
+      "scene": "INTERRUPT",
+      "tick": 15,
+      "own": {
+        "file": "09-interrupt-015.png",
+        "sha256": "eec2acdbc1a04f12a2243debe3c47506ef0de5d396c44a678bbf070c041776d7",
+        "sequence": 48,
+        "millis": 553334488
+      },
+      "other": {
+        "file": "09-interrupt-015.png",
+        "sha256": "c1b29190c27cb97f1cece23cfb4660cfee2b499bf99d62b2b7ae8b8d6d4e86fb",
+        "sequence": 48,
+        "millis": 553334444
+      }
+    },
+    {
+      "scene": "INTERRUPT",
+      "tick": 16,
+      "own": {
+        "file": "09-interrupt-016.png",
+        "sha256": "351933f0f54c1af31495eac87f38850cacabed782ebeb9a337dcf7a948a5fe08",
+        "sequence": 48,
+        "millis": 553334539
+      },
+      "other": {
+        "file": "09-interrupt-016.png",
+        "sha256": "3edbe8dea52daf92f607f636eade5ea0d7b53dac0837efcd83a65df3b90b770d",
+        "sequence": 48,
+        "millis": 553334494
+      }
+    },
+    {
+      "scene": "INTERRUPT",
+      "tick": 17,
+      "own": {
+        "file": "09-interrupt-017.png",
+        "sha256": "999a2968717ee5087095b42deb43be34a6e26f10f6759b298778554af23a1329",
+        "sequence": 48,
+        "millis": 553334590
+      },
+      "other": {
+        "file": "09-interrupt-017.png",
+        "sha256": "bfaf061db8e505e2ec3c7dd48cbfddf11856770eb8eff97ceb190ad137d28e12",
+        "sequence": 48,
+        "millis": 553334545
+      }
+    },
+    {
+      "scene": "INTERRUPT",
+      "tick": 18,
+      "own": {
+        "file": "09-interrupt-018.png",
+        "sha256": "69365e76f567e984de5db64663cb1caa95c56e8ddd2b60bfff8be777cad14ffa",
+        "sequence": 48,
+        "millis": 553334640
+      },
+      "other": {
+        "file": "09-interrupt-018.png",
+        "sha256": "9895c62d4bb105c3ffc699ef733f390ac9e2bef584e45f1ccc4e68b11fed5d77",
+        "sequence": 48,
+        "millis": 553334595
+      }
+    },
+    {
+      "scene": "INTERRUPT",
+      "tick": 19,
+      "own": {
+        "file": "09-interrupt-019.png",
+        "sha256": "e88a8794d353d01b9e18029d49bb650c99ba19bd46aba50ca73b0a54cf0dd947",
+        "sequence": 48,
+        "millis": 553334691
+      },
+      "other": {
+        "file": "09-interrupt-019.png",
+        "sha256": "16d5ba764a80bc78d433a3128bfeffc2880c977a48043c05398165514fa6d6bc",
+        "sequence": 48,
+        "millis": 553334645
+      }
+    },
+    {
+      "scene": "INTERRUPT",
+      "tick": 20,
+      "own": {
+        "file": "09-interrupt-020.png",
+        "sha256": "93e350e47a72f439719789bb4328c923400e5686789efca704e04fa0e7c2b87d",
+        "sequence": 48,
+        "millis": 553334741
+      },
+      "other": {
+        "file": "09-interrupt-020.png",
+        "sha256": "b9c62934178347d461ea4906fdbd53180800401f2dd2cdf7edbf88e08d775b88",
+        "sequence": 48,
+        "millis": 553334695
+      }
+    },
+    {
+      "scene": "INTERRUPT",
+      "tick": 21,
+      "own": {
+        "file": "09-interrupt-021.png",
+        "sha256": "481255b6f42ebc26c692129ac598dfefd0f87c64ea492731ea6fab7d3c6be7cc",
+        "sequence": 48,
+        "millis": 553334793
+      },
+      "other": {
+        "file": "09-interrupt-021.png",
+        "sha256": "a1f1645fedc8e90d459d32e3f55b292e47f823f9549b4b760d7aff07a0b9610e",
+        "sequence": 48,
+        "millis": 553334745
+      }
+    },
+    {
+      "scene": "INTERRUPT",
+      "tick": 22,
+      "own": {
+        "file": "09-interrupt-022.png",
+        "sha256": "5f4e9909c499ceee200506cd34165aad503dc613800f39b6e47a5276c98e997c",
+        "sequence": 48,
+        "millis": 553334842
+      },
+      "other": {
+        "file": "09-interrupt-022.png",
+        "sha256": "efdec314173698bfacf35a05a75c38633d39d1b3249a16d07b9ccd59fdb150c9",
+        "sequence": 48,
+        "millis": 553334796
+      }
+    },
+    {
+      "scene": "INTERRUPT",
+      "tick": 23,
+      "own": {
+        "file": "09-interrupt-023.png",
+        "sha256": "79652f7d16a500a0a4c830b7d4f9b9cea0f29ebf1cf2d8fbca6b6940081a52d1",
+        "sequence": 48,
+        "millis": 553334893
+      },
+      "other": {
+        "file": "09-interrupt-023.png",
+        "sha256": "179f23e513ac992519f4342a0c4390355528dc128df22f0535287880f7d4ff1e",
+        "sequence": 48,
+        "millis": 553334845
+      }
+    },
+    {
+      "scene": "INTERRUPT",
+      "tick": 24,
+      "own": {
+        "file": "09-interrupt-024.png",
+        "sha256": "48cb58ead109e3c37bc3e3fc7162706d27a47d5a0f18c4dc46f489d4491a6e55",
+        "sequence": 48,
+        "millis": 553334943
+      },
+      "other": {
+        "file": "09-interrupt-024.png",
+        "sha256": "6071405dab2bb766053e869dcd9f7e1d054a50f6eec8ea52ffd6c99b98a6230f",
+        "sequence": 48,
+        "millis": 553334895
+      }
+    },
+    {
+      "scene": "INTERRUPT",
+      "tick": 25,
+      "own": {
+        "file": "09-interrupt-025.png",
+        "sha256": "178796953f29896ae4a9a0023ed99ca2babb89905639c4aee31540f752093ce7",
+        "sequence": 48,
+        "millis": 553334994
+      },
+      "other": {
+        "file": "09-interrupt-025.png",
+        "sha256": "a1ef939fc910d2e09909fed8953ef737de0bc8d826cac44cb4cad9d64f0674ac",
+        "sequence": 48,
+        "millis": 553334945
+      }
+    },
+    {
+      "scene": "INTERRUPT",
+      "tick": 26,
+      "own": {
+        "file": "09-interrupt-026.png",
+        "sha256": "c17ac5422e5317cd7c850db92684a01ca7c2d64f5a7343000f55931f600d7862",
+        "sequence": 48,
+        "millis": 553335044
+      },
+      "other": {
+        "file": "09-interrupt-026.png",
+        "sha256": "9d8a4c744d3ef1486c7f1088943a92c4a23f64f3649ffcc4202c577e189f223b",
+        "sequence": 48,
+        "millis": 553334995
+      }
+    },
+    {
+      "scene": "INTERRUPT",
+      "tick": 27,
+      "own": {
+        "file": "09-interrupt-027.png",
+        "sha256": "6a25a8b19c23f615b271e9d75ebc7fc21750be3dab6d71c88622af11e77cbe41",
+        "sequence": 48,
+        "millis": 553335094
+      },
+      "other": {
+        "file": "09-interrupt-027.png",
+        "sha256": "3ec1a04e117ce18bca56c8e6659323f118833bb26049ef85d0a073eb1cc4c10a",
+        "sequence": 48,
+        "millis": 553335045
+      }
+    },
+    {
+      "scene": "INTERRUPT",
+      "tick": 28,
+      "own": {
+        "file": "09-interrupt-028.png",
+        "sha256": "11b0678ad674cf0036eadebcfa7f63c674473646974a50f84afc726c75a6b941",
+        "sequence": 48,
+        "millis": 553335144
+      },
+      "other": {
+        "file": "09-interrupt-028.png",
+        "sha256": "32c0678e59c867989d479a8890c19590e5eb07938be82d2c9f93455eaa8c0b83",
+        "sequence": 48,
+        "millis": 553335095
+      }
+    },
+    {
+      "scene": "INTERRUPT",
+      "tick": 29,
+      "own": {
+        "file": "09-interrupt-029.png",
+        "sha256": "34b3d66b0549c2425f793ecc0e93f5d98f40a2998572a3b374c5f8766c925362",
+        "sequence": 48,
+        "millis": 553335195
+      },
+      "other": {
+        "file": "09-interrupt-029.png",
+        "sha256": "4b7276a9e98f94957f426cf5b0b3e93ae5c7a4d49398ca440de565e63b07f164",
+        "sequence": 48,
+        "millis": 553335145
+      }
+    },
+    {
+      "scene": "INTERRUPT",
+      "tick": 30,
+      "own": {
+        "file": "09-interrupt-030.png",
+        "sha256": "22042abf1d54c86c6beef3695c448aeb40dc450ffdb56212b1e5a6083b92f4f3",
+        "sequence": 48,
+        "millis": 553335245
+      },
+      "other": {
+        "file": "09-interrupt-030.png",
+        "sha256": "fe89c45010c558c52e33d950d19e3fec0f03015efda7ce5c45dd18103ff005a4",
+        "sequence": 48,
+        "millis": 553335195
+      }
+    },
+    {
+      "scene": "INTERRUPT",
+      "tick": 31,
+      "own": {
+        "file": "09-interrupt-031.png",
+        "sha256": "f916e4f6d09d0ab0c4a3b892f2c977085266643532ed40d90317ff1882f3cffb",
+        "sequence": 48,
+        "millis": 553335296
+      },
+      "other": {
+        "file": "09-interrupt-031.png",
+        "sha256": "bfdc0abb2685dfb31ae9356dcdf2ce39c3341dd575c890bf83a95e1455489838",
+        "sequence": 48,
+        "millis": 553335245
+      }
+    },
+    {
+      "scene": "INTERRUPT",
+      "tick": 32,
+      "own": {
+        "file": "09-interrupt-032.png",
+        "sha256": "4d7d3e1fa727da5c7d99da5e170bf775ee96e8c442e7bbe000149fe1a9c13ac3",
+        "sequence": 48,
+        "millis": 553335345
+      },
+      "other": {
+        "file": "09-interrupt-032.png",
+        "sha256": "cd83a0eac520a26ea12b7c77b1d27c8edc057a86c3580c0e75ac4f8e6e3ff327",
+        "sequence": 48,
+        "millis": 553335296
+      }
+    },
+    {
+      "scene": "INTERRUPT",
+      "tick": 33,
+      "own": {
+        "file": "09-interrupt-033.png",
+        "sha256": "32a486f90ededf47e4d898aed5c66f64308ed4f2967f10d55309c992dd8a9e60",
+        "sequence": 48,
+        "millis": 553335397
+      },
+      "other": {
+        "file": "09-interrupt-033.png",
+        "sha256": "5d97e45cb181b0a5bde73650ae35a3a42e61505251103df9fe6b740ec9479e60",
+        "sequence": 48,
+        "millis": 553335345
+      }
+    },
+    {
+      "scene": "INTERRUPT",
+      "tick": 34,
+      "own": {
+        "file": "09-interrupt-034.png",
+        "sha256": "7684c16c2481e3a0404bb8be01162e9c1a288150374d21229e08919915e3b5cc",
+        "sequence": 48,
+        "millis": 553335447
+      },
+      "other": {
+        "file": "09-interrupt-034.png",
+        "sha256": "5be81a6f049161796b755f582f78a87d67d3ee0831514d7a0475feab2db5f093",
+        "sequence": 48,
+        "millis": 553335396
+      }
+    },
+    {
+      "scene": "INTERRUPT",
+      "tick": 35,
+      "own": {
+        "file": "09-interrupt-035.png",
+        "sha256": "984cf4b21c77b9b4e0b99c2c53a6a41ee1b00f54b9f0b80342c674060378fd3e",
+        "sequence": 48,
+        "millis": 553335497
+      },
+      "other": {
+        "file": "09-interrupt-035.png",
+        "sha256": "9089ca9ab37a29934843b5ef8982accf2f82e7c207f98a0426b1ce0732914790",
+        "sequence": 48,
+        "millis": 553335446
+      }
+    },
+    {
+      "scene": "INTERRUPT",
+      "tick": 36,
+      "own": {
+        "file": "09-interrupt-036.png",
+        "sha256": "813e026e6d4bef8662f2259d528b5760638b58e5ad9fff1e2d751bf1c6e3b5ab",
+        "sequence": 48,
+        "millis": 553335547
+      },
+      "other": {
+        "file": "09-interrupt-036.png",
+        "sha256": "9028ed4e44de63ad8f2a456651360072001e5ab948584f7e5d096076e16b7c30",
+        "sequence": 48,
+        "millis": 553335497
+      }
+    },
+    {
+      "scene": "INTERRUPT",
+      "tick": 37,
+      "own": {
+        "file": "09-interrupt-037.png",
+        "sha256": "dbb21afd26dead2e4c6d85dbfe4ac4ea7fc731c593a0b35ea76fe0985704e251",
+        "sequence": 48,
+        "millis": 553335598
+      },
+      "other": {
+        "file": "09-interrupt-037.png",
+        "sha256": "e25fd342916d3b9e485e3156e0897d98d8495f88f7aa1f92c2e3a26737c92acf",
+        "sequence": 48,
+        "millis": 553335547
+      }
+    }
+  ],
+  "video_sha256": "942498297cd0661c1d2e3ba6f71074f34c346218d37b60353f54db454a3a2765"
+}

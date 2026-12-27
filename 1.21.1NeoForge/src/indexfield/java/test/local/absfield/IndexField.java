@@ -313,7 +313,7 @@ public final class IndexField {
                 };
                 if (tick == 169) fit.inspect(mc, "landmarks", 15);
                 if (tick == 198) fit.inspect(mc, "trips", 22);
-                if (tick == 241) fit.inspect(mc, "guardians", 33);
+                if (tick == 241) fit.inspect(mc, "guardians", 42);
                 capture(mc, name);
                 follow(mc, name);
                 if (tick == 169 || tick == 302) mc.screen.onClose();
@@ -335,6 +335,14 @@ public final class IndexField {
             }
             case 271 -> {
                 capture(mc, "18-review-end");
+                follow(mc, "guardians", 42);
+            }
+            case 277 -> {
+                capture(mc, "20-role-end");
+                follow(mc, "guardians", 33);
+            }
+            case 280 -> {
+                check(page(mc) == 33, "did not return to the last review");
                 mc.screen.onClose();
             }
             case 312 -> open(mc, item("field_guide"), new ItemStack(Items.PAPER));

@@ -2,6 +2,7 @@ package com.abyssredemption.absmod.boss;
 
 import com.abyssredemption.absmod.spirit.BladeAdvancements;
 import java.util.Locale;
+import javax.annotation.Nullable;
 import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
@@ -12,7 +13,7 @@ import net.minecraft.world.level.Level;
 
 /** One server-owned row per guardian. No coordinates, item data, or other players are stored. */
 public final class GuardianReviews {
-    private static final String ROOT = "absmod:guardian_reviews";
+    static final String ROOT = "absmod:guardian_reviews";
     private static final Summary EMPTY = new Summary(0, 0, 0, 0, 0, 0);
 
     private GuardianReviews() {}
@@ -20,6 +21,7 @@ public final class GuardianReviews {
     /** Immutable, personal values. Times are server ticks. Hits and losses describe the last clear. */
     public record Summary(int wins, int best, int last, int hits, int losses, int clean) {
         private static Summary read(CompoundTag row) {
+            if (!GuardianRoleRows.typedSummary(row)) return EMPTY;
             int wins = row.getInt("wins"), best = row.getInt("best"), last = row.getInt("last");
             int hits = row.getInt("hits"), losses = row.getInt("losses"), clean = row.getInt("clean");
             if (wins < 1 || best < 1 || last < best || hits < 1 || losses < 0 || clean < 0 || clean > wins)
@@ -61,22 +63,35 @@ public final class GuardianReviews {
         return !parent.contains(key) || parent.contains(key, Tag.TAG_COMPOUND);
     }
 
-    static void record(ServerPlayer player, GuardianKind guardian, SoloAttempt.Result fight) {
-        if (fight == null || !MoonveilRitual.survival(player)
-                || player.server.getPlayerList().getPlayer(player.getUUID()) != player) return;
-        var root = player.getPersistentData();
+    record Change(Summary before, Summary after) {}
+
+    /** Append only readable 0.22 counters. Existing partial rows never become a fresh win. */
+    @Nullable
+    static Change save(CompoundTag root, String id, float health, SoloAttempt.Result fight,
+                       GuardianDamage.Track roleDamage) {
         var data = root.getCompound(Player.PERSISTED_NBT_TAG);
         var rows = data.getCompound(ROOT);
-        if (!writable(root, Player.PERSISTED_NBT_TAG) || !writable(data, ROOT) || !writable(rows, guardian.id())) return;
-        var row = rows.getCompound(guardian.id());
+        if (!writable(root, Player.PERSISTED_NBT_TAG) || !writable(data, ROOT) || !writable(rows, id)) return null;
+        var row = rows.getCompound(id);
         var before = Summary.read(row);
-        // Refuse to replace unreadable rows. Preserve any unknown keys on valid rows.
-        if (!row.isEmpty() && before.wins() == 0) return;
+        if (rows.contains(id) && before.wins() == 0) return null;
         var after = before.append(fight);
         after.save(row);
-        rows.put(guardian.id(), row);
+        rows.put(id, row);
         data.put(ROOT, rows);
         root.put(Player.PERSISTED_NBT_TAG, data);
+        GuardianRoleRows.save(data, id, health, after, roleDamage == null ? null : roleDamage.finish(fight.hits()));
+        return new Change(before, after);
+    }
+
+    static void record(ServerPlayer player, GuardianKind guardian, SoloAttempt.Result fight,
+                       GuardianDamage.Track roleDamage) {
+        if (fight == null || !MoonveilRitual.survival(player)
+                || player.server.getPlayerList().getPlayer(player.getUUID()) != player) return;
+        var change = save(player.getPersistentData(), guardian.id(), guardian.health(), fight, roleDamage);
+        if (change == null) return;
+        var before = change.before();
+        var after = change.after();
 
         BladeAdvancements.award(player, "review/clear");
         if (after.wins() >= 2) BladeAdvancements.award(player, "review/again");

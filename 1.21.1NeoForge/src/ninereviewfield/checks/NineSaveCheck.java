@@ -12,6 +12,8 @@ import net.minecraft.nbt.Tag;
 public final class NineSaveCheck {
     private static final List<String> IDS = List.of("bell_hare", "dew_crane", "spring_fox", "moonveil_hart",
             "cinder_lion", "magma_scorpion", "ember_phoenix", "astral_ray", "eclipse_drake");
+    private static final int[] HEALTH = {96, 156, 228, 320, 420, 560, 720, 900, 1000};
+    private static final boolean WITH_ROLES = Boolean.getBoolean("absmod.nineRoles");
     private static final Set<String> USED = Set.of("minecraft:golden_apple", "minecraft:carrot", "minecraft:feather",
             "minecraft:glow_ink_sac", "absmod:fragrant_cherry_blossom", "minecraft:blaze_powder",
             "minecraft:magma_cream", "minecraft:ghast_tear", "minecraft:chorus_fruit", "minecraft:dragon_breath");
@@ -27,6 +29,9 @@ public final class NineSaveCheck {
                 "wrong survival character");
         var saved = p.getCompound("NeoForgeData").getCompound("PlayerPersisted");
         var reviews = saved.getCompound("absmod:guardian_reviews");
+        var roles = saved.getCompound("absmod:guardian_roles");
+        check(WITH_ROLES ? roles.getAllKeys().equals(Set.copyOf(IDS)) : !saved.contains("absmod:guardian_roles"),
+                "unexpected role ledger");
         check(reviews.getAllKeys().equals(Set.copyOf(IDS))
                 && saved.getList("absmod:pending_guardian_trophies", Tag.TAG_STRING).isEmpty(),
                 "missing, extra or pending credit");
@@ -55,6 +60,18 @@ public final class NineSaveCheck {
             check(row.getInt("wins") == 1 && row.getInt("best") == ticks && row.getInt("last") == ticks
                     && row.getInt("hits") == hits && row.getInt("losses") == losses
                     && row.getInt("clean") == (losses == 0 ? 1 : 0), "wrong review " + key);
+            if (WITH_ROLES) {
+                var detail = roles.getCompound(key);
+                check(detail.size() == 12 && detail.contains("v", Tag.TAG_INT) && detail.getInt("v") == 1,
+                        "wrong report schema " + key);
+                for (String field : List.of("wins", "best", "last", "hits", "losses", "clean"))
+                    check(detail.contains(field, Tag.TAG_INT) && detail.getInt(field) == row.getInt(field),
+                            "wrong report signature " + key + "/" + field);
+                for (String field : List.of("blade", "bow", "staff", "gun", "other"))
+                    check(detail.contains(field, Tag.TAG_DOUBLE)
+                            && detail.getDouble(field) == (field.equals("staff") ? HEALTH[i] : 0),
+                            "wrong HP loss " + key + "/" + field);
+            }
             check(counts.getOrDefault(prize, 0) == 1 && counts.getOrDefault(staff, 0) == 1
                     && wear.get(staff) == casts && casts >= hits, "wrong prize or staff " + key);
         }
@@ -72,5 +89,6 @@ public final class NineSaveCheck {
             read(NbtIo.readCompressed(file, NbtAccounter.create(16L << 20)), owner, args);
         }
         System.out.println("NINE_DISK player=" + owner + " copies=4 records=9 prizes=9 staves=9 pending=0");
+        if (WITH_ROLES) System.out.println("NINE_ARCHIVE copies=4 reports=9 source=staff");
     }
 }

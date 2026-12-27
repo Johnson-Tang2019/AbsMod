@@ -7,7 +7,7 @@ import re
 import time
 
 import run
-from journey_layout import LAST_PAGE, TAB_COUNT, layout, viewport
+from journey_layout import LAST_PAGE, TAB_COUNT, guardian_pages, layout, viewport
 from ore_mining import java_tools
 from verify import check, read_table
 
@@ -28,9 +28,10 @@ def check_routes(base, log, save, owner):
     expected = [f"READ_LINK {key} slot={slot} page={page}" for key, pages in THEMES.items()
                 for slot, page in enumerate(pages, 1)]
     check(re.findall(r"(?m)^READ_LINK .*$", log) == expected, "Wrong route order, missing or extra links")
+    package, = (base / "mods").glob("absmod-neoforge-*.jar")
     check(re.findall(r"(?m)^READ_OTHER .*$", log) ==
           [f"READ_OTHER {key} pages={pages} routes=false" for key, pages in
-           (("landmarks", 15), ("guardians", 33), ("expeditions", 22), ("techniques", 8))],
+           (("landmarks", 15), ("guardians", guardian_pages(package)), ("expeditions", 22), ("techniques", 8))],
           "Alternate journal navigation changed")
     check(re.findall(r"(?m)^READ_KEYS .*$", log) == ["READ_KEYS arrows wheel enter backspace escape number keypad"]
           and re.findall(r"(?m)^READ_NOTES .*$", log) == ["READ_NOTES prior=117 saved=117 queryReset=true untouched=true"],
@@ -39,13 +40,12 @@ def check_routes(base, log, save, owner):
     shots = ["01-guide", "02-grid", "topic-start", "03-marked", "05-here", "topic-blade", "topic-arsenal",
              "topic-trials", "04-trials", "topic-survey", "topic-cats", "topic-home", "topic-expedition",
              "06-index", "07-reopened", "08-side"]
-    packaged, = (base / "mods").glob("absmod-neoforge-*.jar")
-    earlier = packaged.name.startswith(("absmod-neoforge-0.28.", "absmod-neoforge-0.29."))
+    earlier = package.name.startswith(("absmod-neoforge-0.28.", "absmod-neoforge-0.29."))
     trial = [] if earlier else ["READ_TRIAL click=167 key=167 ordinary=130 recipes=3"]
     check(re.findall(r"(?m)^READ_TRIAL .*$", log) == trial, "Missing or unexpected survey trial check")
     if not earlier:
         shots[-3:-3] = ["09-trial", "10-trial-guide"]
-    _, tabs = layout(packaged, archived=True)
+    _, tabs = layout(package, archived=True)
     if tabs >= 13:
         shots[1:1] = ["11-notes", "12-guard"]
         check(re.findall(r"(?m)^READ_JOURNAL .*$", log) == [

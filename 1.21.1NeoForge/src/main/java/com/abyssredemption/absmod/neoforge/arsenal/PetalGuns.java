@@ -1,6 +1,7 @@
 package com.abyssredemption.absmod.neoforge.arsenal;
 
 import com.abyssredemption.absmod.arena.CherryArena;
+import com.abyssredemption.absmod.boss.GuardianRoleReviews;
 import com.abyssredemption.absmod.combat.BlossomRelay;
 import com.abyssredemption.absmod.combat.BossPressure;
 import com.abyssredemption.absmod.combat.TechniqueTrials;
@@ -63,6 +64,8 @@ public final class PetalGuns {
 
     public static void register(IEventBus modBus) {
         PARTICLES.register(modBus);
+        GuardianRoleReviews.bindGuns(shot -> shot instanceof EntityKineticBullet bullet
+                && Petalweaver.owns(bullet.getGunId()));
         modBus.addListener((RegisterPayloadHandlersEvent event) ->
                 event.registrar("1").playToServer(PetalUpgradePayload.TYPE, PetalUpgradePayload.CODEC,
                         (payload, context) -> upgrade((ServerPlayer) context.player(), payload)));

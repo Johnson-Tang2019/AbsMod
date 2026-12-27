@@ -55,11 +55,16 @@ final class CharmWorkshop {
             check(p.getItemBySlot(EquipmentSlot.CHEST).isEmpty(), "Old armor");
             inv.setItem(9, new ItemStack(Items.IRON_PICKAXE));
             inv.setItem(10, new ItemStack(Items.IRON_CHESTPLATE));
-            inv.setItem(11, new ItemStack(item("rose_pickaxe")));
+            inv.setItem(11, new ItemStack(OreCharmField.REALMS ? Items.DIAMOND_PICKAXE : item("rose_pickaxe")));
             inv.setItem(12, new ItemStack(item("rose_chestplate")));
             inv.setItem(13, new ItemStack(Items.STONE_PICKAXE));
-            inv.setItem(14, new ItemStack(Items.IRON_PICKAXE));
-            inv.getItem(14).setDamageValue(inv.getItem(14).getMaxDamage() - 1);
+            if (OreCharmField.REALMS) {
+                inv.setItem(21, new ItemStack(Items.DIAMOND_PICKAXE));
+                for (int i = 24; i <= 27; ++i) check(inv.getItem(i).isEmpty(), "Legacy item in sample slot");
+            } else {
+                inv.setItem(14, new ItemStack(Items.IRON_PICKAXE));
+                inv.getItem(14).setDamageValue(inv.getItem(14).getMaxDamage() - 1);
+            }
             var registry = p.registryAccess().registryOrThrow(Registries.ENCHANTMENT);
             inv.getItem(9).enchant(registry.getHolderOrThrow(Enchantments.FORTUNE), 3);
             inv.getItem(11).enchant(registry.getHolderOrThrow(Enchantments.SILK_TOUCH), 1);
@@ -163,7 +168,7 @@ final class CharmWorkshop {
         run.act("effective tooltip", 1, mc -> {
             var output = mc.player.containerMenu.getSlot(2).getItem();
             var holder = mc.level.registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(charm);
-            int level = slot == 11 || slot == 12 ? 2 : 1;
+            int level = slot == 12 || slot == 11 && !OreCharmField.REALMS ? 2 : 1;
             var actual = output.getTooltipLines(Item.TooltipContext.of(mc.level), mc.player, TooltipFlag.Default.NORMAL);
             String tooltip = Enchantment.getFullname(holder, level).getString();
             check(output.getEnchantmentLevel(holder) == level && !tooltip.contains("enchantment.absmod.")
@@ -178,7 +183,7 @@ final class CharmWorkshop {
             levels = p.experienceLevel;
             cost = menu.getCost();
         });
-        if (slot < 13) resultPhoto("anvil-" + slot, 2);
+        if (slot < 13 || slot == 21) resultPhoto("anvil-" + slot, 2);
         run.act("pay anvil", 5, mc -> { click(mc, 2); bag(mc, slot); });
         close();
         run.step("confirm enchantment", 2, p -> {

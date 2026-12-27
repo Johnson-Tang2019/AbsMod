@@ -96,9 +96,17 @@ final class CharmProof {
     void done(ServerPlayer p, String label) {
         state(p, label, 63);
         var expected = new EnumMap<Ore, Entry>(Ore.class);
+        var notes = Geology.snapshot(p).notes();
+        if (OreCharmField.REALMS) {
+            expected.put(Ore.SILVER, new Entry(2, 22, 40, 22, "minecraft:crimson_forest", 0, 1, 1, 0));
+            expected.put(Ore.TIDE, new Entry(2, 32, 44, 44, "minecraft:end_midlands", 1, 1, 0, 0));
+            check(notes != null && notes.entries().equals(expected) && notes.worlds() == 2 && notes.span() == 0,
+                    "Unexpected cross-realm geology " + notes);
+            System.out.println("ORE_CHARMS_NOTE blocks=4 fortune=1 silk=2 plain=1 span=0");
+            return;
+        }
         expected.put(Ore.STONE, new Entry(10, 8, 42, 28, "minecraft:cherry_grove", 1, 0, 9, 0));
         expected.put(Ore.DEEP, new Entry(1, -7, -7, -7, "minecraft:cherry_grove", 0, 1, 0, 0));
-        var notes = Geology.snapshot(p).notes();
         check(notes != null && notes.entries().equals(expected) && notes.span() == 49, "Changed geology " + notes);
         System.out.println("ORE_CHARMS_NOTE blocks=11 fortune=9 silk=1 plain=1 span=49");
     }

@@ -43,6 +43,30 @@ def viewport(log, *, locale=None, compact=False):
     return selected
 
 
+GUARDIAN_PAGES = 42
+
+
+def guardian_pages(jar):
+    """Identify archived journals by their actual packaged build, never by the length of a tested log."""
+    match = re.match(r"absmod-neoforge-(\d+)\.(\d+)\.", jar.name)
+    check(match, "Unrecognized guardian build " + jar.name)
+    release = tuple(map(int, match.groups()))
+    roles = release >= (0, 43)
+    with ZipFile(jar) as archive:
+        boss = "com/abyssredemption/absmod/boss/"
+        history = boss + "GuardianReviews.class" in archive.namelist()
+        check(history or release == (0, 22), "Missing solo history " + jar.name)
+        check((boss + "GuardianRoleReviews.class" in archive.namelist()) == roles, "Wrong role build " + jar.name)
+        for locale in ("zh_cn", "en_us"):
+            keys = json.loads(archive.read(f"assets/absmod/lang/{locale}.json"))
+            if history:
+                check(keys.get("guide.absmod.review.title", "").strip(), "Missing review title " + locale)
+            if roles:
+                for key in "open title total blade bow staff gun other note empty old start back".split():
+                    check(keys.get("guide.absmod.roles." + key, "").strip(), f"Missing {locale} role label {key}")
+    return GUARDIAN_PAGES if roles else 33 if history else 23
+
+
 def layout(jar, *, archived=False):
     # A new release cannot pass by silently omitting the last chapter.
     pages, tabs = LAST_PAGE, TAB_COUNT

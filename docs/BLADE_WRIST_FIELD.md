@@ -51,3 +51,40 @@ py -3.14 -B tools/field/wrist_pipeline.py --jar $jar $take
 ```
 
 0.41-b 场次 `1798394128584` 另复现一次完整修复，先在第 129 / 141 / 153 / 165 刻无球连斩，再于 210 / 222 / 234 / 246 连斩。第 212 刻吸收经验，41 修到 31，换编号持续按住 32 刻没有追击。第 299 刻另按一次，总实扣 65.52。[原图](../art/validation/0.41/README.md)和影片采用 b 的复测画面。
+
+## 0.43 发行包补测 · 玻璃也分两种
+
+候选 `ddfef392b154`。三场分别观察左右手十次轻斩、一次重击和两次原版钻石剑对照。每场 11 次授权、11 次主击、目标减少约 164.20 点生命。13 组观察各有两个匹配的第一人称物品输出，副手玻璃一次，主手刀或钻石剑一次。[并排原图](../art/validation/0.43/README.md)
+
+| 场次 | 光影与副手 | 原图 | 每帧观察到的主手事件 | 轻斩首帧和次帧刀尖中位位移 |
+| --- | --- | ---: | ---: | ---: |
+| 1798395646605 | MakeUp Ultra Fast 9.6a 普通玻璃 | 274 | 1 | 34 / 311 px |
+| 1798395837838 | MakeUp Ultra Fast 9.6a 粉红色染色玻璃 | 264 | 2 | 58 / 331 px |
+| 1798395742163 | Complementary Reimagined r5.9.3 普通玻璃 | 252 | 2 | 68 / 348 px |
+
+第一次独立复核报 `Glass did not exercise expected passes`。当时脚本对任何启用光影的普通玻璃都要求两轮。检查已锁定的光影包，Reimagined 和 Unbound 的 `block.properties` 把普通玻璃指定为 `layer.translucent`，MakeUp 保留原层。实际启用的光影、输入副手、原版剑对照和首尾提交一致。用原版粉红色染色玻璃再跑 MakeUp，观察到两轮主手事件和一次主手刀绘制。
+
+`wrist_pipeline.py` 对已锁定的包检查玻璃层声明，`wrist_showcase.py` 另检查副手种类、左右手和实际输出。回读 0.41-b 四个历史场次通过，0.41-a 反例仍能检出重复。没有改动光影文件，也没有更改主手伤害。首帧和次帧间隔受帧率影响，不能用上表给光影包排名。
+
+```powershell
+py -3.14 -B tools/field/wrist_showcase.py makeup --jar $jar
+py -3.14 -B tools/field/wrist_showcase.py makeup --stained --jar $jar
+py -3.14 -B tools/field/wrist_showcase.py prism --jar $jar
+py -3.14 -B tools/field/wrist_pipeline.py --jar $jar 1798395646605 1798395837838 1798395742163
+```
+
+## 0.43 · 本机双客户端
+
+[双视角慢放](../art/validation/0.43/blade-duo.mp4) · [帧对应与 SHA-256](../art/validation/0.43/blade-duo.json)
+
+场次 `1798396160086`。一个回环独立服务器加两个客户端，持刀者 MakeUp Ultra Fast 9.6a，旁观端无 Iris。简中，各 1080 × 660。使用测试按键和位置，两端均保存 327 张原图。十个场景、48 次服务端动作确认，两端均收到。不要求每个已授权动作命中目标。
+
+- 起手按住到松开为服务器刻 750–779，三次命中，最后一击在 774。九阶连续段 927–1019，命中 26 次，最后一击在 1016。各继续观察 32 刻，没有再命中。重击一次扣 90，原版钻石剑一次扣 7，共 31 次命中。
+- 双方关闭刀光的正面空挥各观察 6 个动作，目标不扣血。隔挡、换物和打断分别记录，没有虚增伤害。358 张 HUD 读数与实拍像素核对，179 张观察者画面没有持刀人的私有连击、蓄力或冷却条。
+- 七组连续区间共用 242 对原图。`stance_reel.py` 对持刀者的第一、第三人称原始录像逐帧核对 RGB。`blade_pair_reel.py` 逐对核对同场景、同测试刻，另输出播放器通用的有损副本。每秒 10 个游戏刻，无插帧，中文标题在画面外。两端独立取样，最大时间差 52 毫秒，有两对的动作序号相差一拍，未移动或补齐。不是远程网络、联机职业平衡或多人首领验收。
+
+```powershell
+py -3.14 -B tools/field/blade.py makeup --viewer plain --release-check --lang zh_cn --fps 60 --jar $jar
+py -3.14 -B tools/field/blade.py --verify 1798396160086 --release-check --lang zh_cn --pixels --jar $jar
+py -3.14 -B tools/field/blade_pair_reel.py 1798396160086 --jar $jar --out art/validation/0.43/blade-duo.mp4 --verify
+```

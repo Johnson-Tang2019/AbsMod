@@ -7,8 +7,10 @@ import com.abyssredemption.absmod.boss.MoonveilHart.Stance;
 import com.abyssredemption.absmod.combat.BossPressure;
 import java.util.UUID;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.EventPriority;
@@ -24,6 +26,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 /** Independent observations of survival, movement, direct casts and damage. Never write counters to the player. */
 final class NineAudit {
     final NineLog.Entry[] observed = new NineLog.Entry[9];
+    final double[] staffLoss = new double[KINDS.length];
     private GuardianEncounter boss;
     private UUID player;
     private int gestures, hits, losses, telegraphs;
@@ -109,11 +112,18 @@ final class NineAudit {
         if (boss == null) return;
         if (event.getEntity() == boss && boss.getHealth() < health) {
             if (!(event.getSource().getEntity() instanceof ServerPlayer caster)
+                    || event.getSource().getDirectEntity() != caster || !player.equals(caster.getUUID())
+                    || !event.getSource().is(DamageTypes.INDIRECT_MAGIC)
                     || !player.equals(BossPressure.rangedOwner(boss, event.getSource()))
-                    || !caster.getMainHandItem().is(staff(boss.kind())) || boss.isNoAi())
+                    || !caster.getMainHandItem().is(staff(boss.kind())) || boss.isNoAi()) {
                 problem = "unattributed or off-tier damage " + rank;
+                return;
+            }
+            staffLoss[rank - 1] += (double) health - boss.getHealth();
             System.out.println("NINE_HIT rank=" + rank + " tick=" + boss.tickCount + " n=" + ++hits
-                    + " from=" + health + " to=" + boss.getHealth() + " awake=" + boss.awakened());
+                    + " from=" + (double) health + " to=" + (double) boss.getHealth() + " awake=" + boss.awakened()
+                    + " caster=" + caster.getUUID() + " direct=" + event.getSource().getDirectEntity().getUUID()
+                    + " weapon=" + BuiltInRegistries.ITEM.getKey(caster.getMainHandItem().getItem()));
             health = boss.getHealth();
         } else if (event.getEntity() instanceof ServerPlayer p && p.getUUID().equals(player)
                 && event.getSource().getDirectEntity() == boss) {

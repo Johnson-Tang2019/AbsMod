@@ -25,6 +25,7 @@ import net.neoforged.neoforge.common.NeoForge;
 /** Standalone client QA. Only the disposable world created by ore_charms.py is accepted. */
 @Mod(value = "absfield", dist = Dist.CLIENT)
 public final class OreCharmField {
+    static final boolean REALMS = Boolean.getBoolean("absmod.orecharmsRealms");
     private record Action(String name, int delay, Predicate<Minecraft> task) {}
     private final String name = System.getProperty("absmod.orecharmsField", "");
     private final boolean reopen = Boolean.getBoolean("absmod.orecharmsReopen");
@@ -96,7 +97,7 @@ public final class OreCharmField {
             var folder = mc.gameDirectory.toPath().toRealPath();
             var save = folder.resolve("saves").resolve(name);
             if (!opened && mc.screen instanceof TitleScreen) {
-                check(folder.getParent().endsWith("season42/orecharms")
+                check(folder.getParent().endsWith(REALMS ? "season43/orecharms" : "season42/orecharms")
                         && folder.getFileName().toString().equals(System.getProperty("absmod.orecharmsSession"))
                         && Files.isRegularFile(folder.resolve("origin.json"))
                         && Files.isRegularFile(folder.resolve("profile.json")) && Files.isDirectory(save),

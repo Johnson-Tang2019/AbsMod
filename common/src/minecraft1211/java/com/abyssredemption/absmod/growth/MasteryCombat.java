@@ -14,6 +14,8 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.function.BooleanSupplier;
 import javax.annotation.Nullable;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -59,6 +61,14 @@ public final class MasteryCombat {
         TechniqueTrials.launched(player, shot, role, id);
         FieldTemper.launched(player, shot, weapon, role, id);
         StepPursuit.launched(player, shot, weapon, role, id);
+    }
+
+    /** Read an existing launch receipt without identifying an item, claiming a kill or consuming a shot. */
+    public static boolean boundProjectile(ServerPlayer owner, Projectile shot) {
+        if (shot.getOwner() != owner || shot.level() != owner.level()) return false;
+        var data = shot.getPersistentData();
+        return data.hasUUID(FIRED_FROM) && data.hasUUID(FIRED_BY)
+                && data.getUUID(FIRED_BY).equals(owner.getUUID());
     }
 
     /** Scope only the direct staff hit, never its splash, retaliation or particle effects. */
@@ -191,11 +201,30 @@ public final class MasteryCombat {
         return (int) Math.clamp(saved.getLong(READY) - player.server.overworld().getGameTime(), 0L, COOLDOWN);
     }
 
+    /** Only a missing or expired long is ready. Unknown data must not spend charges or be repaired implicitly. */
+    static boolean artReady(CompoundTag root, long now) {
+        if (!root.contains(Player.PERSISTED_NBT_TAG)) return true;
+        if (!root.contains(Player.PERSISTED_NBT_TAG, Tag.TAG_COMPOUND)) return false;
+        var saved = root.getCompound(Player.PERSISTED_NBT_TAG);
+        if (!saved.contains(READY)) return true;
+        if (!saved.contains(READY, Tag.TAG_LONG)) return false;
+        long due = saved.getLong(READY);
+        return due >= 0 && due <= now;
+    }
+
+    static void startCooldown(CompoundTag root, long now) {
+        if (!artReady(root, now)) return; // A callback may have replaced this data or started a longer cooldown.
+        var saved = root.getCompound(Player.PERSISTED_NBT_TAG);
+        saved.putLong(READY, now + COOLDOWN);
+        root.put(Player.PERSISTED_NBT_TAG, saved);
+    }
+
     /** An attempted primary is final, even if a mod refuses its effect. A fallback may only replace a known no-op. */
     private static int activate(ServerPlayer player, ItemStack weapon, WeaponMastery.Progress progress) {
         int rank = progress.rank();
         int primary = progress.art();
-        if (rank <= 0 || primary == 0 || cooldownTicks(player) > 0 || !ACTIVATING.add(player)) return 0;
+        if (rank <= 0 || primary == 0 || !artReady(player.getPersistentData(), player.server.overworld().getGameTime())
+                || !ACTIVATING.add(player)) return 0;
         try {
             int actual = primary;
             if (useful(player, primary, rank)) {
@@ -207,10 +236,7 @@ public final class MasteryCombat {
                         || !ReserveArts.attempt(player, weapon, slot, () -> apply(player, reserve, rank))) return 0;
                 actual = reserve;
             }
-            var data = player.getPersistentData();
-            var saved = data.getCompound(Player.PERSISTED_NBT_TAG);
-            saved.putLong(READY, player.server.overworld().getGameTime() + COOLDOWN);
-            data.put(Player.PERSISTED_NBT_TAG, saved);
+            startCooldown(player.getPersistentData(), player.server.overworld().getGameTime());
             return actual;
         } finally {
             ACTIVATING.remove(player);

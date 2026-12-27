@@ -177,7 +177,11 @@ def verify(base, jar, renderer, replay):
     packaged, = (base / "mods").glob("absmod-neoforge-*.jar")
     check(packaged.resolve() == packaged and packaged.name == jar.name
           and manifest.get(jar.name) == digest == run.digest(packaged), "Candidate and client JAR differ")
-    check(load(base / "wrist.json") == {"renderer": renderer, "jar": jar.name, "sha256": digest}, "Wrong replay profile")
+    profile = {"renderer": renderer, "jar": jar.name, "sha256": digest}
+    stained = "-Dabsmod.wristStained=true" in run.read(base / "launch.args").splitlines()
+    if stained:
+        profile["offhand"] = "pink_stained_glass"
+    check(load(base / "wrist.json") == profile, "Wrong replay profile")
     log = run.read(base / "qa.log")
     check("WRIST_FAIL" not in log and "WRIST_PASS " in log, "No successful wrist take")
     shaders.verify(base, renderer, manifest, log)
@@ -190,14 +194,18 @@ def verify(base, jar, renderer, replay):
     setup, = rows(lines, "SETUP")
     save = base / "saves" / ("absmod-wrist-" + base.name)
     evidence = tagged_files(base, save, str(UUID(setup["owner"])))
-    check(setup["health"] == "800" and setup["assisted"] == "true" and setup["offhand"] == "glass"
+    check(setup["health"] == "800" and setup["assisted"] == "true" and setup["offhand"] == profile.get("offhand", "glass")
           and setup["temper"] == "1",
           "Changed range conditions")
     passes = rows(lines, "HAND_PASS")
     check([r["shot"] for r in passes] == SHOTS, "Missing render observer checks")
     for row in passes:
         vanilla = row["shot"].startswith("vanilla")
-        check(int(row["hand_events"]) >= 1 and int(row["matches"]) >= 1 and int(row["after"]) >= 1
+        glass = "minecraft:" + setup["offhand"]
+        off_arm = "RIGHT" if "left" in row["shot"] else "LEFT"
+        check(row["output"] == f"{glass}/FIRST_PERSON_{off_arm}_HAND/true",
+              "Expected the same offhand in the final submission " + row["shot"])
+        check(int(row["hand_events"]) >= 1 and int(row["matches"]) == 2 and int(row["after"]) >= 2
               and int(row["draws"]) == int(not vanilla) and int(row["vanilla"]) == int(vanilla),
               "Missing input or output hand pass " + row["shot"])
     acks, hits, photos = rows(lines, "ACK"), rows(lines, "HIT"), rows(lines, "FRAME")
@@ -317,6 +325,7 @@ def main():
     parser.add_argument("--compare", help="Existing pre-join wrist take with the same renderer")
     parser.add_argument("--baseline-jar", type=Path, help="Optional external old JAR to match the saved baseline byte for byte")
     parser.add_argument("--timeout", type=int, default=360)
+    parser.add_argument("--stained", action="store_true", help="Equip translucent pink stained glass in the off hand")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--compile-only", action="store_true")
     mode.add_argument("--verify")
@@ -355,21 +364,28 @@ def main():
             print("WRIST_COMPILED", args.renderer)
             return
         check(load(base / "profile.json").get(args.jar.name) == digest, "JAR changed during preparation")
-        run.write(base / "wrist.json", json.dumps(dict(renderer=args.renderer, jar=args.jar.name, sha256=digest)) + "\n")
+        profile = dict(renderer=args.renderer, jar=args.jar.name, sha256=digest)
+        if args.stained:
+            profile["offhand"] = "pink_stained_glass"
+        run.write(base / "wrist.json", json.dumps(profile) + "\n")
         run.write(base / "options.txt", run.read(base / "options.txt") + "guiScale:3\nbobView:false\n")
         properties = ["-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8",
                       "-Dmixin.debug.export=true", "-Dmixin.debug.export.filter=net.minecraft.client.renderer.ItemInHandRenderer",
                       "-Dabsmod.wristWorld=absmod-wrist-" + base.name,
                       "-Dabsmod.wristJarHash=" + digest,
                       "-Dabsmod.wristPack=" + shaders.active_pack(args.renderer)]
+        if args.stained:
+            properties.append("-Dabsmod.wristStained=true")
         code, log = run.launch_client(base, lib, classes, cfg, properties, args.timeout)
         for line in log.splitlines():
             if line.startswith("WRIST_") and not line.startswith("WRIST_FRAME "):
                 print(line, flush=True)
         check(code == 0 and "WRIST_PASS" in log, f"Inspect {base / 'qa.log'}")
     current = verify(base, args.jar, args.renderer, bool(args.verify))
+    check(not args.stained or current["setup"]["offhand"] == "pink_stained_glass", "Expected stained glass")
     takes = [current]
     if baseline:
+        check(current["setup"]["offhand"] == baseline["setup"]["offhand"], "Different offhand blocks")
         check(current["dependencies"] == baseline["dependencies"], "Non-rendering dependencies changed between takes")
         check(current["id"] != baseline["id"] and current["setup"]["dummy"] != baseline["setup"]["dummy"],
               "Separate new worlds required")

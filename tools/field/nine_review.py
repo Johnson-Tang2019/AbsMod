@@ -1,6 +1,7 @@
 """Run the complete I–IX survival staff route with a packaged JAR, then reopen that same local world."""
 
 import argparse
+import base64
 from collections import Counter
 import json
 import os
@@ -10,9 +11,10 @@ import shutil
 import subprocess
 import tempfile
 import time
+from zipfile import ZipFile
 
 import run
-from journey_layout import LAST_PAGE, TAB_COUNT, layout, pack_size
+from journey_layout import GUARDIAN_PAGES, LAST_PAGE, TAB_COUNT, guardian_pages, layout, pack_size
 from verify import check, profile, read_table, records
 
 
@@ -110,16 +112,19 @@ def languages(base, locales, tabs=TAB_COUNT):
         check(rendered == {key: fields[locale][key] for key in keys}, "Client chapter mismatch " + locale)
 
 
-def disk(base, owner, rows):
+def disk(base, owner, rows, with_roles):
     reader = run.MOD / "src/ninereviewfield/checks/NineSaveCheck.java"
     cp = run.read(run.MD / "clientLegacyClasspath.txt").splitlines() + [str(run.MD / "artifacts/neoforge-21.1.265.jar")]
     expected = [str(row[key]) for row in rows for key in ("ticks", "hits", "losses", "casts")]
     with tempfile.TemporaryDirectory(prefix="read-", dir=BASE) as scratch:
-        command = [str(run.JAVA), "-Xmx192m", "-XX:ActiveProcessorCount=2", "-cp", os.pathsep.join(cp),
+        command = [str(run.JAVA), "-Xmx192m", "-XX:ActiveProcessorCount=2",
+                   "-Dabsmod.nineRoles=" + str(with_roles).lower(), "-cp", os.pathsep.join(cp),
                    str(reader), str(base / "initial-save"), str(world(base)), owner, *expected]
         result = subprocess.run(command, cwd=scratch, check=True, timeout=60, stdout=subprocess.PIPE)
     row, = records(result.stdout.decode("utf8", "replace").splitlines(), "NINE_DISK")
     check(row == dict(player=owner, copies="4", records="9", prizes="9", staves="9", pending="0"), "Missing disk result")
+    roles = records(result.stdout.decode("utf8", "replace").splitlines(), "NINE_ARCHIVE")
+    check(roles == ([dict(copies="4", reports="9", source="staff")] if with_roles else []), "Wrong disk reports")
     print("NINE_DISK", owner, "copies=4 records=9 prizes=9 staves=9 pending=0", flush=True)
 
 
@@ -129,7 +134,7 @@ def ordered(lines, name):
     return values
 
 
-def combat(lines, owner):
+def combat(lines, owner, with_roles=False):
     """Derive each solo result independently from the observed health deltas and death tick."""
     steps = ordered(lines, "TRAVEL")
     summons = ordered(lines, "START")
@@ -156,6 +161,9 @@ def combat(lines, owner):
         previous, last = HEALTH[i], 0
         for n, hit in enumerate(net, 1):
             now = float(hit["to"])
+            if with_roles:
+                check(hit["caster"] == hit["direct"] == owner and hit["weapon"] == staff(rank),
+                      "Indirect or wrong-rank staff hit " + name)
             check(int(hit["n"]) == n and int(hit["tick"]) > last and float(hit["from"]) == previous
                   and 0 <= now < previous and previous - now <= DAMAGE[i] + 1e-3
                   and (hit["awake"] == "true") == (previous <= HEALTH[i] / 2), "Discontinuous health " + name)
@@ -182,7 +190,44 @@ def combat(lines, owner):
     return result
 
 
+def reports(package, lines, locale, rows):
+    """Compare credited losses and both book links with the independently observed solo route."""
+    with ZipFile(package) as jar:
+        labels = json.loads(jar.read("assets/absmod/lang/" + locale + ".json"))
+    details = ordered(lines, "REPORT")
+    books = ordered(lines, "ROLES")
+    returns = ordered(lines, "RETURN")
+    readings = [(line.split()[0], int(line.split()[1].split("=")[1])) for line in lines
+                if line.startswith(("NINE_PAGE ", "NINE_ROLES ", "NINE_RETURN "))]
+    check(readings == [("NINE_" + action, rank) for rank in RANKS for action in ("PAGE", "ROLES", "RETURN")],
+          "Out-of-order book clicks")
+    sources = ("blade", "bow", "staff", "gun", "other")
+    for i, (detail, book, back) in enumerate(zip(details, books, returns, strict=True)):
+        key, loss = KINDS[i], HEALTH[i]
+        actual = {source: float(detail[source]) for source in sources}
+        check(detail["key"] == key and actual == {source: loss if source == "staff" else 0 for source in sources}
+              and detail["share"] == "1000", "Wrong role buckets for " + key)
+        check(back == dict(rank=str(i + 1), review=str(25 + i), report=str(34 + i), index="24")
+              and int(book["page"]) == 34 + i and 1 <= int(book["rows"]) <= 14, "Wrong role navigation " + key)
+        text = base64.b64decode(book["text64"], validate=True).decode()
+        expected = [labels["entity.absmod." + key], labels["guide.absmod.roles.title"],
+                    labels["guide.absmod.roles.total"] % f"{loss:.1f}"]
+        expected.extend(labels["guide.absmod.roles." + source]
+                        % (f"{actual[source]:.1f}", "100.0%" if source == "staff" else "0.0%")
+                        for source in sources)
+        expected.extend([labels["guide.absmod.roles.note"], labels["guide.absmod.roles.back"],
+                         labels["guide.absmod.review.back"]])
+        check(text.count("%") == 5 and all(part in text for part in expected), "Bad " + locale + " report " + text)
+        positions = [text.index(part) for part in expected[:-2]]
+        check(positions == sorted(positions), "Wrong role order " + key)
+        if "roles" in rows[i]:
+            check(rows[i]["roles"] == actual, "Changed breakdown after reopen " + key)
+        rows[i]["roles"] = actual
+
+
 def sessions(base, owner, locales, last=LAST_PAGE, tabs=TAB_COUNT):
+    package, = (base / "mods").glob("absmod-neoforge-*.jar")
+    guardians = guardian_pages(package)
     count, _ = pack_size(tabs)
     rows = []
     snapshots = []
@@ -191,10 +236,10 @@ def sessions(base, owner, locales, last=LAST_PAGE, tabs=TAB_COUNT):
         reopen = str(phase == "reopen").lower()
         check(records(lines, "NINE_PROFILE") == [dict(locale=locale, player=owner, reopen=reopen)], "Player or locale")
         check(not records(lines, "FIELD_FAIL") and [line for line in lines if line.startswith("FIELD_PASS ")]
-              == [f"FIELD_PASS nine reopen={reopen} wins=9 records=9 regions=3 crests=9 handbook={last} journal=33 chapter={count}"],
+              == [f"FIELD_PASS nine reopen={reopen} wins=9 records=9 regions=3 crests=9 handbook={last} journal={guardians} chapter={count}"],
               "Incomplete " + phase)
         if phase == "initial":
-            rows = combat(lines, owner)
+            rows = combat(lines, owner, guardians == GUARDIAN_PAGES)
             snapshots = ordered(lines, "ROW")
         else:
             for name in ("TRAVEL", "START", "WIN", "HIT", "LOSS", "AWARD"):
@@ -206,6 +251,11 @@ def sessions(base, owner, locales, last=LAST_PAGE, tabs=TAB_COUNT):
             check(state["owner"] == owner and int(state["count"]) == n and state["reopen"] == reopen
                   and int(state["crystals"]) == 10 - n and int(state["clean"]) == clean
                   and int(state["personal"]) == int(state["ftb"]) == flags, "Wrong milestone at " + str(n))
+        if guardians == GUARDIAN_PAGES:
+            reports(package, lines, locale, rows)
+        else:
+            check(not any(line.startswith(("NINE_REPORT ", "NINE_ROLES ", "NINE_RETURN ")) for line in lines),
+                  "Unexpected role data in legacy session")
         for i, page in enumerate(ordered(lines, "PAGE")):
             check(int(page["page"]) == 25 + i and page["seconds"] == f"{rows[i]['ticks'] / 20:.2f}"
                   and int(page["hits"]) == rows[i]["hits"] and int(page["losses"]) == rows[i]["losses"],
@@ -230,9 +280,12 @@ def verify(base, jar):
     rows = sessions(base, owner, locales, last, tabs)
     languages(base, locales, tabs)
     check(progression(base / "initial-save", rows) == progression(world(base), rows), "Changed credit after reopening")
-    disk(base, owner, rows)
+    with_roles = guardian_pages(package) == GUARDIAN_PAGES
+    disk(base, owner, rows, with_roles)
     expected = {key + "-" + shot for key in KINDS for shot in ("warning", "ascend", "counter", "victory")}
     expected.update(phase + "-" + label for phase in PHASES for label in (*KINDS, "manual", "index", "back"))
+    if with_roles:
+        expected.update(phase + "-" + key + "-roles" for phase in PHASES for key in KINDS)
     images = {path.stem: path for path in (base / "screenshots").glob("*.png")}
     check(set(images) == expected, "Unexpected screenshots " + str(set(images) ^ expected))
     for path in images.values():
@@ -250,7 +303,8 @@ def verify(base, jar):
         check(summary == read_table(report), "Changed evidence")
     else:
         run.write(report, json.dumps(summary, indent=2, sort_keys=True, ensure_ascii=False) + "\n")
-    print("NINE_VERIFIED", base.name, build, "records=9 regions=3 crests=9 copies=4 screenshots=60",
+    print("NINE_VERIFIED", base.name, build, "records=9 regions=3 crests=9 copies=4 screenshots=" + str(len(images)),
+          "reports=" + str(9 if with_roles else 0),
           "clean=" + str(sum(not row["losses"] for row in rows)), "ticks=" + str(sum(row["ticks"] for row in rows)),
           "locales=" + ",".join(locales), flush=True)
 
@@ -266,6 +320,7 @@ def main():
     args = cli.parse_args()
     if args.verify:
         check(re.fullmatch("[0-9]{13}", args.verify), "Expected a session number")
+        check((BASE / args.verify / "nine.json").is_file(), "No sealed nine-guardian report")
         verify(BASE / args.verify, args.jar)
         return
     run.TESTS = BASE
