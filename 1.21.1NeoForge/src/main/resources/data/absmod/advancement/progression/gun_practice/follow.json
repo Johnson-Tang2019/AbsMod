@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/gun_practice/reload",
+  "display": {
+    "icon": {
+      "id": "minecraft:firework_star"
+    },
+    "title": {
+      "translate": "advancement.absmod.gun_practice.follow.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.gun_practice.follow.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

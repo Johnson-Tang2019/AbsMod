@@ -1,5 +1,7 @@
 # Ab's Mod 文档入口
 
+[织霞节拍](GUN_PRACTICE.md) · [实弹与装填复核](GUN_PRACTICE_FIELD.md) · [游戏画面](../art/validation/0.37/README.md)
+
 [观风与折枝](RANGED_PRACTICE.md) · [直击、穿透与反向测试](RANGED_FIELD.md) · [游戏原图](../art/validation/0.36/README.md)
 
 [六境藏卷](TREASURE_HUNT.md) · [旧档与六场独战](TREASURE_FIELD.md) · [实拍](../art/validation/0.35/README.md)

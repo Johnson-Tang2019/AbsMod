@@ -82,7 +82,7 @@ public final class TechniqueTrials {
     }
 
     private record Shot(WeakReference<Projectile> projectile, Role role, UUID weapon, Vec3 launch,
-                        RangedPractice.Release practice) {}
+                        RangedPractice.Release practice, GunRules.Bullet round) {}
     record Step(long tick, Vec3 start, Vec3 forward) {
         double side(Vec3 position) {
             var move = position.subtract(start);
@@ -94,6 +94,7 @@ public final class TechniqueTrials {
         ATTEMPTS.remove(player);
         TechniqueRecords.clear(player);
         RangedPractice.forget(player);
+        GunPractice.forget(player);
     }
 
     static boolean participant(ServerPlayer player) {
@@ -217,7 +218,8 @@ public final class TechniqueTrials {
         }
         if (attempt.shots.size() >= MAX_SHOTS) attempt.shots.pollFirstEntry();
         attempt.shots.put(id, new Shot(new WeakReference<>(projectile), role, weapon, player.position(),
-                role == Role.BOW ? RangedPractice.released(player) : null));
+                role == Role.BOW ? RangedPractice.released(player) : null,
+                role == Role.GUN ? GunPractice.fired(player, weapon) : null));
     }
 
     public static void impact(ServerPlayer player, Projectile projectile, LivingEntity enemy, Role role) {
@@ -235,6 +237,7 @@ public final class TechniqueTrials {
             return;
         }
         if (role != Role.GUN || !shot.weapon.equals(attempt.gun)) return;
+        GunPractice.hit(player, shot.round(), enemy.getUUID());
         if (!enemy.getUUID().equals(attempt.target)) {
             attempt.target = enemy.getUUID();
             attempt.hits.clear();

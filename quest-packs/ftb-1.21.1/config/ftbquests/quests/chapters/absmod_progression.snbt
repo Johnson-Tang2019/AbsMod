@@ -5701,6 +5701,144 @@
       ],
       "rewards": [],
       "optional": true
+    },
+    {
+      "id": "56D0715C110000B1",
+      "x": -18,
+      "y": 34,
+      "icon": {
+        "id": "minecraft:clock",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000B1",
+          "type": "advancement",
+          "advancement": "absmod:progression/gun_practice/tempo",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:clock",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000B2",
+      "x": -16,
+      "y": 34,
+      "icon": {
+        "id": "minecraft:spyglass",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000B2",
+          "type": "advancement",
+          "advancement": "absmod:progression/gun_practice/switch",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:spyglass",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000B3",
+      "x": -14,
+      "y": 34,
+      "icon": {
+        "id": "minecraft:target",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000B3",
+          "type": "advancement",
+          "advancement": "absmod:progression/gun_practice/loop",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:target",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000B4",
+      "x": -12,
+      "y": 34,
+      "icon": {
+        "id": "minecraft:copper_ingot",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000B4",
+          "type": "advancement",
+          "advancement": "absmod:progression/gun_practice/reload",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:copper_ingot",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000B5",
+      "x": -10,
+      "y": 34,
+      "icon": {
+        "id": "minecraft:firework_star",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000B5",
+          "type": "advancement",
+          "advancement": "absmod:progression/gun_practice/follow",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:firework_star",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000B6",
+      "x": -8,
+      "y": 34,
+      "icon": {
+        "id": "minecraft:amethyst_shard",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000B6",
+          "type": "advancement",
+          "advancement": "absmod:progression/gun_practice/reserve",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:amethyst_shard",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
     }
   ]
 }

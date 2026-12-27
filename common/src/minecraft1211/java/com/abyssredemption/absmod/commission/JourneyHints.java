@@ -79,6 +79,8 @@ public final class JourneyHints {
                     "treasure.volumes", "treasure.all" -> TreasureHints.hint(player, entry.key());
             case "ranged.middle", "ranged.close_in", "ranged.all_ranges", "ranged.left",
                     "ranged.right", "ranged.reverse" -> RangedHints.hint(player, entry.key());
+            case "gun_practice.tempo", "gun_practice.switch", "gun_practice.loop",
+                    "gun_practice.reload", "gun_practice.follow", "gun_practice.reserve" -> GunPracticeHints.hint(player, entry.key());
             case "listening_guard.ready", "listening_guard.deflect", "listening_guard.answer",
                     "listening_guard.night", "listening_guard.sidestep", "listening_guard.steadfast" ->
                     GuardHints.hint(player, entry.key());

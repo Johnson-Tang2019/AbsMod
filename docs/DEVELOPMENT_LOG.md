@@ -613,3 +613,9 @@ python -B -X utf8 tools/check_handoff.py --instance "D:/Program Files/PCL2/.mine
 - **改动**　`TechniqueTrials`、`RangedPractice`、`RangedRules`、`RangedTeleportAccessor`、`RangedPracticePayload`、`RangedPracticeHud`、`RangedPracticeEvents`、`JourneyLog`、`JourneyHints`、`RangedHints` 和两端入口。手册 197–202，六枚个人进度与 FTB AB–B0，双语共鸣与旅程指引。开发章节备份 `build/season31/workshop-base-36`。
 - **问题与处置**　`rangedfield` 双语实测发现聊天栏遮挡、反向反馈和英文距离被截，分两轮修正。英文藏卷夹具等待服务端页面。`commissionresumefield` 复制首次齐三类时 FTB 尚差一项的原档 `1798388704820`，重开 `1798389345203` 从四补到五，报酬不增。`commission.py` 依据服务端推进时间复核。
 - **复测**　`tools/field/ranged.py` 候选 c 已启动游戏，`1798389719220` 与 `1798389719173` 各首轮、冷启和独立复验。[分次结果与脚本](RANGED_FIELD.md)。`0d7d6e56bc1782787e8cb64ff9b59898a438aeb02fe073273bd8f6a606a29943`。游戏内核对工作坊，独服、根构建、复建和交接检查通过。未替换玩家存档与正式实例。
+
+### GUN-37 / AMMO-37 · 转火和留弹
+
+- **改动**　`GunPractice`、`GunRules`、`GunPracticeHints`、`GunPracticeHooks`、`TechniqueTrials`、`PetalGuns` 与 `JourneyLog`、`JourneyHints`。手册 203–208 页，六项进度与 FTB B1–B6。明确必须装枪包才能做可选练习。缩短旧四试英文横移提示。备份 `build/season31/workshop-base-37`。
+- **实战**　`tools/field/gun_practice.py`、`gunpracticefield`、`gunpracticechecks`。第一次 `1798390218959` 在刚换匣时读到滞后的 FTB。按服务器结算和真实派发轮次复测。中文 `1798390317291`、英文 `1798390444195`、无枪 `1798390605654` 均启动游戏并复核。前两场分别冷启动，对照存档确认实际备弹及两枪、两怪身份。[原图与限制](GUN_PRACTICE_FIELD.md)。
+- **复核**　`23e030085e3c08984e9971844e04a9a4501a88063477f5e65b67e0ce7f0a3ad7`。主章 301，研磨与常规工作坊、独服、双语、复建和交接通过。没有替换玩家实例，保留原 TaCZ 版本及按键设置。

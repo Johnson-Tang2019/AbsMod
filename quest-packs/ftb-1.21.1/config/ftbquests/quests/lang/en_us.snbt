@@ -2169,5 +2169,41 @@
     "Use a Blossom Staff. Complete either fold. Start the next pair with a fresh direct hit.",
     "Move at least 3 blocks toward the opposite side of the new facing. Finish each pair within 4s, and the second within 10s of the first finish.",
     "Four direct hits are needed. Repeating one side sets it as the new starting side. See p. 202."
+  ],
+  "quest.56D0715C110000B1.title": "Petalweaver · Two Taps",
+  "quest.56D0715C110000B1.quest_desc": [
+    "All six are optional. Install TaCZ on both sides. Play Survival or Adventure outside the arena.",
+    "Gun Smith Table, rifles. Use 8 iron ingots, 4 cherry planks, 2 amethyst shards and 4 pink petals for a Petalweaver. Ammo on p. 90.",
+    "G for semi-auto. Hit one hostile mob with two consecutive shots fired 8–24 ticks apart. Aim for half a second. See p. 203."
+  ],
+  "quest.56D0715C110000B2.title": "Petalweaver · Changing Focus",
+  "quest.56D0715C110000B2.quest_desc": [
+    "Optional. Requires TaCZ. Carry a Cherry or Dusk Petalweaver and Petal Charges.",
+    "Find two hostile mobs in clear view. Aim with use and fire at A. Hit B within 2s of your hit on A. Two successive hits must be on different foes.",
+    "Keep one gun equipped. No reload or container. Armor bypass does not count twice. No kill or temper needed. See pp. 91 and 204."
+  ],
+  "quest.56D0715C110000B3.title": "Petalweaver · Back to A",
+  "quest.56D0715C110000B3.quest_desc": [
+    "Optional. Requires TaCZ. Bring a tier I Petalweaver and Petal Charges.",
+    "Find two foes. Pick a sturdy A. G selects semi-auto. Hit A, then B, then the original A. The first and third hits must be at most 4s apart.",
+    "Only the last three valid hits count. Different mobs of the same species work. No reload or gun switch. See p. 205."
+  ],
+  "quest.56D0715C110000B4.title": "Petalweaver · Tactical Reload",
+  "quest.56D0715C110000B4.quest_desc": [
+    "Optional. Requires TaCZ. Bring a Petalweaver. At an Ammo Workbench (p. 95), 2 copper ingots, 1 pink petal and 1 amethyst shard yield 64 Petal Charges.",
+    "Hit a foe. Keep ammo in the magazine and press R within 5s of the hit. Wait for a full reload cycle. Ammo must increase.",
+    "Empty or cancelled reloads do not count. See p. 206."
+  ],
+  "quest.56D0715C110000B5.title": "Petalweaver · Fresh Round",
+  "quest.56D0715C110000B5.quest_desc": [
+    "Optional. Requires TaCZ. Keep spare Petal Charges and a nearby foe in sight.",
+    "Hit a foe and press R within 5s while rounds remain. Finish reloading with more ammo. After completion, fire a new shot and hit within 3s, including flight time.",
+    "Use the same gun. You can change targets. A bullet fired before the reload cannot score. See pp. 206–207."
+  ],
+  "quest.56D0715C110000B6.title": "Petalweaver · Last Few",
+  "quest.56D0715C110000B6.quest_desc": [
+    "Optional. Requires TaCZ. Keep spare Petal Charges. At four rounds, switch the Petalweaver to semi-auto with G. Hit a foe, then stop firing.",
+    "Start R within 5s with exactly 1–3 rounds left in the magazine. Do not count inventory ammo. Wait until reloading finishes with more rounds.",
+    "If empty, reload and retry. Try Fresh Round next. See p. 208."
   ]
 }

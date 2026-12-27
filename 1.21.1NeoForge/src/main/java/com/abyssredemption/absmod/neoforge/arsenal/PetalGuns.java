@@ -129,6 +129,7 @@ public final class PetalGuns {
             }
         });
         bus.addListener(PetalGuns::reload);
+        GunPracticeHooks.register(bus);
     }
 
     private static boolean inArena(LivingEntity entity) {

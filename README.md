@@ -2,7 +2,13 @@
 
 English | [简体中文](README.zh-CN.md)
 
-**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 202 pages plus five journals for guardians (33 pages), landmarks (15), expeditions (22), patrols (6) and trial scores (8). The optional FTB pack contains 295 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
+**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 208 pages plus five journals for guardians (33 pages), landmarks (15), expeditions (22), patrols (6) and trial scores (8). The optional FTB pack contains 301 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
+
+## 0.37.0 · Petalweaver rhythm
+
+The six optional shooting drills require TaCZ on both sides. Take a tier I Petalweaver and spare Petal Charges. Use semi-auto, hit the same hostile twice about half a second apart, then switch to a second foe and back. Keep one to three rounds, reload after a hit and land a fresh shot within three seconds of finishing.
+
+[Drills and recipes](docs/GUN_PRACTICE.md) · [Gameplay](art/validation/0.37/README.md) · Handbook pages 203–208
 
 ## 0.36.0 · Read the wind and reverse your sidestep
 

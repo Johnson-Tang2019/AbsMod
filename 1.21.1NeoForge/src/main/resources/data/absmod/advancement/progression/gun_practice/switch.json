@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/gun_practice/tempo",
+  "display": {
+    "icon": {
+      "id": "minecraft:spyglass"
+    },
+    "title": {
+      "translate": "advancement.absmod.gun_practice.switch.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.gun_practice.switch.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -120,7 +120,13 @@ public final class JourneyLog {
                     row("ranged/all_ranges", "minecraft:target", 199),
                     row("ranged/left", "absmod:blossom_staff", 200),
                     row("ranged/right", "minecraft:amethyst_shard", 201),
-                    row("ranged/reverse", "minecraft:pink_petals", 202)));
+                    row("ranged/reverse", "minecraft:pink_petals", 202)),
+            List.of(row("gun_practice/tempo", "minecraft:clock", 203),
+                    row("gun_practice/switch", "minecraft:spyglass", 204),
+                    row("gun_practice/loop", "minecraft:target", 205),
+                    row("gun_practice/reload", "minecraft:copper_ingot", 206),
+                    row("gun_practice/follow", "minecraft:firework_star", 207),
+                    row("gun_practice/reserve", "minecraft:amethyst_shard", 208)));
 
     /** Personal entries occupy the back of the guide, including any newly appended chapter. */
     public static final int LAST_GUIDE_PAGE = PAGES.stream()

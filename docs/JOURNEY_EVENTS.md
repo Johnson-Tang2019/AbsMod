@@ -1,5 +1,9 @@
 # 个人足迹达成通知
 
+## 0.37 · 枪手
+
+第 17 签、第 203–208 页，`gun_practice/{tempo,switch,loop,reload,follow,reserve}`。命中按[织霞节拍](GUN_PRACTICE.md)单次取样，换弹按服务端真实开始、战术装填与完成取样。不授予额外战意，不把队友的 FTB 成绩写成自己的命中。
+
 ## 0.36 · 弓杖
 
 第 16 签、第 197–202 页，`ranged/{middle,close_in,all_ranges,left,right,reverse}`。与[原四试](TECHNIQUE_TRIALS.md)共用真实命中入口。会话结束只保留个人进度和原成绩，临时横移方向不写存档。[观风与折枝](RANGED_PRACTICE.md)
