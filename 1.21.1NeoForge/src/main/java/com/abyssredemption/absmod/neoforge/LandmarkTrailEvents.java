@@ -1,6 +1,7 @@
 package com.abyssredemption.absmod.neoforge;
 
 import com.abyssredemption.absmod.landmark.LandmarkTrail;
+import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
@@ -13,6 +14,10 @@ public final class LandmarkTrailEvents {
     private static final LandmarkTrail TRAILS = new LandmarkTrail();
 
     private LandmarkTrailEvents() {}
+
+    public static void chestFeedback(ServerPlayer player) {
+        TRAILS.chestFeedback(player);
+    }
 
     static void payloads(net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent event) {
         event.registrar("1").playToServer(LandmarkTrailPayload.TYPE, LandmarkTrailPayload.CODEC,
@@ -32,7 +37,17 @@ public final class LandmarkTrailEvents {
 
     @SubscribeEvent
     public static void disconnect(PlayerEvent.PlayerLoggedOutEvent event) {
-        TRAILS.cancel(event.getEntity().getUUID());
+        if (event.getEntity() instanceof ServerPlayer player) TRAILS.cancel(player.getUUID());
+    }
+
+    @SubscribeEvent
+    public static void dimension(PlayerEvent.PlayerChangedDimensionEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) TRAILS.clearFeedback(player.getUUID());
+    }
+
+    @SubscribeEvent
+    public static void respawn(PlayerEvent.PlayerRespawnEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) TRAILS.clearFeedback(player.getUUID());
     }
 
     @SubscribeEvent

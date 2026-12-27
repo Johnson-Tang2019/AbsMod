@@ -3,8 +3,10 @@ package com.abyssredemption.absmod.landmark;
 import com.abyssredemption.absmod.registry.ModItems;
 import com.abyssredemption.absmod.spirit.BladeAdvancements;
 import com.mojang.brigadier.CommandDispatcher;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.commands.CommandSourceStack;
@@ -27,10 +29,12 @@ public final class LandmarkTrail {
             "ahead", "ahead_right", "right", "behind_right", "behind", "behind_left", "left", "ahead_left"
     };
     private static final int HISTORY = 4;
+    private static final int FEEDBACK_TICKS = 40;
     private static final int BATCH = 96;
     private static final long BUDGET_NS = 2_000_000L;
     private record Request(Landmark site, LandmarkSearch search, int started) {}
     private final LinkedHashMap<UUID, Request> pending = new LinkedHashMap<>();
+    private final Map<UUID, Integer> feedbackUntil = new HashMap<>();
 
     public void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         var root = Commands.literal("absmod-trail");
@@ -100,10 +104,21 @@ public final class LandmarkTrail {
 
     public void cancel(UUID player) {
         pending.remove(player);
+        clearFeedback(player);
+    }
+
+    /** Yield the compass line to explicit chest probes without delaying arrival detection. */
+    public void chestFeedback(ServerPlayer player) {
+        feedbackUntil.put(player.getUUID(), player.server.getTickCount() + FEEDBACK_TICKS);
+    }
+
+    public void clearFeedback(UUID player) {
+        feedbackUntil.remove(player);
     }
 
     public void clear() {
         pending.clear();
+        feedbackUntil.clear();
     }
 
     private static void finish(ServerPlayer player, Request request) {
@@ -152,6 +167,7 @@ public final class LandmarkTrail {
             }
         }
         if (server.getTickCount() % 10 == 0) {
+            feedbackUntil.values().removeIf(until -> server.getTickCount() - until >= 0);
             for (var player : server.getPlayerList().getPlayers()) guide(player);
         }
     }
@@ -165,7 +181,7 @@ public final class LandmarkTrail {
         return BEARINGS[Math.floorMod((int) Math.floor((angle + 22.5) / 45.0), BEARINGS.length)];
     }
 
-    private static void guide(ServerPlayer player) {
+    private void guide(ServerPlayer player) {
         if (player.level().dimension() != Level.OVERWORLD || !player.isAlive() || player.isSpectator()
                 || !player.isHolding(Items.COMPASS)) return;
         var trail = data(player, false);
@@ -187,6 +203,7 @@ public final class LandmarkTrail {
                     return;
                 }
             }
+            if (feedbackUntil.containsKey(player.getUUID())) return;
             String direction = distance <= 2 ? "near" : bearing(target.getX() + 0.5 - player.getX(),
                     target.getZ() + 0.5 - player.getZ(), player.getYRot());
             player.displayClientMessage(Component.translatable(TEXT + "bearing", title,

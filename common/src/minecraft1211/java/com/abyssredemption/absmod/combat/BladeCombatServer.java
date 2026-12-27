@@ -133,6 +133,7 @@ public final class BladeCombatServer {
                 players.put(player.getUUID(), state);
             }
             checkPresentation(player, state);
+            if (state.cuts != null && !state.cuts.valid(player, tick)) state.cuts = null;
             updateCombo(player, state);
             if(state.heavyPending && (!eligible(player) || state.heavyWeapon!=player.getMainHandItem()
                 || state.heavyLevel!=player.level() || state.heavySlot!=player.getInventory().selected
@@ -185,6 +186,8 @@ public final class BladeCombatServer {
                     BlossomRelay.hit(player, victim, BlossomRelay.Role.BLADE);
                     com.abyssredemption.absmod.spirit.BladeAdvancements.award(player, "blossom_cut");
                 }
+                state.cuts = !heavy && victim != null && sameWeapon(player, state)
+                        ? TechniqueTrials.cut(player, victim, state.cuts, state.authorized, tick) : null;
                 updateCombo(player, state);
                 if (confirmedHit && eligible(player) && (heavy || sameWeapon(player, state))) {
                     state.combo.recordHit(tick, state.authorized, blade.stage().maxComboStacks());
@@ -327,6 +330,7 @@ public final class BladeCombatServer {
         final Set<UUID> windupViewers = new HashSet<>();
         final AttackInputSession session = new AttackInputSession();
         final BladeComboState combo = new BladeComboState();
+        TechniqueTrials.Cuts cuts;
         final AttackCadence cadence = new AttackCadence();
         boolean tracing;
         boolean capReported;

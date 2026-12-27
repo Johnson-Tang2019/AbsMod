@@ -1,6 +1,7 @@
 package com.abyssredemption.absmod.neoforge.enchantment;
 
 import com.abyssredemption.absmod.enchantment.TrailEnchantments;
+import com.abyssredemption.absmod.neoforge.LandmarkTrailEvents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -29,6 +30,7 @@ public final class TrailEvents {
         event.setCanceled(true);
         event.setCancellationResult(InteractionResult.sidedSuccess(player.level().isClientSide));
         if (!(player instanceof ServerPlayer server)) return;
+        LandmarkTrailEvents.chestFeedback(server);
 
         // Keep the ordinary compass usable. Replacing the compass does not reset the listener.
         var data = server.getPersistentData();

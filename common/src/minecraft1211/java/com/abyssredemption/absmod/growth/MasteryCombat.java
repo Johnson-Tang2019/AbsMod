@@ -3,6 +3,7 @@ package com.abyssredemption.absmod.growth;
 import com.abyssredemption.absmod.boss.GuardianEncounter;
 import com.abyssredemption.absmod.combat.BladeAttackScope;
 import com.abyssredemption.absmod.combat.BlossomRelay.Role;
+import com.abyssredemption.absmod.combat.TechniqueTrials;
 import com.abyssredemption.absmod.expedition.Expedition;
 import com.abyssredemption.absmod.garden.TrialGuard;
 import java.util.UUID;
@@ -29,7 +30,7 @@ public final class MasteryCombat {
     private static final String FIRED_FROM = "absmod:mastery_weapon";
     private static final String COUNTED = "absmod:mastery_counted";
     private static final String READY = "absmod:mastery_ready";
-    private static final int COOLDOWN = 200;
+    public static final int COOLDOWN = 200;
     private static final ThreadLocal<Spell> DIRECT = new ThreadLocal<>();
 
     private record Spell(ItemStack weapon, LivingEntity target, DamageSource source) {}
@@ -45,8 +46,10 @@ public final class MasteryCombat {
                 : role != Role.GUN) return;
         var data = shot.getPersistentData();
         if (data.contains(FIRED_FROM)) return;
-        data.putUUID(FIRED_FROM, WeaponMastery.identify(weapon));
+        var id = WeaponMastery.identify(weapon);
+        data.putUUID(FIRED_FROM, id);
         data.putUUID(FIRED_BY, player.getUUID());
+        TechniqueTrials.launched(player, shot, role, id);
     }
 
     /** Scope only the direct staff hit, never its splash, retaliation or particle effects. */
@@ -126,6 +129,7 @@ public final class MasteryCombat {
             player.getInventory().setChanged();
             player.inventoryMenu.broadcastChanges();
             boolean triggered = activate(player, next);
+            com.abyssredemption.absmod.commission.CommissionLedger.onDefeat(player, reward, triggered);
             feedback.accept(player, victim, weapon, reward, triggered);
         }
     }

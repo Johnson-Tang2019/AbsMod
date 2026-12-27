@@ -37,6 +37,7 @@ public final class MasteryParty {
     private static final int[] WINNER = {0, 1, 0, 1};
     private final String[] matches = System.getProperty("absfield.matrix", "").split(",");
     private final boolean shared = !Boolean.getBoolean("absfield.separate");
+    private final boolean feedback = Boolean.getBoolean("absfield.feedback");
     private final int[] kills = new int[2];
     private final long[] ready = new long[2];
     private final float[] damage = new float[2];
@@ -95,6 +96,11 @@ public final class MasteryParty {
             var staff = BuiltInRegistries.ITEM.getOptional(Petalweaver.id("blossom_staff")).orElseThrow().getDefaultInstance();
             check(WeaponMastery.imprint(staff, 3 - i, 1), "setup staff");
             player.getInventory().setItem(0, staff);
+            if (feedback) {
+                var bow = BuiltInRegistries.ITEM.getOptional(Petalweaver.id("blossom_bow")).orElseThrow().getDefaultInstance();
+                check(WeaponMastery.imprint(bow, 2, 2), "setup alternate art");
+                player.getInventory().setItem(1, bow);
+            }
             player.inventoryMenu.broadcastFullState();
         }
         System.out.println("PARTY_TEAM shared=" + shared + " ids=" + first + "/" + second);
@@ -192,6 +198,17 @@ public final class MasteryParty {
             }
             for (var p : players) check(p.connection.isAcceptingMessages() && p.isAlive(), "lost player");
             check(wrong == null, wrong);
+            if (round == WINNER.length) {
+                if (server.overworld().getGameTime() < Math.max(ready[0], ready[1]) + 48) return;
+                for (var player : players) {
+                    var inventory = player.getInventory();
+                    check(inventory.selected == 0 && MasteryCombat.cooldownTicks(player) == 0
+                            && WeaponMastery.read(inventory.getItem(1)).kills() == 0, "recovery or swap");
+                    inventory.setItem(1, net.minecraft.world.item.ItemStack.EMPTY);
+                }
+                finish(server);
+                return;
+            }
             if (target == null) {
                 if (tick >= next) start(server);
                 return;
@@ -207,16 +224,18 @@ public final class MasteryParty {
             if (tick - ended < 24) return;
             verify(server);
             target = null;
-            if (++round == WINNER.length) {
-                finished = true;
-                System.out.println("PARTY_PASS mastery rounds=4 shared=" + shared);
-                server.halt(false);
-            }
+            if (++round == WINNER.length && !feedback) finish(server);
         } catch (Throwable ex) {
             finished = true;
             System.out.println("PARTY_FAIL round=" + (round + 1) + " tick=" + tick + " " + ex);
             ex.printStackTrace();
             server.halt(false);
         }
+    }
+
+    private void finish(MinecraftServer server) {
+        finished = true;
+        System.out.println("PARTY_PASS mastery rounds=4 shared=" + shared);
+        server.halt(false);
     }
 }

@@ -6,16 +6,20 @@ import com.abyssredemption.absmod.item.BladeRoute;
 import com.abyssredemption.absmod.item.BlossomBowItem;
 import com.abyssredemption.absmod.item.MeowBladeItem;
 import com.abyssredemption.absmod.item.ResonanceHeartItem;
+import com.abyssredemption.absmod.network.CombatFeedback;
+import com.abyssredemption.absmod.network.CombatFeedback.Burst;
+import com.abyssredemption.absmod.network.CombatFeedback.Recovery;
 import com.abyssredemption.absmod.network.MasteryCue;
+import com.abyssredemption.absmod.network.RelayCue;
 import java.util.ArrayDeque;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import net.minecraft.world.item.BowItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
@@ -29,11 +33,12 @@ public final class MasteryVisuals {
     private static final int LIFE = 16;
     private final ArrayDeque<Flight> flights = new ArrayDeque<>();
     private ClientLevel world;
-    private MasteryCue recent;
-    private int remaining;
+    private LocalPlayer wielder;
+    private final ArtFeedback arts = new ArtFeedback();
+    private final RelayFeedback relay = new RelayFeedback();
     private boolean warned;
 
-    private record Flight(MasteryCue cue, long time) {}
+    private record Flight(Burst cue, long time) {}
 
     private static Component label(String suffix, Object... args) {
         return Component.translatable("mastery.absmod." + suffix, args);
@@ -72,32 +77,37 @@ public final class MasteryVisuals {
         }
     }
 
-    public void accept(MasteryCue cue) {
+    public void accept(CombatFeedback event) {
         var mc = Minecraft.getInstance();
-        if (mc.level == null || mc.player == null) return;
-        resetIfChanged(mc.level);
-        if (mc.player.getId() == cue.owner()) {
-            recent = cue;
-            remaining = 45;
+        if (mc.level == null || mc.player == null || !mc.level.dimension().location().equals(event.dimension())) return;
+        resetIfChanged(mc);
+        if (event instanceof Burst cue) {
+            if (CombatVisuals.reduced() || mc.player.distanceToSqr(cue.x(), cue.y(), cue.z()) > 48 * 48) return;
+            if (flights.size() >= 10) flights.removeFirst();
+            flights.addLast(new Flight(cue, world.getGameTime()));
+        } else if (wielder.getId() == event.owner()) {
+            if (event instanceof MasteryCue cue) arts.defeat(cue);
+            if (event instanceof Recovery update) arts.recover(update.serverTick(), update.ticks());
+            if (event instanceof RelayCue cue) relay.accept(cue);
         }
-        if (CombatVisuals.reduced() || mc.player.distanceToSqr(cue.x(), cue.y(), cue.z()) > 48 * 48) return;
-        if (flights.size() >= 10) flights.removeFirst();
-        flights.addLast(new Flight(cue, world.getGameTime()));
     }
 
-    private void resetIfChanged(ClientLevel level) {
-        if (level == world) return;
-        world = level;
-        recent = null;
+    private void resetIfChanged(Minecraft mc) {
+        if (mc.level == world && mc.player == wielder) return;
+        world = mc.level;
+        wielder = mc.player;
+        arts.clear();
+        relay.clear();
         warned = false;
         flights.clear();
     }
 
     public void tick() {
         var mc = Minecraft.getInstance();
-        resetIfChanged(mc.level);
+        resetIfChanged(mc);
         if (world == null || mc.player == null || mc.isPaused()) return;
-        if (recent != null && --remaining <= 0) recent = null;
+        arts.tick();
+        relay.tick(mc);
         if (!warned && mc.screen == null && mc.player.getMainHandItem().getItem() instanceof MeowBladeItem blade
                 && blade.stage().route() == BladeRoute.DARK) {
             var warning = conflict();
@@ -124,24 +134,25 @@ public final class MasteryVisuals {
             // Fold two short streams toward the wielder and keep the camera clear at the end.
             var center = origin.lerp(point, t * .89).add(0, Math.sin(Math.PI * t) * .8, 0);
             var tint = cue.dark() ? LILAC : PINK;
-            int strands = !CombatVisuals.conservative() && (cue.gain() == 5 || cue.rank() >= 2) ? 2 : 1;
+            int strands = !CombatVisuals.conservative() && cue.twin() ? 2 : 1;
             for (int sign = 0; sign < strands; sign++) {
                 double offset = angle + Math.PI * sign;
                 var at = center.add(Math.cos(offset) * .21, 0, Math.sin(offset) * .21);
                 world.addParticle(sign == 0 ? tint : PEARL, at.x, at.y, at.z, 0, .015, 0);
             }
-            if (!cue.triggered() || age < 5) continue;
-            double radius = cue.art() == 2 ? .45 + .5 * t : .64;
-            double y = cue.art() == 1 ? 1.2 * t : cue.art() == 2 ? .12 : .68;
+            if (cue.aura() == Burst.Aura.NONE || age < 5) continue;
+            double radius = cue.aura() == Burst.Aura.TRAIL ? .45 + .5 * t : .64;
+            double y = cue.aura() == Burst.Aura.RISE ? 1.2 * t : cue.aura() == Burst.Aura.TRAIL ? .12 : .68;
             var at = source.position().add(radius * Math.cos(angle * 2), y, radius * Math.sin(angle * 2));
-            world.addParticle(cue.art() == 3 ? LILAC : PEARL, at.x, at.y, at.z, 0, .02, 0);
+            world.addParticle(cue.aura() == Burst.Aura.HALO ? LILAC : PEARL, at.x, at.y, at.z, 0, .02, 0);
         }
     }
 
     public void render(GuiGraphics g) {
         var mc = Minecraft.getInstance();
-        if (mc.player == null || mc.level != world || mc.screen != null || mc.options.hideGui
-                || mc.player.isSpectator()) return;
+        if (mc.player == null || mc.player != wielder || mc.level != world || mc.screen != null
+                || mc.getOverlay() != null || mc.options.hideGui || !mc.player.isAlive()
+                || mc.player.isSpectator() || mc.player.isSleeping()) return;
         var active = mc.player.getUseItem();
         if (active.getItem() instanceof BlossomBowItem bow && mc.options.getCameraType().isFirstPerson()) {
             // A slim reticle signals full draw even with all decorative particles disabled.
@@ -156,24 +167,7 @@ public final class MasteryVisuals {
                 if (draw >= 1) g.fill(x - 2, cy, x + 3, cy + 1, tint);
             }
         }
-        if (recent == null) return;
-        int rank = recent.rank();
-        boolean ready = rank < WeaponPaths.MAX_RANK && recent.points() >= WeaponPaths.price(rank + 1).points();
-        int seconds = recent.secondsLeft(world.getGameTime(), 45 - remaining);
-        var state = recent.triggered() ? label("activated", label("art." + recent.art()))
-                : ready ? label("ready_short")
-                : seconds > 0 ? label("cooling", seconds)
-                : label("art." + recent.art());
-        var line = label("hit", recent.gain(), recent.points(), state);
-        int width = mc.font.width(line);
-        int x = BladeCombatHud.TEXT_X, y = BladeCombatHud.feedbackY(mc, g.guiHeight());
-        float opacity = Mth.clamp(remaining / 8F, 0F, 1F);
-        int alpha = (int) (255 * opacity) << 24;
-        g.fill(x - 5, y - 4, x + width + 5, y + 12, ((int) (180 * opacity) << 24) | 0x382034);
-        int accent = recent.dark() ? 0xEEB0FF : 0xFFC0DC;
-        int size = rank >= WeaponPaths.MAX_RANK ? width :
-                Math.round(width * Math.min(1F, recent.points() / (float) WeaponPaths.price(rank + 1).points()));
-        g.fill(x, y + 10, x + size, y + 11, alpha | accent);
-        g.drawString(mc.font, line, x, y, alpha | 0xFFF2F7, false);
+        arts.draw(mc, g);
+        relay.draw(mc, g);
     }
 }

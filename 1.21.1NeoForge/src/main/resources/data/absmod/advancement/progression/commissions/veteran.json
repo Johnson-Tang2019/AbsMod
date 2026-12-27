@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/commissions/round",
+  "display": {
+    "icon": {
+      "id": "minecraft:flowering_azalea"
+    },
+    "title": {
+      "translate": "advancement.absmod.commissions.veteran.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.commissions.veteran.description"
+    },
+    "frame": "challenge",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

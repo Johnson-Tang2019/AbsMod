@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/tempering/open",
+  "display": {
+    "icon": {
+      "id": "minecraft:paper"
+    },
+    "title": {
+      "translate": "advancement.absmod.tempering.plan.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.tempering.plan.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

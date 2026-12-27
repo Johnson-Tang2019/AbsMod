@@ -1,5 +1,7 @@
 # Ab's Mod 文档入口
 
+[0.19.0 玩法和实拍](../art/validation/0.19/README.md) · [手册检索与收藏](GUIDE_INDEX.md) · [委托和个人足迹](COMMISSIONS.md) · [多阶备料](UPGRADE_PLANNER.md) · [战意和接手](COMBAT_FEEDBACK.md) · [花径四试](TECHNIQUE_TRIALS.md) · [六境回响](LANDMARK_ECHOES.md) · [远足](CAT_OUTINGS.md) · [茶后手谈](TEA_KEEPSAKES.md)
+
 [0.18.3 · 跨维度换刀](BLADE_FIELD.md#0183-跨维度换刀) · [0.18.2 · 第一次研磨与光影实拍](../art/validation/0.18/tempering-182.mp4) · [两行提示和重击读条](BLADE_FIELD.md#0182-战斗状态条) · [更新任务包](FTB_1211.md) · [构建复核](PORT_1211.md)
 
 [0.18.1 · 延迟换刀实测](BLADE_FIELD.md#0181-换刀与中途加入) · [武器研磨和技艺](TEMPERING.md) · [新手第一次研磨](FIRST_TEMPERING_FIELD.md) · [术士野外备料](NATURAL_SUPPLIES.md) · [击破归属与继承](MASTERY_FIELD.md) · [出刀姿态](BLADE_CHOREOGRAPHY.md) · [光影与双端](BLADE_FIELD.md) · [实拍](../art/validation/0.18/)

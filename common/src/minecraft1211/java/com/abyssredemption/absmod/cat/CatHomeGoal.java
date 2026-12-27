@@ -68,7 +68,10 @@ public final class CatHomeGoal extends Goal {
                     var home = store.home(cat.getUUID());
                     store.arrived(home, cat.getUUID(), level.getGameTime());
                     var owner = level.getServer().getPlayerList().getPlayer(home.owner());
-                    if (owner != null) com.abyssredemption.absmod.spirit.BladeAdvancements.award(owner, "cat_rest");
+                    if (owner != null) {
+                        com.abyssredemption.absmod.spirit.BladeAdvancements.award(owner, "cat_rest");
+                        CatOutings.reconcile(owner, cat.getUUID());
+                    }
                 }
                 resting = true;
                 cat.setInSittingPose(false);

@@ -1,5 +1,7 @@
 package com.abyssredemption.absmod.item;
 
+import com.abyssredemption.absmod.boss.GuardianKind;
+import com.abyssredemption.absmod.landmark.LandmarkEchoes;
 import com.abyssredemption.absmod.spirit.BladeAdvancements;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -60,6 +62,7 @@ public final class MoonveilHeartItem extends Item {
             }
             world.sendParticles(ParticleTypes.CHERRY_LEAVES, owner.getX(), owner.getY(.24),
                     owner.getZ(), 7, .55, .08, .55, .012);
+            LandmarkEchoes.onBlessing(owner, GuardianKind.MOONVEIL_HART);
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
     }

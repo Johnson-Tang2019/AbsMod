@@ -30,6 +30,9 @@ public final class TemperingMenu extends AbstractContainerMenu {
     public static final int PREVIOUS = 0;
     public static final int NEXT = 1;
     private static final int OFFHAND = Inventory.SLOT_OFFHAND;
+    // Payment IDs occupy 0..(Short.MAX_VALUE * 8 + 7). Planning can never select a payment.
+    private static final int PLAN = 1 << 20;
+    private static final int CONVERT = 1 << 4;
     private final Inventory inventory;
     private final DataSlot selected = addDataSlot(DataSlot.standalone());
     private final DataSlot revision = addDataSlot(DataSlot.standalone());
@@ -39,6 +42,7 @@ public final class TemperingMenu extends AbstractContainerMenu {
     private final DataSlot completed = addDataSlot(DataSlot.standalone());
     private ItemStack original = ItemStack.EMPTY;
     private ItemStack preview = ItemStack.EMPTY;
+    private int planningRoute = -1;
 
     public enum State { READY, EMPTY, CHANGED, OWNER, BUSY, POINTS, LEVELS, MATERIAL, FINISHED, SAME, MAX }
 
@@ -98,6 +102,7 @@ public final class TemperingMenu extends AbstractContainerMenu {
     }
 
     private void select(ServerPlayer player, int slot) {
+        planningRoute = -1;
         selected.set(slot);
         revision.set(revision.get() + 1);
         original = weapon();
@@ -129,6 +134,7 @@ public final class TemperingMenu extends AbstractContainerMenu {
             bond.set(0);
             mirror.set(0);
         }
+        if (state != State.READY) planningRoute = -1;
         flag.set(state.ordinal());
     }
 
@@ -156,6 +162,32 @@ public final class TemperingMenu extends AbstractContainerMenu {
         return version() * 8 + (change ? 4 : 0) + art;
     }
 
+    /** Target zero opens the planner. A positive target reports viewing the combined bill. */
+    public int planAction(boolean convert, int target) {
+        if (target < 0 || target >= CONVERT) throw new IllegalArgumentException("Invalid target tier");
+        return PLAN | (version() << 5) | (convert ? CONVERT : 0) | target;
+    }
+
+    private boolean viewPlan(ServerPlayer player, int button) {
+        if ((button - PLAN) >>> 5 != version()) return false;
+        readState(player);
+        if (flag.get() != State.READY.ordinal()) return false;
+        var path = WeaponPaths.identify(original);
+        int branch = button & CONVERT;
+        boolean convert = branch != 0;
+        if (path == null || !path.reaches(convert, path.firstTarget(convert))) return false;
+        int target = button & (CONVERT - 1);
+        if (target == 0) {
+            planningRoute = branch;
+            return true;
+        }
+        if (planningRoute != branch || !path.reaches(convert, target)
+                || target <= path.firstTarget(convert)) return false;
+        planningRoute = -1;
+        BladeAdvancements.award(player, "tempering/plan");
+        return true;
+    }
+
     @Override public boolean clickMenuButton(Player viewer, int button) {
         if (!(viewer instanceof ServerPlayer player) || player.containerMenu != this
                 || !stillValid(player) || done() || !getCarried().isEmpty()) return false;
@@ -168,6 +200,7 @@ public final class TemperingMenu extends AbstractContainerMenu {
             broadcastChanges();
             return true;
         }
+        if (button >= PLAN) return viewPlan(player, button);
         if (button < 8 || button / 8 != version()) return false;
         boolean change = (button & 4) != 0;
         int art = button & 3;

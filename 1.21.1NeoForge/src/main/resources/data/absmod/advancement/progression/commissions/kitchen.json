@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/commissions/open",
+  "display": {
+    "icon": {
+      "id": "absmod:dew_cherries"
+    },
+    "title": {
+      "translate": "advancement.absmod.commissions.kitchen.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.commissions.kitchen.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

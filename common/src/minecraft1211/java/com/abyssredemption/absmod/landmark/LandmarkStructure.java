@@ -26,6 +26,10 @@ public final class LandmarkStructure extends Structure {
         this.site = site;
     }
 
+    Landmark site() {
+        return site;
+    }
+
     @Override
     public StructureType<?> type() {
         return TYPE;

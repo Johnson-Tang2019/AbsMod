@@ -2,6 +2,7 @@ package com.abyssredemption.absmod.item;
 
 import com.abyssredemption.absmod.combat.BlossomRelay;
 import com.abyssredemption.absmod.combat.BossPressure;
+import com.abyssredemption.absmod.combat.TechniqueTrials;
 import com.abyssredemption.absmod.growth.MasteryCombat;
 import com.abyssredemption.absmod.spirit.BladeAdvancements;
 import java.util.Comparator;
@@ -84,6 +85,7 @@ public final class BlossomStaffItem extends Item {
                     && target.getHealth() < health) {
                 if (target instanceof Enemy) {
                     BlossomRelay.hit(caster, target, BlossomRelay.Role.STAFF);
+                    TechniqueTrials.cast(caster, target);
                     BladeAdvancements.award(caster, "blossom_cast");
                 }
                 boolean crowd = (stage.dark() || target instanceof Enemy) && bloom(level, caster, target, hit.getEntity());

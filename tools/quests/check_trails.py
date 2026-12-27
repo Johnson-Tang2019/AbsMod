@@ -3,6 +3,7 @@
 from argparse import ArgumentParser
 from graphlib import TopologicalSorter
 from hashlib import sha256
+from itertools import combinations
 import json
 from pathlib import Path
 import re
@@ -32,7 +33,11 @@ def read(path):
 def verify_release_classes(files):
     classes = {name[:-6] for name in files if name.endswith(".class")}
     prefix = "com/abyssredemption/absmod/"
-    for part in ("growth/WeaponMastery", "growth/MasteryCombat", "growth/TemperingMenu", "client/TemperingScreen",
+    for part in ("spirit/TeaKeepsakes", "cat/CatOutings", "combat/TechniqueTrials",
+                 "growth/UpgradePlan", "commission/CommissionLedger", "commission/CommissionMenu",
+                 "commission/JourneyLog", "client/JourneyPages",
+                 "client/CommissionScreen", "client/GuideIndexScreen", "client/RelayFeedback",
+                 "landmark/LandmarkEchoes", "neoforge/client/GuideIndexEvents", "growth/WeaponMastery", "growth/MasteryCombat", "growth/TemperingMenu", "client/TemperingScreen",
                  "client/animation/BladeMotionPlayer", "client/MasteryVisuals", "network/BladeWindupPayload",
                  "mixin/client/BladeWristMixin", "neoforge/growth/TemperingEvents"):
         check(prefix + part in classes, f"Missing player-facing class {part}")
@@ -62,6 +67,9 @@ def verify_locales(chapter, translations):
         required.update((prefix + ".title", prefix + ".quest_desc"))
     for locale, table in translations.items():
         check(required <= table.keys(), (locale, "Missing FTB text", sorted(required - table.keys())))
+        # FTB treats an ampersand followed by whitespace as a broken formatting code.
+        for key, value in table.items():
+            check(not re.search(r"(?<!\\)&\s", str(value)), (locale, key, "Unescaped FTB formatting"))
         for key, value in table.items():
             if key.endswith(".quest_desc"):
                 check(isinstance(value, list) and all(isinstance(line, str) for line in value)
@@ -77,18 +85,18 @@ def verify(jar, baseline=None, previous=None):
                                      for old, new in ALIASES.items()), "Unexpected legacy ID mapping")
     chapter = read(QUESTS / "chapters/absmod_progression.snbt")
     entries = chapter["quests"]
-    check(len(entries) == 199, "Unexpected chapter size")
+    check(len(entries) == 223, "Unexpected chapter size")
     if previous:
         old = remap(read_table(previous), ALIASES)
         check(old["id"] == chapter["id"], "Unexpected chapter ID")
         if len(old["quests"]) == len(entries):
             check(comparable(old) == comparable(chapter), "Existing quest structure changed")
         else:
-            check(len(old["quests"]) in (175, 191), "Unknown previous chapter size")
+            check(len(old["quests"]) in (175, 191, 199), "Unknown previous chapter size")
             # FTB omits empty rewards, dependencies and count=1 when serializing an existing world.
-            if len(old["quests"]) == 191:
-                prefix = {**chapter, "quests": entries[:191]}
-                check(comparable(old) == comparable(prefix), "Existing 0.17.0 quest structure changed")
+            if len(old["quests"]) >= 191:
+                prefix = {**chapter, "quests": entries[:len(old["quests"])]}
+                check(comparable(old) == comparable(prefix), "Existing quest structure changed")
             else:
                 for old_row, row in zip(comparable(old)["quests"], comparable(entries)):
                     for field in ("id", "tasks", "rewards", "dependencies", "x", "y"):
@@ -121,9 +129,9 @@ def verify(jar, baseline=None, previous=None):
             check(re.fullmatch("[0-7][0-9A-F]{15}", key) and int(key, 16) > 1, "Invalid FTB ID: " + key)
             check(key not in all_ids, "Colliding quest object " + key)
             all_ids.add(key)
-    check(len(graph) == 230 and len(list(TopologicalSorter(graph).static_order())) == len(graph),
+    check(len(graph) == 254 and len(list(TopologicalSorter(graph).static_order())) == len(graph),
           "Missing FTB prerequisite or unexpected quest count")
-    check(sum(len(row.get("dependencies", [])) for row in entries) == 164, "Changed main quest links")
+    check(sum(len(row.get("dependencies", [])) for row in entries) == 178, "Changed main quest links")
     check(set(ALIASES.values()) <= all_ids, "Missing stable replacement ID")
     check(sorted(item_limits) == [3] * 9 + [4, 8, 8, 8, 16, 64], "Unexpected collection targets")
     with ZipFile(jar) as archive:
@@ -137,7 +145,7 @@ def verify(jar, baseline=None, previous=None):
             table = json.loads(archive.read("assets/absmod/lang/" + lang + ".json"))
             for key, value in overlay[lang].items():
                 check(table.get(key) == value and value.strip(), (lang, key))
-            for i in range(1, 113):
+            for i in range(1, 129):
                 check(table.get(f"guide.absmod.page.{i}"), (lang, i))
         for key in overlay["zh_cn"]:
             def parameters(lang):
@@ -179,7 +187,7 @@ def verify(jar, baseline=None, previous=None):
                     required.add(key)
         expected = (("open", None), ("first", None), ("rank_1", 0x44), ("awaken", 0x46),
                     ("change", 0x46), ("rank_2", 0x46), ("rank_3", 0x49), ("champion", 0x45))
-        for suffix, (entry, (name, parent)) in enumerate(zip(entries[191:], expected, strict=True), 0x44):
+        for suffix, (entry, (name, parent)) in enumerate(zip(entries[191:199], expected, strict=True), 0x44):
             key = "absmod:progression/tempering/" + name
             check(entry["id"] == f"56D0715C110000{suffix:02X}" and entry.get("optional")
                   and not entry.get("rewards"), key)
@@ -192,12 +200,48 @@ def verify(jar, baseline=None, previous=None):
             for text in ("title", "description"):
                 translation = obj["display"][text]["translate"]
                 check(all(translation in table for table in overlay.values()), translation)
-        check(len(required) == 24 and len(group) == 10, "Missing trails or expeditions")
+        additions = {
+            0x4C: ("tempering/plan", ()), 0x4D: ("feedback/relay", ()),
+            0x50: ("echoes/bloom_tea_house", ()), 0x51: ("echoes/brook_wheel", ()),
+            0x52: ("echoes/dew_observatory", ()), 0x53: ("echoes/snow_bell_lodge", ()),
+            0x54: ("echoes/sun_dial_ruins", ()), 0x55: ("echoes/tide_arch", ()),
+            0x56: ("echoes/complete", range(0x50, 0x56)),
+            0x58: ("commissions/open", ()), 0x59: ("commissions/kitchen", (0x58,)),
+            0x5A: ("commissions/workshop", (0x58,)), 0x5B: ("commissions/hunt", (0x58,)),
+            0x5C: ("commissions/round", (0x59, 0x5A, 0x5B)), 0x5D: ("commissions/veteran", (0x5C,)),
+            0x60: ("keepsakes/four_flavors", ()), 0x61: ("keepsakes/tea_game", ()),
+            0x62: ("outings/first", ()), 0x63: ("outings/album", (0x62,)),
+            0x64: ("technique/blade", ()), 0x65: ("technique/bow", ()),
+            0x66: ("technique/staff", ()), 0x67: ("technique/gun", ()), 0x68: ("technique/complete", ())
+        }
+        for entry, (suffix, (name, parents)) in zip(entries[199:], additions.items(), strict=True):
+            key = "absmod:progression/" + name
+            check(entry["id"] == f"56D0715C110000{suffix:02X}" and entry.get("optional")
+                  and not entry.get("rewards") and len(entry["tasks"]) == 1, key)
+            check(entry.get("dependencies", []) == [f"56D0715C110000{x:02X}" for x in parents], key)
+            task = entry["tasks"][0]
+            check(task["id"] == f"56D0715C220000{suffix:02X}" and task["type"] == "advancement"
+                  and task["advancement"] == key and not task.get("criterion"), key)
+            obj = json.loads(archive.read(f"data/absmod/advancement/progression/{name}.json"))
+            criteria = obj["criteria"]
+            check(all(c["trigger"] == "minecraft:impossible" for c in criteria.values()), key)
+            if suffix == 0x4D:
+                check(set(criteria) == {"blade", "bow", "staff", "gun"}, key)
+                for count in range(5):
+                    for choices in combinations(criteria, count):
+                        satisfied = all(set(group).intersection(choices) for group in obj["requirements"])
+                        check(satisfied == (count >= 3), (key, choices))
+            else:
+                check(set(criteria) == {"complete"}, key)
+            if "display" in obj:
+                for field in ("title", "description"):
+                    check(all(obj["display"][field]["translate"] in table for table in overlay.values()), key)
+        check(len(required) == 48 and len(group) == 10, "Missing trails or expeditions")
         check(len([k for k in files if k.startswith("data/absmod/enchantment/") and k.endswith(".json")]) >= 2,
               "Missing enchantments")
         verify_release_classes(files)
         print(f"TRAILS_PACK_PASS quests={len(entries)} since_015={len(required)} expeditions={len(group)} tempering={len(expected)} "
-              f"journal=112 overlay={len(overlay['zh_cn'])} ftb_keys={len(translations['zh_cn'])} "
+              f"journal=128 overlay={len(overlay['zh_cn'])} ftb_keys={len(translations['zh_cn'])} "
               f"unchanged_images={len(image_map(archive)) if baseline else 'not compared'}")
 
 
@@ -205,6 +249,6 @@ if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--jar", required=True, type=Path)
     parser.add_argument("--baseline", type=Path, help="Previous installed JAR for image and content checks")
-    parser.add_argument("--previous", type=Path, help="Previous 0.15.0 through 0.17.0 absmod_progression.snbt for ID checks")
+    parser.add_argument("--previous", type=Path, help="Previous 0.15.0 through 0.18.3 absmod_progression.snbt for ID checks")
     args = parser.parse_args()
     verify(args.jar, args.baseline, args.previous)

@@ -97,6 +97,7 @@ public final class MasteryField {
         if (!launched && mc.screen instanceof TitleScreen) {
             check(Files.exists(mc.gameDirectory.toPath().resolve("saves").resolve(world)) == reopen, "unexpected save");
             launched = true;
+            if (Boolean.getBoolean("absmod.masteryFeedback")) observeFeedback();
             mc.options.pauseOnLostFocus = false;
             mc.getWindow().setFramerateLimit(30);
             mc.getWindow().setWindowed(940, 600);
@@ -147,6 +148,26 @@ public final class MasteryField {
         if (shoot && Petalweaver.owns(PetalGuns.source(me.getMainHandItem()))) {
             IClientPlayerGunOperator.fromLocalPlayer(me).shoot();
         }
+    }
+
+    /** Record the exact owner-facing packets before the HUD can hide invalid or duplicate notifications. */
+    private void observeFeedback() {
+        var original = com.abyssredemption.absmod.neoforge.growth.TemperingEvents.receive;
+        com.abyssredemption.absmod.neoforge.growth.TemperingEvents.receive = packet -> {
+            original.accept(packet);
+            var mc = Minecraft.getInstance();
+            check(mc.player != null && mc.player.getId() == packet.owner()
+                    && mc.level.dimension().location().equals(packet.dimension()), "wrong feedback recipient");
+            if (packet instanceof com.abyssredemption.absmod.network.MasteryCue cue) {
+                System.out.println("MASTERY_HIT role=" + cue.role() + " tick=" + cue.serverTick()
+                        + " gain=" + cue.gain() + " points=" + cue.points() + " ticks=" + cue.cooldown()
+                        + " trigger=" + cue.triggered());
+            } else if (packet instanceof com.abyssredemption.absmod.network.CombatFeedback.Recovery sync) {
+                System.out.println("MASTERY_TIMER tick=" + sync.serverTick() + " ticks=" + sync.ticks());
+            } else if (packet instanceof com.abyssredemption.absmod.network.CombatFeedback.Burst burst) {
+                System.out.println("MASTERY_BURST tick=" + burst.serverTick() + " aura=" + burst.aura());
+            }
+        };
     }
 
     private void shot(EntityJoinLevelEvent event) {

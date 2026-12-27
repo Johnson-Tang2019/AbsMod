@@ -2,6 +2,7 @@ package com.abyssredemption.absmod.item;
 
 import com.abyssredemption.absmod.boss.GuardianJournal;
 import com.abyssredemption.absmod.boss.GuardianKind;
+import com.abyssredemption.absmod.landmark.LandmarkEchoes;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
@@ -74,6 +75,7 @@ public final class GuardianCrestItem extends Item {
                     SoundSource.PLAYERS, .8F, .8F + kind.tier() * .08F);
             world.sendParticles(ParticleTypes.CHERRY_LEAVES, owner.getX(), owner.getY(.23),
                     owner.getZ(), 8, .53, .08, .53, .012);
+            LandmarkEchoes.onBlessing(owner, kind);
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
     }

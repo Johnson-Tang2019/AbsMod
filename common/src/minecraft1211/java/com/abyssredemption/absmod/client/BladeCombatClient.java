@@ -25,8 +25,10 @@ public final class BladeCombatClient {
     }
 
     public static BladeCombatStatusPayload visibleStatus(Minecraft minecraft) {
-        return instance != null && instance.hudVisible ? motionStatus(minecraft) : BladeCombatStatusPayload.EMPTY;
+        return hudEnabled() ? motionStatus(minecraft) : BladeCombatStatusPayload.EMPTY;
     }
+
+    static boolean hudEnabled() { return instance != null && instance.hudVisible; }
 
     /** Server-reported windup remains visible on the weapon with the combat HUD disabled. */
     public static BladeCombatStatusPayload motionStatus(Minecraft minecraft) {

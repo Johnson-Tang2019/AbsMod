@@ -1,10 +1,14 @@
+import com.abyssredemption.absmod.combat.BlossomRelay.Role;
 import com.abyssredemption.absmod.network.BladeCombatStatusPayload;
 import com.abyssredemption.absmod.network.BladeOrigin;
 import com.abyssredemption.absmod.network.BladeReleasePayload;
 import com.abyssredemption.absmod.network.BladeSwingPayload;
 import com.abyssredemption.absmod.network.BladeSwingStyle;
 import com.abyssredemption.absmod.network.BladeWindupPayload;
+import com.abyssredemption.absmod.network.CombatFeedback.Burst;
+import com.abyssredemption.absmod.network.CombatFeedback.Recovery;
 import com.abyssredemption.absmod.network.MasteryCue;
+import com.abyssredemption.absmod.network.RelayCue;
 import io.netty.buffer.Unpooled;
 import java.util.Optional;
 import java.util.UUID;
@@ -13,7 +17,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
 
-/** Exercise the packaged 0.18.1 play codecs without instantiating any client or world. */
+/** Exercise the packaged play codecs without instantiating any client or world. */
 public final class BladeWireCheck {
     private static int packets;
     private static void check(boolean condition) {
@@ -53,11 +57,24 @@ public final class BladeWireCheck {
         }
         roundTrip(BladeCombatStatusPayload.CODEC, BladeCombatStatusPayload.EMPTY);
         roundTrip(BladeReleasePayload.CODEC, new BladeReleasePayload(user, swing));
+        for (var aura : Burst.Aura.values()) {
+            for (int mask = 0; mask < 4; mask++) {
+                roundTrip(Burst.CODEC, new Burst(9, world, 30000, 12, 0, -12,
+                        (mask & 1) != 0, (mask & 2) != 0, aura));
+            }
+        }
+        for (var role : Role.values()) {
+            roundTrip(MasteryCue.CODEC, new MasteryCue(9, world, role, 3, 2, 5, Integer.MAX_VALUE,
+                    200, 30000, true, true));
+            roundTrip(RelayCue.CODEC, new RelayCue(9, world, 30000, 23, user, role, false));
+            roundTrip(RelayCue.CODEC, new RelayCue(9, world, 30000, 23, user, role, true));
+        }
         int samples = 0;
         for (int ticks = 0; ticks <= 200; ++ticks) {
-            var cue = new MasteryCue(9, 12, 0, -12, 2, 1, 1, 19, ticks, 30000, false, false);
+            roundTrip(Recovery.CODEC, new Recovery(9, world, 30000, ticks));
+            var cue = new MasteryCue(9, world, Role.STAFF, 2, 1, 1, 19, ticks, 30000, false, false);
             roundTrip(MasteryCue.CODEC, cue);
-            for (int age = 0; age < 45; ++age) for (int skew = -9; skew <= 18; ++skew) {
+            for (int age = 0; age <= 205; ++age) for (int skew = -9; skew <= 18; ++skew) {
                 int expected = Math.max(0, ticks - age - Math.max(skew, 0));
                 check(cue.secondsLeft(30000L + age + skew, age) == (expected + 19) / 20);
                 ++samples;

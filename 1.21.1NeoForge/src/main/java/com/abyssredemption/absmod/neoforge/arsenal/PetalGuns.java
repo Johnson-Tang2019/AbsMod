@@ -3,6 +3,7 @@ package com.abyssredemption.absmod.neoforge.arsenal;
 import com.abyssredemption.absmod.arena.CherryArena;
 import com.abyssredemption.absmod.combat.BlossomRelay;
 import com.abyssredemption.absmod.combat.BossPressure;
+import com.abyssredemption.absmod.combat.TechniqueTrials;
 import com.abyssredemption.absmod.growth.MasteryCombat;
 import com.abyssredemption.absmod.item.Petalweaver;
 import com.abyssredemption.absmod.spirit.BladeAdvancements;
@@ -124,6 +125,7 @@ public final class PetalGuns {
                 data.putInt("absmod:petal_victim", victim);
                 BladeAdvancements.award(player, "petal_hit");
                 BlossomRelay.hit(player, event.getEntity(), BlossomRelay.Role.GUN);
+                TechniqueTrials.impact(player, bullet, event.getEntity(), BlossomRelay.Role.GUN);
             }
         });
         bus.addListener(PetalGuns::reload);

@@ -3456,6 +3456,586 @@
       ],
       "rewards": [],
       "optional": true
+    },
+    {
+      "id": "56D0715C1100004C",
+      "x": -6,
+      "y": 2,
+      "icon": {
+        "id": "minecraft:paper",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C2200004C",
+          "type": "advancement",
+          "advancement": "absmod:progression/tempering/plan",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:paper",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C1100004D",
+      "x": -4,
+      "y": 2,
+      "icon": {
+        "id": "minecraft:pink_petals",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C2200004D",
+          "type": "advancement",
+          "advancement": "absmod:progression/feedback/relay",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:pink_petals",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C11000050",
+      "x": -12,
+      "y": -6,
+      "icon": {
+        "id": "absmod:moonveil_heart",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C22000050",
+          "type": "advancement",
+          "advancement": "absmod:progression/echoes/bloom_tea_house",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:moonveil_heart",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C11000051",
+      "x": -14,
+      "y": -4,
+      "icon": {
+        "id": "absmod:bell_hare_crest",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C22000051",
+          "type": "advancement",
+          "advancement": "absmod:progression/echoes/brook_wheel",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:bell_hare_crest",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C11000052",
+      "x": -12,
+      "y": -2,
+      "icon": {
+        "id": "absmod:dew_crane_crest",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C22000052",
+          "type": "advancement",
+          "advancement": "absmod:progression/echoes/dew_observatory",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:dew_crane_crest",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C11000053",
+      "x": -10,
+      "y": -6,
+      "icon": {
+        "id": "minecraft:snowball",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C22000053",
+          "type": "advancement",
+          "advancement": "absmod:progression/echoes/snow_bell_lodge",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:snowball",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C11000054",
+      "x": -8,
+      "y": -4,
+      "icon": {
+        "id": "minecraft:clock",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C22000054",
+          "type": "advancement",
+          "advancement": "absmod:progression/echoes/sun_dial_ruins",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:clock",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C11000055",
+      "x": -10,
+      "y": -2,
+      "icon": {
+        "id": "absmod:spring_fox_crest",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C22000055",
+          "type": "advancement",
+          "advancement": "absmod:progression/echoes/tide_arch",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:spring_fox_crest",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C11000056",
+      "x": -11,
+      "y": -4,
+      "icon": {
+        "id": "minecraft:echo_shard",
+        "count": 1
+      },
+      "dependencies": [
+        "56D0715C11000050",
+        "56D0715C11000051",
+        "56D0715C11000052",
+        "56D0715C11000053",
+        "56D0715C11000054",
+        "56D0715C11000055"
+      ],
+      "tasks": [
+        {
+          "id": "56D0715C22000056",
+          "type": "advancement",
+          "advancement": "absmod:progression/echoes/complete",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:echo_shard",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C11000058",
+      "x": -16,
+      "y": 2,
+      "icon": {
+        "id": "minecraft:paper",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C22000058",
+          "type": "advancement",
+          "advancement": "absmod:progression/commissions/open",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:paper",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C11000059",
+      "x": -14,
+      "y": 0,
+      "icon": {
+        "id": "absmod:dew_cherries",
+        "count": 1
+      },
+      "dependencies": [
+        "56D0715C11000058"
+      ],
+      "tasks": [
+        {
+          "id": "56D0715C22000059",
+          "type": "advancement",
+          "advancement": "absmod:progression/commissions/kitchen",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:dew_cherries",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C1100005A",
+      "x": -14,
+      "y": 2,
+      "icon": {
+        "id": "minecraft:cherry_planks",
+        "count": 1
+      },
+      "dependencies": [
+        "56D0715C11000058"
+      ],
+      "tasks": [
+        {
+          "id": "56D0715C2200005A",
+          "type": "advancement",
+          "advancement": "absmod:progression/commissions/workshop",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:cherry_planks",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C1100005B",
+      "x": -14,
+      "y": 4,
+      "icon": {
+        "id": "absmod:cherry_crystal",
+        "count": 1
+      },
+      "dependencies": [
+        "56D0715C11000058"
+      ],
+      "tasks": [
+        {
+          "id": "56D0715C2200005B",
+          "type": "advancement",
+          "advancement": "absmod:progression/commissions/hunt",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:cherry_crystal",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C1100005C",
+      "x": -12,
+      "y": 2,
+      "icon": {
+        "id": "minecraft:cherry_sapling",
+        "count": 1
+      },
+      "dependencies": [
+        "56D0715C11000059",
+        "56D0715C1100005A",
+        "56D0715C1100005B"
+      ],
+      "tasks": [
+        {
+          "id": "56D0715C2200005C",
+          "type": "advancement",
+          "advancement": "absmod:progression/commissions/round",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:cherry_sapling",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C1100005D",
+      "x": -10,
+      "y": 2,
+      "icon": {
+        "id": "minecraft:flowering_azalea",
+        "count": 1
+      },
+      "dependencies": [
+        "56D0715C1100005C"
+      ],
+      "tasks": [
+        {
+          "id": "56D0715C2200005D",
+          "type": "advancement",
+          "advancement": "absmod:progression/commissions/veteran",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:flowering_azalea",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C11000060",
+      "x": -18,
+      "y": -4,
+      "icon": {
+        "id": "absmod:pink_milkshake",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C22000060",
+          "type": "advancement",
+          "advancement": "absmod:progression/keepsakes/four_flavors",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:pink_milkshake",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C11000061",
+      "x": -18,
+      "y": -2,
+      "icon": {
+        "id": "absmod:cherry_tea_table",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C22000061",
+          "type": "advancement",
+          "advancement": "absmod:progression/keepsakes/tea_game",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:cherry_tea_table",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C11000062",
+      "x": -18,
+      "y": 0,
+      "icon": {
+        "id": "absmod:gentle_brush",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C22000062",
+          "type": "advancement",
+          "advancement": "absmod:progression/outings/first",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:gentle_brush",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C11000063",
+      "x": -18,
+      "y": 2,
+      "icon": {
+        "id": "absmod:cat_nest",
+        "count": 1
+      },
+      "dependencies": [
+        "56D0715C11000062"
+      ],
+      "tasks": [
+        {
+          "id": "56D0715C22000063",
+          "type": "advancement",
+          "advancement": "absmod:progression/outings/album",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:cat_nest",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C11000064",
+      "x": -16,
+      "y": 6,
+      "icon": {
+        "id": "absmod:meow_blade",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C22000064",
+          "type": "advancement",
+          "advancement": "absmod:progression/technique/blade",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:meow_blade",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C11000065",
+      "x": -14,
+      "y": 6,
+      "icon": {
+        "id": "absmod:blossom_bow",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C22000065",
+          "type": "advancement",
+          "advancement": "absmod:progression/technique/bow",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:blossom_bow",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C11000066",
+      "x": -12,
+      "y": 6,
+      "icon": {
+        "id": "absmod:blossom_staff",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C22000066",
+          "type": "advancement",
+          "advancement": "absmod:progression/technique/staff",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:blossom_staff",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C11000067",
+      "x": -10,
+      "y": 6,
+      "icon": {
+        "id": "minecraft:spyglass",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C22000067",
+          "type": "advancement",
+          "advancement": "absmod:progression/technique/gun",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:spyglass",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C11000068",
+      "x": -14,
+      "y": 8,
+      "icon": {
+        "id": "minecraft:pink_petals",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C22000068",
+          "type": "advancement",
+          "advancement": "absmod:progression/technique/complete",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:pink_petals",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
     }
   ]
 }

@@ -1,0 +1,12 @@
+{
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "loot": [
+      "absmod:rewards/landmark_echoes"
+    ]
+  }
+}

@@ -1498,5 +1498,146 @@
     "Use an eligible weapon for the last hit on a guardian, supported expedition boss, Wither or Ender Dragon.",
     "Try the Bell Hare in the Overworld. Place cherry planks in the middle of a solid 3×3 floor. Stand outside, hold a cherry crystal and an offhand carrot, then sneak-use the planks from above.",
     "This gives one defeat and five spirit. Lich clones, the trial guard, assists and loot do not count."
+  ],
+  "quest.56D0715C1100004C.title": "Plan supplies · Pack for the whole trip",
+  "quest.56D0715C1100004C.quest_desc": [
+    "Craft a Resonance Heart with four amethyst shards, a gold ingot and pink dye. Carry a blade, bow, staff or gun with at least two upgrades ahead.",
+    "Sneak and use the Heart. Pick a weapon, then Tier guide, Plan supplies, Final tier and Total. Hover over an item for your stock, shortfall and a source.",
+    "Preview a dark conversion from a normal tier 1 bow, staff or gun. Dark blades have their own starting item. Try a lower tier if only one step remains. Planning is free. Upgrade one step at a time."
+  ],
+  "quest.56D0715C1100004D.title": "Three voices · Pass the mark",
+  "quest.56D0715C1100004D.quest_desc": [
+    "In Survival or Adventure outside the duel arena, hit a sturdy hostile with a blade, full draw, direct spell or live shot. Switch roles and hit it again within four seconds.",
+    "Aim at that foe for the relay hint. Try blade to bow, bow to staff and staff to blade. Wait five seconds between relays. You can change targets between attempts.",
+    "Complete relays with three different finishing roles. Repeated finishers only count once. Guns are optional. Tempering arts share a separate ten-second cooldown."
+  ],
+  "quest.56D0715C11000050.title": "Echo · Blossom Tea House",
+  "quest.56D0715C11000050.quest_desc": [
+    "Win your own Moonveil Hart battle. Use the guide with a cherry crystal in your off hand to see tier IV. Summon at night, use the heart any time.",
+    "Stand and use the Field Guide with a normal compass off hand. Track the tea house in a cherry grove. Step inside, hold the Moonveil Heart and use it in the air.",
+    "Wait out absorption, including golden apples. The effect must activate. Bring the same heart to Snowbell Lodge."
+  ],
+  "quest.56D0715C11000051.title": "Echo · Brook Mill",
+  "quest.56D0715C11000051.quest_desc": [
+    "Beat the Bell Hare. In non-Peaceful Overworld Survival, put cherry planks at the center of a solid 3×3 floor. Stand outside with a cherry crystal and an offhand carrot. Sneak-use the top of the planks.",
+    "Stand and use the guide with a normal compass off hand. Pick Brook Mill. Enter one on plains or sunflower plains.",
+    "Hold the Bunny Bell and use it in the air. Jump Boost must activate. Keep the bell for the Sundial Ruins."
+  ],
+  "quest.56D0715C11000052.title": "Echo · Dew Observatory",
+  "quest.56D0715C11000052.quest_desc": [
+    "Use the guide with a cherry crystal off hand. Follow the tier II instructions to defeat the Dew Crane. Bring Dewfeather.",
+    "Reopen with a normal compass off hand. Track the observatory in a flower forest, birch forest or old growth birch forest.",
+    "Go inside. Wait out cooldowns and matching buffs, then use Dewfeather in the air. A teammate can open the chest first."
+  ],
+  "quest.56D0715C11000053.title": "Echo · Snowbell Lodge",
+  "quest.56D0715C11000053.quest_desc": [
+    "Check tier IV with a cherry crystal off hand. Win a Moonveil Hart battle. Bring the same Moonveil Heart you used at the tea house.",
+    "Use the guide with a normal compass off hand. Track the lodge in snowy plains or a snowy taiga.",
+    "Go inside. Wait out absorption and the cooldown, then use the heart in the air. The original structure bounds apply even after remodeling."
+  ],
+  "quest.56D0715C11000054.title": "Echo · Sundial Ruins",
+  "quest.56D0715C11000054.quest_desc": [
+    "Check tier I with a cherry crystal off hand. Win a Bell Hare fight and keep the Bunny Bell. It works at Brook Mill too.",
+    "Use the guide with a normal compass off hand. Track the sundial in a desert. Step inside the ruins.",
+    "Use the bell in the air. The eight crests share a cooldown. If you just used one, wait and try again. Chest loot is separate."
+  ],
+  "quest.56D0715C11000055.title": "Echo · Tide Arch",
+  "quest.56D0715C11000055.quest_desc": [
+    "Check tier III with a cherry crystal off hand. Beat the Spring Fox. Pack Springtail and switch your off hand to a normal compass.",
+    "Use the guide. Track Tide Arch on a beach or snowy beach. Stand inside the arch.",
+    "Go ashore to wait out Water Breathing. Use Springtail in the air inside the site. Only successful activations count."
+  ],
+  "quest.56D0715C11000056.title": "Six Echoes · Bring back a memory",
+  "quest.56D0715C11000056.quest_desc": [
+    "In Survival or Adventure, win the required battles and activate a matching prize in each of the six structures. Open the Field Guide with a normal compass off hand and choose Six Echoes to check your record.",
+    "Your sixth mark awards one Echo Shard, once per player. If full, clear one slot and reopen the compass journal. Spent shards are never replaced.",
+    "FTB can share team progress. Each player earns their own marks and shard. Revisit a page with its keepsake for an extra tip. Save the shard for Tempering III."
+  ],
+  "quest.56D0715C11000058.title": "Commissions · A Letter in Bloom",
+  "quest.56D0715C11000058.quest_desc": [
+    "Craft a guide with a book and raw cod. Stand, hold the guide with paper in your off hand, and use it in the air. You keep the paper stack. Creative can preview orders.",
+    "In Survival or Adventure, opening the board starts Tea, Supply and Hunt together. Check each tab. Orders never expire.",
+    "Click one of the two rewards, then Confirm. That route reopens after ten minutes of server time. The other routes keep running."
+  ],
+  "quest.56D0715C11000059.title": "Tea · Picnic for two",
+  "quest.56D0715C11000059.quest_desc": [
+    "Start with 3 Dew Cherries and 2 bread. Use an empty hand on pale pink ripe fruit under cherry leaves. Craft bread from a row of 3 wheat.",
+    "Stand and use the guide with paper off hand. Pick Tea. Choose 4 amethyst shards or 6 pink petals. Both help with tempering.",
+    "Keep supplies plain. Renamed items are ignored. Choose a reward and confirm. If it will not fit, you keep your supplies."
+  ],
+  "quest.56D0715C1100005A.title": "Supply · Carpenter's hearth",
+  "quest.56D0715C1100005A.quest_desc": [
+    "Turn 4 cherry logs into 16 cherry planks. Smelt 4 more logs for 4 charcoal. Coal will not work.",
+    "Stand and use your guide with paper off hand. Pick Supply. Choose 3 iron ingots or 4 amethyst shards. Confirm to deliver.",
+    "The next order needs different supplies. Preview the new list and compare Held with Needed as you wait."
+  ],
+  "quest.56D0715C1100005B.title": "Hunt · Forest patrol",
+  "quest.56D0715C1100005B.quest_desc": [
+    "Open the board once. Finish hostiles with a blade, full draw, direct spell or gun. Only defeats that earn weapon spirit count.",
+    "Score 1 per foe or 5 per eligible boss. Triggering a tempering art adds 1 hunt point. Aim for 4 on the first order.",
+    "Stand and use the guide with paper off hand. Pick Hunt, choose 1 cherry crystal or 4 golden carrots and confirm. Extra points never carry over. Hunts pause while waiting."
+  ],
+  "quest.56D0715C1100005C.title": "Friend of the Grove · Three routes",
+  "quest.56D0715C1100005C.quest_desc": [
+    "Claim one reward on each route. Try Tea for shards, Supply for planks and charcoal deliveries, then take a tempered weapon out hunting.",
+    "All three start at once. FTB quests can be shared by the team. Check your guide for personal totals and claim your own rewards."
+  ],
+  "quest.56D0715C1100005D.title": "A Dozen Replies · Come back soon",
+  "quest.56D0715C1100005D.quest_desc": [
+    "Complete at least one order of each kind and 12 in total. Try four on each tab, or specialize after the first round.",
+    "Six orders rotate per route. Each claim starts a separate ten-minute wait. Sleep never skips it. Hunt for echoes between orders.",
+    "Your personal total is in the header. Open My journal at the top right, then click a stamp to read its guide page. All orders keep rotating after this milestone."
+  ],
+  "quest.56D0715C11000060.title": "Tea notes · Four flavors",
+  "quest.56D0715C11000060.quest_desc": [
+    "Sneak and use a blade in the air to summon its spirit. Use a milkshake tray on top of a low cherry table. Place one cup. Leave a clear path beside the table.",
+    "Use a Bond Bell on your spirit and then on the cup. Wait for her to finish and return a bucket. Use the bell in the air, pick your spirit and choose Tea notes. Select a cup for its recipe.",
+    "Craft plain milkshakes with milk and sugar. Add a cherry sapling, a gold block or a chorus fruit to one plain shake for the other three. Serve all four to the same spirit.",
+    "Earlier saves had no flavor log. Replacing, removing or interrupting a serving gives no credit. The existing daily interaction allowance still applies."
+  ],
+  "quest.56D0715C11000061.title": "A Game After Tea",
+  "quest.56D0715C11000061.quest_desc": [
+    "Serve one cup at a table as on page 56. Use the bell in the air, select that spirit and open Tea notes. Choose the game option.",
+    "Start and finish a new round of tic-tac-toe, Gomoku or Reversi with her within five minutes of server time. Any result counts. You only need one flavor.",
+    "Old matches never count. Rejoining, recalling or switching dimensions ends the invitation. A new cup gives you another chance. No extra affection or items."
+  ],
+  "quest.56D0715C11000062.title": "Paw prints · First outing",
+  "quest.56D0715C11000062.quest_desc": [
+    "In Survival or Adventure, tame a cat with fish. Use a Bond Bell on it and then on your nest or cushion in the Overworld. See pages 27–28 and 59. Let the cat stand and follow.",
+    "Use your guide with a normal compass off hand. Try Brook Mill on the plains. Take your own cat inside the same building. Stand close and use a Gentle Brush on it. Look for the paw print message.",
+    "Come home together. Use an empty hand on the bound nest and leave a clear path. Wait until the cat lies down there. Use your bell in the air, pick the cat and open the nest and outings page."
+  ],
+  "quest.56D0715C11000063.title": "One cat · Six postcards",
+  "quest.56D0715C11000063.quest_desc": [
+    "Take the same cat to the mill, observatory, arch, tea house, lodge and sundial. Brush it inside each one. You can visit several sites before returning.",
+    "Let that cat lie down in its bound Overworld nest or cushion. Use the bell, open the nest and outings page and select a site to read a postcard.",
+    "Paw prints are pending until the cat rests. Each cat has a separate album. No guardian victories, chest loot or keepsakes required. Keep your companion safe on the road."
+  ],
+  "quest.56D0715C11000064.title": "Four trials · Unbroken cuts",
+  "quest.56D0715C11000064.quest_desc": [
+    "In Survival or Adventure outside the duel arena, hold attack with one blade. Land three consecutive normal primary hits on hostiles within three seconds.",
+    "Try a lower tier. Stay close. You can change targets. A miss, a blade swap or a heavy attack breaks the chain. A sweep still counts as one strike."
+  ],
+  "quest.56D0715C11000065.title": "Four trials · Across the stream",
+  "quest.56D0715C11000065.quest_desc": [
+    "Bring arrows into open terrain outside the arena in Survival or Adventure. Fully draw a Blossom Bow and hit a hostile at least 24 blocks away horizontally.",
+    "Aim across a river at a slow foe. Allow a few extra blocks. Distance is measured from your firing position to the target at impact. Height and backing up after release do not help."
+  ],
+  "quest.56D0715C11000066.title": "Four trials · Sidestep",
+  "quest.56D0715C11000066.quest_desc": [
+    "In Survival or Adventure outside the arena, land a direct Blossom Staff hit on a hostile. Move at least three blocks sideways and land another direct hit within four seconds.",
+    "Move left or right relative to your first aim. You can change foes. Walking straight ahead or splashing with the dark staff does not count. Lay four planks in a row for practice."
+  ],
+  "quest.56D0715C11000067.title": "Four trials · Four beats",
+  "quest.56D0715C11000067.quest_desc": [
+    "Optional. Requires TaCZ. See page 90 for rifle and cartridge recipes. Outside the arena, load the rifle in Survival or Adventure and pick a sturdy hostile.",
+    "Land four distinct live rounds from one Petalweaver on the same foe within a second. Try a close to medium burst. Normal and armor-piercing damage from a bullet count only once.",
+    "Without TaCZ you can still complete the overall challenge with blade, bow and staff."
+  ],
+  "quest.56D0715C11000068.title": "Four trials · Any three",
+  "quest.56D0715C11000068.quest_desc": [
+    "Outside the arena, pass any three of the blade, bow, staff and rifle trials. Try three cuts, a distant full draw and a lateral spell combo.",
+    "Real hits count without a killing blow. Allies, targets marked for training and foes without AI do not qualify. Play across several encounters.",
+    "A team can share FTB tasks, but one player must complete three trials. The rifle is optional. These challenges never gate upgrades."
   ]
 }

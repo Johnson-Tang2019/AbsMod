@@ -26,6 +26,7 @@ public final class SpiritGameMenu extends AbstractContainerMenu {
     private final Player viewer;
     private final BladeSpiritEntity opponent;
     private SpiritBoardGame game;
+    private TeaKeepsakes.Invitation afterTea;
     private final Runnable back;
 
     private SpiritGameMenu(int id, Inventory inventory) {
@@ -45,6 +46,7 @@ public final class SpiritGameMenu extends AbstractContainerMenu {
         addDataSlot(type);
         type.set(gameType.ordinal());
         if (game != null) {
+            if (viewer instanceof ServerPlayer player) afterTea = opponent.tea.ticket(player);
             sync(gameType);
         }
     }
@@ -83,6 +85,7 @@ public final class SpiritGameMenu extends AbstractContainerMenu {
                 return false;
             }
             game = gameType().newGame();
+            afterTea = opponent.tea.ticket(serverPlayer);
         } else {
             if (!game.play(button, player.getRandom())) {
                 return false;
@@ -90,6 +93,8 @@ public final class SpiritGameMenu extends AbstractContainerMenu {
             if (game.result() != 0) {
                 BladeAdvancements.award(serverPlayer, gameType().advancement());
                 SpiritKeepsake.finishGame(serverPlayer, opponent);
+                opponent.tea.finishGame(serverPlayer, opponent, afterTea, gameType());
+                afterTea = null;
             }
         }
         sync(gameType());

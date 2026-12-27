@@ -19,6 +19,7 @@ public final class AbsModNeoForge {
     private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, AbsMod.MOD_ID);
     static {
         MENUS.register("resonance", () -> ResonanceMenu.TYPE);
+        MENUS.register("commissions", () -> com.abyssredemption.absmod.commission.CommissionMenu.TYPE);
         MENUS.register("tempering", () -> com.abyssredemption.absmod.growth.TemperingMenu.TYPE);
         MENUS.register("cat_journal", () -> com.abyssredemption.absmod.cat.CatJournalMenu.TYPE);
     }

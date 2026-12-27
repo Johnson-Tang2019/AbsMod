@@ -39,6 +39,8 @@ public final class AbsModNeoForgeClient {
             }
         }));
         bus.addListener((net.neoforged.neoforge.client.event.RegisterMenuScreensEvent event) -> {
+            event.register(com.abyssredemption.absmod.commission.CommissionMenu.TYPE,
+                    com.abyssredemption.absmod.client.CommissionScreen::new);
             event.register(com.abyssredemption.absmod.growth.TemperingMenu.TYPE, TemperingScreen::new);
             event.register(com.abyssredemption.absmod.spirit.ResonanceMenu.TYPE,
                     com.abyssredemption.absmod.client.ResonanceScreen::new);

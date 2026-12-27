@@ -4,6 +4,7 @@ import com.abyssredemption.absmod.boss.GuardianJournal;
 import com.abyssredemption.absmod.boss.MoonveilRitual;
 import com.abyssredemption.absmod.combat.BlossomRelay;
 import com.abyssredemption.absmod.combat.BossPressure;
+import com.abyssredemption.absmod.combat.TechniqueTrials;
 import com.abyssredemption.absmod.item.BladeRoute;
 import com.abyssredemption.absmod.item.FieldGuideItem;
 import com.abyssredemption.absmod.item.BlossomBowItem;
@@ -45,13 +46,22 @@ public final class BlossomCombat {
                     target.getZ(), 8, .34, .26, .34, .02);
             BladeAdvancements.award(player, "blossom_focus");
             BlossomRelay.hit(player, target, BlossomRelay.Role.BOW);
+            TechniqueTrials.impact(player, arrow, target, BlossomRelay.Role.BOW);
         });
         bus.addListener((PlayerEvent.PlayerLoggedOutEvent event) -> {
-            if (event.getEntity() instanceof ServerPlayer player) BlossomRelay.clear(player);
+            if (event.getEntity() instanceof ServerPlayer player) clear(player);
         });
         bus.addListener((PlayerEvent.PlayerChangedDimensionEvent event) -> {
-            if (event.getEntity() instanceof ServerPlayer player) BlossomRelay.clear(player);
+            if (event.getEntity() instanceof ServerPlayer player) clear(player);
         });
+        bus.addListener((PlayerEvent.PlayerRespawnEvent event) -> {
+            if (event.getEntity() instanceof ServerPlayer player) TechniqueTrials.clear(player);
+        });
+    }
+
+    private static void clear(ServerPlayer player) {
+        BlossomRelay.clear(player);
+        TechniqueTrials.clear(player);
     }
 
     private static void tips(ItemTooltipEvent event) {

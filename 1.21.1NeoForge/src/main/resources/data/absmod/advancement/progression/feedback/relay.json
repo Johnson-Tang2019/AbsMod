@@ -1,0 +1,30 @@
+{
+  "parent": "absmod:progression/blossom_relay",
+  "display": {
+    "icon": {
+      "id": "minecraft:pink_petals"
+    },
+    "title": {
+      "translate": "advancement.absmod.feedback.relay.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.feedback.relay.description"
+    },
+    "frame": "challenge",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "blade": { "trigger": "minecraft:impossible" },
+    "bow": { "trigger": "minecraft:impossible" },
+    "staff": { "trigger": "minecraft:impossible" },
+    "gun": { "trigger": "minecraft:impossible" }
+  },
+  "requirements": [
+    ["blade", "bow"],
+    ["blade", "staff"],
+    ["blade", "gun"],
+    ["bow", "staff"],
+    ["bow", "gun"],
+    ["staff", "gun"]
+  ]
+}

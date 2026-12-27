@@ -11,7 +11,7 @@ import net.minecraft.world.entity.animal.Cat;
 import net.minecraft.world.InteractionHand;
 import java.util.*;
 
-/** A vanilla book screen plus non-consuming cat observations; no custom screen dependency. */
+/** Open the handbook, a contextual journal, the personal commission board, or the cat collection. */
 public final class FieldGuideItem extends WrittenBookItem {
     public FieldGuideItem(Properties properties) {super(properties.stacksTo(1));}
     @Override public net.minecraft.world.InteractionResultHolder<ItemStack> use(net.minecraft.world.level.Level level,net.minecraft.world.entity.player.Player player,InteractionHand hand) {
@@ -19,6 +19,11 @@ public final class FieldGuideItem extends WrittenBookItem {
             if (player instanceof ServerPlayer serverPlayer) {
                 CatJournalMenu.openCollection(serverPlayer);
             }
+            return net.minecraft.world.InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide());
+        }
+        if (hand == InteractionHand.MAIN_HAND && player.getOffhandItem().is(Items.PAPER)) {
+            if (player instanceof ServerPlayer serverPlayer && !player.isSpectator())
+                com.abyssredemption.absmod.commission.CommissionMenu.open(serverPlayer);
             return net.minecraft.world.InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide());
         }
         boolean guardians = hand == InteractionHand.MAIN_HAND
@@ -30,11 +35,13 @@ public final class FieldGuideItem extends WrittenBookItem {
         if (expeditions) {
             pages.addAll(com.abyssredemption.absmod.expedition.ExpeditionJournal.pages(player));
         } else if (landmarks) {
+            if (player instanceof ServerPlayer serverPlayer)
+                com.abyssredemption.absmod.landmark.LandmarkEchoes.claim(serverPlayer);
             pages.addAll(com.abyssredemption.absmod.landmark.LandmarkJournal.pages(player));
         } else if (guardians) {
             pages.addAll(com.abyssredemption.absmod.boss.GuardianJournal.pages(player));
         } else {
-            for (int i = 1; i <= 112; ++i)
+            for (int i = 1; i <= 128; ++i)
                 pages.add(Filterable.passThrough(Component.translatable("guide.absmod.page." + i)));
         }
         var title = expeditions ? "异界远征" : landmarks ? "六境拾珍" : guardians ? "樱境九守" : "猫咪观察手册";

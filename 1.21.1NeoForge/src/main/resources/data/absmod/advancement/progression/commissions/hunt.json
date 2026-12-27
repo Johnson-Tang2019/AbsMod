@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/commissions/open",
+  "display": {
+    "icon": {
+      "id": "absmod:cherry_crystal"
+    },
+    "title": {
+      "translate": "advancement.absmod.commissions.hunt.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.commissions.hunt.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

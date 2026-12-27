@@ -45,6 +45,13 @@ public final class WeaponPaths {
         }
         public boolean needsMirror() { return role == Role.BLADE && route == BladeRoute.NORMAL && stage == 8; }
 
+        public int firstTarget(boolean convert) { return convert ? 1 : stage + 1; }
+
+        public boolean reaches(boolean convert, int target) {
+            return (!convert || canConvert()) && target >= firstTarget(convert)
+                    && (convert ? BladeRoute.DARK : route).accepts(target);
+        }
+
         public List<Cost> next(boolean convert) {
             if (terminal() || (convert && !canConvert())) return List.of();
             if (role == Role.BLADE) return ResonanceMenu.costs(route, stage + 1);

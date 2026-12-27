@@ -1,5 +1,6 @@
 package com.abyssredemption.absmod.item;
 
+import com.abyssredemption.absmod.cat.CatOutings;
 import com.abyssredemption.absmod.entity.BladeSpiritEntity;
 import com.abyssredemption.absmod.spirit.BladeAdvancements;
 import com.abyssredemption.absmod.spirit.BladeAffection;
@@ -46,6 +47,7 @@ public final class GentleBrushItem extends Item {
         cat.playSound(purr, 0.65F, 1.0F);
         showResponse(cat);
         BladeAdvancements.award(player, "gentle_brush");
+        CatOutings.brushed(player, cat);
     }
 
     public static void notifyUnavailable(ServerPlayer player) {

@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/spirit_tea",
+  "display": {
+    "icon": {
+      "id": "absmod:pink_milkshake"
+    },
+    "title": {
+      "translate": "advancement.absmod.keepsakes.four_flavors.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.keepsakes.four_flavors.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -2,6 +2,7 @@ package com.abyssredemption.absmod.client;
 
 import com.abyssredemption.absmod.combat.BlossomRelay.Role;
 import com.abyssredemption.absmod.growth.TemperingMenu;
+import com.abyssredemption.absmod.growth.UpgradePlan;
 import com.abyssredemption.absmod.growth.WeaponMastery;
 import com.abyssredemption.absmod.growth.WeaponPaths;
 import com.abyssredemption.absmod.item.BladeRoute;
@@ -13,6 +14,7 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
@@ -26,6 +28,10 @@ public final class TemperingScreen extends AbstractContainerScreen<TemperingMenu
     private final Choice[] arts = new Choice[3];
     private final Choice[] tabs = new Choice[3];
     private Choice confirm, previous, next, swap, soft;
+    private Choice planner, lower, higher, last, step, sum;
+    private UpgradePlan plan;
+    private boolean cumulative;
+    private List<Component> hint;
     private int tab, art = 1, lastVersion = -1;
     private boolean convert;
     private ItemStack hoveredStack = ItemStack.EMPTY;
@@ -49,6 +55,7 @@ public final class TemperingScreen extends AbstractContainerScreen<TemperingMenu
             int index = i;
             tabs[i] = add(10 + i * 93, 65, 90, 18, text("tab." + i), b -> {
                 tab = index;
+                plan = null;
                 convert = false;
                 update();
             });
@@ -61,10 +68,37 @@ public final class TemperingScreen extends AbstractContainerScreen<TemperingMenu
             convert = !convert;
             update();
         });
+        planner = add(12, 189, 76, 20, Component.empty(), b -> {
+            if (plan == null) {
+                var path = WeaponPaths.identify(menu.weapon());
+                if (path == null || !path.reaches(convert, path.firstTarget(convert))) return;
+                plan = new UpgradePlan(path, convert, path.firstTarget(convert));
+                cumulative = false;
+                send(menu.planAction(convert, 0));
+            } else plan = null;
+            update();
+        });
+        lower = add(14, 89, 16, 17, Component.literal("<"), b -> target(plan.target() - 1));
+        higher = add(98, 89, 16, 17, Component.literal(">"), b -> target(plan.target() + 1));
+        last = add(118, 89, 51, 17, text("plan.last"), b -> target(plan.lastTier()));
+        step = add(173, 89, 50, 17, text("plan.step"), b -> showTotal(false));
+        sum = add(226, 89, 55, 17, text("plan.sum"), b -> showTotal(true));
         confirm = add(188, 189, 96, 20, Component.empty(), b -> {
             if (menu.done() || tab == 2 || menu.weapon().isEmpty()) onClose();
             else if (menu.check(tab == 1, art) == TemperingMenu.State.READY) send(menu.action(tab == 1, art));
         });
+        update();
+    }
+
+    private void target(int tier) {
+        if (!plan.source().reaches(convert, tier)) return;
+        plan = new UpgradePlan(plan.source(), convert, tier);
+        showTotal(cumulative && plan.steps() > 1);
+    }
+
+    private void showTotal(boolean value) {
+        cumulative = value;
+        if (cumulative) send(menu.planAction(convert, plan.target()));
         update();
     }
 
@@ -90,6 +124,7 @@ public final class TemperingScreen extends AbstractContainerScreen<TemperingMenu
         var progress = WeaponMastery.read(menu.weapon());
         if (lastVersion != menu.version()) {
             lastVersion = menu.version();
+            plan = null;
             convert = false;
             art = Math.max(1, progress.art());
             if (tab == 1 && progress.rank() == 0) tab = 0;
@@ -107,7 +142,21 @@ public final class TemperingScreen extends AbstractContainerScreen<TemperingMenu
             arts[i].selected = i + 1 == art;
             arts[i].visible = tab != 2 && path != null && !menu.done();
         }
-        swap.visible = tab == 2 && path != null && path.canConvert();
+        var state = menu.check(false, art);
+        boolean stable = path != null && state != TemperingMenu.State.CHANGED
+                && state != TemperingMenu.State.OWNER && state != TemperingMenu.State.BUSY;
+        if (!stable || (plan != null && !plan.source().equals(path))) plan = null;
+        if (!stable) convert = false;
+        planner.visible = tab == 2 && stable && !path.terminal() && !menu.done();
+        planner.setMessage(text(plan == null ? "plan.open" : "plan.back"));
+        lower.visible = higher.visible = last.visible = step.visible = sum.visible = plan != null;
+        if (plan != null) {
+            lower.active = sum.active = plan.steps() > 1;
+            higher.active = last.active = plan.hasNext();
+            step.selected = !cumulative;
+            sum.selected = cumulative;
+        }
+        swap.visible = tab == 2 && plan == null && path != null && path.canConvert();
         swap.setMessage(text(convert ? "forward" : "convert"));
     }
 
@@ -125,8 +174,12 @@ public final class TemperingScreen extends AbstractContainerScreen<TemperingMenu
         // Slot and revision packets may arrive between the container tick and this frame.
         if (lastVersion != menu.version()) update();
         hoveredStack = ItemStack.EMPTY;
+        hint = null;
         super.render(graphics, mouseX, mouseY, partialTick);
-        if (!hoveredStack.isEmpty()) graphics.renderTooltip(font, hoveredStack, mouseX, mouseY);
+        if (hint != null) graphics.renderComponentTooltip(font, hint, mouseX, mouseY);
+        else if (!hoveredStack.isEmpty()) graphics.renderTooltip(font, hoveredStack, mouseX, mouseY);
+        else if (sum.isHovered() && plan != null && !sum.active)
+            graphics.renderTooltip(font, text(plan.hasNext() ? "plan.more" : "plan.single"), mouseX, mouseY);
         else if (soft.isHovered()) graphics.renderTooltip(font, text("soft_hint"), mouseX, mouseY);
         else if (tabs[1].isHovered() && WeaponMastery.read(menu.weapon()).rank() == 0)
             graphics.renderTooltip(font, text("change_locked"), mouseX, mouseY);
@@ -161,7 +214,8 @@ public final class TemperingScreen extends AbstractContainerScreen<TemperingMenu
             centered(g, text("cooldown"), 159, PLUM);
             draw(g, text("retained"), 13, 195, 170, PLUM);
         } else if (tab == 2) {
-            route(g, path, mx, my);
+            if (plan != null) shoppingList(g, mx, my);
+            else route(g, path, mx, my);
         } else {
             boolean change = tab == 1;
             int rank = Math.min(WeaponPaths.MAX_RANK, p.rank() + (change ? 0 : 1));
@@ -210,9 +264,63 @@ public final class TemperingScreen extends AbstractContainerScreen<TemperingMenu
                 else draw(g, text("retained"), 16, 156, 264, OK);
             }
         }
-        if (menu.check(false, art) == TemperingMenu.State.OWNER)
+        if (planner.visible)
+            draw(g, text("plan.preview"), 94, 195, 88, PLUM);
+        else if (menu.check(false, art) == TemperingMenu.State.OWNER)
             draw(g, text("state.owner"), 13, 195, 170, NEED);
         else draw(g, text("external"), 13, 195, 170, PLUM);
+    }
+
+    // Two rows fit all thirteen distinct materials of the longest default blade route.
+    private void shoppingList(GuiGraphics g, int mx, int my) {
+        fit(g, font, text(plan.route() == BladeRoute.DARK ? "dark" : "ordinary", plan.target()),
+                32, 93, 64, INK, true);
+        boolean includesTurn = plan.startsWithConversion() && (cumulative || plan.target() == 1);
+        var bill = plan.costs(cumulative);
+        int missing = plan.missingKinds(cumulative, menu::available);
+        var scope = includesTurn ? text("plan.turn", cumulative ? plan.steps() : 1)
+                : cumulative ? text("plan.steps", plan.steps()) : text("plan.link", plan.target() - 1, plan.target());
+        draw(g, scope, 15, 110, 100, INK);
+        draw(g, text("plan.legend", missing), 117, 110, 165, missing == 0 ? OK : NEED);
+
+        int columns = bill.size() <= 3 ? bill.size() : (bill.size() + 1) / 2;
+        int width = 270 / columns;
+        for (int i = 0; i < bill.size(); ++i) {
+            int x = 14 + i % columns * width;
+            int y = (bill.size() <= 3 ? 130 : 121) + i / columns * 23;
+            var cost = bill.get(i);
+            int have = menu.available(cost.item());
+            int gap = Math.max(0, cost.count() - have);
+            int color = gap > 0 ? NEED : OK;
+            panel(g, x, y, width - 2, 22, RIM, gap > 0 ? 0xFFFFEEF3 : 0xFFF0F9F5);
+            g.renderItem(new ItemStack(cost.item()), x + 1, y + 3);
+            var need = Component.literal("×" + cost.count());
+            var shortfall = Component.literal(gap > 0 ? "-" + gap : "✓");
+            if (columns <= 3) {
+                draw(g, cost.item().getDescription(), x + 20, y + 2, width - 25, INK);
+                draw(g, need, x + 20, y + 12, 20, INK);
+                draw(g, shortfall, x + 44, y + 12, 20, color);
+            } else {
+                draw(g, need, x + 18, y + 2, width - 21, INK);
+                draw(g, shortfall, x + 18, y + 12, width - 21, color);
+            }
+            if (inside(mx, my, x, y, width - 2, 22)) {
+                String id = BuiltInRegistries.ITEM.getKey(cost.item()).getPath();
+                hint = List.of(cost.item().getDescription(), text("plan.counts", have, cost.count(), gap),
+                        text("plan.source." + id));
+            }
+        }
+        if (plan.source().role() == Role.BLADE) {
+            int bond = menu.affectionTenths() / 10;
+            draw(g, text("bond", bond, plan.requiredBond()), 15, 169, 119, bond >= plan.requiredBond() ? OK : NEED);
+            if (plan.needsMirror()) draw(g, text(menu.cleared() ? "mirror_ok" : "mirror"), 135, 169, 146,
+                    menu.cleared() ? OK : NEED);
+            else draw(g, text("plan.threshold"), 135, 169, 146, PLUM);
+        } else {
+            draw(g, text(includesTurn ? "plan.warning" : plan.source().role() == Role.GUN
+                    ? "plan.gun" : "plan.smith"), 15, 169, 266, includesTurn ? NEED : PLUM);
+        }
+        draw(g, text("plan.hover"), 94, 195, 88, PLUM);
     }
 
     private void costs(GuiGraphics g, List<Cost> costs, int y, int mx, int my) {
@@ -260,7 +368,7 @@ public final class TemperingScreen extends AbstractContainerScreen<TemperingMenu
         }
     }
 
-    private static void fit(GuiGraphics g, Font font, Component value, int x, int y, int width, int color, boolean center) {
+    static void fit(GuiGraphics g, Font font, Component value, int x, int y, int width, int color, boolean center) {
         int length = font.width(value);
         float scale = Math.clamp(width / (float) Math.max(1, length), .78F, 1F);
         if (length * scale > width) {
@@ -274,7 +382,7 @@ public final class TemperingScreen extends AbstractContainerScreen<TemperingMenu
         g.pose().popPose();
     }
 
-    private static void panel(GuiGraphics g, int x, int y, int w, int h, int rim, int fill) {
+    static void panel(GuiGraphics g, int x, int y, int w, int h, int rim, int fill) {
         g.fill(x + 1, y, x + w - 1, y + h, rim);
         g.fill(x, y + 1, x + w, y + h - 1, rim);
         g.fill(x + 1, y + 1, x + w - 1, y + h - 1, fill);

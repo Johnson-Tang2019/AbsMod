@@ -1,0 +1,479 @@
+package test.local.absfield;
+
+import com.abyssredemption.absmod.commission.Commission.Route;
+import com.abyssredemption.absmod.commission.JourneyLog;
+import net.neoforged.neoforge.client.event.ScreenEvent;
+import com.abyssredemption.absmod.commission.CommissionLedger;
+import com.abyssredemption.absmod.commission.CommissionLedger.Result;
+import com.abyssredemption.absmod.commission.CommissionMenu;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.entity.player.Player;
+import com.abyssredemption.absmod.client.CommissionScreen;
+import com.abyssredemption.absmod.growth.WeaponMastery;
+import dev.ftb.mods.ftbquests.client.ClientQuestFile;
+import dev.ftb.mods.ftbquests.client.gui.quests.QuestScreen;
+import dev.ftb.mods.ftbquests.quest.ServerQuestFile;
+import java.nio.file.Files;
+import java.util.Set;
+import java.util.function.Consumer;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.Screenshot;
+import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.LevelSettings;
+import net.minecraft.world.level.WorldDataConfiguration;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.WorldOptions;
+import net.minecraft.world.level.levelgen.presets.WorldPresets;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.common.NeoForge;
+
+/** Drives actual container buttons, with assisted enemies and materials in an isolated local save. */
+@Mod(value = "absfield", dist = Dist.CLIENT)
+public final class CommissionField {
+    private static final long OPEN = 0x56D0715C11000058L;
+    private static final String[] TASKS = {"open", "kitchen", "workshop", "hunt", "round", "veteran"};
+    private final String world = System.getProperty("absmod.commissionField", "");
+    private final boolean compact = Boolean.getBoolean("absfield.compact");
+    private boolean launched, done, hovering;
+    private int age;
+    private QuestScreen quests;
+    private ItemStack staff;
+
+    public CommissionField() {
+        if (world.isBlank()) return;
+        check(world.matches("absmod-commission-[0-9]+"), "invalid world");
+        NeoForge.EVENT_BUS.addListener(this::tick);
+        NeoForge.EVENT_BUS.addListener(this::hover);
+    }
+
+    // Render a real supply tooltip without taking control of the desktop cursor.
+    private void hover(ScreenEvent.Render.Pre event) {
+        if (!hovering || !(event.getScreen() instanceof CommissionScreen screen)) return;
+        event.setCanceled(true);
+        screen.renderWithTooltip(event.getGuiGraphics(), screen.getGuiLeft() + 26, screen.getGuiTop() + 85,
+                event.getPartialTick());
+    }
+
+    private static void check(boolean valid, String reason) {
+        if (!valid) throw new AssertionError(reason);
+    }
+
+    private void tick(ClientTickEvent.Post event) {
+        var mc = Minecraft.getInstance();
+        if (done) return;
+        try {
+            if (!launched && mc.screen instanceof TitleScreen) {
+                check(!Files.exists(mc.gameDirectory.toPath().resolve("saves").resolve(world)), "must create a fresh save");
+                check(mc.getLanguageManager().getSelected().equals(System.getProperty("absmod.testLocale")), "wrong locale");
+                launched = true;
+                mc.options.pauseOnLostFocus = false;
+                mc.options.tutorialStep = net.minecraft.client.tutorial.TutorialSteps.NONE;
+                mc.getWindow().setWindowed(compact ? 960 : 1320, compact ? 720 : 816);
+                var rules = new GameRules();
+                rules.getRule(GameRules.RULE_DOMOBLOOT).set(false, null);
+                rules.getRule(GameRules.RULE_DOMOBSPAWNING).set(false, null);
+                mc.createWorldOpenFlows().createFreshLevel(world, new LevelSettings(world, GameType.SURVIVAL,
+                        false, Difficulty.EASY, false, rules, WorldDataConfiguration.DEFAULT),
+                        new WorldOptions(18227L, false, false),
+                        lookup -> lookup.lookupOrThrow(Registries.WORLD_PRESET).getOrThrow(WorldPresets.FLAT)
+                                .value().createWorldDimensions(), new TitleScreen());
+            }
+            if (!launched || mc.player == null || mc.level == null || mc.getSingleplayerServer() == null
+                    || mc.player.tickCount < 40 || age == 0 && mc.screen != null) return;
+            var game = mc.getSingleplayerServer();
+            check(!game.isPublished() && game.getWorldData().getLevelName().equals(world)
+                    && game.getPlayerCount() == 1, "wrong world");
+            // Exclude unrelated recipe toasts from GUI screenshots. Advancement data is checked below.
+            mc.getToasts().clear();
+            run(mc, ++age);
+        } catch (Throwable error) {
+            done = true;
+            System.out.println("FIELD_FAIL tick=" + age + " screen=" + mc.screen + " error=" + error);
+            error.printStackTrace();
+            mc.stop();
+        }
+    }
+
+    private static void server(Minecraft mc, Consumer<ServerPlayer> job) {
+        var game = mc.getSingleplayerServer();
+        var uuid = mc.player.getUUID();
+        game.submit(() -> job.accept(game.getPlayerList().getPlayer(uuid))).join();
+    }
+
+    private static ItemStack item(String path, int count) {
+        return new ItemStack(BuiltInRegistries.ITEM.getOptional(ResourceLocation.fromNamespaceAndPath(
+                "absmod", path)).orElseThrow(), count);
+    }
+
+    private void setup(ServerPlayer p) {
+        var level = p.serverLevel();
+        for (var pos : BlockPos.betweenClosed(-12, 89, -6, 12, 89, 22))
+            level.setBlockAndUpdate(pos, Blocks.SMOOTH_QUARTZ.defaultBlockState());
+        p.teleportTo(level, .5, 90, .5, Set.of(), 0, 8);
+        var bag = p.getInventory();
+        bag.clearContent();
+        bag.selected = 0;
+        bag.setItem(0, item("field_guide", 1));
+        staff = item("blossom_staff", 1);
+        p.setItemInHand(InteractionHand.OFF_HAND, staff);
+        p.inventoryMenu.broadcastChanges();
+    }
+
+    private void cast(ServerPlayer p, boolean boss) {
+        check(staff == p.getOffhandItem() && !p.getCooldowns().isOnCooldown(staff.getItem()), "wrong staff or early cast");
+        var mob = boss ? EntityType.WITHER.create(p.serverLevel()) : EntityType.HUSK.create(p.serverLevel());
+        mob.moveTo(.5, 90, 4.5, 180, 0);
+        mob.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0);
+        mob.setPersistenceRequired();
+        mob.setHealth(1);
+        check(!mob.isNoAi() && p.serverLevel().addFreshEntity(mob), "target missing");
+        p.setYRot(0);
+        p.setXRot(8);
+        int wear = staff.getDamageValue();
+        p.gameMode.useItem(p, p.level(), staff, InteractionHand.OFF_HAND);
+        check(staff.getDamageValue() == wear + 1 && mob.isDeadOrDying(), "direct spell missed");
+        p.inventoryMenu.broadcastChanges();
+    }
+
+    private static void click(Minecraft mc, int x, int y) {
+        var screen = (AbstractContainerScreen<?>) mc.screen;
+        int absoluteX = screen.getGuiLeft() + x;
+        int absoluteY = screen.getGuiTop() + y;
+        check(absoluteX >= 0 && absoluteX < screen.width && absoluteY >= 0 && absoluteY < screen.height,
+                "offscreen button " + x + "," + y);
+        check(screen.mouseClicked(absoluteX, absoluteY, 0), "not clickable " + x + "," + y);
+    }
+
+    private static void capture(Minecraft mc, String name) {
+        Screenshot.grab(mc.gameDirectory, name + ".png", mc.getMainRenderTarget(), ignored -> {});
+    }
+
+    private static CommissionMenu menu(Minecraft mc) {
+        return ((CommissionScreen) mc.screen).getMenu();
+    }
+
+    private static void tasks(ServerPlayer p, int mask) {
+        var file = ServerQuestFile.INSTANCE;
+        var team = file.getTeamData(p).orElseThrow();
+        int actual = 0, vanilla = 0;
+        for (int i = 0; i < TASKS.length; i++) {
+            var id = ResourceLocation.fromNamespaceAndPath("absmod", "progression/commissions/" + TASKS[i]);
+            var advancement = p.server.getAdvancements().get(id);
+            if (p.getAdvancements().getOrStartProgress(advancement).isDone()) vanilla |= 1 << i;
+            if (team.isCompleted(file.getQuest(OPEN + i))) actual |= 1 << i;
+        }
+        System.out.println("FIELD_RESULT vanilla=" + vanilla + " ftb=" + actual + " expected=" + mask);
+        check(vanilla == mask && actual == mask, "unlock timing");
+    }
+
+    private static final String LEDGER = "absmod_commissions";
+
+    private static CompoundTag board(ServerPlayer p) {
+        return p.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG).getCompound(LEDGER);
+    }
+
+    private void supplies(ServerPlayer p, boolean named) {
+        var bag = p.getInventory();
+        for (int i = 1; i < 36; ++i) bag.setItem(i, new ItemStack(Items.DIRT, 64));
+        var fruit = item("dew_cherries", 5);
+        if (named) fruit.set(DataComponents.CUSTOM_NAME, Component.literal("Keep these cherries"));
+        bag.setItem(1, fruit);
+        bag.setItem(2, new ItemStack(Items.BREAD, 4));
+        bag.setItem(3, new ItemStack(Items.CHERRY_PLANKS, 16));
+        bag.setItem(4, new ItemStack(Items.CHARCOAL, 4));
+        bag.setItem(5, staff);
+        bag.setItem(35, item("dew_cherries", 2));
+        p.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.PAPER, 2));
+        p.inventoryMenu.broadcastChanges();
+    }
+
+    private static void open(Minecraft mc) {
+        check(mc.screen == null && mc.player.getOffhandItem().is(Items.PAPER), "guide not ready");
+        mc.gameMode.useItem(mc.player, InteractionHand.MAIN_HAND);
+    }
+
+    private void partial(ServerPlayer p) {
+        var menu = (CommissionMenu) p.containerMenu;
+        check(menu.check(Route.KITCHEN) == Result.MISSING && menu.available(menu.offer(Route.KITCHEN).supplies().getFirst()) == 2,
+                "named supplies were accepted");
+        for (int action : new int[] {-1, 0, 11, 15, 17 + 4, 32, 47, 48, 255, Integer.MAX_VALUE})
+            check(!menu.clickMenuButton(p, action), "invalid delivery " + action);
+        check(p.getInventory().getItem(1).has(DataComponents.CUSTOM_NAME)
+                        && p.getInventory().getItem(2).getCount() == 4 && p.getInventory().getItem(35).getCount() == 2,
+                "failed order consumed items");
+        supplies(p, false);
+        menu.broadcastChanges();
+    }
+
+    private static void assertFull(ServerPlayer p) {
+        var menu = (CommissionMenu) p.containerMenu;
+        check(menu.result() == Result.SPACE && menu.completed(Route.KITCHEN) == 0, "not blocked by full inventory");
+        check(p.getInventory().getItem(1).getCount() == 5 && p.getInventory().getItem(2).getCount() == 4,
+                "cost lost when full");
+        // Only the payment itself will make room. Use split stacks and preserve this named spare.
+        p.getInventory().getItem(1).setCount(1);
+        p.getInventory().getItem(2).setCount(2);
+        var extra = item("dew_cherries", 32);
+        extra.set(DataComponents.CUSTOM_NAME, Component.literal("Keep these cherries"));
+        p.getInventory().setItem(7, extra);
+        menu.broadcastChanges();
+    }
+
+    private static void assertPaid(ServerPlayer p) {
+        var menu = (CommissionMenu) p.containerMenu;
+        var inv = p.getInventory();
+        check(menu.result() == Result.SUCCESS && menu.index(Route.KITCHEN) == 1, "delivery not complete");
+        check(inv.countItem(Items.PINK_PETALS) == 6 && inv.countItem(Items.AMETHYST_SHARD) == 0, "wrong reward");
+        check(inv.getItem(7).getCount() == 32 && inv.getItem(7).has(DataComponents.CUSTOM_NAME)
+                && inv.getItem(35).isEmpty() && inv.countItem(Items.BREAD) == 0, "wrong cost");
+        check(!menu.clickMenuButton(p, 1) && menu.completed(Route.KITCHEN) == 1, "replayed old selection");
+        p.serverLevel().setDayTime(p.serverLevel().getDayTime() + 360000);
+        menu.broadcastChanges();
+        check(menu.seconds(Route.KITCHEN) > 590 && menu.seconds(Route.WORKSHOP) == 0, "daytime or shared timer");
+    }
+
+    private static void exchange(ServerPlayer p, Route route, int index) {
+        var menu = (CommissionMenu) p.containerMenu;
+        var order = menu.offer(route);
+        var bag = p.getInventory();
+        check(index == menu.index(route) && menu.seconds(route) == 0, "stale preview");
+        for (int i = 1; i < 36; ++i) bag.setItem(i, ItemStack.EMPTY);
+        int slot = 1;
+        for (var material : order.supplies()) bag.setItem(slot++, material.stack());
+        if (route == Route.HUNT) {
+            check(menu.progress() == 0, "stale points");
+            for (int i = 0; i < order.target(); ++i) CommissionLedger.onDefeat(p, 1, false);
+        }
+        menu.broadcastChanges();
+        int before = menu.completed(route);
+        boolean right = (index % 2) == 0;
+        int button = menu.action(route, right);
+        check(menu.clickMenuButton(p, button), "could not exchange " + order.name());
+        check(!menu.clickMenuButton(p, button) && !menu.clickMenuButton(p, menu.action(route, !right)),
+                "duplicate or early delivery");
+        check(menu.completed(route) == before + 1 && menu.seconds(route) == 600, "schedule drift");
+        var prize = order.reward(right).stack();
+        check(ItemStack.matches(bag.getItem(1), prize) && bag.getItem(2).isEmpty(), "wrong payout " + order.name());
+    }
+
+    private static void rotate(ServerPlayer p, int from, int to) {
+        var menu = (CommissionMenu) p.containerMenu;
+        // Shorten only this test player's wait between rotations. Live game time remains untouched.
+        for (int round = from; round < to; ++round) {
+            for (var route : Route.values()) {
+                board(p).putLong(route.key() + "_ready", 0L);
+                menu.broadcastChanges();
+                exchange(p, route, round);
+            }
+        }
+        for (var route : Route.values())
+            check(menu.index(route) == to % 6 && menu.completed(route) == to, "rotation " + route);
+        check(p.getOffhandItem().is(Items.PAPER) && p.getOffhandItem().getCount() == 2, "paper changed");
+        check(p.getMainHandItem().is(item("field_guide", 1).getItem()), "guide changed");
+    }
+
+    private void run(Minecraft mc, int tick) {
+        switch (tick) {
+            case 1 -> {
+                for (int i = 1; i <= 128; ++i) {
+                    if (i != 1 && i <= 112) continue;
+                    var value = Component.translatable("guide.absmod.page." + i);
+                    int count = mc.font.split(value, 114).size();
+                    System.out.println("FIELD_RESULT page=" + i + " lines=" + count);
+                    check(!value.getString().startsWith("guide.") && count <= 14, "page overflow " + i);
+                }
+                server(mc, this::setup);
+            }
+            case 19 -> server(mc, p -> {
+                tasks(p, 0);
+                cast(p, false);
+            });
+            case 25 -> server(mc, p -> {
+                check(WeaponMastery.read(staff).points() == 1 && board(p).isEmpty(),
+                        "a pre-board defeat should earn spirit without a hunt");
+                supplies(p, true);
+                p.setGameMode(GameType.CREATIVE);
+            });
+            case 31 -> open(mc);
+            case 44 -> {
+                check(menu(mc).check(Route.KITCHEN) == Result.SURVIVAL, "creative should preview");
+                capture(mc, "01-preview");
+                server(mc, p -> {
+                    check(!p.containerMenu.clickMenuButton(p, 16) && board(p).isEmpty(), "creative delivery");
+                    tasks(p, 0);
+                });
+                mc.screen.onClose();
+            }
+            case 50 -> server(mc, p -> p.setGameMode(GameType.SURVIVAL));
+            case 57 -> open(mc);
+            case 71 -> {
+                capture(mc, "02-kitchen");
+                server(mc, p -> {
+                    tasks(p, 1);
+                    partial(p);
+                });
+            }
+            case 73 -> hovering = true;
+            case 78 -> {
+                capture(mc, "02-source");
+                hovering = false;
+                click(mc, 210, 160);
+            }
+            case 84 -> {
+                capture(mc, "03-choice");
+                server(mc, p -> check(p.getInventory().countItem(Items.BREAD) == 4, "selection consumed items"));
+                click(mc, 231, 199);
+            }
+            case 95 -> {
+                capture(mc, "04-no-space");
+                server(mc, CommissionField::assertFull);
+            }
+            case 101 -> click(mc, 225, 160);
+            case 106 -> click(mc, 237, 199);
+            case 120 -> {
+                capture(mc, "05-delivered");
+                server(mc, p -> {
+                    tasks(p, 3);
+                    assertPaid(p);
+                });
+                click(mc, 144, 38);
+            }
+            case 126 -> click(mc, 77, 156);
+            case 132 -> {
+                capture(mc, "06-supply");
+                click(mc, 235, 201);
+            }
+            case 148 -> {
+                check(menu(mc).completed(Route.WORKSHOP) == 1, "second route");
+                server(mc, p -> {
+                    tasks(p, 7);
+                    check(p.getInventory().countItem(Items.IRON_INGOT) == 3, "supply payout");
+                });
+                click(mc, 245, 36);
+            }
+            case 156 -> {
+                capture(mc, "07-patrol");
+                check(menu(mc).progress() == 0, "early progress");
+                mc.screen.onClose();
+            }
+            case 167 -> server(mc, p -> {
+                p.getInventory().setItem(5, ItemStack.EMPTY);
+                p.setItemInHand(InteractionHand.OFF_HAND, staff);
+                check(WeaponMastery.imprint(staff, 1, 2), "cannot set test art");
+                cast(p, false);
+            });
+            case 201, 236 -> server(mc, p -> cast(p, false));
+            case 249 -> server(mc, p -> {
+                check(WeaponMastery.read(staff).points() == 4 && staff.getDamageValue() == 4, "hunt changed weapon spirit " + WeaponMastery.read(staff));
+                check(board(p).getInt("HuntPoints") == 4, "missing art bonus");
+                p.getInventory().setItem(5, staff);
+                p.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.PAPER, 2));
+                p.inventoryMenu.broadcastChanges();
+            });
+            case 256 -> open(mc);
+            case 268 -> click(mc, 249, 35);
+            case 272 -> click(mc, 68, 165);
+            case 277 -> {
+                capture(mc, "08-earned");
+                click(mc, 217, 198);
+            }
+            case 291 -> {
+                capture(mc, "09-wait");
+                server(mc, p -> {
+                    tasks(p, 31);
+                    check(p.getInventory().countItem(item("cherry_crystal", 1).getItem()) == 1, "wrong hunt reward");
+                    CommissionLedger.onDefeat(p, 5, true);
+                    check(!board(p).contains("HuntPoints"), "hunt scored while waiting");
+                    rotate(p, 1, 3);
+                });
+            }
+            case 306 -> server(mc, p -> {
+                tasks(p, 31);
+                p.setGameMode(GameType.ADVENTURE);
+                rotate(p, 3, 6);
+            });
+            case 321 -> {
+                server(mc, p -> tasks(p, 63));
+                check(menu(mc).completed(Route.HUNT) == 6 && menu(mc).progress() == 0, "cycle reset");
+                capture(mc, "10-cycle");
+                click(mc, 240, 12);
+            }
+            case 328 -> {
+                check(mc.screen instanceof CommissionScreen, "journal left the board");
+                int completed = 0;
+                for (int page = 0; page < 4; ++page) {
+                    for (int row = 0; row < 6; ++row) {
+                        var state = menu(mc).stamp(page, row);
+                        check(state != JourneyLog.Status.UNAVAILABLE, "missing entry " + page + "," + row);
+                        if (state == JourneyLog.Status.EARNED) completed++;
+                        check((page == 0) == (state == JourneyLog.Status.EARNED), "a personal stamp leaked");
+                        var entry = JourneyLog.PAGES.get(page).get(row);
+                        var value = Component.translatable("guide.absmod.page." + entry.page());
+                        check(mc.font.split(value, 254).size() <= 9, "extract overflows " + entry.page());
+                    }
+                }
+                check(completed == 6, "wrong stamp count " + completed);
+                capture(mc, "13-personal");
+                click(mc, 100, 38);
+            }
+            case 337 -> {
+                capture(mc, "14-echoes");
+                click(mc, 186, 36);
+            }
+            case 346 -> {
+                capture(mc, "15-trials");
+                click(mc, 137, 155);
+            }
+            case 356 -> {
+                capture(mc, "16-extract");
+                click(mc, 239, 201);
+            }
+            case 365 -> click(mc, 249, 37);
+            case 375 -> {
+                capture(mc, "17-moments");
+                click(mc, 110, 63);
+            }
+            case 383 -> {
+                capture(mc, "18-tea");
+                mc.screen.keyPressed(org.lwjgl.glfw.GLFW.GLFW_KEY_ESCAPE, 0, 0);
+                check(mc.screen instanceof CommissionScreen, "escape closed the whole menu");
+                click(mc, 230, 12);
+            }
+            case 396 -> {
+                capture(mc, "19-back");
+                check(menu(mc).completed(Route.HUNT) == 6, "reading the journal had side effects");
+                mc.screen.onClose();
+            }
+            case 410 -> quests = ClientQuestFile.openGui();
+            case 418 -> quests.selectChapter(ClientQuestFile.getInstance().getChapter(0x1C4E810187B7DDC2L));
+            case 425 -> quests.addZoom((16 - quests.getZoom()) / 4.0);
+            case 431 -> quests.questPanel.scrollTo(-13, 1);
+            case 446 -> capture(mc, "11-quests");
+            case 453 -> quests.viewQuest(ClientQuestFile.getInstance().getQuest(OPEN + 3));
+            case 471 -> capture(mc, "12-hunt-quest");
+            case 484 -> {
+                done = true;
+                System.out.println("FIELD_PASS commission first=3 simulated=15 payments=18 ftb=6 tabs=3");
+                mc.stop();
+            }
+        }
+    }
+}

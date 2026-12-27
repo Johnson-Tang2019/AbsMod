@@ -31,6 +31,7 @@ public final class MasteryMember {
             return;
         }
         if (mc.screen instanceof TitleScreen && ++title == 25) {
+            if (Boolean.getBoolean("absfield.feedback")) new FeedbackCheck();
             mc.options.pauseOnLostFocus = false;
             mc.getWindow().setFramerateLimit(30);
             var address = "127.0.0.1:" + Integer.getInteger("absfield.port");

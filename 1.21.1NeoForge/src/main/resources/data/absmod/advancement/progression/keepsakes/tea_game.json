@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/spirit_tea",
+  "display": {
+    "icon": {
+      "id": "minecraft:cherry_button"
+    },
+    "title": {
+      "translate": "advancement.absmod.keepsakes.tea_game.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.keepsakes.tea_game.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

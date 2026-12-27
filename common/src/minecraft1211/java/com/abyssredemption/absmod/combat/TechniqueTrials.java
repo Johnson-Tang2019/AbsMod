@@ -1,0 +1,179 @@
+package com.abyssredemption.absmod.combat;
+
+import com.abyssredemption.absmod.arena.CherryArena;
+import com.abyssredemption.absmod.combat.BlossomRelay.Role;
+import com.abyssredemption.absmod.expedition.Expedition;
+import com.abyssredemption.absmod.garden.TrialGuard;
+import com.abyssredemption.absmod.spirit.BladeAdvancements;
+import com.abyssredemption.absmod.spirit.BladeSoulComponents;
+import com.abyssredemption.absmod.spirit.BladeSoulReference;
+import java.util.ArrayDeque;
+import java.util.EnumMap;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Objects;
+import java.util.UUID;
+import java.util.WeakHashMap;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+
+/** Four optional personal challenges. Only the original accepted hits feed these short-lived attempts. */
+public final class TechniqueTrials {
+    private static final int CUT_WINDOW = 60;
+    private static final int RANGE = 24;
+    private static final int STEP_WINDOW = 80;
+    private static final int STEP = 3;
+    private static final int BURST_WINDOW = 20;
+    private static final int BULLETS = 4;
+    private static final Map<Role, ResourceLocation> TRIALS = new EnumMap<>(Role.class);
+    private static final Map<ServerPlayer, Attempt> ATTEMPTS = new WeakHashMap<>();
+    private static final Map<Projectile, Shot> SHOTS = new WeakHashMap<>();
+
+    static {
+        for (var role : Role.values()) TRIALS.put(role, ResourceLocation.fromNamespaceAndPath(
+                "absmod", "progression/technique/" + role.name().toLowerCase(Locale.ROOT)));
+    }
+
+    private TechniqueTrials() {}
+
+    // Values must not retain the player, the projectile or the world through a map key.
+    private static final class Attempt {
+        Step step;
+        UUID target, gun;
+        final ArrayDeque<Long> hits = new ArrayDeque<>(BULLETS);
+    }
+
+    private record Shot(Attempt attempt, Role role, UUID weapon, Vec3 launch, ResourceKey<Level> dimension) {}
+    private record Step(long tick, Vec3 start, Vec3 forward) {}
+
+    public static void clear(ServerPlayer player) {
+        ATTEMPTS.remove(player);
+    }
+
+    private static boolean participant(ServerPlayer player) {
+        return Expedition.eligible(player) && !player.isChangingDimension()
+                && player.level().dimension() != CherryArena.DIMENSION
+                && player.server.getPlayerList().getPlayer(player.getUUID()) == player;
+    }
+
+    private static boolean opponent(ServerPlayer player, Entity target) {
+        return target instanceof LivingEntity enemy && enemy instanceof Enemy && enemy.level() == player.level()
+                && !(enemy instanceof Player) && !(enemy instanceof TrialGuard)
+                && !(enemy instanceof Mob mob && mob.isNoAi())
+                && !(enemy instanceof TamableAnimal pet && pet.isTame()) && !enemy.getTags().contains("absmod:training")
+                && !player.isAlliedTo(enemy) && !enemy.isAlliedTo(player)
+                && (!Expedition.isTarget(enemy) || Expedition.identify(enemy) != null);
+    }
+
+    private static boolean pending(ServerPlayer player, Role role) {
+        var advancement = player.server.getAdvancements().get(TRIALS.get(role));
+        return advancement != null && !player.getAdvancements().getOrStartProgress(advancement).isDone();
+    }
+
+    private static void finish(ServerPlayer player, Role role, int result) {
+        var advancement = player.server.getAdvancements().get(TRIALS.get(role));
+        if (advancement == null || !player.getAdvancements().award(advancement, "complete")) return;
+        int count = 0;
+        for (var key : TRIALS.values()) {
+            var trial = player.server.getAdvancements().get(key);
+            if (trial != null && player.getAdvancements().getOrStartProgress(trial).isDone()) count++;
+        }
+        if (count >= 3) BladeAdvancements.award(player, "technique/complete");
+        // One private line on the first success only. Never overwrite the action bar or create a second HUD.
+        var detail = Component.translatable("technique.absmod." + role.name().toLowerCase(Locale.ROOT), result);
+        player.sendSystemMessage(Component.translatable("technique.absmod.result", count, detail)
+                .withStyle(ChatFormatting.LIGHT_PURPLE));
+    }
+
+    /** The existing blade session owns this value, so even a switch away and back clears a partial chain. */
+    record Cuts(ItemStack blade, int slot, BladeSoulReference soul, ResourceKey<Level> dimension,
+                long sequence, long previous, long last) {
+        boolean valid(ServerPlayer player, long now) {
+            return now - last <= CUT_WINDOW && player.getMainHandItem() == blade && player.getInventory().selected == slot
+                    && player.level().dimension() == dimension && player.isAlive() && !player.isSpectator()
+                    && !player.isCreative() && Objects.equals(soul, blade.get(BladeSoulComponents.REFERENCE));
+        }
+    }
+
+    static Cuts cut(ServerPlayer player, Entity target, Cuts cuts, long sequence, long now) {
+        if (!participant(player) || !pending(player, Role.BLADE) || !opponent(player, target)) return null;
+        if (cuts != null && sequence <= cuts.sequence) return cuts;
+        long previous = -1;
+        if (cuts != null && sequence == cuts.sequence + 1 && cuts.valid(player, now)) {
+            if (cuts.previous >= 0 && now - cuts.previous <= CUT_WINDOW) {
+                finish(player, Role.BLADE, (int) (now - cuts.previous));
+                return null;
+            }
+            previous = cuts.last;
+        }
+        var item = player.getMainHandItem();
+        return new Cuts(item, player.getInventory().selected, item.get(BladeSoulComponents.REFERENCE),
+                player.level().dimension(), sequence, previous, now);
+    }
+
+    public static void cast(ServerPlayer player, LivingEntity enemy) {
+        if (!participant(player) || !pending(player, Role.STAFF) || !opponent(player, enemy)) return;
+        var attempt = ATTEMPTS.computeIfAbsent(player, ignored -> new Attempt());
+        var prior = attempt.step;
+        long now = player.level().getGameTime();
+        if (prior != null && now > prior.tick && now - prior.tick <= STEP_WINDOW) {
+            var move = player.position().subtract(prior.start);
+            double side = Math.abs(move.x * prior.forward.z - move.z * prior.forward.x);
+            if (side >= STEP) {
+                attempt.step = null;
+                finish(player, Role.STAFF, (int) side);
+                return;
+            }
+        }
+        // Project displacement onto the first cast's horizontal right axis. Turning in place cannot supply a step.
+        var look = player.getLookAngle();
+        attempt.step = new Step(now, player.position(), new Vec3(look.x, 0, look.z).normalize());
+    }
+
+    /** Reuse the server's verified shooter and weapon identity. Nothing is written to the weapon or world. */
+    public static void launched(ServerPlayer player, Projectile projectile, Role role, UUID weapon) {
+        if (!participant(player) || !pending(player, role)) return;
+        var attempt = ATTEMPTS.computeIfAbsent(player, ignored -> new Attempt());
+        SHOTS.put(projectile, new Shot(attempt, role, weapon, player.position(), player.level().dimension()));
+    }
+
+    public static void impact(ServerPlayer player, Projectile projectile, LivingEntity enemy, Role role) {
+        // Consume the first accepted hit only, including piercing arrows and TaCZ's normal + armor bypass stages.
+        var shot = SHOTS.remove(projectile);
+        if (shot == null || shot.role != role || shot.attempt != ATTEMPTS.get(player)
+                || shot.dimension != player.level().dimension() || projectile.getOwner() != player
+                || !participant(player) || !pending(player, role) || !opponent(player, enemy)) return;
+        if (role == Role.BOW) {
+            double range = enemy.position().subtract(shot.launch).horizontalDistance();
+            if (range >= RANGE) finish(player, role, (int) range);
+            return;
+        }
+        if (role != Role.GUN) return;
+        var attempt = shot.attempt;
+        if (!shot.weapon.equals(attempt.gun) || !enemy.getUUID().equals(attempt.target)) {
+            attempt.target = enemy.getUUID();
+            attempt.gun = shot.weapon;
+            attempt.hits.clear();
+        }
+        long now = player.level().getGameTime();
+        while (!attempt.hits.isEmpty() && now - attempt.hits.getFirst() > BURST_WINDOW) attempt.hits.removeFirst();
+        attempt.hits.addLast(now);
+        if (attempt.hits.size() == BULLETS) {
+            finish(player, role, (int) (now - attempt.hits.getFirst()));
+            attempt.hits.clear();
+        }
+    }
+}

@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/commissions/open",
+  "display": {
+    "icon": {
+      "id": "minecraft:cherry_planks"
+    },
+    "title": {
+      "translate": "advancement.absmod.commissions.workshop.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.commissions.workshop.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

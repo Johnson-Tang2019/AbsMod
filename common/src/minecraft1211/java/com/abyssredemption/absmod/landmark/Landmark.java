@@ -1,5 +1,6 @@
 package com.abyssredemption.absmod.landmark;
 
+import com.abyssredemption.absmod.boss.GuardianKind;
 import java.util.Locale;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.StringRepresentable;
@@ -36,6 +37,16 @@ public enum Landmark implements StringRepresentable {
 
     public String keepsake() {
         return getSerializedName() + "_keepsake";
+    }
+
+    /** Match the ritual materials already found in this landmark's chest. */
+    public GuardianKind guardian() {
+        return switch (this) {
+            case BROOK_WHEEL, SUN_DIAL_RUINS -> GuardianKind.BELL_HARE;
+            case DEW_OBSERVATORY -> GuardianKind.DEW_CRANE;
+            case TIDE_ARCH -> GuardianKind.SPRING_FOX;
+            case BLOOM_TEA_HOUSE, SNOW_BELL_LODGE -> GuardianKind.MOONVEIL_HART;
+        };
     }
 
     public String title() {

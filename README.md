@@ -1,6 +1,14 @@
 # Ab's Mod
 
-**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 112 pages plus three journals for guardians (13 pages), landmarks (8) and expeditions (11). The optional FTB pack contains 199 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
+**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 128 pages plus three journals for guardians (13 pages), landmarks (15) and expeditions (11). The optional FTB pack contains 223 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
+
+**0.19.0 · Blossom commissions and field trips**
+
+Craft the field guide from a book and raw cod. With an empty off hand, open the guide and press **Ctrl + F** to search, bookmark a page or resume reading. With paper in your off hand, stand and use the guide in the air to open the [commission board](docs/COMMISSIONS.md). The paper stays with you. Turn in 3 Dew Cherries and 2 bread for your first choice of payment. Tea, workshop and hunt orders rotate separately. **My journal** links 24 personal stamps to the relevant guide pages. FTB party checks and personal records are separate.
+
+- Sneak and use a Resonance Heart. Select a weapon, open **Tier guide → Plan supplies**, then pick a target and **Total**. Hover over a material to see where to find it. Previews are free. [Supply planning](docs/UPGRADE_PLANNER.md) · [Combat feedback](docs/COMBAT_FEEDBACK.md) · [Four field trials](docs/TECHNIQUE_TRIALS.md)
+- Bring a guardian reward back to its landmark. Take one cat to six sites or invite your spirit to play after tea. [Echoes](docs/LANDMARK_ECHOES.md) · [Cat outings](docs/CAT_OUTINGS.md) · [Tea notes](docs/TEA_KEEPSAKES.md)
+- Update the server and clients together. For FTB, merge the main chapter and both language files. Keep existing IDs and team data. The new optional quests are 200–223. [Quest migration](docs/FTB_1211.md) · [Client captures](art/validation/0.19/README.md)
 
 **0.18.3 · Weapon tempering and blade motion**
 

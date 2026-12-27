@@ -168,8 +168,9 @@ final class CatJournalViews {
                 new Row(label("cat_kind", CatLife.name(current)), label(cat == null ? "away" : "nearby"), null),
                 new Row(label("nest"), home == null || !home.owner().equals(player.getUUID()) ? label("no_home") : CatLife.position(home.spot()), null),
                 new Row(label("rest_state"), label(cat == null ? "rest_unknown" : atRest ? "rest_now" : "rest_awake"), null),
-                new Row(label("last_rest"), visit == null ? label("unrecorded") :
-                        label("rest_visit", CatLife.position(visit.spot()), visit.time()), null),
+                new Row(CatOutings.text("button"), visit == null ? label("unrecorded") :
+                        label("rest_visit", CatLife.position(visit.spot()), visit.time()),
+                        () -> CatOutingJournal.open(player, observed.cat(), () -> partnerCat(player, observed, page))),
                 new Row(label("last_seen"), current.lastSeen().map(CatLife::position).orElse(label("unrecorded")), null));
         CatJournalMenu.show(player, label("partners"), label("partner_details"), rows, List.of(
                 new Control(label("back"), () -> partners(player, page)),
@@ -220,7 +221,10 @@ final class CatJournalViews {
                 }),
                 new Control(label("spirit_refresh"), () -> partnerSpirit(player, id, page)),
                 new Control(leisure("wardrobe"), nearby == null ? null : () -> wardrobe(player, id, page, 0)),
-                new Control(leisure("play"), nearby == null ? null : () -> spiritGames(player, id, page))));
+                new Control(leisure("play"), nearby == null ? null : () -> spiritGames(player, id, page)),
+                new Control(com.abyssredemption.absmod.spirit.TeaKeepsakes.text("open"),
+                        () -> TeaJournal.open(player, id, () -> partnerSpirit(player, id, page),
+                                () -> spiritGames(player, id, page)))));
     }
 
     private static void spiritGames(ServerPlayer player, UUID id, int partnerPage) {

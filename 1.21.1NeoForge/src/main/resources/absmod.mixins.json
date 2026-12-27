@@ -35,6 +35,7 @@
     "DaoSeatMixin"
   ],
   "client": [
+    "client.GuideBookAccessor",
     "client.LanternBlockLightMixin",
     "client.LanternLightPacketMixin",
     "client.MinecraftAttackMixin",

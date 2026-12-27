@@ -23,6 +23,23 @@ public final class SpiritTea {
     private ItemStack drink;
     private BlockPos seat;
     private int slot, elapsed, sip;
+    private TeaKeepsakes.Invitation afterTea;
+
+    public int secondsLeft(ServerPlayer owner) {
+        return ticket(owner) == null ? 0 : (afterTea.remaining(owner.serverLevel()) + 19) / 20;
+    }
+
+    TeaKeepsakes.Invitation ticket(ServerPlayer owner) {
+        return afterTea != null && afterTea.validFor(owner) ? afterTea : null;
+    }
+
+    void finishGame(ServerPlayer owner, BladeSpiritEntity spirit, TeaKeepsakes.Invitation invitation, SpiritGameType type) {
+        if (invitation == null || invitation != ticket(owner) || spirit.tea != this || !spirit.active()
+                || !spirit.isAlive() || owner.level() != spirit.level() || owner.distanceToSqr(spirit) > 256
+                || !owner.getUUID().equals(spirit.ownerId())) return;
+        afterTea = null;
+        TeaKeepsakes.finishGame(owner, spirit, invitation, type);
+    }
 
     private static void tell(ServerPlayer player, String key) {
         com.mojang.logging.LogUtils.getLogger().debug("Spirit tea: {}", key);
@@ -60,6 +77,7 @@ public final class SpiritTea {
         tell(owner, "no_path");
     }
     public boolean tick(BladeSpiritEntity spirit, ServerLevel level) {
+        if (afterTea != null && afterTea.remaining(level) == 0) afterTea = null;
         if (tray == null) return false;
         var owner = level.getPlayerByUUID(spirit.ownerId());
         var pos = tray.getBlockPos();
@@ -86,12 +104,14 @@ public final class SpiritTea {
         spirit.getLookControl().setLookAt(player, 40, 40);
         if (++sip == 1) spirit.showTeaCup(drink);
         if (sip >= 32) {
-            if (!tray.removeCup(slot).isEmpty()) {
+            ItemStack served = tray.removeCup(slot);
+            if (!served.isEmpty()) {
                 player.getInventory().placeItemBackInInventory(new ItemStack(Items.BUCKET));
                 level.playSound(null,pos,SoundEvents.GENERIC_DRINK,SoundSource.NEUTRAL,0.8F,1.1F);
                 BladeAffection.tea(player, spirit);
                 BladeAdvancements.award(player,"spirit_tea");
                 tell(player,"served");
+                afterTea = TeaKeepsakes.served(player, spirit, served);
             }
             finish(spirit);
         }
