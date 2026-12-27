@@ -1,5 +1,7 @@
 # Ab's Mod 文档入口
 
+[0.28.0 八条路线](READING_ROUTES.md) · [双语落页核对](READING_ROUTES_FIELD.md)
+
 [0.27.0 花径复试](TECHNIQUE_RECORDS.md) · [成绩册与实测](TECHNIQUE_JOURNAL.md)
 
 [0.26.0 矿辉刃色](BLADE_COLORS.md) · [客户端](BLADE_COLOR_RENDER.md) · [双环境验证](BLADE_COLOR_FIELD.md)

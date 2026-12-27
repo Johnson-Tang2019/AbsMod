@@ -63,6 +63,7 @@ public final class GuideIndexScreen extends Screen {
     /** An open book keeps its query while visiting pages. It never becomes a global search history. */
     public static final class Session {
         private final GuideNotes notes;
+        private final GuideRouteScreen.Position routes = new GuideRouteScreen.Position();
         private String query = "";
         private int offset = -1;
         private boolean savedOnly, opening;
@@ -74,13 +75,17 @@ public final class GuideIndexScreen extends Screen {
             int x = book.width / 2 + 97;
             int room = Math.min(72, book.width - x - 4);
             if (room < 28) {
-                if (book.height < 238) return; // Ctrl+F is still available.
+                if (book.height < 238) return; // Ctrl+F and Ctrl+R remain available.
                 add.accept(TemperingScreen.button(book.width / 2 - 42, 218, 84, 16, text("open"), b -> open(book)));
                 return;
             }
             var index = TemperingScreen.button(x, 22, room, 19, text("open"), b -> open(book));
             index.setTooltip(Tooltip.create(text("shortcut")));
             add.accept(index);
+            var paths = TemperingScreen.button(x, 66, room, 19,
+                    GuideRouteScreen.text(room < 48 ? "short" : "open"), b -> routes(book));
+            paths.setTooltip(Tooltip.create(GuideRouteScreen.text("shortcut")));
+            add.accept(paths);
             if (room < 48) return;
             add.accept(new Button(x, 44, room, 19, text("save"), b -> notes.toggle(current(book)), source -> source.get()) {
                 @Override protected void renderWidget(GuiGraphics g, int mx, int my, float tick) {
@@ -95,9 +100,19 @@ public final class GuideIndexScreen extends Screen {
         }
 
         public void open(BookViewScreen book) {
+            show(new GuideIndexScreen(book, this));
+        }
+
+        public void routes(BookViewScreen book) {
+            show(new GuideRouteScreen(book, this, routes, Minecraft.getInstance().screen instanceof GuideIndexScreen));
+        }
+
+        boolean saved(int page) { return notes.saved(page); }
+
+        private void show(Screen screen) {
             opening = true;
             try {
-                Minecraft.getInstance().setScreen(new GuideIndexScreen(book, this));
+                Minecraft.getInstance().setScreen(screen);
             } finally {
                 opening = false;
             }
@@ -120,6 +135,10 @@ public final class GuideIndexScreen extends Screen {
         if (session.offset < 0) session.offset = (current(book) - 1) / rows * rows;
         int right = left + span;
         int last = session.notes.last();
+        if (span >= 290) {
+            var routes = button(right - 214, top + 5, 64, GuideRouteScreen.text("open"), b -> session.routes(book));
+            routes.setTooltip(Tooltip.create(GuideRouteScreen.text("shortcut")));
+        }
         var resume = button(right - 145, top + 5, 69, text("last", last), b -> jump(last));
         resume.visible = last > 0 && last <= pages.size() && span >= 240;
         favorites = button(right - 73, top + 5, 65, Component.empty(), b -> {
@@ -195,6 +214,10 @@ public final class GuideIndexScreen extends Screen {
     @Override public boolean keyPressed(int key, int scanCode, int modifiers) {
         if (key == GLFW.GLFW_KEY_PAGE_UP || key == GLFW.GLFW_KEY_PAGE_DOWN) {
             move(key == GLFW.GLFW_KEY_PAGE_UP ? -1 : 1);
+            return true;
+        }
+        if (key == GLFW.GLFW_KEY_R && hasControlDown()) {
+            session.routes(book);
             return true;
         }
         if (key == GLFW.GLFW_KEY_F && hasControlDown()) {

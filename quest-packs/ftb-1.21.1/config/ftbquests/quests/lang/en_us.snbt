@@ -870,7 +870,8 @@
   "quest.2EE6DAB584A476BC.title": "Field Guide",
   "quest.2EE6DAB584A476BC.quest_desc": [
     "Craft Ab's Field Guide with a book and raw cod. Right-click the air to read it or right-click a cat to observe it.",
-    "See Ab's Field Guide (book + raw cod) for controls and recipes."
+    "See Ab's Field Guide (book + raw cod) for controls and recipes.",
+    "Stand and use the guide in air with your offhand empty. Click Routes or press Ctrl+R to choose a theme and jump to a step. Ctrl+F searches the text and page numbers."
   ],
   "quest.4A47756BA2B0D3F5.title": "A Little Grooming",
   "quest.4A47756BA2B0D3F5.quest_desc": [
@@ -1584,7 +1585,8 @@
     "Craft a guide with a book and raw cod. Stand, hold the guide with paper in your off hand, and use it in the air. You keep the paper stack. Creative can preview orders.",
     "In Survival or Adventure, opening the board starts Tea, Supply and Hunt together. Check each tab. Orders never expire.",
     "Click one of the two rewards, then Confirm. That route reopens after ten minutes of server time. The other routes keep running.",
-    "Open My journal and click Pin on an unfinished row. Close the menu for your next step at top left. Click the row itself for its guide page. Only one goal stays pinned. Click Off, or finish it to clear."
+    "Open My journal and click Pin on an unfinished row. Close the menu for your next step at top left. Click the row itself for its guide page. Only one goal stays pinned. Click Off, or finish it to clear.",
+    "For help, reopen your guide with an empty offhand. Press Ctrl+R and pick a route. Use number keys to select a theme and a step. Reading does not turn in jobs or spend supplies."
   ],
   "quest.56D0715C11000059.title": "Tea · Picnic for two",
   "quest.56D0715C11000059.quest_desc": [
@@ -1893,7 +1895,8 @@
   "quest.56D0715C11000087.quest_desc": [
     "In Survival or Adventure outside the arena, take any class weapon and fight a hostile mob with active AI. Clear one original trial on pp. 125–128. No kill needed. If you already passed, do it again to log your first score.",
     "Guide p. 161. Stand and use the guide in air with a feather offhand to read your scores. Keep the feather. Swap it for paper and pin a goal in My journal > Runs.",
-    "Your own accepted hits against hostile mobs count. Practice targets, allies and mobs with AI disabled do not. No party or item reward."
+    "Your own accepted hits against hostile mobs count. Practice targets, allies and mobs with AI disabled do not. No party or item reward.",
+    "Open the guide with an empty offhand and press Ctrl+R to review combat and guardians. For your own scores, reopen the guide with a feather offhand."
   ],
   "quest.56D0715C11000088.title": "Encore · Rematch",
   "quest.56D0715C11000088.quest_desc": [

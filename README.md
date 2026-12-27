@@ -1,5 +1,9 @@
 # Ab's Mod
 
+**0.28.0 · Eight routes through the guide**
+
+Stand and use the guide in air with an empty offhand. Click Routes or press Ctrl+R, choose a topic and pick a step. Ctrl+F searches the text and page numbers. [All eight routes](docs/READING_ROUTES.md) · [Screenshots](art/validation/0.28/README.md)
+
 **0.27.0 · Repeat the trials and run a solo relay**
 
 Stand and use the guide with a feather offhand to compare your runs. For the solo relay, try a long bow shot, a sidestepping spell and three close cuts in one realm. Finish three classes in three minutes at normal tick speed. You can earn all six marks without TaCZ. [Pages 161–166](docs/TECHNIQUE_RECORDS.md) · [Screenshots](art/validation/0.27/README.md)

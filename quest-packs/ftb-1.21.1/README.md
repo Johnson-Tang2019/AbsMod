@@ -1,5 +1,11 @@
 # Ab's Mod quest export / 任务导出
 
+## 0.28.0 · 259 + 31
+
+合并两份语言表。原观察手册、个人足迹和复试首项补充游玩路线入口。
+
+Merge both language files. The field guide, personal journal and first trial score quests now point to Routes.
+
 ## 0.27.0 · 259 + 31
 
 尾号 `87–8C` 为六项独立选做。先合并主章和两份语言表。主手手册、副手羽毛可看个人复试成绩，旧四试通关保留。
