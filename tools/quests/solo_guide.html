@@ -44,6 +44,12 @@ article{padding:clamp(20px,3.2vw,42px)}
 #detail{min-height:294px}
 h2{font-size:clamp(23px,2.35vw,32px);line-height:1.45;margin:10px 0 19px;overflow-wrap:anywhere}
 h3{font-size:15px;margin:25px 0 9px;color:var(--teal)}
+#targets{padding:12px 16px;background:#edf5f1;color:#1c504a;border-radius:12px;margin:0 0 18px;overflow-wrap:anywhere}
+#targets:empty{display:none}
+#targets h3{margin:0 0 5px}
+#targets p{margin:3px 0;line-height:1.6}
+#targets summary{font-size:13px;color:#42665f;cursor:pointer;margin-top:8px}
+#targets small{display:block;color:#42665f;font-size:13px}
 #copy p{margin:0 0 10px;line-height:1.85;overflow-wrap:anywhere}
 #copy p:last-child{margin-bottom:0}
 #copy{border-left:3px solid #e59bb3;padding-left:18px}
@@ -81,7 +87,7 @@ footer{margin:20px 1px;display:flex;justify-content:space-between;gap:12px;flex-
  <aside><small id="total" role="status"></small><div id="rows"></div></aside>
  <article id="detail">
   <div class="line"><div class="meta" id="meta"></div><button id="save" class="action"></button></div>
-  <h2 id="title"></h2><div id="copy"></div><div id="related"></div><div class="actions" id="actions"></div><p class="hint" id="help"></p>
+  <h2 id="title"></h2><div id="targets"></div><div id="copy"></div><div id="related"></div><div class="actions" id="actions"></div><p class="hint" id="help"></p>
  </article>
 </div>
 <footer><span id="privacy"></span><span id="digest"></span></footer>
@@ -109,14 +115,14 @@ function persist(){
 const say=(zh,en)=>lang?en:zh;
 const title=row=>row.title[lang];
 const plain=value=>value.normalize("NFKC").toLowerCase().replace(/\s+/g,"");
-const index=new Map(entries.map(row=>[row.id,plain([row.id,...row.title,...row.body.flat()].join(" "))]));
+const index=new Map(entries.map(row=>[row.id,plain([row.id,...row.title,...row.body.flat(),...(row.targets||[]).flat(2)].join(" "))]));
 function element(type,text){
  const node=document.createElement(type);
  if(text!==undefined) node.textContent=text;
  return node;
 }
 function label(row){
- return row.page?say("观察手册 · 第 "+row.page+" 页","Field Guide · p. "+row.page):data.chapters[row.chapter][lang]+" · "+row.id.slice(-4);
+ return row.page?say("观察手册 · 第 "+row.page+" 页","Field Guide · p. "+row.page):data.chapters[row.chapter][lang]+" · "+(row.chapter?row.id.slice(1,4):row.id.slice(-4));
 }
 function link(id,text){
  const a=element("a",text);
@@ -174,7 +180,9 @@ function relations(row){
  if(row.page)group(say("对应 FTB 任务","Matching FTB quests"),row.links);
  else{
   if(row.guide)group(say("手册原页","Read in the guide"),[row.guide]);
-  group(say("前置任务","Prerequisites"),row.deps);
+  const heading=row.chooseOne?say("完成以下任意一项","Complete any one"):
+   row.deps.length>1?say("完成以下全部任务","Complete all of these"):say("前置任务","Prerequisites");
+  group(heading,row.deps);
   group(say("后续任务","Leads to"),row.following);
  }
 }
@@ -198,6 +206,7 @@ function render(first=false,reveal=false){
  $("meta").textContent=row?label(row):"";
  $("title").textContent=row?title(row):say("暂无条目","No entries");
  document.title=$("title").textContent+" · Ab's Mod";
+ $("targets").replaceChildren();
  $("actions").replaceChildren();$("copy").replaceChildren();$("related").replaceChildren();
  if(!row){
   $("help").textContent=tab===3&&!$("query").value?say("打开一条手册或任务，点击「收藏」。","Open a guide page or quest and press Save."):
@@ -206,6 +215,19 @@ function render(first=false,reveal=false){
  }
  $("save").textContent=bookmarks.has(active)?say("★ 已收藏","★ Saved"):say("☆ 收藏","☆ Save");
  $("save").setAttribute("aria-pressed",bookmarks.has(active));
+ if(row.targets){
+  const panel=$("targets");
+  const heading=row.targets.length>1?say("任务检测 · 全部达成","Quest objectives · Complete all"):say("任务检测","Quest objective");
+  panel.append(element("h3",heading));
+  const details=element("details");
+  details.append(element("summary",say("查看游戏标识","Show game IDs")));
+  for(const [names,key] of row.targets){
+   panel.append(element("p",names[lang]));
+   details.append(element("small",key));
+  }
+  if(row.levels)panel.append(element("p",say("领取经验等级 × ","Claim XP levels × ")+row.levels));
+  panel.append(details);
+ }
  for(const text of row.body[lang])$("copy").append(element("p",text));
  relations(row);
  if(position>0)$("actions").append(link(results[position-1].id,say("‹ 上一条","‹ Previous")));

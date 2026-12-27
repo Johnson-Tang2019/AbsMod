@@ -1,0 +1,65 @@
+"""Exercise the offline guide with the current bilingual release and exported quest pack."""
+
+import json
+import unittest
+
+from tools.quests.solo_guide import ROOT, RELEASE, collect, objective
+
+
+class SoloGuideTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        jar = ROOT / "1.21.1NeoForge/build/libs" / json.loads(RELEASE.read_bytes())["file"]
+        data, _ = collect(jar)
+        cls.quests = {row["id"][1:]: row for row in data["quests"]}
+
+    def test_entry(self):
+        text, key = self.quests["5093C5A19DFEFCB0"]["targets"][0]
+        self.assertEqual("absmod:progression/root", key)
+        self.assertIn("观察手册", text[0])
+        self.assertIn("raw cod", text[1])
+
+    def test_quest_objectives_and_levels(self):
+        self.assertEqual(350, len(self.quests))
+        self.assertEqual(354, sum(len(q["targets"]) for q in self.quests.values()))
+        self.assertEqual(20, sum(bool(q["levels"]) for q in self.quests.values()))
+        self.assertEqual(1, sum(q["chooseOne"] for q in self.quests.values()))
+        self.assertTrue(self.quests["3E60000000000000"]["chooseOne"])
+        self.assertEqual(4, len(self.quests["3E60000000000000"]["deps"]))
+
+    def test_counters(self):
+        for uid, name, count in (
+            ("3CA0000000000000", "僵尸", 3),
+            ("3CB0000000000000", "金苹果", 8),
+            ("1C00000000000001", "烈焰人", 5),
+            ("2300000000000001", "末地石", 64),
+            ("2500000000000001", "末影珍珠", 16),
+            ("3E90000000000000", "导灵玉", 4),
+        ):
+            with self.subTest(id=uid):
+                (zh, en), _ = self.quests[uid]["targets"][0]
+                self.assertTrue(zh.endswith(f"{name} × {count}"))
+                self.assertTrue(en.endswith(f" × {count}"))
+
+    def test_five_distinct_stacks(self):
+        row = self.quests["1600000000000001"]
+        self.assertEqual(3, row["levels"])
+        self.assertEqual(5, len(set(key for _, key in row["targets"])))
+        for labels, _ in row["targets"]:
+            self.assertTrue(all(text.endswith(" × 3") for text in labels))
+
+    def test_unknown_types_and_invalid_counts(self):
+        for task in (
+            {"type": "unknown"},
+            {"type": "kill", "entity": "minecraft:zombie", "value": 0},
+            {"type": "item", "item": {"id": "minecraft:end_stone", "count": 64}},
+            {"type": "item", "item": {"id": "minecraft:end_stone", "count": 1}, "count": -4},
+            {"type": "advancement", "advancement": "abyssredemptiondaomod:join_sect", "criterion": "other"},
+            {"type": "advancement", "advancement": "absmod:missing", "criterion": ""},
+        ):
+            with self.subTest(task=task), self.assertRaises(ValueError):
+                objective(dict(task, id="example"), {}, [])
+
+
+if __name__ == "__main__":
+    unittest.main()

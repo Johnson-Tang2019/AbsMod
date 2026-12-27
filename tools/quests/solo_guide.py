@@ -21,12 +21,88 @@ STOPS = (1, 2, 63, 64, 89, 10, 107, 129, 167, 173, 179, 197, 203, 185, 191, 209,
 RELEASE = ROOT / "docs" / "RELEASE_1211.json"
 
 
+# Preserve the existing external registry keys while giving the quest targets readable labels.
+LABELS = {
+    "minecraft:experience_bottle": ("附魔之瓶", "Bottle o' Enchanting"),
+    "minecraft:firework_rocket": ("烟花火箭", "Firework Rocket"),
+    "minecraft:zombie": ("僵尸", "Zombie"),
+    "minecraft:golden_apple": ("金苹果", "Golden Apple"),
+    "minecraft:blaze": ("烈焰人", "Blaze"),
+    "minecraft:respawn_anchor": ("重生锚", "Respawn Anchor"),
+    "minecraft:end_stone": ("末地石", "End Stone"),
+    "minecraft:ender_pearl": ("末影珍珠", "Ender Pearl"),
+    "minecraft:overworld": ("主世界", "Overworld"),
+    "abyssredemptiondaomod:cultivation_guide_book": ("《道途指南》", "Cultivation Guide"),
+    "abyssredemptiondaomod:putuan": ("草编蒲团", "Straw Prayer Mat"),
+    "abyssredemptiondaomod:lingzhi_plant": ("灵植", "Spirit Herb"),
+    "abyssredemptiondaomod:lingshi_ore": ("灵矿", "Spirit Ore"),
+    "abyssredemptiondaomod:wenling_dagger": ("问灵短剑", "Spirit Dagger"),
+    "abyssredemptiondaomod:dan": ("丹", "Pill"),
+    "abyssredemptiondaomod:soul_sword": ("玄天灵剑", "Soul Sword"),
+    "abyssredemptiondaomod:geshi_zhimen": ("隔世之门", "World-Severing Gate"),
+    "abyssredemptiondaomod:lingxu": ("灵虚界", "Spirit-Void Realm"),
+    "abyssredemptiondaomod:hantie_kuang": ("寒铁矿", "Cold Iron Ore"),
+    "abyssredemptiondaomod:lihuo_chijin": ("离火赤金", "Flame Gold"),
+    "abyssredemptiondaomod:gengjin_shenkuang": ("庚金神矿", "Divine Metal Ore"),
+    "abyssredemptiondaomod:daoling_yu": ("导灵玉", "Spirit Jade"),
+    "abyssredemptiondaomod:xukong_jing": ("虚空晶", "Void Crystal"),
+    "abyssredemptiondaomod:ancient_bloodline_challenge": ("荒古纪元战帖", "Ancient Bloodline Challenge"),
+    "abyssredemptiondaomod:diluoyuan": ("帝落渊", "Emperorfall Abyss"),
+    "abyssredemptiondaomod:xianyu": ("永恒仙域", "Eternal Immortal Realm"),
+    "abyssredemptiondaomod:jianyi_cao": ("剑意草", "Sword Intent Grass"),
+    "abyssredemptiondaomod:zuixian_tao": ("醉仙桃", "Immortal Peach"),
+    "abyssredemptiondaomod:kurong_shen": ("枯荣参", "Wither-Bloom Ginseng"),
+    "abyssredemptiondaomod:qianji_yin": ("牵机引", "Thread of Fate"),
+    "abyssredemptiondaomod:rakshasa_cultist": ("罗刹魔徒", "Rakshasa Cultist"),
+}
+
+
+def objective(task, advancements, languages):
+    kind = task["type"]
+    if kind == "advancement":
+        key = task["advancement"]
+        if key == "abyssredemptiondaomod:join_sect":
+            check(task["criterion"] == "joined", "Unexpected membership condition")
+            return ["正式加入一个宗门", "Join one sect"], key
+        check(not task["criterion"] and key in advancements, "Unknown advancement " + key)
+        entry = advancements[key]
+        if key == "absmod:progression/root":
+            condition = entry["criteria"]["complete"]
+            check(condition["trigger"] == "minecraft:inventory_changed" and
+                  entry["requirements"] == [["complete"]] and
+                  condition["conditions"] == {"items": [{"items": [
+                      "minecraft:amethyst_shard", "minecraft:crying_obsidian", "absmod:field_guide"
+                  ]}]}, "First quest alternatives changed")
+            return ["取得观察手册、紫水晶碎片或哭泣的黑曜石，任选一种。书和生鳕鱼就能合成手册。",
+                    "Obtain the Field Guide, an Amethyst Shard or Crying Obsidian. A book and raw cod make the guide."], key
+        if "display" not in entry:
+            return ["达成下方目标，由游戏记录隐藏进度。", "Complete the objective below for a hidden advancement."], key
+        title = entry["display"]["title"]["translate"]
+        return ["进度 · " + languages[0][title], "Advancement · " + languages[1][title]], key
+    if kind == "item":
+        check(task["item"]["count"] == 1, "Unexpected display stack in " + task["id"])
+        key, number, verbs = task["item"]["id"], task.get("count", 1), ("收集", "Collect")
+    elif kind == "kill":
+        key, number, verbs = task["entity"], task["value"], ("击杀", "Defeat")
+    elif kind == "dimension":
+        key = task["dimension"]
+        zh, en = LABELS[key]
+        return ["进入" + zh, "Enter the " + en], key
+    else:
+        raise ValueError("Unknown task type " + kind)
+    check(type(number) is int and number > 0, "Invalid objective count in " + task["id"])
+    return [f"{verb} {label} × {number}" for verb, label in zip(verbs, LABELS[key])], key
+
+
 def collect(jar):
     release = json.loads(RELEASE.read_bytes())
     check(sha256(jar.read_bytes()).hexdigest() == release["sha256"], "The selected JAR differs from RELEASE_1211")
     with ZipFile(jar) as archive:
         languages = [json.loads(archive.read(f"assets/absmod/lang/{locale}.json")) for locale in LANGS]
         emblem = b64encode(archive.read("assets/absmod/textures/item/dawn_opal.png")).decode("ascii")
+        prefix = "data/absmod/advancement/"
+        advancements = {"absmod:" + path[len(prefix):-5]: json.loads(archive.read(path))
+                        for path in archive.namelist() if path.startswith(prefix) and path.endswith(".json")}
     pages = []
     for page in range(1, 227):
         titles, paragraphs = [], []
@@ -58,6 +134,14 @@ def collect(jar):
             check(all(title) and all(isinstance(lines, list) and any(lines) for lines in body), "Empty text " + key)
             links = ["q" + ref for ref in quest.get("dependencies", [])]
             record = dict(id=uid, title=title, body=body, chapter=number, deps=links, following=[])
+            rule = quest.get("dependency_requirement", "all_completed")
+            check(rule in {"all_completed", "one_completed"}, "Unknown prerequisites " + key)
+            record["chooseOne"] = rule == "one_completed"
+            record["targets"] = [objective(t, advancements, languages) for t in quest["tasks"]]
+            check(record["targets"], "No objective " + key)
+            prizes = quest.get("rewards", [])
+            check(all(t["type"] == "xp_levels" and t["xp_levels"] > 0 for t in prizes), "Unknown reward " + key)
+            record["levels"] = sum(t["xp_levels"] for t in prizes)
             if key in assignments:
                 page, advancement = assignments[key]
                 check(quest["tasks"][0].get("advancement") == advancement, "Wrong destination " + key)
@@ -72,6 +156,7 @@ def collect(jar):
     check(sum(len(links) for links in graph.values()) == 219, "Unexpected dependency count")
     check(sum(len(page["links"]) for page in pages) == len(assignments) == 120, "Missing personal stamp")
     check(sum(row["chapter"] == 0 for row in records.values()) == release["main_quests"], "Wrong main chapter")
+    check(sum(len(row["targets"]) for row in records.values()) == 354, "Missing objectives")
     return dict(version=release["version"], hash=release["sha256"], chapters=chapters, pages=pages,
                 stops=["p" + str(n) for n in STOPS], quests=list(records.values())), emblem
 
@@ -99,7 +184,7 @@ def main():
         with target.open("xb") as stream:
             stream.write(expected)
     check(expected == target.read_bytes(), "Offline guide is out of date")
-    print("SOLO_GUIDE_OK", target, "languages=2 pages=226 quests=350 edges=219 links=120",
+    print("SOLO_GUIDE_OK", target, "languages=2 pages=226 quests=350 targets=354 edges=219 links=120",
           sha256(expected).hexdigest())
 
 
