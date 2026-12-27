@@ -143,6 +143,37 @@ def receipt(log, mode):
     return {"level": end, "timestamp": stamp}
 
 
+def verify_pair(first_id, second_id, instance):
+    """Check an installed upgrade and its bilingual replay against the same original team."""
+    check(instance is not None and profile_source(instance) == "instance", "Expected a live installation")
+    check(first_id != second_id and all(re.fullmatch(r"[0-9]{13}", key) for key in (first_id, second_id)),
+          "Expected two different numeric session IDs")
+    first, second = BASE / first_id, BASE / second_id
+    start, end = (read_table(folder / "reopen.json") for folder in (first, second))
+    check(start["source"] == "instance" and end["source"] == "resaved", "Expected an installed run then a resave")
+    check({start["locale"], end["locale"]} == {"zh_cn", "en_us"}, "Expected both languages")
+    check(start["name"] == "absmod-guardians-" + first_id and end["name"] == "absmod-guardians-" + second_id
+          and end["copiedFrom"] == start["name"], "Replays are not consecutive")
+    check(start["claim"] == end["claim"] == "replay" and start["receipt"] == end["receipt"],
+          "Missing or changed reward receipt")
+    source = re.fullmatch(r"absmod-guardians-([0-9]{13})", start["copiedFrom"])
+    check(source and source[1] not in (first_id, second_id), "Missing original guardian fixture")
+    original = BASE / source[1]
+    prior = read_table(original / "reopen.json")
+    check(prior["name"] == start["copiedFrom"] and prior["claim"] in ("claim", "replay"),
+          "Original fixture has no payment history")
+    prior_log = (original / "qa.log").read_text(encoding="utf-8-sig", errors="replace")
+    check(receipt(prior_log, prior["claim"]) == start["receipt"], "Original receipt differs")
+    before = team(closed_copy(original / "saves" / prior["name"]))
+    for folder in (first, second):
+        check(read_table(folder / "team-before.json") == before, "Different team or quest progress at entry")
+        verify(folder, instance)
+    check(read_table(first / "rendered-links.json") == read_table(second / "rendered-links.json"),
+          "Quest links changed after resaving")
+    print("REOPEN_PAIR_PASS", source[1], first_id, second_id, "teams=" + str(len(before)),
+          "level=" + str(start["receipt"]["level"]), "timestamp=" + str(start["receipt"]["timestamp"]))
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("source", nargs="?", type=Path, help="Closed world produced by the guardian test")
@@ -154,8 +185,15 @@ def main():
                          help="Claim the test XP on a copy, using the source test's matching older JAR and chapter")
     cli.add_argument("--compile-only", action="store_true")
     cli.add_argument("--verify", help="Read a completed numeric test ID without starting another client")
+    cli.add_argument("--verify-pair", nargs=2, metavar=("INSTALLED", "RESAVED"),
+                     help="Check two linked bilingual reward replays against --instance and the original team")
     cli.add_argument("--timeout", type=int, default=420)
     args = cli.parse_args()
+    if args.verify_pair:
+        if not args.instance or args.verify or args.source or args.compile_only:
+            cli.error("Use --verify-pair INSTALLED RESAVED with --instance only")
+        verify_pair(*args.verify_pair, args.instance)
+        return
     if args.verify:
         check(re.fullmatch("[0-9]{13}", args.verify), "Invalid ID")
         if args.claim_on or args.quests or args.source or args.compile_only:
