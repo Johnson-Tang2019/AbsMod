@@ -23,7 +23,7 @@ def verify(base: Path, jar: Path | None, *, archived=False, compact=False):
     package, = (base / "mods").glob("absmod-neoforge-*.jar")
     last, tabs = layout(package, archived=archived)
     screens = sorted((base / "screenshots").glob("*.png"))
-    count = {7: 25, 8: 29, 9: 31, 10: 33, TAB_COUNT: 36}.get(tabs, 20)
+    count = {7: 25, 8: 29, 9: 31, 10: 33, 11: 36, TAB_COUNT: 39}.get(tabs, 20)
     check(len(screens) == count and all(p.stat().st_size > 5000 for p in screens),
           "Missing board photographs")
     if tabs == 7:
@@ -31,10 +31,10 @@ def verify(base: Path, jar: Path | None, *, archived=False, compact=False):
               == [(str(i), str(10 + 40 * i)) for i in range(7)], "Missing or misplaced chapter tabs")
     if tabs >= 8:
         locale = viewport(log, compact=compact)
-        left, width, step = {8: (10, 31, 35), 9: (10, 29, 31), 10: (9, 27, 28), 11: (5, 25, 26)}[tabs]
-        inner = 23 if tabs >= 11 else 25
+        left, width, step = {8: (10, 31, 35), 9: (10, 29, 31), 10: (9, 27, 28), 11: (5, 25, 26), 12: (29, 38, 40)}[tabs]
+        inner = 36 if tabs >= 12 else 23 if tabs == 11 else 25
         widths = re.findall(rf"(?m)^BOARD_CHAPTER index=(\d+) x=(\d+) width={width} text=(\d+) inner={inner} scale=([.\d]+)$", log)
-        check([(int(i), int(x)) for i, x, _, _ in widths] == [(i, left + step * i) for i in range(tabs)],
+        check([(int(i), int(x)) for i, x, _, _ in widths] == [(i, left + step * (i % 6 if tabs >= 12 else i)) for i in range(tabs)],
               "Missing or misplaced chapter tabs")
         for i, _, text, scale in widths:
             pixels = int(text)
@@ -43,13 +43,16 @@ def verify(base: Path, jar: Path | None, *, archived=False, compact=False):
         print("BOARD_WIDTHS", locale, [int(v[2]) for v in widths], flush=True)
         check({s.stem for s in screens} >= {"26-solo", "27-solo-clear", "28-solo-clean", "29-solo-end"},
               "Missing solo review screens")
+    if tabs >= 12:
+        check("BOARD_GROUPS first=0 second=6 slots=6" in log, "Missing group navigation")
+        check({s.stem for s in screens} >= {"37-step", "38-first-step", "39-follow-up"}, "Missing step screens")
     if tabs >= 11:
         check({s.stem for s in screens} >= {"34-field", "35-field-end", "36-field-sample"},
               "Missing field temper chapter views")
         check("BOARD_KEYS default=true detail=true modifiers=false wrap=false" in log, "Missing tab key checks")
         rows = re.findall(r"(?m)^BOARD_EXCERPT tab=(\d+) row=(\d+) page=(\d+) lines=(\d+)$", log)
-        check([(int(i), int(j)) for i, j, _, _ in rows] == [divmod(k, 6) for k in range(66)]
-              and [int(page) for _, _, page, _ in rows[-12:]] == list(range(161, 173))
+        check([(int(i), int(j)) for i, j, _, _ in rows] == [divmod(k, 6) for k in range(tabs * 6)]
+              and [int(page) for _, _, page, _ in rows[54:]] == list(range(161, last + 1))
               and all(1 <= int(n) <= 9 for _, _, _, n in rows), "Bad chapter excerpt, order or width")
     if tabs >= 10:
         check({s.stem for s in screens} >= {"32-encore", "33-encore-relay"}, "Missing rematch tab or excerpt")

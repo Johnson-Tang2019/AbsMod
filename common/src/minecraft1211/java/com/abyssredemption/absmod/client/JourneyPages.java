@@ -23,7 +23,8 @@ final class JourneyPages {
     private final CommissionMenu menu;
     private final Font font;
     private final Button[] chapters = new Button[JourneyLog.PAGES.size()];
-    private static final int TAB_LEFT = 5, TAB_STEP = 26, TAB_WIDTH = 25;
+    private static final int PER_GROUP = 6, TAB_LEFT = 29, TAB_STEP = 40, TAB_WIDTH = 38;
+    private final GroupArrow previous, next;
     private final Line[] entries = new Line[6];
     private final Pin[] pins = new Pin[entries.length];
     private final Button toggle, back;
@@ -41,12 +42,16 @@ final class JourneyPages {
             change.run();
         });
         add.accept(toggle);
+        previous = new GroupArrow(x + 5, y + 28, -1);
+        next = new GroupArrow(x + 271, y + 28, 1);
+        add.accept(previous);
         for (int i = 0; i < chapters.length; i++) {
             int index = i;
-            chapters[i] = new Chapter(x + TAB_LEFT + i * TAB_STEP, y + 28, index,
+            chapters[i] = new Chapter(x + TAB_LEFT + i % PER_GROUP * TAB_STEP, y + 28, index,
                     text("chapter." + i), button -> openChapter(index));
             add.accept(chapters[i]);
         }
+        add.accept(next);
         for (int i = 0; i < entries.length; i++) {
             entries[i] = new Line(i, x + 10, y + 53 + i * 23);
             pins[i] = new Pin(i, x + 263, y + 53 + i * 23);
@@ -64,6 +69,7 @@ final class JourneyPages {
     boolean visible() { return visible; }
 
     private void openChapter(int index) {
+        if (!visible || index < 0 || index >= chapters.length) return;
         page = index;
         detail = -1;
         update();
@@ -71,7 +77,7 @@ final class JourneyPages {
 
     /** Move only inside this journal. Never redirect a key from an injected search box or another widget. */
     Button navigate(int key, GuiEventListener focus) {
-        if (!visible || (focus != null && focus != toggle && focus != back
+        if (!visible || (focus != null && focus != toggle && focus != back && focus != previous && focus != next
                 && !(focus instanceof Chapter || focus instanceof Line || focus instanceof Pin))) return null;
         int target = switch (key) {
             case GLFW.GLFW_KEY_PAGE_UP -> page - 1;
@@ -94,7 +100,10 @@ final class JourneyPages {
 
     void update() {
         toggle.setMessage(text(visible ? "board" : "open"));
-        for (var chapter : chapters) chapter.visible = visible;
+        int group = page / PER_GROUP;
+        previous.refresh(group);
+        next.refresh(group);
+        for (int i = 0; i < chapters.length; i++) chapters[i].visible = visible && i / PER_GROUP == group;
         back.visible = visible && detail >= 0;
         for (var row : entries) {
             row.visible = visible && detail < 0;
@@ -110,7 +119,7 @@ final class JourneyPages {
     }
 
     void labels(GuiGraphics g) {
-        int start = TAB_LEFT + page * TAB_STEP;
+        int start = TAB_LEFT + page % PER_GROUP * TAB_STEP;
         g.fill(start + 4, 46, start + TAB_WIDTH - 4, 48, PLUM);
         int earned = 0, available = 0;
         for (int i = 0; i < chapters.length; i++) {
@@ -120,8 +129,11 @@ final class JourneyPages {
                 if (state != Status.UNAVAILABLE) available++;
             }
         }
-        draw(g, text("count", earned, available), 11, 9, 116, INK);
-        TemperingScreen.fit(g, font, text("tabs.keys"), 131, 9, 63, PLUM, true);
+        draw(g, text("count", earned, available), 9, 9, 89, INK);
+        TemperingScreen.panel(g, 100, 5, 44, 15, RIM, 0xFFFFF4F8);
+        var group = text("tabs.group", 1 + page / PER_GROUP, (chapters.length + PER_GROUP - 1) / PER_GROUP);
+        TemperingScreen.fit(g, font, group, 102, 9, 40, PLUM, true);
+        TemperingScreen.fit(g, font, text("tabs.keys"), 146, 9, 52, PLUM, true);
         if (detail < 0) {
             draw(g, text(page == 2 ? "gun" : "personal"), 13, 192, 270, PLUM);
             draw(g, text("pin.instructions"), 13, 205, 270, INK);
@@ -150,7 +162,54 @@ final class JourneyPages {
         mc.gameMode.handleInventoryButtonClick(menu.containerId, menu.pinAction(page, index));
     }
 
-    /** Eleven tabs with a 23-pixel text area and a one-pixel gap between adjacent buttons. */
+    /** A group change always opens the first chapter of the adjacent group, even from a detail page. */
+    private final class GroupArrow extends Button {
+        private final int delta;
+        private int destination = -1;
+        private Tooltip help;
+
+        GroupArrow(int x, int y, int delta) {
+            super(x, y, 20, 18, text(delta < 0 ? "tabs.previous_group" : "tabs.next_group"),
+                    button -> ((GroupArrow) button).turn(), DEFAULT_NARRATION);
+            this.delta = delta;
+            setTooltipDelay(Duration.ofMillis(350));
+        }
+
+        void refresh(int group) {
+            visible = JourneyPages.this.visible;
+            int target = (group + delta) * PER_GROUP;
+            active = visible && target >= 0 && target < chapters.length;
+            if (destination != target) {
+                destination = target;
+                help = target >= 0 && target < chapters.length
+                        ? Tooltip.create(getMessage().copy().append(" · ").append(text("tabs.title." + target))
+                                .append("\n").append(text("tabs.help"))) : null;
+            }
+            if (!active) setTooltip(null);
+        }
+
+        private void turn() {
+            if (active && visible) openChapter(destination);
+        }
+
+        @Override protected void renderWidget(GuiGraphics g, int mx, int my, float partial) {
+            boolean hover = active && isHoveredOrFocused();
+            Tooltip tip = active && isHovered() ? help : null;
+            if (getTooltip() != tip) setTooltip(tip);
+            int x = getX(), y = getY();
+            TemperingScreen.panel(g, x, y, width, height, hover ? PLUM : RIM,
+                    !active ? 0xFFF9EFF3 : hover ? 0xFFFFD1E2 : 0xFFFFE8EF);
+            int color = active ? INK : 0xFFB89CAA;
+            g.fill(x + 5, y + 8, x + 15, y + 10, color);
+            for (int i = 0; i <= 4; i++) {
+                int tipX = x + 9 + delta * (4 - i);
+                g.fill(tipX, y + 8 - i, tipX + 2, y + 10 - i, color);
+                g.fill(tipX, y + 8 + i, tipX + 2, y + 10 + i, color);
+            }
+        }
+    }
+
+    /** Each visible group reuses the same six positions without changing the underlying chapter index. */
     private final class Chapter extends Button {
         private final int index;
         private final Tooltip help;

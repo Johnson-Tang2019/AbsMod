@@ -48,3 +48,7 @@
 | 主工作区集成 | 审阅差异，合入、构建、安装及推送 | 清洁重建对照、备份与实例读回结果、远端提交核对 |
 
 并行客户端各自用单独游戏目录，先复制再启动。只读发行包可共享，不共享可写存档或 FTB 队伍进度。校刀改动可分别运行 `field_temper.py --clock-check --hud-check --arrow-check` 与 `field_temper.py --clock-check --lang en_us`。独立验收报告失败时，保留原世界和日志，开发修复后另开场次复测。主工作区集中处理同一份版本清单与交付记录。
+
+## 0.31 · 步法与个人足迹翻组
+
+`growth.MineralSteps` 读取本人三界校刀印记，保留 `absmod:mineral_step` 选择与 `absmod:mineral_step_ready` 截止刻。`StepPursuit` 只管理本次追击，`MasteryCombat.Claim.commit` 保持唯一战意来源。菜单通过手册配副手砺锉打开。`client.JourneyPages` 每组六签，`StepHints` 引导本人。详见[玩法](MINERAL_STEPS.md)与[实际验收](MINERAL_STEP_FIELD.md)。升级时带上新注册菜单、六枚进度和双语提示。重开要在服务器登录刻取样，不能只查画面出现时剩几秒。

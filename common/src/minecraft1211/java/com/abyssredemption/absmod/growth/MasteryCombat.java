@@ -54,6 +54,7 @@ public final class MasteryCombat {
         data.putUUID(FIRED_BY, player.getUUID());
         TechniqueTrials.launched(player, shot, role, id);
         FieldTemper.launched(player, shot, weapon, role, id);
+        StepPursuit.launched(player, shot, weapon, role, id);
     }
 
     /** Scope only the direct staff hit, never its splash, retaliation or particle effects. */
@@ -107,12 +108,19 @@ public final class MasteryCombat {
                                ItemStack original, int reward, @Nullable Projectile shot) {
         return new Claim(player, victim, role, id, original, reward,
                 LanternPatrol.capture(player, victim.blockPosition(), role),
-                FieldTemper.capture(player, victim, role, id, original, shot));
+                FieldTemper.capture(player, victim, role, id, original, shot),
+                StepPursuit.capture(player, victim, role, id, original, shot));
     }
 
     /** The platform completes this after every other death listener has had a chance to cancel. */
     public record Claim(ServerPlayer player, LivingEntity victim, Role role, UUID id, ItemStack original, int reward,
-                        @Nullable LanternPatrol.Credit patrol, @Nullable FieldTemper.Credit field) {
+                        @Nullable LanternPatrol.Credit patrol, @Nullable FieldTemper.Credit field,
+                        @Nullable StepPursuit.Credit step) {
+        public Claim(ServerPlayer player, LivingEntity victim, Role role, UUID id, ItemStack original, int reward,
+                     @Nullable LanternPatrol.Credit patrol, @Nullable FieldTemper.Credit field) {
+            this(player, victim, role, id, original, reward, patrol, field, null);
+        }
+
         public Claim(ServerPlayer player, LivingEntity victim, Role role, UUID id, ItemStack original, int reward,
                      @Nullable LanternPatrol.Credit patrol) {
             this(player, victim, role, id, original, reward, patrol, null);
@@ -153,6 +161,7 @@ public final class MasteryCombat {
             com.abyssredemption.absmod.commission.CommissionLedger.onDefeat(player, reward, triggered);
             if (patrol != null) patrol.commit();
             if (field != null) field.commit(player, victim, weapon);
+            if (step != null) step.commit(player, victim, weapon);
             feedback.accept(player, victim, weapon, reward, triggered);
         }
     }

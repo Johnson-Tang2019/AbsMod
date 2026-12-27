@@ -5011,6 +5011,144 @@
       ],
       "rewards": [],
       "optional": true
+    },
+    {
+      "id": "56D0715C11000093",
+      "x": -18,
+      "y": 24,
+      "icon": {
+        "id": "absmod:ember_honing_file",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C22000093",
+          "type": "advancement",
+          "advancement": "absmod:progression/mineral_step/first",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:ember_honing_file",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C11000094",
+      "x": -16,
+      "y": 24,
+      "icon": {
+        "id": "absmod:dawn_opal",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C22000094",
+          "type": "advancement",
+          "advancement": "absmod:progression/mineral_step/dawn",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:dawn_opal",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C11000095",
+      "x": -14,
+      "y": 24,
+      "icon": {
+        "id": "absmod:ember_silver_ingot",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C22000095",
+          "type": "advancement",
+          "advancement": "absmod:progression/mineral_step/ember",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:ember_silver_ingot",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C11000096",
+      "x": -12,
+      "y": 24,
+      "icon": {
+        "id": "absmod:star_tide_crystal",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C22000096",
+          "type": "advancement",
+          "advancement": "absmod:progression/mineral_step/tide",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:star_tide_crystal",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C11000097",
+      "x": -10,
+      "y": 24,
+      "icon": {
+        "id": "absmod:aurora_geode",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C22000097",
+          "type": "advancement",
+          "advancement": "absmod:progression/mineral_step/complete",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:aurora_geode",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C11000098",
+      "x": -8,
+      "y": 24,
+      "icon": {
+        "id": "absmod:meow_blade",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C22000098",
+          "type": "advancement",
+          "advancement": "absmod:progression/mineral_step/follow_up",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:meow_blade",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
     }
   ]
 }

@@ -143,7 +143,43 @@ final class FieldTemperProbe {
         stage("end" + label, null, after);
     }
 
-    void schedule() {
+    /** A single isolated blade attempt, with no later run that could hide missing credit. */
+    private void boundary(String mode) {
+        var edge = new FieldTemperEdge(mode);
+        var clock = new FieldTemperClock(edge);
+        stage("before", null, 0);
+        step("prepare original blade", 8, p -> {
+            check(WeaponMastery.imprint(p.getInventory().getItem(1), 1, 1), "Cannot temper edge blade");
+            p.inventoryMenu.broadcastFullState();
+            clock.arm(p);
+        });
+        toggle("edge", false);
+        stage("open", SEARCH, 0);
+        run.photo("edge-01-open");
+        mine("deepslate_dawn_opal_ore", true);
+        stage("sample", DEFEAT, 1);
+        run.photo("edge-02-sampled");
+        fight("validBLADE", 0, BLADE, 12, 0, 0);
+        stage("kill", RETURN, 3);
+        run.camp(0, 0);
+        stage("ready", RETURN, 3);
+        run.photo("edge-03-ready");
+        step("sprint toward the deadline", 0, clock::checkPace);
+        run.until("observe the return deadline", mc -> clock.completed(), 6800);
+        // AdvancementTask polls every five player ticks in FTB Quests 2101.1.37.
+        run.act("check client notice", 12, mc -> edge.checkNotices());
+        stage("closed", null, edge.mask());
+        run.photo("edge-04-closed");
+        run.act("crouch again after closure", 28, mc -> mc.options.keyShift.setDown(true));
+        step("no repeat credit", 1, edge::afterHold);
+        run.act("release after closure", 12, PatrolField::release);
+        stage("quiet", null, edge.mask());
+        step("check unchanged mastery", 1, edge::finish);
+        run.act("check no repeated notice", 1, mc -> edge.checkNotices());
+        run.photo("edge-05-quiet");
+    }
+
+    void schedule(String edgeMode) {
         boolean guard = Boolean.getBoolean("absmod.fieldTemperGuardTest");
         boolean arrowGuard = Boolean.getBoolean("absmod.fieldTemperArrowTest");
         var controls = guard ? new FieldTemperGuards(run) : null;
@@ -154,6 +190,10 @@ final class FieldTemperProbe {
             p.inventoryMenu.broadcastFullState();
         });
         run.camp(0, 0);
+        if (!edgeMode.isEmpty()) {
+            boundary(edgeMode);
+            return;
+        }
         toggle("untempered", false);
         stage("before", null, 0);
         step("prepare rank 1 controls", 8, p -> {

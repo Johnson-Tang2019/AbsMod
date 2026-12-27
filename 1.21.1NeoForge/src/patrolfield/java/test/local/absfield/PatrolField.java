@@ -67,10 +67,11 @@ public final class PatrolField {
         NeoForge.EVENT_BUS.addListener(this::notice);
         if (calibration) {
             check(!reopen && journal && gun, "Bad field temper scenario");
-            new FieldTemperProbe(this).schedule();
+            var edge = System.getProperty("absmod.fieldTemperEdge", "");
+            new FieldTemperProbe(this).schedule(edge);
             act("save trial", 30, mc -> {
                 release(mc);
-                check(hits == 6 && photo == null, "Missing combat checks");
+                check(hits == (edge.isEmpty() ? 6 : 1) && photo == null, "Missing combat checks");
                 server(mc, p -> p.server.saveEverything(true, true, true));
                 System.out.println("CALIBRATION_PASS hits=" + hits);
             });

@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/mineral_step/first",
+  "display": {
+    "icon": {
+      "id": "absmod:meow_blade"
+    },
+    "title": {
+      "translate": "advancement.absmod.mineral_step.follow_up.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.mineral_step.follow_up.description"
+    },
+    "frame": "challenge",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

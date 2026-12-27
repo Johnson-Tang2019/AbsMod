@@ -22,7 +22,7 @@ import static test.local.absfield.RouteRun.*;
 import static test.local.absfield.RouteWorkshop.*;
 
 final class RoutePages {
-    private static final int FIRST_PAGE = 129, LAST_PAGE = 172;
+    private static final int FIRST_PAGE = 129, LAST_PAGE = 178;
     static final List<String> LAST = List.of("practice/draw", "practice/chain", "practice/step",
             "trek/opal", "trek/silver", "trek/tide",
             "review/clear", "review/again", "review/clean", "review/overworld", "review/nether", "review/end",
@@ -30,7 +30,9 @@ final class RoutePages {
             "technique_encore/start", "technique_encore/repeat", "technique_encore/blade",
             "technique_encore/bow", "technique_encore/staff", "technique_encore/relay",
             "field_temper/sample", "field_temper/defeat", "field_temper/complete",
-            "field_temper/overworld", "field_temper/nether", "field_temper/end");
+            "field_temper/overworld", "field_temper/nether", "field_temper/end",
+            "mineral_step/first", "mineral_step/dawn", "mineral_step/ember",
+            "mineral_step/tide", "mineral_step/complete", "mineral_step/follow_up");
     private final JsonObject pages = new JsonObject();
     private final JsonObject quests = new JsonObject();
     private final String locale = System.getProperty("absmod.testLocale");
@@ -54,11 +56,16 @@ final class RoutePages {
     }
 
     static void click(Minecraft mc, String key) {
+        if (key.equals("chapter.6")) {
+            var board = (CommissionScreen) mc.screen;
+            check(board.mouseClicked(board.getGuiLeft() + 281, board.getGuiTop() + 37, 0), "next tab group");
+            board.mouseReleased(board.getGuiLeft() + 281, board.getGuiTop() + 37, 0);
+        }
         var button = find(mc, label(key));
         if (key.startsWith("chapter.")) {
             var board = (CommissionScreen) mc.screen;
             int tab = Integer.parseInt(key.substring("chapter.".length()));
-            check(button.getX() == board.getGuiLeft() + 5 + 26 * tab && button.getWidth() == 25
+            check(button.getX() == board.getGuiLeft() + 29 + 40 * (tab % 6) && button.getWidth() == 38
                     && mc.font.width(button.getMessage()) <= 31
                     && button.getY() == board.getGuiTop() + 28 && button.getHeight() == 18, "tab layout " + key);
         }

@@ -7,7 +7,7 @@ import re
 import time
 
 import run
-from journey_layout import layout, viewport
+from journey_layout import LAST_PAGE, TAB_COUNT, layout, viewport
 from ore_mining import java_tools
 from verify import check, read_table
 
@@ -54,7 +54,8 @@ def check_profile(base, jar, *, archived=False):
     check({p.name: run.digest(p) for p in (base / "mods").glob("*.jar")} == manifest, "Profile changed")
     check(not jar or manifest.get(jar.name) == run.digest(jar), "Wrong candidate")
     earlier = archived and packaged.name.startswith(("absmod-neoforge-0.28.", "absmod-neoforge-0.29."))
-    expected = (166, 10) if earlier else (172, 11)
+    previous = archived and packaged.name.startswith("absmod-neoforge-0.30.")
+    expected = (166, 10) if earlier else (172, 11) if previous else (LAST_PAGE, TAB_COUNT)
     check(layout(packaged, archived=archived) == expected, "Wrong handbook for this route session")
 
 

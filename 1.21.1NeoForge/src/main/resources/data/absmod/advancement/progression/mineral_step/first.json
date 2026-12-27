@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/field_temper/complete",
+  "display": {
+    "icon": {
+      "id": "absmod:ember_honing_file"
+    },
+    "title": {
+      "translate": "advancement.absmod.mineral_step.first.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.mineral_step.first.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,5 +1,7 @@
 # Ab's Mod 文档入口
 
+[矿辉步法](MINERAL_STEPS.md) · [步法界面](MINERAL_STEP_UI.md) · [四职业实测](MINERAL_STEP_FIELD.md) · [游戏画面](../art/validation/0.31/README.md)
+
 [0.30.0 游玩速查](PLAY_030.md) · [Quick start](PLAY_030.en.md) · [野外校刀](FIELD_TEMPER.md) · [界面](FIELD_TEMPER_HUD.md) · [独立验证](FIELD_TEMPER_FIELD.md) · [FTB 升级](FTB_1211.md)
 
 [0.29.0 配方发现](RECIPE_DISCOVERY.md) · [手册配方](RECIPE_VIEW.md) · [实测](GUIDE_RECIPE_FIELD.md)

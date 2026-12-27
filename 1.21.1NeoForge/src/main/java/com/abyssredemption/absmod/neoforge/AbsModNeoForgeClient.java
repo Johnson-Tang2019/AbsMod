@@ -44,6 +44,8 @@ public final class AbsModNeoForgeClient {
             event.register(com.abyssredemption.absmod.commission.CommissionMenu.TYPE,
                     com.abyssredemption.absmod.client.CommissionScreen::new);
             event.register(com.abyssredemption.absmod.growth.TemperingMenu.TYPE, TemperingScreen::new);
+            event.register(com.abyssredemption.absmod.growth.MineralStepMenu.TYPE,
+                    com.abyssredemption.absmod.client.MineralStepScreen::new);
             event.register(com.abyssredemption.absmod.growth.BladeColorMenu.TYPE,
                     com.abyssredemption.absmod.client.BladeColorScreen::new);
             event.register(com.abyssredemption.absmod.growth.SupplyPlanMenu.TYPE,
@@ -91,6 +93,7 @@ public final class AbsModNeoForgeClient {
         ClientPayloadBridge.finish=com.abyssredemption.absmod.client.animation.FinisherMotion::begin;
         ClientPayloadBridge.practice = p -> practice.accept(Minecraft.getInstance(), p);
         ClientPayloadBridge.practiceClick = practice::click;
+        com.abyssredemption.absmod.neoforge.client.MineralStepEvents.register(bus);
         ClientPayloadBridge.fieldTemper = (payload, connection) -> {
             var mc = Minecraft.getInstance();
             var current = mc.getConnection();

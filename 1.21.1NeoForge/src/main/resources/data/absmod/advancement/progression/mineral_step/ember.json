@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/mineral_step/first",
+  "display": {
+    "icon": {
+      "id": "absmod:ember_silver_ingot"
+    },
+    "title": {
+      "translate": "advancement.absmod.mineral_step.ember.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.mineral_step.ember.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

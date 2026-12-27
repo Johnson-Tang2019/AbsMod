@@ -50,6 +50,11 @@ public final class FieldGuideItem extends WrittenBookItem {
                 com.abyssredemption.absmod.growth.SupplyPlanMenu.open(serverPlayer);
             return net.minecraft.world.InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide());
         }
+        if (com.abyssredemption.absmod.growth.MineralStepMenu.matches(player, hand)) {
+            if (player instanceof ServerPlayer serverPlayer && !player.isSpectator())
+                com.abyssredemption.absmod.growth.MineralStepMenu.open(serverPlayer);
+            return net.minecraft.world.InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide());
+        }
         if (com.abyssredemption.absmod.growth.BladeColorMenu.matches(player, hand)) {
             if (player instanceof ServerPlayer serverPlayer && !player.isSpectator())
                 com.abyssredemption.absmod.growth.BladeColorMenu.open(serverPlayer);
@@ -74,7 +79,7 @@ public final class FieldGuideItem extends WrittenBookItem {
         } else if (guardians) {
             pages.addAll(com.abyssredemption.absmod.boss.GuardianJournal.pages(player));
         } else {
-            for (int i = 1; i <= 172; ++i)
+            for (int i = 1; i <= 178; ++i)
                 pages.add(Filterable.passThrough(Component.translatable("guide.absmod.page." + i)));
         }
         var title = expeditions ? "异界远征" : landmarks ? "六境拾珍" : guardians ? "樱境九守" : "猫咪观察手册";

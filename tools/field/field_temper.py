@@ -71,15 +71,23 @@ def check_hud_frame(name, pixels):
           f"{name}: expected {expected} rose accent rows from y=24, found {len(rows)}")
 
 
-def inspect(folder, jar, prior, hud_check=False, guard_check=False, arrow_check=False, clock_check=False, realtime=False):
+def inspect(folder, jar, prior, hud_check=False, guard_check=False, arrow_check=False, clock_check=False, realtime=False,
+            edge_check=None):
     log = run.read(folder / "qa.log")
-    check("PATROL_FAIL" not in log and "CALIBRATION_PASS hits=6" in log and "CAL_GEAR arrows=9 mastery=1,3,1,1" in log,
-          f"Incomplete trial {folder.name}")
     for dep in (folder / "mods").glob("*.jar"):
         if dep.name.startswith("absmod-neoforge-"):
             check(run.digest(dep) == run.digest(jar), "Mismatched artifact")
     check(len(list((folder / "mods").glob("absmod-neoforge-*.jar"))) == 1, "Expected one release")
     rows = re.findall(r"(?m)^CAL_STATE (\w+) phase=(\w+) personal=(\d+) ftb=(\d+)", log)
+    if edge_check:
+        import verify_trial_edge as edge
+        edge.inspect_edge(folder, log, rows, STAMPS, edge_check)
+        inspect_frames(folder, prior, edge.FRAMES, {"edge-04-closed", "edge-05-quiet"}, False)
+        print("FIELD_EDGE_PASS", folder.name, edge_check, "press=5980 result=complete" if edge_check == "early"
+              else "press=5981 result=expired", "ticks=23 kills=1 points=1 frames=5")
+        return
+    check("PATROL_FAIL" not in log and "CALIBRATION_PASS hits=6" in log and "CAL_GEAR arrows=9 mastery=1,3,1,1" in log,
+          f"Incomplete trial {folder.name}")
     if realtime:
         elapsed = re.findall(r"(?m)^CAL_REALTIME ticks=6000 elapsedMs=(\d+)$", log)
         check(len(elapsed) == 1 and int(elapsed[0]) >= 299000, "Missing normal-speed trial evidence")
@@ -115,10 +123,19 @@ def inspect(folder, jar, prior, hud_check=False, guard_check=False, arrow_check=
     personal = read_table(data)
     for stamp in STAMPS:
         check(personal.get("absmod:progression/field_temper/" + stamp, {}).get("done") is True, "Missing " + stamp)
-    hashes = {}
     if hud_check:
         check_hud_log(log)
     frames = FRAMES + (list(HUD_FRAMES) if hud_check else [])
+    inspect_frames(folder, prior, frames, {"02-cancel", "07-clear", "08-all"}, hud_check)
+    print("FIELD_TEMPER_PASS", folder.name, f"states={len(states)} ores=6 kills=6 classes=4 realms=3 quests=6 frames={len(frames)}")
+    if guard_check:
+        print("FIELD_GUARDS_PASS", folder.name, "wrongPick duplicate" + (" delayedArrow" if arrow_check else ""))
+    if hud_check:
+        print("FIELD_HUD_PASS", folder.name, "gui=320x240 key=F24 input=8 states=6 stripe=57,24,0,24,0,24,57")
+
+
+def inspect_frames(folder, prior, frames, hidden, hud_check):
+    hashes = {}
     check(set(frames) == {f.stem for f in (folder / "screenshots").glob("*.png")}, "Unexpected frames")
     for name in frames:
         source = folder / "screenshots" / (name + ".png")
@@ -126,7 +143,7 @@ def inspect(folder, jar, prior, hud_check=False, guard_check=False, arrow_check=
             check(shot.size == (960, 720), "Wrong frame size")
             # The two-pixel rose bar starts one GUI pixel inside the panel. No image is modified.
             pixels = shot.convert("RGB")
-            active = name not in ("02-cancel", "07-clear", "08-all")
+            active = name not in hidden
             if hud_check and (name in HUD_FRAMES or name == "01-active"):
                 check_hud_frame(name, pixels)
                 active = name not in ("hud-02-debug", "hud-04-hidden")
@@ -139,11 +156,6 @@ def inspect(folder, jar, prior, hud_check=False, guard_check=False, arrow_check=
         check(hashes == read_table(record), "Altered screenshot collection")
     else:
         run.write(record, json.dumps(hashes, indent=2) + "\n")
-    print("FIELD_TEMPER_PASS", folder.name, f"states={len(states)} ores=6 kills=6 classes=4 realms=3 quests=6 frames={len(frames)}")
-    if guard_check:
-        print("FIELD_GUARDS_PASS", folder.name, "wrongPick duplicate" + (" delayedArrow" if arrow_check else ""))
-    if hud_check:
-        print("FIELD_HUD_PASS", folder.name, "gui=320x240 key=F24 input=8 states=6 stripe=57,24,0,24,0,24,57")
 
 
 def main():
@@ -154,6 +166,8 @@ def main():
     clock = parser.add_mutually_exclusive_group()
     clock.add_argument("--clock-check", action="store_true", help="Sprint the server through a 6000-tick timeout")
     clock.add_argument("--real-time", action="store_true", help="Wait through the same timeout at normal server speed")
+    clock.add_argument("--edge-check", choices=("early", "late"),
+                       help="One controlled return at tick 5980 (success) or 5981 (expiry) in a fresh world")
     parser.add_argument("--hud-check", action="store_true",
                         help="Also test the temporary F24 fold binding and hidden F3/F1 input at 320 x 240")
     parser.add_argument("--guard-check", action="store_true", help="Break natural opal with stone and reject a second copy of the returning weapon")
@@ -162,11 +176,13 @@ def main():
     action.add_argument("--compile-only", action="store_true")
     action.add_argument("--verify")
     args = parser.parse_args()
+    if args.edge_check and (args.hud_check or args.guard_check or args.arrow_check):
+        parser.error("--edge-check runs a separate single-blade trial without HUD/guard/arrow checks")
     args.clock_check |= args.real_time
     if args.verify:
         check(re.fullmatch(r"\d{13}", args.verify), "Expected a session id")
         inspect(BASE / args.verify, args.jar, True, args.hud_check, args.guard_check or args.arrow_check, args.arrow_check,
-                args.clock_check, args.real_time)
+                args.clock_check, args.real_time, args.edge_check)
         return
     java_tools()
     run.TESTS = BASE
@@ -180,6 +196,8 @@ def main():
     props = ["-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8", f"-Dabsmod.patrolField=absmod-patrol-{base.name}",
              f"-Dabsmod.patrolLanguage={args.lang}", "-Dabsmod.patrolReopen=false", "-Dabsmod.fieldTemperTest=true",
              "-Dabsmod.patrolGun=true", "-Dabsmod.patrolJournal=true"]
+    if args.edge_check:
+        props.append("-Dabsmod.fieldTemperEdge=" + args.edge_check)
     if args.real_time:
         props.append("-Dabsmod.fieldTemperRealtime=true")
     if args.clock_check:
@@ -196,7 +214,7 @@ def main():
             print(line, flush=True)
     check(code == 0, f"See {base / 'qa.log'}")
     inspect(base, args.jar, False, args.hud_check, args.guard_check or args.arrow_check, args.arrow_check,
-            args.clock_check, args.real_time)
+            args.clock_check, args.real_time, args.edge_check)
 
 
 if __name__ == "__main__":

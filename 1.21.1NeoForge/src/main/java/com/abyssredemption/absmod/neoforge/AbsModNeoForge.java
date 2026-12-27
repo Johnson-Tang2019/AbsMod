@@ -21,6 +21,7 @@ public final class AbsModNeoForge {
         MENUS.register("resonance", () -> ResonanceMenu.TYPE);
         MENUS.register("commissions", () -> com.abyssredemption.absmod.commission.CommissionMenu.TYPE);
         MENUS.register("tempering", () -> com.abyssredemption.absmod.growth.TemperingMenu.TYPE);
+        MENUS.register("mineral_step", () -> com.abyssredemption.absmod.growth.MineralStepMenu.TYPE);
         MENUS.register("blade_color", () -> com.abyssredemption.absmod.growth.BladeColorMenu.TYPE);
         MENUS.register("supply_plan", () -> com.abyssredemption.absmod.growth.SupplyPlanMenu.TYPE);
         MENUS.register("cat_journal", () -> com.abyssredemption.absmod.cat.CatJournalMenu.TYPE);
@@ -121,6 +122,7 @@ public final class AbsModNeoForge {
         com.abyssredemption.absmod.neoforge.growth.TemperingEvents.register(modEventBus);
         new NeoForgeCombatProbe(modEventBus);
         new com.abyssredemption.absmod.neoforge.journey.JourneyPinBridge(modEventBus);
+        new com.abyssredemption.absmod.neoforge.growth.MineralStepBridge(modEventBus);
         new com.abyssredemption.absmod.neoforge.growth.BladeColorBridge(modEventBus);
         com.abyssredemption.absmod.neoforge.growth.FieldTemperBridge.register(modEventBus);
         COMPONENTS.register(modEventBus);

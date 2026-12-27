@@ -2,7 +2,17 @@
 
 English | [简体中文](README.zh-CN.md)
 
-**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 172 pages plus five journals for guardians (33 pages), landmarks (15), expeditions (22), patrols (6) and trial scores (8). The optional FTB pack contains 265 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
+**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 178 pages plus five journals for guardians (33 pages), landmarks (15), expeditions (22), patrols (6) and trial scores (8). The optional FTB pack contains 271 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
+
+## 0.31.0 · Mineral Steps
+
+A personal field trial unlocks a movement skill. Finish one in the Overworld for **Dawn Dash**, in the Nether for **Ember Sidestep** with fire resistance, or in the End for **Tide Leap** with slow falling. You can use unlocked forms outside their home realm.
+
+1. Craft an Ember Honing File with two Ember Silver Ingots, one Dawn Opal and one stick. Stand and use the guide in air with the file in your offhand. Choose a form with 1–3 or disable with 0.
+2. Hold a Temper I or better class weapon on dry ground. Tap **X** to move. The forms share a six-second cooldown. Rebind in Controls.
+3. Try to earn a mastery kill with that same weapon within three seconds. Fire after stepping. The guide covers this on pages 173–178. Use paper offhand for your personal Steps tab or search FTB for Mineral Steps.
+
+[In-game views](art/validation/0.31/README.md) · [Rules](docs/MINERAL_STEPS.md) · [Field tests](docs/MINERAL_STEP_FIELD.md)
 
 ## 0.30.0 · Field trial
 
@@ -165,7 +175,7 @@ The Milkshake Tray displays up to four drinks for anyone to take. Right-click a 
 
 ## Build and run
 
-Install JDK 25 for Gradle and JDK 21 for the game. Import the repository root in your IDE. The root build produces `1.21.1NeoForge/build/libs/absmod-neoforge-0.30.0+1.21.1.jar`.
+Install JDK 25 for Gradle and JDK 21 for the game. Import the repository root in your IDE. The root build produces `1.21.1NeoForge/build/libs/absmod-neoforge-0.31.0+1.21.1.jar`.
 
 ```powershell
 ./gradlew.bat build

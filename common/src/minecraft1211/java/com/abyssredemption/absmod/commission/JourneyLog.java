@@ -90,7 +90,13 @@ public final class JourneyLog {
                     row("field_temper/complete", "absmod:field_guide", 169),
                     row("field_temper/overworld", "absmod:dawn_opal", 170),
                     row("field_temper/nether", "absmod:ember_silver_ingot", 171),
-                    row("field_temper/end", "absmod:star_tide_crystal", 172)));
+                    row("field_temper/end", "absmod:star_tide_crystal", 172)),
+            List.of(row("mineral_step/first", "absmod:ember_honing_file", 173),
+                    row("mineral_step/dawn", "absmod:dawn_opal", 174),
+                    row("mineral_step/ember", "absmod:ember_silver_ingot", 175),
+                    row("mineral_step/tide", "absmod:star_tide_crystal", 176),
+                    row("mineral_step/complete", "absmod:aurora_geode", 177),
+                    row("mineral_step/follow_up", "absmod:meow_blade", 178)));
 
     static Status status(ServerPlayer player, ResourceLocation id) {
         var holder = player.server.getAdvancements().get(id);

@@ -1,4 +1,4 @@
-"""Photograph seven Simplified Chinese FTB panels without awarding progress."""
+"""Photograph localized FTB panels without awarding progress."""
 
 import argparse
 import json
@@ -11,7 +11,8 @@ import run
 from verify import check, read_table
 
 
-IDS = "4A 8D 8E 8F 90 91 92".split()
+ORIGINAL = "4A 8D 8E 8F 90 91 92".split()
+IDS = ORIGINAL + "93 94 95 96 97 98".split()
 BASE = run.ROOT / "build/field/quest-visual"
 QUESTS = run.ROOT / "quest-packs/ftb-1.21.1/config/ftbquests/quests"
 
@@ -39,7 +40,7 @@ def structure(chapter):
     return chapter["id"], [(q["id"], [task(t) for t in q.get("tasks", [])]) for q in chapter["quests"]]
 
 
-def verify_pack(root, original):
+def verify_pack(root, original, locale):
     files = root / "config/ftbquests/quests"
     snapshot = read_table(root / "quests.json")
     check(hashes(original) == snapshot, "Source quest pack differs from pre-launch capture")
@@ -53,17 +54,17 @@ def verify_pack(root, original):
                   "Changed chapter, task or criterion in " + rel)
         else:
             check(after[rel] == digest, "Changed quest file " + rel)
-    return read_table(files / "lang/zh_cn.snbt"), snapshot["lang/zh_cn.snbt"]
+    return read_table(files / f"lang/{locale}.snbt"), snapshot[f"lang/{locale}.snbt"]
 
 
-def verify_text(log, lang):
-    check(re.findall(r"(?m)^QUEST_VISUAL_PASS panels=(\d+)$", log) == [str(len(IDS))]
+def verify_text(log, lang, locale, ids):
+    check(re.findall(r"(?m)^QUEST_VISUAL_PASS panels=(\d+)$", log) == [str(len(ids))]
           and "QUEST_VISUAL_FAIL" not in log, "Missing successful FTB exit")
-    check(re.findall(r"(?m)^QUEST_PHOTO quest-(\w+)$", log) == IDS, "Bad screenshot order")
-    check(f"received translation table zh_cn (with {len(lang)} entries)" in log, "FTB locale mismatch")
+    check(re.findall(r"(?m)^QUEST_PHOTO quest-(\w+)$", log) == ids, "Bad screenshot order")
+    check(f"received translation table {locale} (with {len(lang)} entries)" in log, "FTB locale mismatch")
     details = re.findall(r"(?m)^QUEST_VIEW (\w+) gui=(\d+)x(\d+) box=(\d+)x(\d+) "
                          r"body=(\d+)x(\d+) content=(\d+) name=(.*)$", log)
-    check([row[0] for row in details] == IDS, "Incomplete or duplicate FTB panel measurements")
+    check([row[0] for row in details] == ids, "Incomplete or duplicate FTB panel measurements")
     for tag, *sizes, title in details:
         key = "quest.56D0715C110000" + tag
         check(title == lang[key + ".title"], "Different title for " + tag)
@@ -78,7 +79,8 @@ def verify_text(log, lang):
 def verify_progress(root):
     world = root / "saves" / ("absmod-quest-visual-" + root.name)
     flags, = (world / "advancements").glob("*.json")
-    check(not any(key.startswith(("absmod:progression/field_temper/", "absmod:progression/tempering/"))
+    check(not any(key.startswith(("absmod:progression/field_temper/", "absmod:progression/tempering/",
+                                   "absmod:progression/mineral_step/"))
                   for key in read_table(flags)), "Triggered gameplay advancement")
     team, = (world / "ftbquests").glob("*.snbt")
     data = read_table(team)
@@ -92,17 +94,19 @@ def verify(root, jar, original, *, reviewing):
     installed, = (root / "mods").glob("absmod-neoforge-*.jar")
     if jar is not None:
         check(run.digest(jar) == files[installed.name], "Different packaged mod")
-    lang, sha = verify_pack(root, original)
-    verify_text(run.read(root / "qa.log"), lang)
+    ids = ORIGINAL if reviewing and installed.name.startswith("absmod-neoforge-0.30.") else IDS
+    locale, = re.findall(r"(?m)^lang:(en_us|zh_cn)$", run.read(root / "options.txt"))
+    lang, sha = verify_pack(root, original, locale)
+    verify_text(run.read(root / "qa.log"), lang, locale, ids)
     verify_progress(root)
     photos = sorted((root / "screenshots").glob("*.png"))
-    check([p.stem for p in photos] == ["quest-" + tag for tag in IDS], "Missing FTB screenshots")
+    check([p.stem for p in photos] == ["quest-" + tag for tag in ids], "Missing FTB screenshots")
     for p in photos:
         raw = p.read_bytes()
         check(raw.startswith(b"\x89PNG\r\n\x1a\n") and raw.endswith(b"IEND\xae\x42\x60\x82")
               and len(raw) > 5000, "Incomplete image " + p.name)
     catalog = {p.name: run.digest(p) for p in photos}
-    check(len(set(catalog.values())) == len(IDS), "Repeated image")
+    check(len(set(catalog.values())) == len(ids), "Repeated image")
     if reviewing:
         check(read_table(root / "images.json") == catalog, "Changed screenshots")
     else:
@@ -110,13 +114,14 @@ def verify(root, jar, original, *, reviewing):
             json.dump(catalog, out, indent=2)
             out.write("\n")
     print("QUEST_VISUAL_VERIFIED", root.name, "jar=" + files[installed.name][:12],
-          "panels=" + str(len(IDS)), "zh_cn=" + str(len(lang)), "lang_sha=" + sha, flush=True)
+          "panels=" + str(len(ids)), locale + "=" + str(len(lang)), "lang_sha=" + sha, flush=True)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--jar", type=Path, help="Packaged candidate or expected JAR for a closed run")
     parser.add_argument("--quests", type=Path, help="Exported FTB quests directory to use or compare")
+    parser.add_argument("--lang", choices=("zh_cn", "en_us"), default="zh_cn")
     parser.add_argument("--wide", action="store_true", help="Use 1650x1050 instead of 1320x816 at GUI scale 3")
     parser.add_argument("--timeout", type=int, default=340)
     mode = parser.add_mutually_exclusive_group()
@@ -145,10 +150,10 @@ def main():
     snapshot = hashes(original)
     check(snapshot == hashes(source), "Different FTB copy")
     run.write(base / "quests.json", json.dumps(snapshot, indent=2) + "\n")
-    print("QUEST_VISUAL_PACK", snapshot["lang/zh_cn.snbt"], flush=True)
-    run.write(base / "options.txt", run.read(base / "options.txt") + "guiScale:3\n")
+    print("QUEST_VISUAL_PACK", snapshot[f"lang/{args.lang}.snbt"], flush=True)
+    run.write(base / "options.txt", run.read(base / "options.txt").replace("lang:zh_cn", "lang:" + args.lang) + "guiScale:3\n")
     props = ["-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8",
-             "-Dabsmod.questVisual=absmod-quest-visual-" + base.name]
+             "-Dabsmod.questVisual=absmod-quest-visual-" + base.name, "-Dabsmod.questLanguage=" + args.lang]
     if args.wide:
         props.append("-Dabsmod.questWide=true")
     code, log = run.launch_client(base, lib, classes, cfg, props, args.timeout)

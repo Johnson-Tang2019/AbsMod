@@ -3,7 +3,7 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.146'
 }
 group = 'com.abyssredemption.absmod'
-version = '0.30.0+1.21.1'
+version = '0.31.0+1.21.1'
 base.archivesName = 'absmod-neoforge'
 java {
     toolchain.languageVersion = JavaLanguageVersion.of(21)
@@ -135,6 +135,10 @@ if (providers.gradleProperty("spiritTransferPhase").isPresent()) {
 
 if (providers.gradleProperty("workshopTest").isPresent()) {
     sourceSets.main.java.srcDir "src/workshoptest/java"
+    def release = new groovy.json.JsonSlurper().parse(file("../docs/RELEASE_1211.json"))
+    def chapter = new groovy.json.JsonSlurper().parse(file("../quest-packs/ftb-1.21.1/config/ftbquests/quests/chapters/absmod_progression.snbt"))
+    if (chapter.quests.size() != release.main_quests) throw new GradleException("FTB export and release manifest disagree")
+    neoForge.runs.client.systemProperty "absmod.workshopQuestIds", chapter.quests.collect { it.id }.join(",")
     dependencies { compileOnly fileTree(dir: "run/mods", include: "*.jar") }
 }
 

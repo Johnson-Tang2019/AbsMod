@@ -73,6 +73,8 @@ public final class JourneyHints {
             case "review.overworld" -> GuardianHints.region(player, Level.OVERWORLD);
             case "review.nether" -> GuardianHints.region(player, Level.NETHER);
             case "review.end" -> GuardianHints.region(player, Level.END);
+            case "mineral_step.first", "mineral_step.dawn", "mineral_step.ember", "mineral_step.tide",
+                    "mineral_step.complete", "mineral_step.follow_up" -> StepHints.hint(player, entry.key());
             case "field_temper.sample", "field_temper.defeat", "field_temper.complete",
                     "field_temper.overworld", "field_temper.nether", "field_temper.end" ->
                     com.abyssredemption.absmod.survey.FieldTemperHints.hint(player, entry.key());

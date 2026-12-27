@@ -9,6 +9,7 @@
     "PlayerListSaveInvoker",
     "ResonancePlayerStorageMixin",
     "ServerStorageAccessor",
+    "MiningStateAccessor",
     "LivingDamageMixin",
     "ServerAttackPacketMixin",
     "BladeDurabilityMixin",

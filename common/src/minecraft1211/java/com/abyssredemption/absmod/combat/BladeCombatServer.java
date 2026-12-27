@@ -67,6 +67,12 @@ public final class BladeCombatServer {
         this.attackAllowed = attackAllowed;
     }
 
+    /** Read-only access for actions that conflict with the committed heavy windup. */
+    public boolean windingUp(ServerPlayer player) {
+        var state = players.get(player.getUUID());
+        return state != null && state.heavyPending;
+    }
+
     public void enable(ServerPlayer player, boolean enabled) {
         State state = players.computeIfAbsent(player.getUUID(), id -> new State());
         state.tracing = enabled;

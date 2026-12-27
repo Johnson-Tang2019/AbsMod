@@ -28,7 +28,7 @@ import net.neoforged.neoforge.common.NeoForge;
 public final class QuestVisualField {
     private static final long CHAPTER = 0x1C4E810187B7DDC2L;
     private static final long GROUP = 0x56D0715C11000000L;
-    private static final int[] IDS = {0x4A, 0x8D, 0x8E, 0x8F, 0x90, 0x91, 0x92};
+    private static final int[] IDS = {0x4A, 0x8D, 0x8E, 0x8F, 0x90, 0x91, 0x92, 0x93, 0x94, 0x95, 0x96, 0x97, 0x98};
     private final String world = System.getProperty("absmod.questVisual", "");
     private final boolean wide = Boolean.getBoolean("absmod.questWide");
     private boolean opened, done;
@@ -51,7 +51,7 @@ public final class QuestVisualField {
         check(dir.getParent().endsWith("build/field/quest-visual")
                 && world.equals("absmod-quest-visual-" + dir.getFileName()) && Files.notExists(dir.resolve("saves").resolve(world))
                 && Files.isRegularFile(dir.resolve("profile.json")), "Not a new isolated profile");
-        check(mc.getLanguageManager().getSelected().equals("zh_cn"), "Wrong locale");
+        check(mc.getLanguageManager().getSelected().equals(System.getProperty("absmod.questLanguage", "zh_cn")), "Wrong locale");
         opened = true;
         mc.options.pauseOnLostFocus = false;
         mc.options.tutorialStep = TutorialSteps.NONE;

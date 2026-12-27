@@ -1785,7 +1785,8 @@
     "Switch the lens to your main hand. Sneak-use in air to select Dawn Opal Ore. Stand upright and right-click air. The lens searches 16 blocks around you. The ore must be 24–96 blocks from camp, including elevation. Wait 5 seconds between scans.",
     "Wait for an echo to be logged. Use an iron pickaxe or better to mine natural Dawn Opal Ore or its deepslate variant yourself. The block must be within 5 blocks of the last valid echo and still 24–96 blocks from camp. Placed ore does not count.",
     "Keep a Dawn Opal or intact ore in your inventory or offhand. Use the wayfinder for directions. Within 3 blocks of camp, stand upright and right-click air with the wayfinder in your main hand. You keep the sample.",
-    "Optional help. Stand and use the guide in air with paper offhand. In My journal, open the Field tab. Pin an unfinished goal, then close the book to see the next step."
+    "Optional help. Stand and use the guide in air with paper offhand. In My journal, open the Field tab. Pin an unfinished goal, then close the book to see the next step.",
+    "If a patrol is active, remove the lantern from your offhand before reporting an ore sample."
   ],
   "quest.56D0715C11000079.title": "Survey · Ember Silver",
   "quest.56D0715C11000079.quest_desc": [
@@ -1793,14 +1794,16 @@
     "Leave combat for 15 seconds. Find safe, dry, solid ground away from lava with two clear blocks above. With the Rose Wayfinder in your main hand and the Vein Lens offhand, sneak and right-click air to set camp. Avoid moving the mark during the trip.",
     "Hold the lens in your main hand. Sneak-use in air to select Ember Silver Ore. Stand upright and right-click air to scan 16 blocks around you. The ore must be 24–96 blocks from camp, including height.",
     "Once an echo is logged, mine natural Ember Silver Ore within 5 blocks of the last valid echo and 24–96 blocks from camp. Save Raw Ember Silver or intact ore from Silk Touch. Ingots do not count.",
-    "Return to within 3 blocks of your Nether camp with the sample in your inventory or offhand. Stand upright and right-click air with the wayfinder in your main hand. You can smelt the sample after reporting."
+    "Return to within 3 blocks of your Nether camp with the sample in your inventory or offhand. Stand upright and right-click air with the wayfinder in your main hand. You can smelt the sample after reporting.",
+    "If a patrol is active, remove the lantern from your offhand before reporting an ore sample."
   ],
   "quest.56D0715C1100007A.title": "Survey · Star Tide",
   "quest.56D0715C1100007A.quest_desc": [
     "Bring a Rose Wayfinder, a Vein Lens and a diamond pickaxe or better. Visit a large outer island in fresh End highlands or midlands. Search end stone at Y 28–70. The central island has no Star Tide Ore.",
     "Stay clear of the void. Leave combat for 15 seconds and stand on a safe, dry full block with two clear blocks above. Hold the Rose Wayfinder in your main hand and the Vein Lens offhand. Sneak and right-click air to set camp. Each dimension has its own mark. A new location replaces the old one.",
     "Hold the lens in your main hand. Sneak-use in air to select Star Tide Ore, then stand upright and right-click air to scan 16 blocks. Find ore 24–96 blocks from camp, including height. Once an echo is logged, mine natural Star Tide Ore within 5 blocks of the last valid echo and still 24–96 blocks from camp.",
-    "Bring a Star Tide Crystal or intact ore to within 3 blocks of your End camp. Stand upright and right-click air with the wayfinder in your main hand. You keep the sample. A Star Tide Shuttle can help you travel, but you still need to report with the wayfinder."
+    "Bring a Star Tide Crystal or intact ore to within 3 blocks of your End camp. Stand upright and right-click air with the wayfinder in your main hand. You keep the sample. A Star Tide Shuttle can help you travel, but you still need to report with the wayfinder.",
+    "If a patrol is active, remove the lantern from your offhand before reporting an ore sample."
   ],
   "quest.56D0715C1100007B.title": "Solo victory",
   "quest.56D0715C1100007B.quest_desc": [
@@ -1951,7 +1954,7 @@
   ],
   "quest.56D0715C1100008F.title": "Field trial · Return to site",
   "quest.56D0715C1100008F.quest_desc": [
-    "Start with a Temper I weapon in your pack and use the guide with a Vein Lens offhand. Mine, then earn a mastery kill near the ore.",
+    "Start with a weapon at Temper I or higher in your pack and use the guide with a Vein Lens offhand. Mine, then earn a mastery kill near the ore.",
     "Return within 4 blocks of the first site. Hold the very same weapon with the lens offhand. Crouch on the ground in one block for 20 ticks without using items.",
     "Standing up, swapping gear or leaving your block resets the hold. Finish in 5 minutes. Guide p. 169."
   ],
@@ -1975,5 +1978,44 @@
     "Carry a Temper I or better weapon. Stand and use the guide with a Vein Lens offhand. Mine the ore, then earn a mastery kill nearby.",
     "Return within 4 blocks with the same weapon and the lens offhand. Crouch on the ground for 1 second. Finish in 5 minutes. Changing dimensions, dying or leaving ends the run.",
     "See guide pp. 167–169 and 172."
+  ],
+  "quest.56D0715C11000093.title": "Mineral Steps · First Footfall",
+  "quest.56D0715C11000093.quest_desc": [
+    "Finish any field trial in Survival or Adventure. See guide pp. 167–172.",
+    "Craft an Ember Honing File with 2 Ember Silver Ingots, 1 Dawn Opal and 1 stick.",
+    "Stand and use the guide in air with the file offhand. Select an unlocked form and close. Keep the file.",
+    "Hold any Temper I+ class weapon. Tap X on dry land. Rebind in Controls. All forms share 6s. Selecting alone does not count."
+  ],
+  "quest.56D0715C11000094.title": "Mineral Steps · Dawn Dash",
+  "quest.56D0715C11000094.quest_desc": [
+    "Earn the Overworld field trial stamp. Stand and use the guide with an Ember Honing File offhand. Press 1, then Esc.",
+    "Hold a Temper I+ weapon on dry ground. Move and tap X to dash, or tap X alone to dash forward. Check for cliffs.",
+    "One successful dash counts, even without a target. All forms share 6s. Guide p. 174."
+  ],
+  "quest.56D0715C11000095.title": "Mineral Steps · Ember Sidestep",
+  "quest.56D0715C11000095.quest_desc": [
+    "Earn the Nether field trial stamp. Stand and use the guide with an Ember Honing File offhand. Press 2, then Esc.",
+    "Hold a Temper I+ weapon. On land, hold left or right and tap X to sidestep. Otherwise you retreat. Check behind you.",
+    "Fire resistance lasts about 2s. Practice safely in the Overworld. Guide p. 175."
+  ],
+  "quest.56D0715C11000096.title": "Mineral Steps · Tide Leap",
+  "quest.56D0715C11000096.quest_desc": [
+    "Earn the End field trial stamp. Stand and use the guide with an Ember Honing File offhand. Press 3, then Esc.",
+    "Hold a Temper I+ weapon. Tap X on land to leap in place or while moving. Leave headroom.",
+    "Slow falling lasts about 2s. You cannot trigger it in midair. You can take fall damage after it ends. Avoid the void. Guide p. 176."
+  ],
+  "quest.56D0715C11000097.title": "Mineral Steps · Across Three Realms",
+  "quest.56D0715C11000097.quest_desc": [
+    "Pass all three realm trials yourself. Shared FTB checks cannot unlock forms.",
+    "Stand and use the guide with an Ember Honing File offhand. Use 1–3 to select, 0 to disable. Close the menu.",
+    "Hold a Temper I+ weapon and tap X on land. Use all three forms once. Swapping keeps the shared 6s cooldown.",
+    "Leave the arena. Stop mining, charging or drilling. Use the guide with paper offhand to check My Journal. Guide p. 177."
+  ],
+  "quest.56D0715C11000098.title": "Mineral Steps · Step and Strike",
+  "quest.56D0715C11000098.quest_desc": [
+    "Pass any field trial. Use the guide with an Ember Honing File offhand and select a form. Hold a Temper I+ weapon.",
+    "Weaken a hostile target that grants mastery. Tap X on land, then earn a mastery kill within 3s with that same weapon.",
+    "Fire arrows or rounds after stepping. Keep the weapon in hand, stay in the same dimension and keep your form.",
+    "The step deals no damage or extra mastery. One form is enough. Guns are optional. Guide p. 178."
   ]
 }

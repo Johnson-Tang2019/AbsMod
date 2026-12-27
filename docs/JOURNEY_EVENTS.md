@@ -58,3 +58,7 @@ public final class JourneyObserver {
 - 实机夹具在进入世界前分别监听原版条件与新通知，限定 `survey/*`。核对名单 36 个独立条目、首次路线 12 个真实条件与 12 个通知逐项对应、同一人的 UUID、三维度和游戏刻。第二次打开原存档应为 0 个新增矿脉条件和 0 个矿脉通知。首次查看面板的 `commissions/open` 不计入 12 项。
 - 单人实机场次 `1798344351370` 使用 0.20.0 候选 b，JAR SHA-256 为 `54ce99ae8fe9fca62e2d7d1492fc97b21d2b1ddd0d29641da25651818fcbd8c3`。在 `build/season20/vein-route/1798344351370/` 的 `initial.log` 和 `reopen.log` 中，简中首次运行报告 `ROUTE_JOURNEY_EVENTS emitted=12 native=12 entries=36 reopen=false`，英文重开报告 `ROUTE_JOURNEY_EVENTS emitted=0 native=0 entries=36 reopen=true`。下界焰银记录在第 192 刻，末地星潮在第 730 刻，主世界的 `star` 与 `aurora` 同在第 1069 刻，两个印记都被保留。
 - 同一玩家的 12 项个人进度、12 项 FTB 任务与背包、经验在重开时保持。夹具为操作测试搭建站台、摆放矿石样本并辅助跨维度移动，没有直接授予任务或进度。自然矿脉另见[矿脉取样](ORE_SURVEY.md)。本记录不覆盖多人实战、未接入的协作玩法或任意第三方订阅实现。
+
+### 0.31 的足迹扩展
+
+追加 `mineral_step` 六项后为 12 签共 72 项。签页以 6 签为一组，只影响客户端导航。同步编号保留 `page * 6 + row` 的原顺序，存档中仍是进度 ID。`1798383094060` 从简中采矿到英文重开，原版采样进度 12 条，对应事件 12 条，重开均为 0。此场次只观察 `survey/*`，步法自身的原版进度与 FTB 在另一个世界验收。
