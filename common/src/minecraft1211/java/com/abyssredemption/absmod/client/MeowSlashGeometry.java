@@ -1,6 +1,7 @@
 package com.abyssredemption.absmod.client;
 
 import com.abyssredemption.absmod.client.animation.BladeChoreography;
+import com.abyssredemption.absmod.growth.BladeColor;
 import com.abyssredemption.absmod.network.BladeSwingStyle;
 import net.minecraft.world.phys.Vec3;
 
@@ -14,7 +15,18 @@ public final class MeowSlashGeometry {
     private MeowSlashGeometry() {}
 
     public record Slash(Vec3 origin, Vec3 right, Vec3 forward, Vec3 up,
-                        float age, float scale, int direction, BladeSwingStyle style, float strike, int rank) {
+                        float age, float scale, int direction, BladeSwingStyle style, float strike, int rank,
+                        BladeColor color) {
+        public Slash {
+            if (style != BladeSwingStyle.NORMAL || color == null || color == BladeColor.AURORA)
+                color = BladeColor.ORIGINAL;
+        }
+
+        public Slash(Vec3 origin, Vec3 right, Vec3 forward, Vec3 up, float age, float scale,
+                     int direction, BladeSwingStyle style, float strike, int rank) {
+            this(origin, right, forward, up, age, scale, direction, style, strike, rank, BladeColor.ORIGINAL);
+        }
+
         public Slash(Vec3 origin, Vec3 right, Vec3 forward, Vec3 up, float age, float scale,
                      int direction, BladeSwingStyle style) {
             this(origin, right, forward, up, age, scale, direction, style, style.isHeavy() ? 2.5F : 3.5F, 0);
@@ -26,6 +38,42 @@ public final class MeowSlashGeometry {
 
         double angle(double t, float progress) {
             return (t - .5) * sweep() + Math.max(0, progress - .27) * .48;
+        }
+    }
+
+    /** RGB only. Alpha, geometry and shader-friendly quad grouping stay in the existing emitters. */
+    private record Palette(int base, int body, int edge, int halo, int crossing, int ripple, int thread,
+                           int petal, int core, int seam, int paw) {
+        // Preserve all original sample colors exactly, including the accents on a tempered weapon.
+        private static final Palette ORIGINAL = new Palette(0xFF52A0, 0xFF70B5, 0xFFD1E8, 0xFF4599, 0xFFB8DA,
+                0xFF77BA, 0xFF8EC7, 0xFFBBDD, 0xFFF3F8, 0xFF94C8, 0xFFC9E3);
+        private static final Palette DAWN = derive(0xFF8FA6, 0xFFBE92, 0xFFF3CB);
+        private static final Palette EMBER = derive(0xF3447E, 0xFF806B, 0xFFE3B1);
+        private static final Palette TIDE = derive(0x9867EF, 0x91B7FF, 0xDAFAFF);
+
+        static Palette of(BladeColor color) {
+            return switch (color) {
+                case DAWN -> DAWN;
+                case EMBER -> EMBER;
+                case TIDE -> TIDE;
+                default -> ORIGINAL;
+            };
+        }
+
+        // Match the existing highlight relationships once per palette, never per vertex.
+        private static Palette derive(int base, int body, int edge) {
+            return new Palette(base, body, edge, mix(base, 0, 6), mix(body, edge, 74),
+                    mix(body, edge, 8), mix(body, edge, 31), mix(body, edge, 77),
+                    mix(edge, 0xFFFFFF, 74), mix(body, edge, 37), mix(body, edge, 92));
+        }
+
+        private static int mix(int a, int b, int percent) {
+            int result = 0;
+            for (int shift = 0; shift <= 16; shift += 8) {
+                int left = (a >>> shift) & 255, right = (b >>> shift) & 255;
+                result |= ((left * (100 - percent) + right * percent + 50) / 100) << shift;
+            }
+            return result;
         }
     }
 
@@ -87,24 +135,25 @@ public final class MeowSlashGeometry {
         float fade = (1 - after) * (1 - .74F * after);
         var right = cameraRight.scale(slash.direction());
         // Camera-facing paw prints follow the world-space arc and dissolve from heel to toes.
-        if (!reduced) pawTrail(slash, progress, right, cameraUp, sink);
-        leadingEdge(slash, progress, fade, right, cameraUp, sink);
+        var palette = Palette.of(slash.color());
+        if (!reduced) pawTrail(slash, progress, right, cameraUp, palette, sink);
+        leadingEdge(slash, progress, fade, right, cameraUp, palette, sink);
         if (slash.style() != BladeSwingStyle.NORMAL) {
             emitDark(slash, progress, fade, sink);
             return;
         }
-        // Saturated cherry-blossom pink remains distinct beneath the pale luminous edge.
-        ribbon(slash, progress, fade * (conservative ? .16F : .24F), 1.60, 0.78, 0.0, 0xFF52A0, sink);
-        ribbon(slash, progress, fade * 0.72F, 1.80, 0.28, 0.6, 0xFF70B5, sink);
-        ribbon(slash, progress, fade, 1.96, 0.085, 0.0, 0xFFD1E8, sink);
+        // The three main ribbons share the menu swatch's base, body and edge.
+        ribbon(slash, progress, fade * (conservative ? .16F : .24F), 1.60, 0.78, 0.0, palette.base(), sink);
+        ribbon(slash, progress, fade * 0.72F, 1.80, 0.28, 0.6, palette.body(), sink);
+        ribbon(slash, progress, fade, 1.96, 0.085, 0.0, palette.edge(), sink);
         if (reduced) return;
         // An expanding halo and two raised crossing ribbons give the sweep volume.
-        if (!conservative) ribbon(slash, progress, fade * 0.16F, 2.05 + progress * .30, .88 - progress * .35, .4, 0xFF4599, sink);
-        ribbon(slash, progress, fade * 0.72F, 2.16, 0.045, 2.2, 0xFFB8DA, sink);
-        ribbon(slash, progress, fade * 0.48F, 1.76, 0.15, 4.8, 0xFF77BA, sink);
+        if (!conservative) ribbon(slash, progress, fade * 0.16F, 2.05 + progress * .30, .88 - progress * .35, .4, palette.halo(), sink);
+        ribbon(slash, progress, fade * 0.72F, 2.16, 0.045, 2.2, palette.crossing(), sink);
+        ribbon(slash, progress, fade * 0.48F, 1.76, 0.15, 4.8, palette.ripple(), sink);
         for (int i = 0; i < 6; i += conservative ? 3 : 1) {
             ribbon(slash, progress, fade * 0.65F, 1.30 + i * 0.18,
-                    0.035 + i * 0.012, 1.3 + i * 1.2, 0xFF8EC7, sink);
+                    0.035 + i * 0.012, 1.3 + i * 1.2, palette.thread(), sink);
         }
         // Rotating petal-shaped motes use the camera basis; the slash stays world-oriented.
         double front = slash.front();
@@ -118,7 +167,7 @@ public final class MeowSlashGeometry {
             double spin = i * 2.4 + progress * 3.0;
             Vec3 petalUp = cameraUp.scale(Math.cos(spin)).add(cameraRight.scale(Math.sin(spin)));
             Vec3 petalRight = cameraRight.scale(Math.cos(spin)).subtract(cameraUp.scale(Math.sin(spin)));
-            int color = color(0xFFBBDD, fade * (float) (0.65 + 0.35 * Math.sin(Math.PI * t)));
+            int color = color(palette.petal(), fade * (float) (0.65 + 0.35 * Math.sin(Math.PI * t)));
             vertex(point.add(petalUp.scale(size * 2.1)), color, sink);
             vertex(point.add(petalRight.scale(size)), color, sink);
             vertex(point.add(petalUp.scale(-size * 1.3)), color, sink);
@@ -127,11 +176,12 @@ public final class MeowSlashGeometry {
     }
 
     /** A moving white-hot tip, then one inner seam, a second crossing seam, and travelling star facets. */
-    private static void leadingEdge(Slash slash, float progress, float fade, Vec3 right, Vec3 up, VertexSink sink) {
-        boolean pink = slash.style() == BladeSwingStyle.NORMAL;
-        int core = pink ? 0xFFF3F8 : 0xEFE4FF;
-        int tint = pink ? 0xFF94C8 : 0xAE87FF;
-        double radius = (pink ? 1.96 : slash.style().isHeavy() ? 2.17 : 1.63) * (1 + progress * .10);
+    private static void leadingEdge(Slash slash, float progress, float fade, Vec3 right, Vec3 up,
+                                    Palette palette, VertexSink sink) {
+        boolean normal = slash.style() == BladeSwingStyle.NORMAL;
+        int core = normal ? palette.core() : 0xEFE4FF;
+        int tint = normal ? palette.seam() : 0xAE87FF;
+        double radius = (normal ? 1.96 : slash.style().isHeavy() ? 2.17 : 1.63) * (1 + progress * .10);
         double front = slash.front();
         double length = Math.min(front, .29);
         double start = front - length;
@@ -190,9 +240,9 @@ public final class MeowSlashGeometry {
         }
     }
 
-    private static void pawTrail(Slash slash, float progress, Vec3 right, Vec3 up, VertexSink sink) {
+    private static void pawTrail(Slash slash, float progress, Vec3 right, Vec3 up, Palette palette, VertexSink sink) {
         int count = slash.style().isHeavy() ? 5 : 3;
-        int rgb = slash.style() == BladeSwingStyle.NORMAL ? 0xFFC9E3 : 0xD3AAFF;
+        int rgb = slash.style() == BladeSwingStyle.NORMAL ? palette.paw() : 0xD3AAFF;
         for (int i = 0; i < count; i++) {
             float age = progress - i * 0.075F;
             if (age <= 0 || age >= 0.8F || .18 + i * .163 > slash.front()) continue;

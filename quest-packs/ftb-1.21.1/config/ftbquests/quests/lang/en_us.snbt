@@ -1719,19 +1719,22 @@
   "quest.56D0715C11000071.quest_desc": [
     "Craft an Aurora Geode with an amethyst block, Cherry Crystal, Rose Gold Ingot, Dawn Opal, Ember Silver Ingot and Star Tide Crystal. Use the existing recipes or mines for cherry and rose gold.",
     "Outside the arena, hold the geode in your main hand and one extra Dawn Opal offhand. Sneak-use in air for 180 seconds of Night Vision and Haste I. Normal use only checks progress.",
-    "Use survival or adventure. An existing effect in the pair protects the material. Wait until both expire before reuse. Colors share a 5-second cooldown."
+    "Use survival or adventure. An existing effect in the pair protects the material. Wait until both expire before reuse. Colors share a 5-second cooldown.",
+    "Your own successful tune unlocks Dawn. Stand and use the field guide with the Aurora Geode offhand to select a color. Free. Only your regular Meow Blade slashes change."
   ],
   "quest.56D0715C11000072.title": "Aurora II · Embers and tides",
   "quest.56D0715C11000072.quest_desc": [
     "Craft an Aurora Geode as shown on guide page 137. Hold 1 Ember Silver Ingot offhand. Smelt raw metal first.",
     "Hold the geode in your main hand and sneak-use in air outside the arena for 180 seconds of Fire Resistance and Water Breathing. Try a lava shore or flooded cavern.",
-    "Wait out the shared 5-second cooldown. If either effect is already present, both your effects and the ingot are kept."
+    "Wait out the shared 5-second cooldown. If either effect is already present, both your effects and the ingot are kept.",
+    "Your own successful tune unlocks Ember. Stand and use the field guide with the Aurora Geode offhand to select a color. Free. Only your regular Meow Blade slashes change."
   ],
   "quest.56D0715C11000073.title": "Aurora III · A step on starlight",
   "quest.56D0715C11000073.quest_desc": [
     "Use the geode recipe on guide page 137. Hold it in your main hand with an extra Star Tide Crystal offhand.",
     "Sneak-use in air outside the arena for 180 seconds of Slow Falling and Jump Boost I. Wait for existing effects to expire. Colors share a 5-second cooldown.",
-    "Useful for gullies and cliffs. Slow Falling cannot save you from the void. You can tune outside the End."
+    "Useful for gullies and cliffs. Slow Falling cannot save you from the void. You can tune outside the End.",
+    "Your own successful tune unlocks Tide. Stand and use the field guide with the Aurora Geode offhand to select a color. Free. Only your regular Meow Blade slashes change."
   ],
   "quest.56D0715C11000074.title": "Aurora finale · Three colors",
   "quest.56D0715C11000074.quest_desc": [
@@ -1739,7 +1742,9 @@
     "Complete all three personally in any order. Wait 5 seconds between colors. You can switch geodes, days and dimensions. Effects need not overlap. No other boss mod, gun or teammate required.",
     "Use the guide with paper offhand. Open My journal and check Ores and Tides. FTB team checks and your own stamps are tracked separately. No duplicate payouts.",
     "For all five tools and one use of each plan for 4 opals, 6 silver ingots, 3 star crystals and 2 pearls. Add 2 pink petals, 2 string and one each of amethyst shard, glass pane, copper ingot, compass, stick, amethyst block, Cherry Crystal and Rose Gold Ingot.",
-    "Optional help. Stand and use the guide in air with paper offhand. In My journal, open the Tides tab. Pin an unfinished goal, then close the book to see the next step."
+    "Optional help. Stand and use the guide in air with paper offhand. In My journal, open the Tides tab. Pin an unfinished goal, then close the book to see the next step.",
+    "Tune all three colors yourself and finish the three-color goal. Stand and use the guide with the Aurora Geode offhand. Choose Aurora to cycle Dawn, Ember, Tide, Ember and Dawn across five forms. Restore the original for free.",
+    "Stand up to change color. No extra minerals are spent. Team quest credit cannot replace personal progress. See p. 160 and enable slash effects. Dark weapons, heavy attacks and other players keep their original colors."
   ],
   "quest.56D0715C11000075.title": "Blade Drill · Draw",
   "quest.56D0715C11000075.quest_desc": [

@@ -1,5 +1,7 @@
 # Ab's Mod 文档入口
 
+[0.26.0 矿辉刃色](BLADE_COLORS.md) · [客户端](BLADE_COLOR_RENDER.md) · [双环境验证](BLADE_COLOR_FIELD.md)
+
 [0.25.0 升阶清单](SUPPLY_PLAN.md) · [单机双语核对](SUPPLY_PLAN_FIELD.md)
 
 [0.24.0 提灯巡猎](LANTERN_PATROL.md) · [三界巡猎录](PATROL_LOG.md) · [实测与边界](PATROL_FIELD.md)

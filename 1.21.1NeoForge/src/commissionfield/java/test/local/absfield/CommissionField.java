@@ -345,7 +345,7 @@ public final class CommissionField {
     private void run(Minecraft mc, int tick) {
         switch (tick) {
             case 1 -> {
-                for (int i = 1; i <= 159; ++i) {
+                for (int i = 1; i <= 160; ++i) {
                     if (i != 1 && i <= 112) continue;
                     var value = Component.translatable("guide.absmod.page." + i);
                     int count = mc.font.split(value, 114).size();
@@ -497,7 +497,7 @@ public final class CommissionField {
                     }
                 }
                 check(completed == 6, "wrong stamp count " + completed);
-                System.out.println("BOARD_STAMPS earned=6 entries=54 last=159");
+                System.out.println("BOARD_STAMPS earned=6 entries=54 last=160");
                 capture(mc, "13-personal");
                 chapter(mc, 1);
             }

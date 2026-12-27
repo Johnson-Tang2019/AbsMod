@@ -44,6 +44,8 @@ public final class AbsModNeoForgeClient {
             event.register(com.abyssredemption.absmod.commission.CommissionMenu.TYPE,
                     com.abyssredemption.absmod.client.CommissionScreen::new);
             event.register(com.abyssredemption.absmod.growth.TemperingMenu.TYPE, TemperingScreen::new);
+            event.register(com.abyssredemption.absmod.growth.BladeColorMenu.TYPE,
+                    com.abyssredemption.absmod.client.BladeColorScreen::new);
             event.register(com.abyssredemption.absmod.growth.SupplyPlanMenu.TYPE,
                     com.abyssredemption.absmod.client.SupplyPlanScreen::new);
             event.register(com.abyssredemption.absmod.spirit.ResonanceMenu.TYPE,
@@ -88,6 +90,13 @@ public final class AbsModNeoForgeClient {
         ClientPayloadBridge.finish=com.abyssredemption.absmod.client.animation.FinisherMotion::begin;
         ClientPayloadBridge.practice = p -> practice.accept(Minecraft.getInstance(), p);
         ClientPayloadBridge.practiceClick = practice::click;
+        ClientPayloadBridge.bladeColor = (payload, connection) -> {
+            var mc = Minecraft.getInstance();
+            var current = mc.getConnection();
+            if (current != null && current.getConnection() == connection && connection.isConnected()) {
+                com.abyssredemption.absmod.client.BladeColorSelection.accept(mc, payload.color().id());
+            }
+        };
         ClientPayloadBridge.patrol = payload -> com.abyssredemption.absmod.client.PatrolJournalScreen.open(
                 Minecraft.getInstance(), payload);
         ClientPayloadBridge.pin = payload -> com.abyssredemption.absmod.client.JourneyPinHud.accept(

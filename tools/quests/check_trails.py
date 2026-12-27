@@ -155,7 +155,7 @@ def verify(jar, baseline=None, previous=None):
             table = json.loads(archive.read("assets/absmod/lang/" + lang + ".json"))
             for key, value in overlay[lang].items():
                 check(table.get(key) == value and value.strip(), (lang, key))
-            for i in range(1, 160):
+            for i in range(1, 161):
                 check(table.get(f"guide.absmod.page.{i}"), (lang, i))
         for key in overlay["zh_cn"]:
             def parameters(lang):
@@ -264,7 +264,7 @@ def verify(jar, baseline=None, previous=None):
               "Missing enchantments")
         verify_release_classes(files)
         print(f"TRAILS_PACK_PASS quests={len(entries)} since_015={len(required)} expeditions={len(group)} tempering={len(expected)} "
-              f"journal=159 overlay={len(overlay['zh_cn'])} ftb_keys={len(translations['zh_cn'])} "
+              f"journal=160 overlay={len(overlay['zh_cn'])} ftb_keys={len(translations['zh_cn'])} "
               f"unchanged_images={len(baseline_images) if baseline else 'not compared'}")
 
 

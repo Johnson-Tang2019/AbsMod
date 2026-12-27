@@ -7,7 +7,7 @@ from zipfile import ZipFile
 from verify import check
 
 
-LAST_PAGE, TAB_COUNT = 159, 9
+LAST_PAGE, TAB_COUNT = 160, 9
 CHAPTERS = {
     "zh_cn": "委托 六境 武艺 纪念 寻矿 归途 行记 独战 巡夜".split(),
     "en_us": "Jobs Echo Trials Album Ores Tides Field Solo Patrol".split(),
@@ -49,6 +49,8 @@ def layout(jar, *, archived=False):
         pages, tabs = 152, 8
     elif archived and jar.name.startswith("absmod-neoforge-0.24."):
         pages, tabs = 158, 9
+    elif archived and jar.name.startswith("absmod-neoforge-0.25."):
+        pages, tabs = 159, 9
     with ZipFile(jar) as archive:
         for locale in ("zh_cn", "en_us"):
             text = json.loads(archive.read(f"assets/absmod/lang/{locale}.json"))

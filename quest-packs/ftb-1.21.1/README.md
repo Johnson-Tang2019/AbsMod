@@ -1,5 +1,11 @@
 # Ab's Mod quest export / 任务导出
 
+## 0.26.0 · 253 + 31
+
+合并两份语言表。三色调谐任务 `71–74` 新增本人选色步骤。队伍进度不能代替个人调谐。
+
+Merge both language tables. Quests `71–74` explain how to choose slash colors. Tune the geode yourself even if the team already has credit.
+
 ## 0.25.0 · 253 + 31
 
 升级提示补在原有四职业起点与备料任务。仍需点两步以上的合计才能完成任务 `4C`。记得合并两份语言表。

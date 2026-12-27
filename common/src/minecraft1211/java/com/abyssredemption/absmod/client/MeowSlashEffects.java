@@ -2,6 +2,7 @@ package com.abyssredemption.absmod.client;
 
 import com.abyssredemption.absmod.client.animation.BladeChoreography.Cue;
 import com.abyssredemption.absmod.client.animation.BladeMotionPlayer;
+import com.abyssredemption.absmod.growth.BladeColor;
 import com.abyssredemption.absmod.item.MeowBladeItem;
 import com.abyssredemption.absmod.network.BladeReleasePayload;
 import com.abyssredemption.absmod.network.BladeSwingPayload;
@@ -58,7 +59,8 @@ public final class MeowSlashEffects {
             // Legacy visuals may advance even when culled. Confirmed actions never enter this sequence.
             var motion = tracker.takeMotion();
             var cue = new Cue(now, 0, 3.5F, (float) Math.toDegrees(motion.rollRadians(1)), 0);
-            emit(client, player, blade, hand, cue, motion.direction(1), BladeSwingStyle.regular(blade.stage().route()), null);
+            emit(client, player, blade, hand, cue, motion.direction(1), BladeSwingStyle.regular(blade.stage().route()),
+                    null, BladeColor.ORIGINAL);
         }
         swings.keySet().retainAll(present);
     }
@@ -73,11 +75,16 @@ public final class MeowSlashEffects {
         sync(client);
         var player = level.getPlayerByUUID(payload.playerId());
         if (player == null || !(player.getMainHandItem().getItem() instanceof MeowBladeItem blade)) return;
-        emit(client, player, blade, InteractionHand.MAIN_HAND, cue, 1, payload.style(), payload.playerId());
+        // The pose driver already validated the main hand, route, sequence and attack ID.
+        // Snapshot a resolved tone once. An overlapping slash keeps its own hue until it fades.
+        BladeColor color = player == client.player && payload.style() == BladeSwingStyle.NORMAL
+                ? BladeColorSelection.forForm(BladeColorSelection.current(client), payload.sequence())
+                : BladeColor.ORIGINAL;
+        emit(client, player, blade, InteractionHand.MAIN_HAND, cue, 1, payload.style(), payload.playerId(), color);
     }
 
     private void emit(Minecraft client, Player player, MeowBladeItem blade, InteractionHand hand,
-                      Cue cue, int sweep, BladeSwingStyle style, UUID owner) {
+                      Cue cue, int sweep, BladeSwingStyle style, UUID owner, BladeColor color) {
         if (client.getCameraEntity() == null
                 || player.distanceToSqr(client.getCameraEntity()) > MAX_DISTANCE * MAX_DISTANCE) return;
         int direction = player.getMainArm() == HumanoidArm.RIGHT ? 1 : -1;
@@ -92,7 +99,7 @@ public final class MeowSlashEffects {
         Vec3 origin = player.getEyePosition().add(0, -.4, 0).add(forward.scale(.12));
         if (active.size() >= MAX_EFFECTS) active.removeFirst();
         active.add(new ActiveSlash(origin, tiltedRight, forward, tiltedUp, 1.20F + blade.stage().number() * .025F,
-                direction * sweep, cue, style, owner));
+                direction * sweep, cue, style, owner, color));
     }
 
     public List<MeowSlashGeometry.Slash> extract(Vec3 camera, float partialTick) {
@@ -105,12 +112,12 @@ public final class MeowSlashEffects {
                     && effect.origin().distanceToSqr(camera) <= MAX_DISTANCE * MAX_DISTANCE) {
                 frame.add(new MeowSlashGeometry.Slash(effect.origin().subtract(camera), effect.right(),
                         effect.forward(), effect.up(), age, effect.scale(), effect.direction(), effect.style(),
-                        effect.cue().strike(), effect.cue().rank()));
+                        effect.cue().strike(), effect.cue().rank(), effect.color()));
             }
         }
         return List.copyOf(frame);
     }
 
     private record ActiveSlash(Vec3 origin, Vec3 right, Vec3 forward, Vec3 up, float scale, int direction,
-                               Cue cue, BladeSwingStyle style, UUID owner) {}
+                               Cue cue, BladeSwingStyle style, UUID owner, BladeColor color) {}
 }

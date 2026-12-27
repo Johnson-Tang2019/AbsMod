@@ -28,8 +28,8 @@ final class PinUi {
                 && pin(SIGNAL).equals("absmod:progression/survey/signal")
                 && pin(OPAL).equals("absmod:progression/survey/opal")
                 && pin(DRAW).equals("absmod:progression/practice/draw"), "Missing journal targets");
-        for (int i = 1; i <= 159; ++i) label("guide.absmod.page." + i);
-        System.out.println("PIN_LAYOUT pages=159 stamps=54");
+        for (int i = 1; i <= 160; ++i) label("guide.absmod.page." + i);
+        System.out.println("PIN_LAYOUT pages=160 stamps=54");
     }
 
     private static Object field(Object object, String name) {
