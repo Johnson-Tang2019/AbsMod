@@ -1,5 +1,11 @@
 # Ab's Mod quest export / 任务导出
 
+## 0.25.0 · 253 + 31
+
+升级提示补在原有四职业起点与备料任务。仍需点两步以上的合计才能完成任务 `4C`。记得合并两份语言表。
+
+Merge both language tables. Saving a list is optional. Quest `4C` still needs a Total preview of two or more steps.
+
 ## 0.24.0 · 253 + 31
 
 提灯巡猎。六个选做任务在主章末行，尾号 81–86。保留旧 ID。更新主章、中文和英文表。手册 153–158 页。[起点、范围和结算](../../docs/FTB_1211.md)

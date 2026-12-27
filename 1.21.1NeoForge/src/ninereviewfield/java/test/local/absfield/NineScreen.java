@@ -68,8 +68,8 @@ final class NineScreen {
     boolean manual(Minecraft mc, BookViewScreen book) {
         if (++frames == 4) {
             var pages = ((GuideBookAccessor)book).absmod$getBook().pages();
-            check(pages.size() == 158, "wrong handbook size " + pages.size());
-            for (int i = 147; i <= 158; i++) {
+            check(pages.size() == 159, "wrong handbook size " + pages.size());
+            for (int i = 147; i <= 159; i++) {
                 var text = pages.get(i - 1);
                 int lines = mc.font.split(text, 114).size();
                 check(!text.getString().contains("guide.absmod.") && lines > 0 && lines <= 14, "handbook " + i);

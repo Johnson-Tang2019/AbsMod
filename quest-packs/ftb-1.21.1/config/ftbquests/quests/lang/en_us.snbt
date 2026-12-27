@@ -108,7 +108,8 @@
   "quest.56D0715C11000003.quest_desc": [
     "Make a Cherry Petalweaver under Rifles at the Gun Smith Table.",
     "Bring 8 iron ingots, 4 cherry planks, 2 amethyst shards and 4 pink petals.",
-    "Craft a second tier I gun for the dusk path. Only ordinary tier I can convert."
+    "Craft a second tier I gun for the dusk path. Only ordinary tier I can convert.",
+    "Optional planning. Sneak-use a Resonance Heart, select the original weapon and choose Tier guide > Plan supplies. Select a tier and Save total. To include conversion costs, preview the dark path at normal tier I first. See pp. 117 and 159."
   ],
   "quest.56D0715C11000004.title": "Cherry Petalweaver II",
   "quest.56D0715C11000004.quest_desc": [
@@ -1202,7 +1203,8 @@
   "quest.304CDDB1808E6D52.title": "Blossom Bow I",
   "quest.304CDDB1808E6D52.quest_desc": [
     "At a crafting table, combine 1 Bow, 1 Cherry Planks, 1 Pink Petals and 1 Amethyst Shard in any order.",
-    "Hold Use to draw the bow and release to shoot. At full draw, Blossom Bow arrows have a glowing outline and Dark Blossom Bow arrows can pierce one extra target."
+    "Hold Use to draw the bow and release to shoot. At full draw, Blossom Bow arrows have a glowing outline and Dark Blossom Bow arrows can pierce one extra target.",
+    "Optional planning. Sneak-use a Resonance Heart, select the original weapon and choose Tier guide > Plan supplies. Select a tier and Save total. To include conversion costs, preview the dark path at normal tier I first. See pp. 117 and 159."
   ],
   "quest.3D469DAF29DEC846.title": "Blossom Bow II",
   "quest.3D469DAF29DEC846.quest_desc": [
@@ -1287,7 +1289,8 @@
   "quest.3F137186A7CD1935.title": "Blossom Staff I",
   "quest.3F137186A7CD1935.quest_desc": [
     "At a crafting table, combine 1 Stick, 1 Cherry Planks, 1 Pink Petals and 1 Amethyst Shard in any order.",
-    "Aim and press Use to cast. The Blossom Staff hits the first target directly. A hit from the Dark Blossom Staff can also strike up to three nearby hostile mobs in sight."
+    "Aim and press Use to cast. The Blossom Staff hits the first target directly. A hit from the Dark Blossom Staff can also strike up to three nearby hostile mobs in sight.",
+    "Optional planning. Sneak-use a Resonance Heart, select the original weapon and choose Tier guide > Plan supplies. Select a tier and Save total. To include conversion costs, preview the dark path at normal tier I first. See pp. 117 and 159."
   ],
   "quest.31EA630E5F6F42F4.title": "Blossom Staff II",
   "quest.31EA630E5F6F42F4.quest_desc": [
@@ -1473,7 +1476,8 @@
     "Sneak and use the Heart in air. You can also choose Tempering in an empty Resonance workshop.",
     "Bring a physical blade, bow, staff or Petalweaver. Use the arrows and look at Tier guide. Your gear stays in its slot.",
     "Upgrade blades in Resonance, bows and staves at a smithing table and guns at the gun bench. Tempering skips no tier requirements.",
-    "Open the tempering panel to complete this task. See guide pages 107–112."
+    "Open the tempering panel to complete this task. See guide pages 107–112.",
+    "Use Tier guide > Plan supplies > Save total to track a route. No materials are taken and upgrades remain manual. See p. 159."
   ],
   "quest.56D0715C11000045.title": "Spirit · Make the final hit",
   "quest.56D0715C11000045.quest_desc": [
@@ -1523,7 +1527,9 @@
   "quest.56D0715C1100004C.quest_desc": [
     "Craft a Resonance Heart with four amethyst shards, a gold ingot and pink dye. Carry a blade, bow, staff or gun with at least two upgrades ahead.",
     "Sneak and use the Heart. Pick a weapon, then Tier guide, Plan supplies, Final tier and Total. Hover over an item for your stock, shortfall and a source.",
-    "Preview a dark conversion from a normal tier 1 bow, staff or gun. Dark blades have their own starting item. Try a lower tier if only one step remains. Planning is free. Upgrade one step at a time."
+    "Preview a dark conversion from a normal tier 1 bow, staff or gun. Dark blades have their own starting item. Try a lower tier if only one step remains. Planning is free. Upgrade one step at a time.",
+    "Choose a target and click Save total. Stand and use your guide in air with an amethyst shard offhand to read or clear your list. Only your main inventory and hotbar count. Replace it after each upgrade.",
+    "One list per player. With no goal pinned, the first shortage appears at top left. Check bond and mirror requirements separately. To complete this quest, view Total for at least two steps. Saving alone does not count. See p. 159."
   ],
   "quest.56D0715C1100004D.title": "Three voices · Pass the mark",
   "quest.56D0715C1100004D.quest_desc": [

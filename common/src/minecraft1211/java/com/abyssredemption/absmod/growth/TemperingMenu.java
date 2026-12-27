@@ -33,6 +33,7 @@ public final class TemperingMenu extends AbstractContainerMenu {
     // Payment IDs occupy 0..(Short.MAX_VALUE * 8 + 7). Planning can never select a payment.
     private static final int PLAN = 1 << 20;
     private static final int CONVERT = 1 << 4;
+    private static final int TRACK = 1 << 21, CLEAR = 1 << 27;
     private final Inventory inventory;
     private final DataSlot selected = addDataSlot(DataSlot.standalone());
     private final DataSlot revision = addDataSlot(DataSlot.standalone());
@@ -40,9 +41,12 @@ public final class TemperingMenu extends AbstractContainerMenu {
     private final DataSlot mirror = addDataSlot(DataSlot.standalone());
     private final DataSlot flag = addDataSlot(DataSlot.standalone());
     private final DataSlot completed = addDataSlot(DataSlot.standalone());
+    private final DataSlot supply = addDataSlot(DataSlot.standalone());
+    private final DataSlot supplyVersion = addDataSlot(DataSlot.standalone());
     private ItemStack original = ItemStack.EMPTY;
     private ItemStack preview = ItemStack.EMPTY;
     private int planningRoute = -1;
+    private int supplyRoute = -1;
 
     public enum State { READY, EMPTY, CHANGED, OWNER, BUSY, POINTS, LEVELS, MATERIAL, FINISHED, SAME, MAX }
 
@@ -65,6 +69,7 @@ public final class TemperingMenu extends AbstractContainerMenu {
         }
         selected.set(-1);
         if (inventory.player instanceof ServerPlayer player) {
+            supply.set(SupplyPlan.current(player));
             List<Integer> weapons = weapons();
             int preferred = inventory.getSelected().getItem() instanceof ResonanceHeartItem ? OFFHAND : inventory.selected;
             select(player, weapons.contains(preferred) ? preferred : weapons.isEmpty() ? -1 : weapons.getFirst());
@@ -95,14 +100,15 @@ public final class TemperingMenu extends AbstractContainerMenu {
     public boolean cleared() { return mirror.get() == 1; }
     public boolean done() { return completed.get() != 0; }
     public ItemStack weapon() { return position() < 0 ? ItemStack.EMPTY : inventory.getItem(position()); }
-    public int available(Item item) {
-        int count = 0;
-        for (var stack : inventory.items) if (stack.is(item)) count += stack.getCount();
-        return count;
+    public int available(Item item) { return SupplyPlan.count(inventory, item); }
+
+    private void nextSupplyVersion() {
+        supplyVersion.set(Math.min(Short.MAX_VALUE, supplyVersion.get() + 1));
     }
 
     private void select(ServerPlayer player, int slot) {
-        planningRoute = -1;
+        planningRoute = supplyRoute = -1;
+        nextSupplyVersion();
         selected.set(slot);
         revision.set(revision.get() + 1);
         original = weapon();
@@ -134,7 +140,7 @@ public final class TemperingMenu extends AbstractContainerMenu {
             bond.set(0);
             mirror.set(0);
         }
-        if (state != State.READY) planningRoute = -1;
+        if (state != State.READY) planningRoute = supplyRoute = -1;
         flag.set(state.ordinal());
     }
 
@@ -178,7 +184,7 @@ public final class TemperingMenu extends AbstractContainerMenu {
         if (path == null || !path.reaches(convert, path.firstTarget(convert))) return false;
         int target = button & (CONVERT - 1);
         if (target == 0) {
-            planningRoute = branch;
+            planningRoute = supplyRoute = branch;
             return true;
         }
         if (planningRoute != branch || !path.reaches(convert, target)
@@ -186,6 +192,51 @@ public final class TemperingMenu extends AbstractContainerMenu {
         planningRoute = -1;
         BladeAdvancements.award(player, "tempering/plan");
         return true;
+    }
+
+    public boolean hasSupplyPlan() { return supply.get() > 0; }
+    public boolean writableSupplyPlan() { return supply.get() >= 0 && supplyVersion.get() < Short.MAX_VALUE; }
+
+    public boolean tracks(boolean convert, int target) {
+        var path = WeaponPaths.identify(weapon());
+        return hasSupplyPlan() && SupplyPlan.valid(path, convert, target)
+                && supply.get() == new SupplyPlan.Selection(path, convert, target).value();
+    }
+
+    /** Independent of the one-shot combined-cost advancement. Saving never issues payment or advancement buttons. */
+    public int supplyAction(boolean convert, int target) {
+        if (target < 0 || target >= CONVERT) throw new IllegalArgumentException("Invalid target tier");
+        return TRACK | (supplyVersion.get() << 5) | (convert ? CONVERT : 0) | target;
+    }
+
+    public int clearSupplyAction() {
+        return hasSupplyPlan() ? CLEAR | (supplyVersion.get() << 12) | supply.get() : -1;
+    }
+
+    private boolean changeSupply(ServerPlayer player, int button) {
+        if (!writableSupplyPlan()) return false;
+        SupplyPlan.Selection next = null;
+        if (button >= CLEAR) {
+            // Removing a saved bill must still work without the old weapon or its optional loader.
+            if (button != clearSupplyAction()) return false;
+        } else {
+            int target = button & (CONVERT - 1);
+            boolean convert = (button & CONVERT) != 0;
+            if (button != supplyAction(convert, target)) return false;
+            readState(player);
+            if (flag.get() != State.READY.ordinal() || supplyRoute != (button & CONVERT)) return false;
+            var source = WeaponPaths.identify(original);
+            if (!SupplyPlan.valid(source, convert, target)) return false;
+            next = new SupplyPlan.Selection(source, convert, target);
+        }
+        boolean changed = SupplyPlan.update(player, supply.get(), next);
+        int current = SupplyPlan.current(player);
+        if (current != supply.get()) {
+            supply.set(current);
+            nextSupplyVersion();
+            broadcastChanges();
+        }
+        return changed;
     }
 
     @Override public boolean clickMenuButton(Player viewer, int button) {
@@ -200,6 +251,7 @@ public final class TemperingMenu extends AbstractContainerMenu {
             broadcastChanges();
             return true;
         }
+        if (button >= TRACK) return changeSupply(player, button);
         if (button >= PLAN) return viewPlan(player, button);
         if (button < 8 || button / 8 != version()) return false;
         boolean change = (button & 4) != 0;

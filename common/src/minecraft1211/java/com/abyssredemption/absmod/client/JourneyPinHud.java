@@ -7,6 +7,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 
 /** A private, server-selected reminder. A world change may keep the same play connection. */
 public final class JourneyPinHud {
@@ -20,18 +21,31 @@ public final class JourneyPinHud {
 
     public static void accept(Minecraft mc, JourneyPinPayload payload) {
         var connection = mc.getConnection();
-        if (connection == null || payload == null || payload.page() < 0 || payload.row() < 0
-                || payload.page() >= JourneyLog.PAGES.size()
-                || payload.row() >= JourneyLog.PAGES.get(payload.page()).size()) {
+        if (connection == null || payload == null) {
             clear();
             return;
         }
-        var entry = JourneyLog.PAGES.get(payload.page()).get(payload.row());
-        if (owner != connection || current == null || current.page() != payload.page() || current.row() != payload.row()) {
-            icon = entry.picture();
-            title = Component.translatable("journey.absmod." + entry.key() + ".name");
-            fallback = Component.translatable("journey.absmod." + entry.key() + ".action");
-            reference = Component.translatable("journey.absmod.pin.page", entry.page());
+        // Only the exact supply sentinel bypasses the page table. A regular clear still uses (-1, -1).
+        int page = payload.page(), row = payload.row();
+        boolean supplies = page == -2 && row == -1;
+        if (!supplies && (page < 0 || row < 0 || page >= JourneyLog.PAGES.size()
+                || row >= JourneyLog.PAGES.get(page).size())) {
+            clear();
+            return;
+        }
+        if (owner != connection || current == null || current.page() != page || current.row() != row) {
+            if (supplies) {
+                icon = Items.AMETHYST_SHARD.getDefaultInstance();
+                title = Component.translatable("supply.absmod.hud.title");
+                fallback = Component.translatable("supply.absmod.hud.fallback");
+                reference = Component.translatable("supply.absmod.hud.tag");
+            } else {
+                var entry = JourneyLog.PAGES.get(page).get(row);
+                icon = entry.picture();
+                title = Component.translatable("journey.absmod." + entry.key() + ".name");
+                fallback = Component.translatable("journey.absmod." + entry.key() + ".action");
+                reference = Component.translatable("journey.absmod.pin.page", entry.page());
+            }
         }
         owner = connection;
         current = payload;

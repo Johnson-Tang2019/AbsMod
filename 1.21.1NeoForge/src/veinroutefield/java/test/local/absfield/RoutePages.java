@@ -22,6 +22,7 @@ import static test.local.absfield.RouteRun.*;
 import static test.local.absfield.RouteWorkshop.*;
 
 final class RoutePages {
+    private static final int FIRST_PAGE = 129, LAST_PAGE = 159;
     static final List<String> LAST = List.of("practice/draw", "practice/chain", "practice/step",
             "trek/opal", "trek/silver", "trek/tide",
             "review/clear", "review/again", "review/clean", "review/overworld", "review/nether", "review/end",
@@ -83,8 +84,8 @@ final class RoutePages {
     void book(Minecraft mc) {
         var book = (BookViewScreen) mc.screen;
         var access = ((GuideBookAccessor) book).absmod$getBook();
-        check(access.pages().size() == 158, "handbook pages " + access.pages().size());
-        for (int number = 129; number <= 158; number++) {
+        check(access.pages().size() == LAST_PAGE, "handbook pages " + access.pages().size());
+        for (int number = FIRST_PAGE; number <= LAST_PAGE; number++) {
             var page = access.pages().get(number - 1);
             var key = "guide.absmod.page." + number;
             check(!page.getString().isBlank() && !page.getString().contains("guide.absmod."), "handbook " + key);
@@ -126,7 +127,7 @@ final class RoutePages {
 
     void record(Minecraft mc) throws IOException {
         check(mc.screen instanceof IScreenWrapper wrapper && wrapper.getGui() == screen, "FTB screen closed");
-        check(quests.size() == 24 && pages.size() == 30, "incomplete texts");
+        check(quests.size() == 24 && pages.size() == LAST_PAGE - FIRST_PAGE + 1, "incomplete texts");
         var rendered = new JsonObject();
         rendered.add("ftb", quests);
         rendered.add("pages", pages);

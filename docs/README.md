@@ -1,5 +1,7 @@
 # Ab's Mod 文档入口
 
+[0.25.0 升阶清单](SUPPLY_PLAN.md) · [单机双语核对](SUPPLY_PLAN_FIELD.md)
+
 [0.24.0 提灯巡猎](LANTERN_PATROL.md) · [三界巡猎录](PATROL_LOG.md) · [实测与边界](PATROL_FIELD.md)
 
 [0.23.0 随行目标](JOURNEY_HINTS.md) · [双语实测](JOURNEY_PIN_FIELD.md)

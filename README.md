@@ -1,5 +1,9 @@
 # Ab's Mod
 
+**0.25.0 · Take your supply list with you**
+
+Sneak-use a Resonance Heart. Choose a weapon, Tier guide, Plan supplies and a target, then Save total. Stand and use the guide with an amethyst shard offhand to see what is missing from your main inventory and hotbar. Replace the list after an upgrade. [Page 159](docs/SUPPLY_PLAN.md) · [Screenshots](art/validation/0.25/README.md)
+
 **0.24.0 · Lantern patrols**
 
 Sneak-use a Rose Wayfinder in air with a Blossom Lantern offhand at a safe camp. Carry the lamp and earn a mastery kill on three different sides. Return within 3 blocks and use both upright to report. Swap the wayfinder for the guide to read your log. Try one class or a three-class relay. See pp. 153–158. [Patrol rules](docs/LANTERN_PATROL.md)
@@ -13,7 +17,7 @@ Stand and use the field guide in air with paper offhand. In My journal, pin an o
 - Stand and use the field guide in air. Hold a cherry crystal offhand for the guardian journal. Page 14 checks altars, supplies and pending rewards. An empty or filled vanilla map opens the expedition journal. Page 12 checks mod availability, progression and gear. Reopen to refresh. [Boss checklists](docs/BOSS_PREFLIGHT.md)
 - Summon a guardian, deal the damage yourself and stay within 32 blocks until you win. Page 24 lists solo records, including your best and latest times, hits and clean wins. Direct hits that cost absorption count. Leaving, dying or receiving damage assistance disqualifies the attempt. Older wins remain intact. Guide pages 147–152 and optional FTB main quests 242–247 explain the goals. [Solo records](docs/SOLO_REVIEW.md)
 
-**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 158 pages plus four journals for guardians (33 pages), landmarks (15), expeditions (22) and patrols (6). The optional FTB pack contains 253 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
+**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 159 pages plus four journals for guardians (33 pages), landmarks (15), expeditions (22) and patrols (6). The optional FTB pack contains 253 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
 
 **0.21.0 · Blade practice and field trips**
 

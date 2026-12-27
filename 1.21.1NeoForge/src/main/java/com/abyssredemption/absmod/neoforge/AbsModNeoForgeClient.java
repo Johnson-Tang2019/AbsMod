@@ -44,6 +44,8 @@ public final class AbsModNeoForgeClient {
             event.register(com.abyssredemption.absmod.commission.CommissionMenu.TYPE,
                     com.abyssredemption.absmod.client.CommissionScreen::new);
             event.register(com.abyssredemption.absmod.growth.TemperingMenu.TYPE, TemperingScreen::new);
+            event.register(com.abyssredemption.absmod.growth.SupplyPlanMenu.TYPE,
+                    com.abyssredemption.absmod.client.SupplyPlanScreen::new);
             event.register(com.abyssredemption.absmod.spirit.ResonanceMenu.TYPE,
                     com.abyssredemption.absmod.client.ResonanceScreen::new);
             event.register(com.abyssredemption.absmod.cat.CatJournalMenu.TYPE,

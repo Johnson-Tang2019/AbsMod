@@ -76,7 +76,7 @@ def review(base, supplied=None, *, compact=False):
     if supplied is not None:
         check(field.digest(supplied) == profile[jar.name], "The chosen JAR is not the tested one")
     last, tabs = layout(jar, archived=True)
-    check((last, tabs) in ((140, 6), (146, 7), (152, 8), (LAST_PAGE, TAB_COUNT)), "Unknown route layout")
+    check((last, tabs) in ((140, 6), (146, 7), (152, 8), (158, 9), (LAST_PAGE, TAB_COUNT)), "Unknown route layout")
     shots = SHOTS + (["marks-7", "guide-146"] if tabs >= 7 else [])
     if tabs >= 8:
         shots += ["marks-8", "guide-152"]

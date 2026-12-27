@@ -13,6 +13,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -28,7 +29,9 @@ public final class TemperingScreen extends AbstractContainerScreen<TemperingMenu
     private final Choice[] arts = new Choice[3];
     private final Choice[] tabs = new Choice[3];
     private Choice confirm, previous, next, swap, soft;
-    private Choice planner, lower, higher, last, step, sum;
+    private Choice planner, lower, higher, last, step, sum, keep, remove;
+    private int keepAction = -1, removeAction = -1;
+    private boolean supplyWritable;
     private UpgradePlan plan;
     private boolean cumulative;
     private List<Component> hint;
@@ -83,11 +86,34 @@ public final class TemperingScreen extends AbstractContainerScreen<TemperingMenu
         last = add(118, 89, 51, 17, text("plan.last"), b -> target(plan.lastTier()));
         step = add(173, 89, 50, 17, text("plan.step"), b -> showTotal(false));
         sum = add(226, 89, 55, 17, text("plan.sum"), b -> showTotal(true));
+        keep = add(94, 189, 64, 20, Component.empty(), b -> changeList(false));
+        remove = add(160, 189, 22, 20, SupplyPlanScreen.text("drop"), b -> changeList(true));
+        supplyTips(menu.writableSupplyPlan());
         confirm = add(188, 189, 96, 20, Component.empty(), b -> {
             if (menu.done() || tab == 2 || menu.weapon().isEmpty()) onClose();
             else if (menu.check(tab == 1, art) == TemperingMenu.State.READY) send(menu.action(tab == 1, art));
         });
         update();
+    }
+
+    private void supplyTips(boolean writable) {
+        supplyWritable = writable;
+        keep.setTooltip(Tooltip.create(writable ? Component.empty().append(SupplyPlanScreen.text("total_tip"))
+                .append("\n").append(SupplyPlanScreen.text("read_tip")) : SupplyPlanScreen.text("locked")));
+        remove.setTooltip(Tooltip.create(SupplyPlanScreen.text(writable ? "clear_tip" : "locked")));
+    }
+
+    // Selection and deletion have different controls. A repeated click can never toggle or temper.
+    private void changeList(boolean clear) {
+        if (plan == null || tab != 2 || menu.done() || lastVersion != menu.version()
+                || !menu.writableSupplyPlan() || minecraft.player == null || minecraft.player.containerMenu != menu)
+            return;
+        if (clear) {
+            if (removeAction >= 0 && menu.hasSupplyPlan() && removeAction == menu.clearSupplyAction()) send(removeAction);
+        } else if (keepAction >= 0 && !menu.tracks(convert, plan.target())
+                && keepAction == menu.supplyAction(convert, plan.target())) {
+            send(keepAction);
+        }
     }
 
     private void target(int tier) {
@@ -150,7 +176,19 @@ public final class TemperingScreen extends AbstractContainerScreen<TemperingMenu
         planner.visible = tab == 2 && stable && !path.terminal() && !menu.done();
         planner.setMessage(text(plan == null ? "plan.open" : "plan.back"));
         lower.visible = higher.visible = last.visible = step.visible = sum.visible = plan != null;
+        keep.visible = remove.visible = plan != null;
+        keepAction = removeAction = -1;
         if (plan != null) {
+            boolean writable = menu.writableSupplyPlan();
+            if (writable != supplyWritable) supplyTips(writable);
+            boolean saved = menu.tracks(convert, plan.target());
+            boolean existing = menu.hasSupplyPlan();
+            keep.selected = saved;
+            keep.active = writable && !saved;
+            remove.active = writable && existing;
+            if (keep.active) keepAction = menu.supplyAction(convert, plan.target());
+            if (remove.active) removeAction = menu.clearSupplyAction();
+            keep.setMessage(SupplyPlanScreen.text(saved ? "kept" : existing ? "replace" : "keep"));
             lower.active = sum.active = plan.steps() > 1;
             higher.active = last.active = plan.hasNext();
             step.selected = !cumulative;
@@ -320,7 +358,6 @@ public final class TemperingScreen extends AbstractContainerScreen<TemperingMenu
             draw(g, text(includesTurn ? "plan.warning" : plan.source().role() == Role.GUN
                     ? "plan.gun" : "plan.smith"), 15, 169, 266, includesTurn ? NEED : PLUM);
         }
-        draw(g, text("plan.hover"), 94, 195, 88, PLUM);
     }
 
     private void costs(GuiGraphics g, List<Cost> costs, int y, int mx, int my) {

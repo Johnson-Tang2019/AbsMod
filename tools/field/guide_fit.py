@@ -65,7 +65,7 @@ def verify(base, jar=None, *, compact=False, locale=None):
     index.verify(base, jar, archived=True, compact=compact)
     print("GUIDE_FIT_PASS", base.name, actual, "pages=" + str(sum(BOOKS.values()) - LAST_PAGE + last), "max_lines=" + str(maxima),
           "states=fresh", flush=True)
-    return actual, field.digest(package)
+    return actual, field.digest(package), last
 
 
 def main():
@@ -103,7 +103,8 @@ def main():
         check(None not in results, "Cannot combine legacy sessions into a full bilingual audit")
         check({r[0] for r in results} == set(LANGUAGES) and len({r[1] for r in results}) == 1,
               "Expected both languages from the same packaged JAR")
-        print("GUIDE_FIT_BILINGUAL", results[0][1][:12], f"pages={2 * sum(BOOKS.values())}", flush=True)
+        total = sum(sum(BOOKS.values()) - LAST_PAGE + last for _, _, last in results)
+        print("GUIDE_FIT_BILINGUAL", results[0][1][:12], f"pages={total}", flush=True)
 
 
 if __name__ == "__main__":

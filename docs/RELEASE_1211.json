@@ -1,8 +1,8 @@
 {
-  "version": "0.24.0+1.21.1",
+  "version": "0.25.0+1.21.1",
   "neoforge": "21.1.265",
-  "file": "absmod-neoforge-0.24.0+1.21.1.jar",
-  "sha256": "d97c31ac127d79cb7fb7f31e5526ba2b377c16274feddfbf931d1cecd93a64ff",
+  "file": "absmod-neoforge-0.25.0+1.21.1.jar",
+  "sha256": "afd6fa779bb9a6a3322e56ac02b3d84a12da33404b45938ea8432f908c285245",
   "png_count": 4933,
   "landmarks": 6,
   "main_quests": 253,

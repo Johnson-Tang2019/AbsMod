@@ -21,6 +21,7 @@ public final class AbsModNeoForge {
         MENUS.register("resonance", () -> ResonanceMenu.TYPE);
         MENUS.register("commissions", () -> com.abyssredemption.absmod.commission.CommissionMenu.TYPE);
         MENUS.register("tempering", () -> com.abyssredemption.absmod.growth.TemperingMenu.TYPE);
+        MENUS.register("supply_plan", () -> com.abyssredemption.absmod.growth.SupplyPlanMenu.TYPE);
         MENUS.register("cat_journal", () -> com.abyssredemption.absmod.cat.CatJournalMenu.TYPE);
     }
 
