@@ -70,6 +70,12 @@ public final class BladeMotionPlayer {
     public static long generation() { return generation; }
     public static boolean active(UUID owner) { return ACTIVE.containsKey(owner); }
 
+    /** The local item renderer may join an existing normal cut. Do not advance or allocate another cue. */
+    static Cue lightCue(Player player) {
+        var active = ACTIVE.get(player.getUUID());
+        return active != null && !active.style.isHeavy() && active.hand.matches(player) ? active.cue : null;
+    }
+
     /** Check the existing animation only. An idle pose can outlive its playback record. */
     public static boolean heavyPose(Player player) {
         var active = ACTIVE.get(player.getUUID());

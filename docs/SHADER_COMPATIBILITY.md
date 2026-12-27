@@ -1,5 +1,13 @@
 # 1.21.1 光影兼容与回归
 
+## 0.41 · 主手刀只画一次
+
+[实测记录](BLADE_WRIST_FIELD.md) · [玻璃副手原图](../art/validation/0.41/README.md)
+
+0.16 对类优先级的判断需要更正。0.41-a 逐次记录时发现，手持玻璃开启 Reimagined 会把同一把刀画在同一位置两次。旧入口在 Iris 之前返回。0.41-b 使用 `@Inject(order = 1100)`，让 Iris 的默认 1000 先判断实心和半透明轮次，同时保留无 Iris 路径。无需安装 Iris。
+
+本机 Reimagined r5.9.3、Unbound r5.9.3 各看到两次手部事件、一次主手喵刀提交。关闭 Iris 光影和无 Iris 各一次。左右手各五刀、两次原版持剑对照、一记暗黑重击。观察者记录实际绘制，并用 `wrist_pipeline.py` 复读导出类和中止路径。这一轮未覆盖 MakeUp 和其他外部动画。
+
 ## 0.34 · 第一人称校准和听锋
 
 [实际五场](BLADE_CALIBRATION_FIELD.md)覆盖无 Iris、Iris 关闭光影、Complementary Reimagined 和 Unbound r5.9.3、MakeUp Ultra Fast 9.6a。早期用 K 会触发 Iris 停用光影，默认改为右方括号 **]**。更改后校准、冲步与反击期间各组保持所选管线。MakeUp 的刀面和敌人明显偏暗，未改写外部曝光。[实拍对照](../art/validation/0.34/README.md)。
@@ -78,7 +86,7 @@ python -B -X utf8 tools/field/tempering.py --lang zh_cn --compact --profile make
 ## 0.16.0 的绘制改动
 
 - **喵刀和地面预警**。在本机 Iris 1.8.12 中，世界绘制阶段会把 `RenderBuffers.bufferSource()` 替换为分批提交的缓冲。该实现的 `endBatch(RenderType)` 直接返回。刀光和预警原先在 `AFTER_PARTICLES` 仍调用这个方法，无法自行保证当帧显示。现在 [EffectBuffers](../common/src/minecraft1211/java/com/abyssredemption/absmod/client/EffectBuffers.java) 在遇到替代缓冲时复用专用的原版即时缓冲，只提交当前特效。原版直接使用原有缓冲。保留半透明、加亮、深度测试和预警范围，不提交其他模组的整批图元。
-- **第一人称**。Iris 会在副手玻璃等情形分开绘制实心和半透明手持物。双方原来都在 `renderArmWithItem` 入口可取消注入。喵刀现在使用优先级 900，先让 Iris 默认优先级的手部筛选执行，再绘制动作。退出时恢复矩阵栈。首领动作、伤害判定、武器贴图与挥斩节奏保持原值。
+- **第一人称**。Iris 会在副手玻璃等情形分开绘制实心和半透明手持物。双方原来都在 `renderArmWithItem` 入口可取消注入。0.16 采用优先级 900，原意是让 Iris 先筛选。0.41 记录了相反的实际调用顺序，见上方修正。退出时恢复矩阵栈。首领动作、伤害判定、武器贴图与挥斩节奏保持原值。
 - **剑灵面片**。场次 2026122504 的剑灵出现密集彩色噪点，场次 2026122505 关闭 Iris 与 Sodium 后恢复。1.21.1 的 Bedrock 加载器先构造 1×1 占位立方体，再填入实际面片。Sodium 0.6.13 的 `CubeMixin` 在构造时已缓存占位坐标，快速绘制时可能跳过后填的顶点和逐面 UV。[AuthoredCube](../common/src/minecraft1211/java/com/abyssredemption/absmod/bedrock/client/AuthoredCube.java) 沿用原版骨骼与姿态树，单独提交作者定义的顶点、法线和 UV。改动限于 1.21.1 客户端的 Bedrock 面片及旧剑灵几何读取器。共用读取器的引路人和试炼守卫仍需另测。
 - **提灯、瞄具与首领本体**。提灯沿用客户端方块光照，佩戴检查和光照包重算保持原有逻辑。TaCZ 1.2.0-hotfix2 本身提供 `IrisCompat`，负责手持缓冲、阴影阶段查询和整批提交。织霞铳沿用 TaCZ 的模型与第一人称瞄具通道，枪口闪光使用原版半透明粒子。九守材质沿用实体纹理和附加自发光层。没有为某款光影强制改写曝光、着色器或阴影参数。
 

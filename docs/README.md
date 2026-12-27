@@ -1,5 +1,7 @@
 # Ab's Mod 文档入口
 
+[第一人称起手与回腕](BLADE_WRIST.md) · [经验修补、光影和动作实测](BLADE_WRIST_FIELD.md) · [同机位录像](../art/validation/0.41/blade-motion.mp4)
+
 [备技镶嵌](RESERVE_ARTS.md) · [工坊与击破实测](RESERVE_ARTS_FIELD.md) · [游戏原图](../art/validation/0.40/README.md)
 
 [手册建议与副手速查](GUIDE_COMPANION.md) · [混合检索](GUIDE_JOURNAL.md) · [客户端复查](GUIDE_COMPANION_FIELD.md)

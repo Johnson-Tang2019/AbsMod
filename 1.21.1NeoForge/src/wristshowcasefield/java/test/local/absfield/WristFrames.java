@@ -27,7 +27,7 @@ public final class WristFrames {
     private static float partial, equip;
     static boolean live;
     static int draws, vanilla;
-    static int events, inputs, outputs, matches;
+    static int events, outputs, matches;
     static Sample sample;
     static String inputTrace, outputTrace;
     static String problem;
@@ -45,12 +45,12 @@ public final class WristFrames {
         pass = null;
         sample = null;
         draws = vanilla = 0;
-        events = inputs = outputs = matches = 0;
+        events = outputs = matches = 0;
         inputTrace = outputTrace = "none";
     }
 
     static String diagnostic() {
-        return "hand_events=" + events + " before=" + inputs + " after=" + outputs + " matches=" + matches
+        return "hand_events=" + events + " after=" + outputs + " matches=" + matches
                 + " draws=" + draws + " vanilla=" + vanilla + " input=" + inputTrace + " output=" + outputTrace;
     }
 
@@ -58,16 +58,6 @@ public final class WristFrames {
     static void event(ItemStack item, PoseStack matrix, float time, float lowering) {
         if (!live) return;
         ++events;
-        capture(item, matrix, time, lowering);
-    }
-
-    public static void input(LivingEntity player, ItemStack item, PoseStack matrix, float time, float lowering) {
-        if (!live || Minecraft.getInstance().player != player) return;
-        ++inputs;
-        capture(item, matrix, time, lowering);
-    }
-
-    private static void capture(ItemStack item, PoseStack matrix, float time, float lowering) {
         inputTrace = item.getItem().toString();
         pass = matrix;
         if (!(item.getItem() instanceof MeowBladeItem)) return;

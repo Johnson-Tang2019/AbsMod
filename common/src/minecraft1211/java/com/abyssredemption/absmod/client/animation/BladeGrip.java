@@ -18,7 +18,6 @@ public final class BladeGrip {
 
     public static void firstPerson(PoseStack stack, BladeMotionPreset.Pose pose, HumanoidArm arm,
                                    BladeStage stage, float aspect, BladeFraming framing) {
-        float mirror = arm == HumanoidArm.RIGHT ? 1 : -1;
         boolean animated = pose != null && pose.bone("grip") != null;
         var frame = animated ? BladeView.blend(pose) : BladeView.carry();
         if (pose != null && !animated) {
@@ -31,6 +30,18 @@ public final class BladeGrip {
                     new Quaternionf(-q.x, q.y, -q.z, q.w)), pose.weight());
         }
 
+        place(stack, frame, arm, stage, aspect, framing, BladeFraming.influence(pose));
+    }
+
+    static void project(PoseStack stack, WristTrack.Point wrist, HumanoidArm arm,
+                        BladeStage stage, float aspect, BladeFraming framing) {
+        stack.translate(0, -.6F * wrist.lowering(), 0);
+        place(stack, BladeView.frame(wrist), arm, stage, aspect, framing, wrist.home());
+    }
+
+    private static void place(PoseStack stack, BladeMotionPreset.Transform frame, HumanoidArm arm,
+                              BladeStage stage, float aspect, BladeFraming framing, float influence) {
+        float mirror = arm == HumanoidArm.RIGHT ? 1 : -1;
         var position = frame.position();
         var rotation = frame.rotation();
         float length = .99F;
@@ -46,7 +57,7 @@ public final class BladeGrip {
         }
         stack.translate(position.x * mirror, position.y, position.z - push);
         if (stage != null && !framing.equals(BladeFraming.DEFAULT))
-            framing.apply(stack, BladeFraming.influence(pose), mirror, aspect, push - position.z);
+            framing.apply(stack, influence, mirror, aspect, push - position.z);
         stack.mulPose(new Quaternionf(rotation.x, rotation.y * mirror, rotation.z * mirror, rotation.w));
         // Mirroring depth with X preserves front-face winding for left-handed players.
         stack.scale(length * mirror, .77F, .14F * mirror);

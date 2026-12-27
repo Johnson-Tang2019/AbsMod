@@ -1,6 +1,7 @@
 package com.abyssredemption.absmod.client;
 
 import com.abyssredemption.absmod.combat.AttackInputTracker;
+import com.abyssredemption.absmod.growth.WeaponMastery;
 import com.abyssredemption.absmod.item.MeowBladeItem;
 import com.abyssredemption.absmod.item.SpectralBladeItem;
 import com.abyssredemption.absmod.spirit.BladeSoulComponents;
@@ -10,7 +11,10 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import com.abyssredemption.absmod.network.BladeCombatStatusPayload;
 import java.util.function.Consumer;
 import net.minecraft.client.Minecraft;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.phys.HitResult;
 
 /** Client intent collection; only server confirmations drive actual blade swings. */
@@ -81,11 +85,30 @@ public final class BladeCombatClient {
         // A full menu sync can send an unchanged, unbound sword a second time.
         // Matching components keep the existing epoch only. A real swap ends it on the server.
         if (ItemStack.isSameItemSameComponents(previous, current)) return true;
-        if (com.abyssredemption.absmod.growth.WeaponMastery.synchronizedKill(previous, current)) return true;
+        if (current.getDamageValue() < previous.getDamageValue()) return synchronizedRepair(previous, current);
+        if (WeaponMastery.synchronizedKill(previous, current)) return true;
         if (!previous.is(current.getItem()) || current.getDamageValue() <= previous.getDamageValue()) return false;
         var worn = previous.copy();
         worn.setDamageValue(current.getDamageValue());
         return ItemStack.isSameItemSameComponents(worn, current);
+    }
+
+    // An XP orb can repair a tempered, unsummoned sword between two held attacks.
+    // Normalize wear only on a copy of the same tracked item. All other differences
+    // must still be an ordinary resync or a verified mastery update.
+    private static boolean synchronizedRepair(ItemStack previous, ItemStack current) {
+        var before = previous.get(WeaponMastery.COMPONENT);
+        var after = current.get(WeaponMastery.COMPONENT);
+        if (before == null || after == null || !before.id().equals(after.id())
+                || !previous.is(current.getItem()) || !previous.isDamaged()
+                || previous.getDamageValue() >= previous.getMaxDamage()) return false;
+        boolean mending = previous.getTagEnchantments().keySet().stream().anyMatch(holder ->
+                holder.is(Enchantments.MENDING) && holder.value().matchingSlot(EquipmentSlot.MAINHAND)
+                        && !holder.value().getEffects(EnchantmentEffectComponents.REPAIR_WITH_XP).isEmpty());
+        if (!mending) return false;
+        var repaired = previous.copy();
+        repaired.setDamageValue(current.getDamageValue());
+        return ItemStack.isSameItemSameComponents(repaired, current) || WeaponMastery.synchronizedKill(repaired, current);
     }
 
     public static boolean interceptPress(Minecraft minecraft) {

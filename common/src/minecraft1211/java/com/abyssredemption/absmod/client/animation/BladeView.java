@@ -18,6 +18,24 @@ final class BladeView {
     private static final Transform DRAWN = new Transform(new Vector3f(), new Quaternionf());
     private static final Transform AT_REST = new Transform(new Vector3f(1, 0, 0), new Quaternionf());
 
+    // A return arc describes the intermediate guard, never a new strike. A custom roll keeps the neutral fold.
+    private record Arc(float x, float y, float z, float bearing, float depth, float bank, float foldTicks) {}
+    private static final Arc NEUTRAL = new Arc(.35F, -.391F, -1.55F, 28, 51, 10, 3.6F);
+    private static final Arc CROSS = new Arc(.255F, -.375F, -1.56F, 72, 49, 14, 3.55F);
+    private static final Arc REVERSE = new Arc(.425F, -.423F, -1.48F, 12, 37, -9, 3.10F);
+    private static final Arc FALLING = new Arc(.215F, -.435F, -1.59F, 102, 56, 19, 3.65F);
+    private static final Arc RISING = new Arc(.425F, -.337F, -1.51F, 24, 41, -4, 3.25F);
+    private static final Arc FINISH = new Arc(.322F, -.325F, -1.61F, 52, 55, 5, 3.45F);
+
+    private static Arc arc(float roll) {
+        if (roll == -10) return CROSS;
+        if (roll == 170) return REVERSE;
+        if (roll == -61) return FALLING;
+        if (roll == 138) return RISING;
+        if (roll == 45) return FINISH;
+        return NEUTRAL;
+    }
+
     static Transform carry() {
         // Trail the edge out from the hip. Keep the pommel clear of the hotbar on narrow screens.
         return frame(.43F, -.505F, -1.51F, -7, -9, -16);
@@ -57,17 +75,18 @@ final class BladeView {
             bones.put(ANGLES, new Transform(new Vector3f(-7, -9, -16), new Quaternionf()));
             return;
         }
-        float fold = ease(tail / 3.6F);
+        var arc = arc(cue.roll());
+        float fold = ease(tail / arc.foldTicks);
         float home = ease((tail - 2.65F) / 4.35F);
         bones.put(CARRY_BLEND, home == 0 ? DRAWN : new Transform(new Vector3f(home, 0, 0), new Quaternionf()));
         float turn = (float) Math.sin(tail * Math.PI / 7);
         float flourish = cue.rank() * turn;
-        x = mix(mix(x, .35F, fold) + .005F * flourish, .43F, home);
-        y = mix(mix(y, -.391F, fold) + .025F * turn, -.505F, home);
-        z = mix(mix(z, -1.55F, fold), -1.51F, home);
-        bearing = mix(mix(bearing, 28, fold) + 3 * direction * flourish, -7, home);
-        depth = mix(mix(depth, 51, fold) + 1.7F * flourish, -9, home);
-        bank = mix(mix(bank, 10, fold) - 6 * flourish, -16, home);
+        x = mix(mix(x, arc.x, fold) + .005F * flourish, .43F, home);
+        y = mix(mix(y, arc.y, fold) + .025F * turn, -.505F, home);
+        z = mix(mix(z, arc.z, fold), -1.51F, home);
+        bearing = mix(mix(bearing, arc.bearing, fold) + 3 * direction * flourish, -7, home);
+        depth = mix(mix(depth, arc.depth, fold) + 1.7F * flourish, -9, home);
+        bank = mix(mix(bank, arc.bank, fold) - 6 * flourish, -16, home);
         bones.put("grip", frame(x, y, z, bearing, depth, bank));
         bones.put(ANGLES, new Transform(new Vector3f(bearing, depth, bank), new Quaternionf()));
     }
@@ -81,6 +100,22 @@ final class BladeView {
         var v = new Vector3f(-7, -9, -16).lerp(angles.position(), pose.weight());
         var p = carry().position().lerp(grip.position(), pose.weight());
         return frame(p.x, p.y, p.z, v.x, v.y, v.z);
+    }
+
+    /** Capture the same wrist as blend(), prior to projection. Guard poses use the same camera channels. */
+    static WristTrack.Point aim(Pose pose, float equip) {
+        var rest = new WristTrack.Point(.43F, -.505F, -1.51F, -7, -9, -16, 1, equip);
+        if (pose == null) return rest;
+        var grip = pose.bone("grip").position();
+        var angles = pose.bone(ANGLES).position();
+        var carry = pose.bone(CARRY_BLEND);
+        float home = carry == null ? 0 : Math.clamp(carry.position().x, 0, 1);
+        var drawn = new WristTrack.Point(grip.x, grip.y, grip.z, angles.x, angles.y, angles.z, home, 0);
+        return rest.mix(drawn, pose.weight());
+    }
+
+    static Transform frame(WristTrack.Point hand) {
+        return frame(hand.x(), hand.y(), hand.z(), hand.bearing(), hand.depth(), hand.bank());
     }
 
     private static Transform frame(float x, float y, float z, float bearing, float depth, float bank) {

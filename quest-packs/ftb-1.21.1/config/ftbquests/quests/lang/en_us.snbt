@@ -2024,7 +2024,7 @@
     "Tap use in air. Look for the pink bar. Each guard lasts 6 ticks and starts a 2 s cooldown even on a miss.",
     "Release before tapping again. Dark blades and echoes do not work. Sneak-use still summons the spirit.",
     "Read the guide with an empty offhand. Press Ctrl+J and open Guard.",
-    "Blade in the way? Rest in first person and press ] to adjust."
+    "Slash after a guard to see the return. At rest in first person press ] to adjust."
   ],
   "quest.56D0715C1100009A.title": "Listening Guard · Turn a Blow",
   "quest.56D0715C1100009A.quest_desc": [
