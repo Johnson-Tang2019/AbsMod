@@ -4456,6 +4456,147 @@
       ],
       "rewards": [],
       "optional": true
+    },
+    {
+      "id": "56D0715C1100007B",
+      "x": -18,
+      "y": 16,
+      "icon": {
+        "id": "absmod:bell_hare_crest",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C2200007B",
+          "type": "advancement",
+          "advancement": "absmod:progression/review/clear",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:bell_hare_crest",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C1100007C",
+      "x": -16,
+      "y": 16,
+      "icon": {
+        "id": "absmod:cherry_crystal",
+        "count": 1
+      },
+      "dependencies": [
+        "56D0715C1100007B"
+      ],
+      "tasks": [
+        {
+          "id": "56D0715C2200007C",
+          "type": "advancement",
+          "advancement": "absmod:progression/review/again",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:cherry_crystal",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C1100007D",
+      "x": -14,
+      "y": 16,
+      "icon": {
+        "id": "absmod:dew_crane_crest",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C2200007D",
+          "type": "advancement",
+          "advancement": "absmod:progression/review/clean",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:dew_crane_crest",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C1100007E",
+      "x": -12,
+      "y": 16,
+      "icon": {
+        "id": "absmod:moonveil_heart",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C2200007E",
+          "type": "advancement",
+          "advancement": "absmod:progression/review/overworld",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:moonveil_heart",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C1100007F",
+      "x": -10,
+      "y": 16,
+      "icon": {
+        "id": "absmod:ember_phoenix_crest",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C2200007F",
+          "type": "advancement",
+          "advancement": "absmod:progression/review/nether",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:ember_phoenix_crest",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C11000080",
+      "x": -8,
+      "y": 16,
+      "icon": {
+        "id": "absmod:eclipse_drake_crest",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C22000080",
+          "type": "advancement",
+          "advancement": "absmod:progression/review/end",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:eclipse_drake_crest",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
     }
   ]
 }

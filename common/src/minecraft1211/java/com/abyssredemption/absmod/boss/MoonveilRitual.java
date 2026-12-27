@@ -33,6 +33,11 @@ public final class MoonveilRitual {
                 && player.connection != null && player.connection.isAcceptingMessages();
     }
 
+    static boolean hartNight(long dayTime) {
+        long time = Math.floorMod(dayTime, 24000L);
+        return time >= 13000 && time < 23000;
+    }
+
     public static boolean isOffering(ItemStack stack) {
         for (var kind : GuardianKind.values()) if (stack.is(kind.offering())) return true;
         return false;
@@ -66,8 +71,7 @@ public final class MoonveilRitual {
             tell(player, kind, "difficulty");
             return;
         }
-        long time = Math.floorMod(level.getDayTime(), 24000L);
-        if (kind.isHart() && (time < 13000 || time >= 23000)) {
+        if (kind.isHart() && !hartNight(level.getDayTime())) {
             tell(player, kind, "night");
             return;
         }
@@ -83,7 +87,7 @@ public final class MoonveilRitual {
             return;
         }
         if (!clear(level, altar)) {
-            tell(player, kind, "space");
+            tell(player, kind, ritualSpace(altar).intersects(player.getBoundingBox()) ? "stand_outside" : "space");
             return;
         }
         GuardianEncounter guardian = kind.isHart() ? MoonveilHart.type().create(level)
@@ -109,8 +113,12 @@ public final class MoonveilRitual {
         tell(player, kind, "summon", name);
     }
 
+    private static AABB ritualSpace(BlockPos altar) {
+        return AABB.encapsulatingFullBlocks(altar.offset(-1, 1, -1), altar.offset(1, 4, 1));
+    }
+
     private static boolean clear(ServerLevel level, BlockPos altar) {
-        var space = AABB.encapsulatingFullBlocks(altar.offset(-1, 1, -1), altar.offset(1, 4, 1));
+        var space = ritualSpace(altar);
         if (!level.isInWorldBounds(altar.above(4)) || !level.getWorldBorder().isWithinBounds(space)
                 || !level.isPositionEntityTicking(altar)) return false;
         for (var floor : BlockPos.betweenClosed(altar.offset(-1, 0, -1), altar.offset(1, 0, 1))) {

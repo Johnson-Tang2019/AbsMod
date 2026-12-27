@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/review/clear",
+  "display": {
+    "icon": {
+      "id": "absmod:dew_crane_crest"
+    },
+    "title": {
+      "translate": "advancement.absmod.review.clean.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.review.clean.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

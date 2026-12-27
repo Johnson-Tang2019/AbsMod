@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/review/clear",
+  "display": {
+    "icon": {
+      "id": "absmod:ember_phoenix_crest"
+    },
+    "title": {
+      "translate": "advancement.absmod.review.nether.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.review.nether.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

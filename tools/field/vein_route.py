@@ -9,7 +9,7 @@ import time
 from zipfile import ZipFile
 
 import run as field
-from journey_layout import layout
+from journey_layout import LAST_PAGE, TAB_COUNT, layout, viewport
 from verify import check, read_table
 
 
@@ -28,7 +28,7 @@ def write(path, data):
     field.write(path, json.dumps(data, ensure_ascii=False, indent=2) + "\n")
 
 
-def language(base, jar, last=146):
+def language(base, jar, last=LAST_PAGE):
     """Read the exact imported pack and JAR before the first launch and after FTB rewrites them."""
     pack = base / "config/ftbquests/quests"
     chapter = read_table(pack / "chapters/absmod_progression.snbt")
@@ -69,15 +69,17 @@ def snapshot(base):
     return result
 
 
-def review(base, supplied=None):
+def review(base, supplied=None, *, compact=False):
     jar, = (base / "mods").glob("absmod-neoforge-*.jar")
     profile = read_table(base / "profile.json")
     check({p.name: field.digest(p) for p in (base / "mods").glob("*.jar")} == profile, "Profile changed")
     if supplied is not None:
         check(field.digest(supplied) == profile[jar.name], "The chosen JAR is not the tested one")
     last, tabs = layout(jar, archived=True)
-    check((last, tabs) in ((140, 6), (146, 7)), "Unknown route layout")
-    shots = SHOTS + (["marks-7", "guide-146"] if tabs == 7 else [])
+    check((last, tabs) in ((140, 6), (146, 7), (LAST_PAGE, TAB_COUNT)), "Unknown route layout")
+    shots = SHOTS + (["marks-7", "guide-146"] if tabs >= 7 else [])
+    if tabs == TAB_COUNT:
+        shots += ["marks-8", "guide-152"]
     expected = read_table(base / "route-expected.json")
     check(expected == language(base, jar, last), "Quest pack changed after reload")
     check(snapshot(base) == read_table(base / "route-before.json"), "Original completion time, player or team changed")
@@ -88,7 +90,13 @@ def review(base, supplied=None):
         check(f"ROUTE_JOURNEY_EVENTS emitted={count} native={count} entries={tabs * 6} reopen={str(count == 0).lower()}" in log,
               f"Unexpected milestone count in {phase}")
         check(re.findall(r"(?m)^ROUTE_STAMPS group=(\d+) earned=(\d+)$", log)
-              == [("5", "6"), ("6", "6")] + ([("7", "0")] if tabs == 7 else []), "Wrong personal stamps")
+              == [("5", "6"), ("6", "6")] + [(str(i), "0") for i in range(7, tabs + 1)], "Wrong personal stamps")
+        if tabs == TAB_COUNT:
+            viewport(log, locale=locale, compact=compact)
+            pages = re.findall(r"(?m)^ROUTE_PAGE number=(\d+) lines=(\d+) extract=(\d+)$", log)
+            check([int(n) for n, _, _ in pages] == list(range(129, last + 1))
+                  and all(1 <= int(full) <= 14 and 1 <= int(short) <= 9 for _, full, short in pages),
+                  f"Incomplete or overflowing handbook pages in {phase}")
         observed = read_table(base / f"route-{locale}.json")
         for section, want in expected[locale].items():
             for key, value in want.items():
@@ -124,7 +132,7 @@ def main():
     options = parser.parse_args()
     if options.verify:
         check(re.fullmatch(r"[0-9]+", options.verify), "Expected a numeric route run ID")
-        review(ROOT / options.verify, options.jar)
+        review(ROOT / options.verify, options.jar, compact=options.compact)
         return
     stamp = str(time.time_ns() // 1_000_000)
     base = ROOT / stamp
@@ -155,7 +163,7 @@ def main():
             raise SystemExit(f"Inspect {base / (phase + '.log')}")
         if phase == "initial":
             write(base / "route-before.json", snapshot(base))
-    review(base, options.jar)
+    review(base, options.jar, compact=options.compact)
 
 
 if __name__ == "__main__":

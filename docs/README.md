@@ -1,5 +1,7 @@
 # Ab's Mod 文档入口
 
+[0.22.0 行前核对](BOSS_PREFLIGHT.md) · [独战复盘](SOLO_REVIEW.md) · [九守单人全程](NINE_REVIEW_FIELD.md) · [图鉴实测](PREFLIGHT_FIELD.md)
+
 [0.21.0 演武三课](BLADE_PRACTICE.md) · [三界采样](SURVEY_TREKS.md) · [边界测试](TREK_FIELD.md) · [自然矿道](TREK_NATURAL.md) · [提灯光影](ORE_LANTERN_FIELD.md)
 
 [0.20.0 矿石与持刀](../art/validation/0.20/README.md) · [三界矿脉与合成](ORE_SURVEY.md) · [寻脉镜](VEIN_LENS.md) · [归针和星潮梭](WAYPOINTS.md) · [砺锉](EMBER_HONING_FILE.md) · [晶洞](AURORA_GEODE.md) · [个人足迹通知](JOURNEY_EVENTS.md) · [持刀姿势](BLADE_STANCE.md) · [动作回放](BLADE_REPLAY.md)

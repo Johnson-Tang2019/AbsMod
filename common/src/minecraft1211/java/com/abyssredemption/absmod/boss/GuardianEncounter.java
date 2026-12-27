@@ -60,6 +60,7 @@ public abstract class GuardianEncounter extends PathfinderMob implements Enemy {
     private final Set<UUID> contributors = new HashSet<>();
     private Vec3 anchor;
     private boolean finished;
+    private SoloAttempt solo;
     protected Vec3 direction = Vec3.ZERO;
     protected int sequence, turn;
 
@@ -139,6 +140,7 @@ public abstract class GuardianEncounter extends PathfinderMob implements Enemy {
     }
 
     void start(ServerPlayer player) {
+        solo = new SoloAttempt(player.getUUID());
         participants.add(player);
         bar.addPlayer(player);
         enter(Stance.IDLE, 22, null);
@@ -198,6 +200,7 @@ public abstract class GuardianEncounter extends PathfinderMob implements Enemy {
         float before = getHealth();
         super.actuallyHurt(source, amount);
         if (getHealth() >= before || !(source.getEntity() instanceof ServerPlayer player)) return;
+        if (solo != null) solo.strike(player.getUUID());
         if (participants.add(player)) bar.addPlayer(player);
         if (contributors.add(player.getUUID()) && kind.isHart()) {
             BladeAdvancements.award(player, "moonveil_call");
@@ -229,6 +232,9 @@ public abstract class GuardianEncounter extends PathfinderMob implements Enemy {
             for (var player : List.copyOf(participants)) {
                 if (contributors.contains(player.getUUID()) && present(player)) MoonveilRitual.reward(player, kind);
             }
+            if (solo != null && !source.is(DamageTypes.GENERIC_KILL) && source.getEntity() instanceof ServerPlayer winner) {
+                GuardianReviews.record(winner, kind, solo.finish(winner.getUUID(), tickCount));
+            }
             MoonveilSigns.bloom((ServerLevel) level(), position());
             sound(SoundEvents.AMETHYST_BLOCK_RESONATE, 1.5F);
         }
@@ -238,6 +244,7 @@ public abstract class GuardianEncounter extends PathfinderMob implements Enemy {
     /** Also invoked when chunk unloading bypasses Entity.remove. */
     public void endEncounter() {
         finished = true;
+        solo = null;
         bar.removeAllPlayers();
         participants.clear();
         contributors.clear();
@@ -288,7 +295,9 @@ public abstract class GuardianEncounter extends PathfinderMob implements Enemy {
     protected final boolean strike(ServerPlayer player, Vec3 origin, float amount) {
         if (!canEngage(player) || Math.abs(player.getY() - origin.y) > 2) return false;
         if (!origin.equals(position()) && !clearRay(origin, player.position())) return false;
+        float health = player.getHealth(), shield = player.getAbsorptionAmount();
         player.hurt(damageSources().mobAttack(this), amount);
+        if (solo != null) solo.retaliated(player.getUUID(), health, player.getHealth(), shield, player.getAbsorptionAmount());
         return true;
     }
 
@@ -297,13 +306,21 @@ public abstract class GuardianEncounter extends PathfinderMob implements Enemy {
                 ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this)).getType() == HitResult.Type.MISS;
     }
 
+    private String departure(ServerPlayer player) {
+        if (!player.isAlive()) return "fallen";
+        if (player.level() != level()) return "changed_world";
+        if (anchor != null && player.distanceToSqr(anchor) > RADIUS * RADIUS) return "too_far";
+        return "retreat";
+    }
+
     private List<ServerPlayer> presentParty() {
         var roster = participants.iterator();
         while (roster.hasNext()) {
             var player = roster.next();
             if (!present(player)) {
-                MoonveilRitual.tell(player, kind, "retreat");
+                MoonveilRitual.tell(player, kind, departure(player));
                 bar.removePlayer(player);
+                if (solo != null) solo.leave(player.getUUID());
                 roster.remove();
                 contributors.remove(player.getUUID());
             }
@@ -317,7 +334,7 @@ public abstract class GuardianEncounter extends PathfinderMob implements Enemy {
         if (!(level() instanceof ServerLevel level) || !isAlive()) return;
         var party = presentParty();
         if (party.isEmpty() || tickCount >= TIMEOUT || position().distanceToSqr(anchor) > 34 * 34) {
-            for (var player : party) MoonveilRitual.tell(player, kind, "retreat");
+            for (var player : party) MoonveilRitual.tell(player, kind, tickCount >= TIMEOUT ? "expired" : "strayed");
             discard();
             return;
         }

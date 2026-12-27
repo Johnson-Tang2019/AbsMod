@@ -36,7 +36,14 @@ public final class ExpeditionJournal {
                     .append("\n").append(Component.translatable(name + ".route"))
                     .append("\n").append(Component.translatable(KEY + (enabled ? "finish" : "absent")))
                     .append("\n").append(link("guide.absmod.guardians.return", 1));
+            if (player instanceof ServerPlayer) {
+                details.append("  ").append(link("preflight.absmod.check", ExpeditionChecklist.page(entry)));
+            }
             pages.add(Filterable.passThrough(details));
+        }
+        if (player instanceof ServerPlayer server) {
+            index.append("\n").append(link("preflight.absmod.open", ExpeditionChecklist.INDEX));
+            ExpeditionChecklist.append(server, pages);
         }
         return pages;
     }

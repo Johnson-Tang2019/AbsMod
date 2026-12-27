@@ -7,13 +7,37 @@ from zipfile import ZipFile
 from verify import check
 
 
+LAST_PAGE, TAB_COUNT = 152, 8
+CHAPTERS = {
+    "zh_cn": "委托 六境 武艺 纪念 寻矿 归途 行记 独战".split(),
+    "en_us": "Jobs Echo Trials Album Ores Tides Field Solo".split(),
+}
+REVIEWS = "clear again clean overworld nether end".split()
+
+
+def viewport(log, *, locale=None, compact=False):
+    """Require an in-screen measurement, including archived checks of the new layout."""
+    results = re.findall(r"(?m)^FIELD_LAYOUT (zh_cn|en_us) (\d+)x(\d+) compact=(true|false)$", log)
+    check(len(results) == 1, "Missing or duplicate screen measurement")
+    selected, width, height, small = results[0]
+    check(not locale or selected == locale, "Unexpected language")
+    check(not compact or small == "true", "Expected a compact run")
+    if small == "true":
+        check((width, height) == ("320", "240"), "Wrong compact viewport")
+    else:
+        check(int(width) >= 320 and int(height) >= 240, "Undersize viewport")
+    return selected
+
+
 def layout(jar, *, archived=False):
     # A new release cannot pass by silently omitting the last chapter.
-    pages, tabs = 146, 7
+    pages, tabs = LAST_PAGE, TAB_COUNT
     if archived and jar.name.startswith("absmod-neoforge-0.19."):
         pages, tabs = 128, 4
     elif archived and jar.name.startswith("absmod-neoforge-0.20."):
         pages, tabs = 140, 6
+    elif archived and jar.name.startswith("absmod-neoforge-0.21."):
+        pages, tabs = 146, 7
     with ZipFile(jar) as archive:
         for locale in ("zh_cn", "en_us"):
             text = json.loads(archive.read(f"assets/absmod/lang/{locale}.json"))
@@ -22,4 +46,14 @@ def layout(jar, *, archived=False):
                 actual = {k for k in text if re.fullmatch(re.escape(prefix) + "[0-9]+", k)}
                 check(actual == {prefix + str(i) for i in numbers} and all(text[k].strip() for k in actual),
                       f"Wrong {locale} {prefix} entries in {jar.name}")
+            if tabs == TAB_COUNT:
+                check([text[f"journey.absmod.chapter.{i}"] for i in range(tabs)] == CHAPTERS[locale],
+                      f"Wrong {locale} journal labels")
+                for goal in REVIEWS:
+                    for label in ("name", "action"):
+                        key = f"journey.absmod.review.{goal}.{label}"
+                        check(text.get(key, "").strip(), f"Missing {locale} {key}")
+                    entry = json.loads(archive.read(f"data/absmod/advancement/progression/review/{goal}.json"))
+                    check(set(entry["criteria"]) == {"complete"} and not entry.get("rewards"),
+                          f"Unexpected criterion or reward for review/{goal}")
     return pages, tabs

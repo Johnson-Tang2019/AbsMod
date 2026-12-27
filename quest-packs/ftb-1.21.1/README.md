@@ -1,5 +1,11 @@
 # Ab's Mod quest export / 任务导出
 
+## 0.22.0 · 247 + 31
+
+**九守独战**　手册第 147–152 页对应主章 242–247，先读[行前核对](../../docs/BOSS_PREFLIGHT.md)与[独战判定](../../docs/SOLO_REVIEW.md)。本章沿用旧任务，增加 6 项选做和 1 条依赖，保留领奖进度。更新主章和两份语言表，别覆盖其他模组的文本。
+
+**Solo guardians**　Six optional quests and one dependency. Merge the main chapter and both language tables. Keep existing IDs, team data and other mods’ text. Solo credit requires fresh fights. Old boss victories remain valid.
+
 ## 0.21.0 · 241 + 31
 
 **花下演武与三界归营**　主章选做 236–241。副手纸、主手手册站立右键，进入「我的足迹」看「行记」。搭靶练习要本人按三课顺序完成。三界分别记营、寻矿、开采和报告，样本保留。详见[任务入口和门槛](../../docs/FTB_1211.md)。

@@ -1,6 +1,11 @@
 # Ab's Mod
 
-**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 146 pages plus three journals for guardians (13 pages), landmarks (15) and expeditions (11). The optional FTB pack contains 241 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
+**0.22.0 · Solo records and boss checklists**
+
+- Stand and use the field guide in air. Hold a cherry crystal offhand for the guardian journal. Page 14 checks altars, supplies and pending rewards. An empty or filled vanilla map opens the expedition journal. Page 12 checks mod availability, progression and gear. Reopen to refresh. [Boss checklists](docs/BOSS_PREFLIGHT.md)
+- Summon a guardian, deal the damage yourself and stay within 32 blocks until you win. Page 24 lists solo records, including your best and latest times, hits and clean wins. Direct hits that cost absorption count. Leaving, dying or receiving damage assistance disqualifies the attempt. Older wins remain intact. Guide pages 147–152 and optional FTB main quests 242–247 explain the goals. [Solo records](docs/SOLO_REVIEW.md)
+
+**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 152 pages plus three journals for guardians (33 pages), landmarks (15) and expeditions (22). The optional FTB pack contains 247 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
 
 **0.21.0 · Blade practice and field trips**
 

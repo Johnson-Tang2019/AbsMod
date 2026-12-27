@@ -24,7 +24,7 @@ class QuestUpdateTest(unittest.TestCase):
         self.assertEqual(fixed, self.main)
         self.assertEqual(aliases, {})
         self.assertEqual(len(ALIASES), 29)
-        self.assertEqual(sum(len(q.get("dependencies", [])) for q in fixed["quests"]), 180)
+        self.assertEqual(sum(len(q.get("dependencies", [])) for q in fixed["quests"]), 181)
 
     def test_tempering_appends_only(self):
         previous = deepcopy(self.main)
@@ -32,10 +32,26 @@ class QuestUpdateTest(unittest.TestCase):
         updated, changed = plan(previous)
         self.assertEqual(changed, {})
         self.assertEqual(updated["quests"][:191], old_rows)
-        self.assertEqual(len(updated["quests"]), 241)
+        self.assertEqual(len(updated["quests"]), 247)
         self.assertEqual(sum(len(q.get("dependencies", [])) for q in old_rows), 158)
         self.assertTrue(all(row["optional"] and row["tasks"][0]["advancement"].startswith(
             "absmod:progression/tempering/") for row in updated["quests"][191:199]))
+        self.assertEqual(plan(updated), (updated, {}))
+
+    def test_reviews_append_without_rewriting_personal_routes(self):
+        previous = deepcopy(self.main)
+        previous["quests"] = previous["quests"][:241]
+        updated, aliases = plan(previous)
+        self.assertEqual(aliases, {})
+        self.assertEqual(updated["quests"][:241], previous["quests"])
+        steps = updated["quests"][241:247]
+        self.assertEqual(len(steps), 6)
+        for i, name in enumerate(("clear", "again", "clean", "overworld", "nether", "end")):
+            row = steps[i]
+            self.assertTrue(row["optional"])
+            self.assertFalse(row["rewards"])
+            self.assertEqual(row["tasks"][0]["advancement"], "absmod:progression/review/" + name)
+            self.assertEqual(row.get("dependencies", []), [steps[0]["id"]] if i == 1 else [])
         self.assertEqual(plan(updated), (updated, {}))
 
     def test_practice_and_treks_preserve_existing_surveys(self):

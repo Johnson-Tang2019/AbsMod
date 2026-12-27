@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/review/clear",
+  "display": {
+    "icon": {
+      "id": "absmod:eclipse_drake_crest"
+    },
+    "title": {
+      "translate": "advancement.absmod.review.end.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.review.end.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

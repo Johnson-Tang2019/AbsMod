@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/review/clear",
+  "display": {
+    "icon": {
+      "id": "absmod:cherry_crystal"
+    },
+    "title": {
+      "translate": "advancement.absmod.review.again.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.review.again.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/root",
+  "display": {
+    "icon": {
+      "id": "absmod:bell_hare_crest"
+    },
+    "title": {
+      "translate": "advancement.absmod.review.clear.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.review.clear.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

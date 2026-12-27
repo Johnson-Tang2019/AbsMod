@@ -26,6 +26,10 @@ public final class FieldGuideItem extends WrittenBookItem {
                 com.abyssredemption.absmod.commission.CommissionMenu.open(serverPlayer);
             return net.minecraft.world.InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide());
         }
+        // Only the server knows the personal records. Client prediction must leave a synchronized book untouched.
+        if (level.isClientSide()) {
+            return net.minecraft.world.InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), true);
+        }
         boolean guardians = hand == InteractionHand.MAIN_HAND
                 && com.abyssredemption.absmod.boss.MoonveilRitual.isCrystal(player.getOffhandItem());
         var pages = new ArrayList<Filterable<Component>>();
@@ -41,7 +45,7 @@ public final class FieldGuideItem extends WrittenBookItem {
         } else if (guardians) {
             pages.addAll(com.abyssredemption.absmod.boss.GuardianJournal.pages(player));
         } else {
-            for (int i = 1; i <= 146; ++i)
+            for (int i = 1; i <= 152; ++i)
                 pages.add(Filterable.passThrough(Component.translatable("guide.absmod.page." + i)));
         }
         var title = expeditions ? "异界远征" : landmarks ? "六境拾珍" : guardians ? "樱境九守" : "猫咪观察手册";

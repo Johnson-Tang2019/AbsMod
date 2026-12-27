@@ -38,8 +38,10 @@ import org.lwjgl.glfw.GLFW;
 /** Click the synchronized books, including their original component links, in a fresh profile only. */
 @Mod(value = "absfield", dist = Dist.CLIENT)
 public final class IndexField {
+    private static final int LAST = 152;
     private final String world = System.getProperty("absmod.indexField", "");
     private final boolean compact = Boolean.getBoolean("absfield.compact");
+    private final IndexBookFit fit = new IndexBookFit();
     private final boolean chinese = "zh_cn".equals(System.getProperty("absmod.testLocale"));
     private boolean launched, done;
     private int age;
@@ -165,16 +167,21 @@ public final class IndexField {
     }
 
     private static void follow(Minecraft mc, String name) {
+        follow(mc, name, 0);
+    }
+
+    private static void follow(Minecraft mc, String name, int expected) {
         var book = (BookViewScreen) mc.screen;
         check(buttons(mc).stream().noneMatch(b -> b.getMessage().getString().equals(label("open"))), "index on " + name);
         int left = (book.width - 192) / 2 + 36;
-        for (int y = 34; y < 158; y += 9) for (int x = left; x < left + 114; x += 3) {
+        for (int y = 34; y < 158; y += 9) for (int x = left; x < left + 114; x += 2) {
             var style = book.getClickedComponentStyleAt(x, y);
             var click = style == null ? null : style.getClickEvent();
             if (click == null || click.getAction() != ClickEvent.Action.CHANGE_PAGE
+                    || expected > 0 && !Integer.toString(expected).equals(click.getValue())
                     || !book.mouseClicked(x, y, 0)) continue;
             check(page(mc) > 1 && page(mc) == Integer.parseInt(click.getValue()), "link target " + name);
-            System.out.println("FIELD_RESULT book=" + name + " link=" + page(mc));
+            System.out.println((expected == 0 ? "FIELD_RESULT book=" : "INDEX_LINK book=") + name + " link=" + page(mc));
             return;
         }
         throw new AssertionError("no vanilla link " + name);
@@ -186,14 +193,9 @@ public final class IndexField {
             case 19 -> {
                 var book = (BookViewScreen) mc.screen;
                 if (compact) check(book.width == 320 && book.height == 240, "viewport");
-                var access = ((GuideBookAccessor) book).absmod$getBook();
-                check(page(mc) == 1 && access.pages().size() == 146, "wrong book");
-                for (int i = 113; i <= 146; ++i) {
-                    var p = access.pages().get(i - 1);
-                    int lines = mc.font.split(p, 114).size();
-                    System.out.println("FIELD_RESULT page=" + i + " lines=" + lines);
-                    check(lines <= 14 && !p.getString().startsWith("guide.absmod."), "page " + i);
-                }
+                System.out.println("FIELD_LAYOUT " + mc.getLanguageManager().getSelected() + " " + book.width + "x"
+                        + book.height + " compact=" + compact);
+                fit.inspect(mc, "handbook", LAST);
                 capture(mc, "01-handbook");
                 press(mc, "open");
             }
@@ -242,7 +244,12 @@ public final class IndexField {
                 press(mc, "clear");
                 type(mc, "#146");
                 click(mc, result(mc, 146));
-                check(page(mc) == 146, "last page");
+                check(page(mc) == 146, "field page");
+                press(mc, "open");
+                press(mc, "clear");
+                type(mc, "#" + LAST);
+                click(mc, result(mc, LAST));
+                check(page(mc) == LAST, "last page");
             }
             case 90 -> {
                 capture(mc, "14-last");
@@ -254,7 +261,7 @@ public final class IndexField {
             case 96 -> {
                 capture(mc, "07-favorites");
                 press(mc, "read");
-                check(page(mc) == 146, "reading position lost");
+                check(page(mc) == LAST, "reading position lost");
                 mc.screen.onClose();
             }
             case 109 -> open(mc, item("field_guide"), ItemStack.EMPTY);
@@ -267,34 +274,57 @@ public final class IndexField {
             }
             case 139 -> {
                 capture(mc, "08-reopen");
-                press(mc, "last", 146);
-                check(page(mc) == 146, "saved position");
+                press(mc, "last", LAST);
+                check(page(mc) == LAST, "saved position");
                 mc.screen.onClose();
             }
             case 152 -> open(mc, item("field_guide"), new ItemStack(Items.COMPASS));
             case 181 -> open(mc, item("field_guide"), new ItemStack(Items.MAP));
-            case 210 -> open(mc, item("field_guide"), item("cherry_crystal"));
-            case 239 -> open(mc, vanillaBook(), item("field_guide"));
-            case 169, 198, 227, 256 -> {
+            case 224 -> open(mc, item("field_guide"), item("cherry_crystal"));
+            case 285 -> open(mc, vanillaBook(), item("field_guide"));
+            case 169, 198, 241, 302 -> {
                 String name = switch (tick) {
                     case 169 -> "09-compass";
                     case 198 -> "10-map";
-                    case 227 -> "11-crystal";
+                    case 241 -> "11-crystal";
                     default -> "12-vanilla";
                 };
+                if (tick == 169) fit.inspect(mc, "landmarks", 15);
+                if (tick == 198) fit.inspect(mc, "trips", 22);
+                if (tick == 241) fit.inspect(mc, "guardians", 33);
                 capture(mc, name);
                 follow(mc, name);
+                if (tick == 169 || tick == 302) mc.screen.onClose();
+            }
+            case 204, 247 -> check(((BookViewScreen) mc.screen).setPage(0), "back to book index");
+            case 210 -> follow(mc, "trips", 12);
+            case 216 -> {
+                capture(mc, "15-trip-check");
                 mc.screen.onClose();
             }
-            case 268 -> open(mc, item("field_guide"), new ItemStack(Items.PAPER));
-            case 287 -> {
+            case 253 -> follow(mc, "guardians", 14);
+            case 259 -> {
+                capture(mc, "16-guardian-check");
+                follow(mc, "guardians", 24);
+            }
+            case 265 -> {
+                capture(mc, "17-review");
+                follow(mc, "guardians", 33);
+            }
+            case 271 -> {
+                capture(mc, "18-review-end");
+                mc.screen.onClose();
+            }
+            case 312 -> open(mc, item("field_guide"), new ItemStack(Items.PAPER));
+            case 329 -> {
                 check(mc.player.containerMenu instanceof CommissionMenu, "paper board");
                 capture(mc, "13-commission");
                 mc.screen.onClose();
             }
-            case 301 -> {
+            case 345 -> {
+                fit.finish();
                 done = true;
-                System.out.println("FIELD_PASS index pages=146 search=2 saved=117 last=146 links=4 board=1");
+                System.out.println("FIELD_PASS index pages=" + LAST + " search=2 saved=117 last=" + LAST + " links=4 board=1");
                 mc.stop();
             }
         }

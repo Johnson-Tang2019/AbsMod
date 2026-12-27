@@ -7,11 +7,11 @@ import re
 import time
 
 import run as field
-from journey_layout import layout
+from journey_layout import TAB_COUNT, layout, viewport
 from verify import check, read_table
 
 
-def verify(base: Path, jar: Path | None, *, archived=False):
+def verify(base: Path, jar: Path | None, *, archived=False, compact=False):
     manifest = read_table(base / "profile.json")
     if jar:
         check(manifest.get(jar.name) == field.digest(jar), "Different packaged mod")
@@ -23,12 +23,26 @@ def verify(base: Path, jar: Path | None, *, archived=False):
     package, = (base / "mods").glob("absmod-neoforge-*.jar")
     last, tabs = layout(package, archived=archived)
     screens = sorted((base / "screenshots").glob("*.png"))
-    check(len(screens) == (25 if tabs == 7 else 20) and all(p.stat().st_size > 5000 for p in screens),
+    count = 29 if tabs == TAB_COUNT else 25 if tabs == 7 else 20
+    check(len(screens) == count and all(p.stat().st_size > 5000 for p in screens),
           "Missing board photographs")
     if tabs == 7:
         check(re.findall(r"(?m)^BOARD_CHAPTER index=(\d+) x=(\d+) width=36$", log)
               == [(str(i), str(10 + 40 * i)) for i in range(7)], "Missing or misplaced chapter tabs")
-        check("BOARD_STAMPS earned=6 entries=42 last=146" in log, "Missing personal stamp audit")
+    if tabs == TAB_COUNT:
+        locale = viewport(log, compact=compact)
+        widths = re.findall(r"(?m)^BOARD_CHAPTER index=(\d+) x=(\d+) width=31 text=(\d+) inner=25 scale=([.\d]+)$", log)
+        check([(int(i), int(x)) for i, x, _, _ in widths] == [(i, 10 + 35 * i) for i in range(8)],
+              "Missing or misplaced chapter tabs")
+        for i, _, text, scale in widths:
+            pixels = int(text)
+            check(0 < pixels <= 31 and 0.78 <= float(scale) <= 1
+                  and abs(float(scale) - min(1, 25 / pixels)) < 1e-6, f"Unexpected title scaling on tab {i}")
+        print("BOARD_WIDTHS", locale, [int(v[2]) for v in widths], flush=True)
+        check({s.stem for s in screens} >= {"26-solo", "27-solo-clear", "28-solo-clean", "29-solo-end"},
+              "Missing solo review screens")
+    if tabs >= 7:
+        check(f"BOARD_STAMPS earned=6 entries={tabs*6} last={last}" in log, "Missing personal stamp audit")
         check({s.stem for s in screens} >= {"21-prospect", "22-triad", "23-journey", "24-draw", "25-tide"},
               "Missing new page photographs")
     world = base / "saves" / ("absmod-commission-" + base.name)
@@ -59,7 +73,7 @@ def main():
     if options.verify:
         if not re.fullmatch("[0-9]{13}", options.verify):
             parser.error("Expected a local numeric session")
-        verify(field.TESTS / "commission" / options.verify, options.jar, archived=True)
+        verify(field.TESTS / "commission" / options.verify, options.jar, archived=True, compact=options.compact)
         return
     base = field.TESTS / "commission" / stamp
     libs, classes, resources = field.prepare("commission", base, options.jar)
@@ -76,7 +90,7 @@ def main():
             print(line, flush=True)
     if code:
         raise SystemExit(f"Commission checks failed. Inspect {base / 'qa.log'}")
-    verify(base, options.jar)
+    verify(base, options.jar, compact=options.compact)
 
 
 if __name__ == "__main__":

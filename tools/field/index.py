@@ -7,11 +7,11 @@ import re
 import time
 
 import run as field
-from journey_layout import layout
+from journey_layout import LAST_PAGE, layout, viewport
 from verify import check, read_table
 
 
-def verify(base, supplied, *, archived=False):
+def verify(base, supplied, *, archived=False, compact=False):
     jar, = (base / "mods").glob("absmod-neoforge-*.jar")
     profile = read_table(base / "profile.json")
     check({path.name: field.digest(path) for path in (base / "mods").glob("*.jar")} == profile, "Profile changed")
@@ -22,15 +22,28 @@ def verify(base, supplied, *, archived=False):
     check(f"FIELD_PASS index pages={last} search=2 saved=117 last={last} links=4 board=1" in log
           and "FIELD_FAIL" not in log, "Incomplete index check")
     pages = re.findall(r"(?m)^FIELD_RESULT page=(\d+) lines=(\d+)$", log)
-    check([int(page) for page, _ in pages] == list(range(113, last+1))
+    first = 1 if last == LAST_PAGE else 113
+    check([int(page) for page, _ in pages] == list(range(first, last+1))
           and all(1 <= int(n) <= 14 for _, n in pages), "Missing or overflowing pages")
     check([name for name, _ in re.findall(r"(?m)^FIELD_RESULT book=(\S+) link=(\d+)$", log)]
           == ["09-compass", "10-map", "11-crystal", "12-vanilla"], "Missing book navigation")
     pictures = sorted((base / "screenshots").glob("*.png"))
-    check(len(pictures) == (14 if last == 146 else 13) and all(p.stat().st_size for p in pictures),
+    expected_pictures = 18 if last == LAST_PAGE else 14 if last == 146 else 13
+    check(len(pictures) == expected_pictures and all(p.stat().st_size for p in pictures),
           "Missing handbook photographs")
-    if last == 146:
+    if last >= 146:
         check((base / "screenshots/14-last.png").is_file(), "Missing last page")
+    if last == LAST_PAGE:
+        viewport(log, compact=compact)
+        for name, count in (("landmarks", 15), ("trips", 22), ("guardians", 33)):
+            details = re.findall(rf"(?m)^INDEX_BOOK {name} page=(\d+) lines=(\d+)$", log)
+            check([int(page) for page, _ in details] == list(range(1, count + 1))
+                  and all(1 <= int(lines) <= 14 for _, lines in details), "Missing or overflowing " + name)
+        check(re.findall(r"(?m)^INDEX_LINK book=(\w+) link=(\d+)$", log)
+              == [("trips", "12"), ("guardians", "14"), ("guardians", "24"), ("guardians", "33")],
+              "Wrong preflight or review links")
+        check({p.stem for p in pictures} >= {"15-trip-check", "16-guardian-check", "17-review", "18-review-end"},
+              "Missing compact journal photographs")
     notes = json.loads(field.read(base / "config/absmod-guide.json"))
     check(notes == {"last": last, "stars": [117]}, "Unexpected page notes")
     print("INDEX_NOTES_PASS", base.name, f"last={last} stars=117", flush=True)
@@ -45,29 +58,44 @@ def main():
     parser.add_argument("--verify", help="Recheck handbook page notes, screenshots and links in a closed run")
     parser.add_argument("--timeout", type=int, default=420)
     options = parser.parse_args()
-    stamp = str(time.time_ns() // 1_000_000)
     field.TESTS = field.ROOT / "build/season19"
     if options.verify:
         check(re.fullmatch(r"[0-9]{13}", options.verify), "Expected a numeric index session")
-        verify(field.TESTS / "index" / options.verify, options.jar, archived=True)
+        verify(field.TESTS / "index" / options.verify, options.jar, archived=True, compact=options.compact)
         return
-    base = field.TESTS / "index" / stamp
-    libs, classes, resources = field.prepare("index", base, options.jar)
-    if options.compile_only:
-        return
-    settings = field.read(base / "options.txt").replace("lang:zh_cn", "lang:" + options.lang)
+    base = launch(options.jar, options.lang, options.compact, options.timeout, compile_only=options.compile_only)
+    if not options.compile_only:
+        verify(base, options.jar, compact=options.compact)
+
+
+def launch(jar, locale, compact, timeout, *, compile_only=False):
+    """Create a new profile for one client. The fit audit reuses this exact run."""
+    field.TESTS = field.ROOT / "build/season19"
+    base = field.TESTS / "index" / str(time.time_ns() // 1_000_000)
+    libs, classes, resources = field.prepare("index", base, jar)
+    if compile_only:
+        return base
+    package, = (base / "mods").glob("absmod-neoforge-*.jar")
+    layout(package)
+    settings = field.read(base / "options.txt").replace("lang:zh_cn", "lang:" + locale)
     field.write(base / "options.txt", settings + "guiScale:3\n")
-    props = [f"-Dabsmod.indexField=absmod-index-{stamp}", f"-Dabsmod.testLocale={options.lang}"]
-    if options.compact:
+    props = ["-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8",
+             f"-Dabsmod.indexField=absmod-index-{base.name}", f"-Dabsmod.testLocale={locale}"]
+    if compact:
         props.append("-Dabsfield.compact=true")
-    code, log = field.launch_client(base, libs, classes, resources, props, options.timeout)
+    code, log = field.launch_client(base, libs, classes, resources, props, timeout)
     for line in log.splitlines():
-        if re.match(r"FIELD_(PASS|FAIL|RESULT)\b", line):
+        if re.match(r"FIELD_(PASS|FAIL|RESULT|LAYOUT)\b", line):
             print(line, flush=True)
+        if line.startswith("INDEX_FIT "):
+            row = json.loads(line.removeprefix("INDEX_FIT "))
+            if row["errors"]:
+                print("GUIDE_FIT_FAIL", locale, row["book"], row["page"], row["errors"],
+                      f"lines={row['lines']} width={row['width']}", flush=True)
     if code or "FIELD_FAIL" in log:
         print(log[-1600:])
         raise SystemExit(f"Handbook checks failed. Inspect {base / 'qa.log'}")
-    verify(base, options.jar)
+    return base
 
 
 if __name__ == "__main__":

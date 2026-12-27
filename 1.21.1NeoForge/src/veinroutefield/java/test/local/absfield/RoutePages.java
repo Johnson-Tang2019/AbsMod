@@ -23,7 +23,8 @@ import static test.local.absfield.RouteWorkshop.*;
 
 final class RoutePages {
     static final List<String> LAST = List.of("practice/draw", "practice/chain", "practice/step",
-            "trek/opal", "trek/silver", "trek/tide");
+            "trek/opal", "trek/silver", "trek/tide",
+            "review/clear", "review/again", "review/clean", "review/overworld", "review/nether", "review/end");
     private final JsonObject pages = new JsonObject();
     private final JsonObject quests = new JsonObject();
     private final String locale = System.getProperty("absmod.testLocale");
@@ -51,7 +52,8 @@ final class RoutePages {
         if (key.startsWith("chapter.")) {
             var board = (CommissionScreen) mc.screen;
             int tab = Integer.parseInt(key.substring("chapter.".length()));
-            check(button.getX() == board.getGuiLeft() + 10 + 40 * tab && button.getWidth() == 36
+            check(button.getX() == board.getGuiLeft() + 10 + 35 * tab && button.getWidth() == 31
+                    && mc.font.width(button.getMessage()) <= 31
                     && button.getY() == board.getGuiTop() + 28 && button.getHeight() == 18, "tab layout " + key);
         }
         check(button.getX() >= 0 && button.getX() + button.getWidth() <= mc.screen.width
@@ -66,22 +68,22 @@ final class RoutePages {
         for (int i = 0; i < 6; i++) {
             int index = (tab - 4) * 6 + i;
             var row = JourneyLog.PAGES.get(tab).get(i);
-            String path = tab == 6 ? LAST.get(i) : "survey/" + MARKS.get(index);
-            var status = tab == 6 ? JourneyLog.Status.OPEN : JourneyLog.Status.EARNED;
+            String path = tab >= 6 ? LAST.get(index - MARKS.size()) : "survey/" + MARKS.get(index);
+            var status = tab >= 6 ? JourneyLog.Status.OPEN : JourneyLog.Status.EARNED;
             check(row.advancement().equals(key("progression/" + path))
                     && row.page() == 129 + index && menu.stamp(tab, i) == status, "personal row " + row);
             find(mc, label(row.key() + ".name") + " " + label(row.key() + ".action")
-                    + " " + label(tab == 6 ? "pending" : "done"));
+                    + " " + label(tab >= 6 ? "pending" : "done"));
         }
         photo(mc, "marks-" + (tab + 1));
-        System.out.println("ROUTE_STAMPS group=" + (tab + 1) + " earned=" + (tab == 6 ? 0 : 6));
+        System.out.println("ROUTE_STAMPS group=" + (tab + 1) + " earned=" + (tab >= 6 ? 0 : 6));
     }
 
     void book(Minecraft mc) {
         var book = (BookViewScreen) mc.screen;
         var access = ((GuideBookAccessor) book).absmod$getBook();
-        check(access.pages().size() == 146, "handbook pages " + access.pages().size());
-        for (int number = 129; number <= 146; number++) {
+        check(access.pages().size() == 152, "handbook pages " + access.pages().size());
+        for (int number = 129; number <= 152; number++) {
             var page = access.pages().get(number - 1);
             var key = "guide.absmod.page." + number;
             check(!page.getString().isBlank() && !page.getString().contains("guide.absmod."), "handbook " + key);
@@ -123,7 +125,7 @@ final class RoutePages {
 
     void record(Minecraft mc) throws IOException {
         check(mc.screen instanceof IScreenWrapper wrapper && wrapper.getGui() == screen, "FTB screen closed");
-        check(quests.size() == 24 && pages.size() == 18, "incomplete texts");
+        check(quests.size() == 24 && pages.size() == 24, "incomplete texts");
         var rendered = new JsonObject();
         rendered.add("ftb", quests);
         rendered.add("pages", pages);

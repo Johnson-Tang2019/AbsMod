@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/review/clear",
+  "display": {
+    "icon": {
+      "id": "absmod:moonveil_heart"
+    },
+    "title": {
+      "translate": "advancement.absmod.review.overworld.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.review.overworld.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
