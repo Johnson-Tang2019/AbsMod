@@ -717,3 +717,7 @@ python -B -X utf8 tools/check_handoff.py --instance "D:/Program Files/PCL2/.mine
 ### 0.44.0 · DROP-44
 
 `11fedba3` 已核实远端。独立启动 `1798400725630`，仅本机 `build/season44/death-field` 夹具复用首轮生存准备流程，打开立即重生，关闭死亡保留。[核对步骤与实拍](GUARDIAN_RETRY.md#关闭死亡保留与两种待发)。第一次在客户端尚未退出时读取，工具按预期拒绝不完整的房主记录。等所有维度关闭再读，两枚分占格 0、1，无待发。没有改发行包、任务内容或玩家世界。另存本机 `build/season44/Start-Here.html` 和可解压导览包，两段实录可播放，14 项手册跳转复核通过。
+
+### 0.44.0 · REALMS-44
+
+`87fee7de` 已在 GitHub 核实。独立实机 `1798400901304` 使用固定的 13 个模组和准备的任务。`build/season44/realm-field` 测试准备两条待发记录，在主世界和下界分别验证满包期间不出队。下界与返回后分别腾格。保存结束后核对 `level.dat` 与玩家数据，各一枚且位置正确。[限制和截图](GUARDIAN_RETRY.md#下界和主世界分开领取)。仅补测试记录，不改变发行物。
