@@ -8,6 +8,9 @@ import com.abyssredemption.absmod.expedition.Expedition;
 import com.abyssredemption.absmod.garden.TrialGuard;
 import com.abyssredemption.absmod.survey.FieldTemper;
 import com.abyssredemption.absmod.survey.LanternPatrol;
+import java.util.Collections;
+import java.util.IdentityHashMap;
+import java.util.Set;
 import java.util.UUID;
 import java.util.function.BooleanSupplier;
 import javax.annotation.Nullable;
@@ -35,6 +38,7 @@ public final class MasteryCombat {
     private static final String READY = "absmod:mastery_ready";
     public static final int COOLDOWN = 200;
     private static final ThreadLocal<Spell> DIRECT = new ThreadLocal<>();
+    private static final Set<ServerPlayer> ACTIVATING = Collections.newSetFromMap(new IdentityHashMap<>());
 
     private record Spell(ItemStack weapon, LivingEntity target, DamageSource source) {}
 
@@ -162,9 +166,12 @@ public final class MasteryCombat {
             victim.getPersistentData().putBoolean(COUNTED, true);
             var next = WeaponMastery.read(weapon).defeated(reward);
             WeaponMastery.write(weapon, next);
+            int activatedArt = activate(player, weapon, next);
+            boolean triggered = activatedArt != 0;
+            // The charge and kill count must reach a held blade in the same slot update.
             player.getInventory().setChanged();
             player.inventoryMenu.broadcastChanges();
-            boolean triggered = activate(player, next);
+            if (triggered && activatedArt != next.art()) ReserveArts.record(player, activatedArt);
             com.abyssredemption.absmod.commission.CommissionLedger.onDefeat(player, reward, triggered);
             if (patrol != null) patrol.commit();
             if (field != null) field.commit(player, victim, weapon);
@@ -173,7 +180,9 @@ public final class MasteryCombat {
             if (victim instanceof GuardianEncounter guardian && MineralSteps.original(player, weapon)) {
                 com.abyssredemption.absmod.landmark.TreasureHunt.settle(player, guardian);
             }
-            feedback.accept(player, victim, weapon, reward, triggered);
+            if (feedback instanceof WeaponMastery.ArtFeedback detailed)
+                detailed.acceptArt(player, victim, weapon, reward, activatedArt);
+            else feedback.accept(player, victim, weapon, reward, triggered);
         }
     }
 
@@ -182,29 +191,50 @@ public final class MasteryCombat {
         return (int) Math.clamp(saved.getLong(READY) - player.server.overworld().getGameTime(), 0L, COOLDOWN);
     }
 
-    private static boolean activate(ServerPlayer player, WeaponMastery.Progress progress) {
+    /** An attempted primary is final, even if a mod refuses its effect. A fallback may only replace a known no-op. */
+    private static int activate(ServerPlayer player, ItemStack weapon, WeaponMastery.Progress progress) {
         int rank = progress.rank();
-        if (rank <= 0 || progress.art() == 0 || cooldownTicks(player) > 0) return false;
-        boolean applied;
-        if (progress.art() == 1) {
-            float before = player.getHealth();
-            if (before >= player.getMaxHealth()) return false;
-            player.heal(rank);
-            applied = player.getHealth() > before;
-        } else {
-            boolean speed = progress.art() == 2;
-            var effect = speed ? MobEffects.MOVEMENT_SPEED : MobEffects.DAMAGE_RESISTANCE;
-            int duration = 20 * (speed ? rank * 2 + 1 : rank + 1);
-            var previous = player.getEffect(effect);
-            if (previous != null && (previous.getAmplifier() > 0 || previous.isInfiniteDuration()
-                    || previous.getDuration() >= duration)) return false;
-            applied = player.addEffect(new MobEffectInstance(effect, duration, 0, false, false));
+        int primary = progress.art();
+        if (rank <= 0 || primary == 0 || cooldownTicks(player) > 0 || !ACTIVATING.add(player)) return 0;
+        try {
+            int actual = primary;
+            if (useful(player, primary, rank)) {
+                if (!apply(player, primary, rank)) return 0;
+            } else {
+                var slot = ReserveArts.read(weapon);
+                int reserve = ReserveArts.fallback(slot, rank, primary);
+                if (reserve == 0 || !useful(player, reserve, rank)
+                        || !ReserveArts.attempt(player, weapon, slot, () -> apply(player, reserve, rank))) return 0;
+                actual = reserve;
+            }
+            var data = player.getPersistentData();
+            var saved = data.getCompound(Player.PERSISTED_NBT_TAG);
+            saved.putLong(READY, player.server.overworld().getGameTime() + COOLDOWN);
+            data.put(Player.PERSISTED_NBT_TAG, saved);
+            return actual;
+        } finally {
+            ACTIVATING.remove(player);
         }
-        if (!applied) return false;
-        var data = player.getPersistentData();
-        var saved = data.getCompound(Player.PERSISTED_NBT_TAG);
-        saved.putLong(READY, player.server.overworld().getGameTime() + COOLDOWN);
-        data.put(Player.PERSISTED_NBT_TAG, saved);
-        return true;
+    }
+
+    private static int duration(int art, int rank) {
+        return 20 * (art == 2 ? rank * 2 + 1 : rank + 1);
+    }
+
+    private static boolean useful(ServerPlayer player, int art, int rank) {
+        if (art == 1) return player.getHealth() < player.getMaxHealth();
+        var previous = player.getEffect(art == 2 ? MobEffects.MOVEMENT_SPEED : MobEffects.DAMAGE_RESISTANCE);
+        return previous == null || previous.getAmplifier() == 0 && !previous.isInfiniteDuration()
+                && previous.getDuration() < duration(art, rank);
+    }
+
+    private static boolean apply(ServerPlayer player, int art, int rank) {
+        if (art == 1) {
+            float before = player.getHealth();
+            player.heal(rank);
+            return player.getHealth() > before;
+        }
+        var effect = art == 2 ? MobEffects.MOVEMENT_SPEED : MobEffects.DAMAGE_RESISTANCE;
+        return player.addEffect(new MobEffectInstance(effect, duration(art, rank), 0, false, false));
     }
 }

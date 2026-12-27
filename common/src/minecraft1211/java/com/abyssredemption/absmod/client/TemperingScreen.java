@@ -1,6 +1,7 @@
 package com.abyssredemption.absmod.client;
 
 import com.abyssredemption.absmod.combat.BlossomRelay.Role;
+import com.abyssredemption.absmod.growth.ReserveArts;
 import com.abyssredemption.absmod.growth.TemperingMenu;
 import com.abyssredemption.absmod.growth.UpgradePlan;
 import com.abyssredemption.absmod.growth.WeaponMastery;
@@ -28,7 +29,8 @@ public final class TemperingScreen extends AbstractContainerScreen<TemperingMenu
     private static final int OK = 0xFF20665B, NEED = 0xFFA32F46;
     private final Choice[] arts = new Choice[3];
     private final Choice[] tabs = new Choice[3];
-    private Choice confirm, previous, next, swap, soft;
+    private Choice confirm, previous, next, swap, soft, reserve;
+    private int previousTab;
     private Choice planner, lower, higher, last, step, sum, keep, remove;
     private int keepAction = -1, removeAction = -1;
     private boolean supplyWritable;
@@ -57,6 +59,7 @@ public final class TemperingScreen extends AbstractContainerScreen<TemperingMenu
         for (int i = 0; i < 3; i++) {
             int index = i;
             tabs[i] = add(10 + i * 93, 65, 90, 18, text("tab." + i), b -> {
+                if (tab == 3) art = Math.max(1, WeaponMastery.read(menu.weapon()).art());
                 tab = index;
                 plan = null;
                 convert = false;
@@ -89,9 +92,24 @@ public final class TemperingScreen extends AbstractContainerScreen<TemperingMenu
         keep = add(94, 189, 64, 20, Component.empty(), b -> changeList(false));
         remove = add(160, 189, 22, 20, SupplyPlanScreen.text("drop"), b -> changeList(true));
         supplyTips(menu.writableSupplyPlan());
+        reserve = add(12, 189, 72, 20, ReservePage.text("open"), b -> {
+            if (tab == 3) {
+                tab = previousTab;
+                art = Math.max(1, WeaponMastery.read(menu.weapon()).art());
+            } else {
+                previousTab = tab;
+                tab = 3;
+                art = ReservePage.preferred(menu.weapon());
+            }
+            update();
+        });
+        reserve.setTooltip(Tooltip.create(ReservePage.text("rule")));
         confirm = add(188, 189, 96, 20, Component.empty(), b -> {
             if (menu.done() || tab == 2 || menu.weapon().isEmpty()) onClose();
-            else if (menu.check(tab == 1, art) == TemperingMenu.State.READY) send(menu.action(tab == 1, art));
+            else if (tab == 3) {
+                if (lastVersion == menu.version() && menu.reserveCheck(art) == ReserveArts.State.READY)
+                    send(menu.reserveAction(art));
+            } else if (menu.check(tab == 1, art) == TemperingMenu.State.READY) send(menu.action(tab == 1, art));
         });
         update();
     }
@@ -152,7 +170,7 @@ public final class TemperingScreen extends AbstractContainerScreen<TemperingMenu
             lastVersion = menu.version();
             plan = null;
             convert = false;
-            art = Math.max(1, progress.art());
+            art = tab == 3 ? ReservePage.preferred(menu.weapon()) : Math.max(1, progress.art());
             if (tab == 1 && progress.rank() == 0) tab = 0;
             if (tab == 0 && progress.rank() == WeaponPaths.MAX_RANK) tab = 1;
         }
@@ -162,6 +180,13 @@ public final class TemperingScreen extends AbstractContainerScreen<TemperingMenu
         boolean close = tab == 2 || path == null || menu.done();
         confirm.active = close || menu.check(tab == 1, art) == TemperingMenu.State.READY;
         confirm.setMessage(text(close ? "close" : tab == 1 ? "switch" : "confirm"));
+        reserve.visible = !close;
+        reserve.selected = tab == 3;
+        reserve.setMessage(ReservePage.text(tab == 3 ? "back" : "open"));
+        if (tab == 3 && !close) {
+            confirm.active = menu.reserveCheck(art) == ReserveArts.State.READY;
+            confirm.setMessage(ReservePage.text(ReserveArts.read(menu.weapon()).present() ? "refill" : "fit"));
+        }
         for (int i = 0; i < 3; i++) {
             tabs[i].selected = i == tab;
             tabs[i].active = path != null && !menu.done() && (i != 1 || progress.rank() > 0);
@@ -245,7 +270,10 @@ public final class TemperingScreen extends AbstractContainerScreen<TemperingMenu
         draw(g, text(path.route() == BladeRoute.DARK ? "dark" : "ordinary", path.stage()), 217, 31, 48, PLUM);
         draw(g, text("summary", p.kills(), p.points(), p.rank(), text("art." + p.art())), 66, 46, 199, PLUM);
 
-        if (menu.done()) {
+        if (tab == 3) {
+            var icon = ReservePage.draw(g, font, menu, art, minecraft.player.getInventory());
+            if (inside(mx, my, 17, 130, 18, 18)) hoveredStack = icon;
+        } else if (menu.done()) {
             g.renderItem(new ItemStack(Items.AMETHYST_CLUSTER), 140, 98);
             centered(g, text("finished", p.rank(), text("art." + p.art())), 126, INK);
             centered(g, detail(p.art(), p.rank()), 143, OK);
@@ -273,8 +301,18 @@ public final class TemperingScreen extends AbstractContainerScreen<TemperingMenu
                 draw(g, change ? text("switch_hint") : text("needs", rank, p.points(), price.points(),
                         minecraft.player.experienceLevel, price.levels()), 16, 166, 264, PLUM);
             }
-            draw(g, text("state." + state.name().toLowerCase(Locale.ROOT)), 13, 195, 170,
-                    state == TemperingMenu.State.READY ? OK : NEED);
+            var availability = text("state." + state.name().toLowerCase(Locale.ROOT));
+            int color = state == TemperingMenu.State.READY ? OK : NEED;
+            if (font.width(availability) <= 112) draw(g, availability, 89, 195, 96, color);
+            else {
+                int y = 190;
+                for (var line : font.split(availability, 96)) {
+                    if (y > 201) break;
+                    g.drawString(font, line, 89, y, color, false);
+                    y += 10;
+                }
+            }
+            if (inside(mx, my, 87, 188, 99, 22)) hint = List.of(availability);
         }
     }
 

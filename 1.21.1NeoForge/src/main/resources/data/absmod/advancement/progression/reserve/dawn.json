@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/root",
+  "display": {
+    "icon": {
+      "id": "absmod:dawn_opal"
+    },
+    "title": {
+      "translate": "advancement.absmod.reserve.dawn.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.reserve.dawn.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

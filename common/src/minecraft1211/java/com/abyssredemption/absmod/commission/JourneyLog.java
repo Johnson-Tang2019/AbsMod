@@ -132,7 +132,13 @@ public final class JourneyLog {
                     row("geology/layers", "absmod:deepslate_dawn_opal_ore", 211),
                     row("geology/span", "absmod:dawn_opal", 212),
                     row("geology/methods", "minecraft:enchanted_book", 213),
-                    row("geology/worlds", "absmod:star_tide_crystal", 214)));
+                    row("geology/worlds", "absmod:star_tide_crystal", 214)),
+            List.of(row("reserve/fit", "absmod:resonance_heart", 215),
+                    row("reserve/trigger", "absmod:meow_blade", 216),
+                    row("reserve/refill", "absmod:resonance_heart", 217),
+                    row("reserve/dawn", "absmod:dawn_opal", 218),
+                    row("reserve/ember", "absmod:ember_silver_ingot", 219),
+                    row("reserve/tide", "absmod:star_tide_crystal", 220)));
 
     /** Personal entries occupy the back of the guide, including any newly appended chapter. */
     public static final int LAST_GUIDE_PAGE = PAGES.stream()

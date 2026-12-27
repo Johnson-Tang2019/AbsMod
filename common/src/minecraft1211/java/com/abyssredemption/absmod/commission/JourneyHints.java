@@ -83,6 +83,8 @@ public final class JourneyHints {
                     "gun_practice.reload", "gun_practice.follow", "gun_practice.reserve" -> GunPracticeHints.hint(player, entry.key());
             case "geology.first", "geology.echo", "geology.layers",
                     "geology.span", "geology.methods", "geology.worlds" -> GeologyHints.hint(player, entry.key());
+            case "reserve.fit", "reserve.trigger", "reserve.refill",
+                    "reserve.dawn", "reserve.ember", "reserve.tide" -> ReserveHints.hint(player, entry.key());
             case "listening_guard.ready", "listening_guard.deflect", "listening_guard.answer",
                     "listening_guard.night", "listening_guard.sidestep", "listening_guard.steadfast" ->
                     GuardHints.hint(player, entry.key());

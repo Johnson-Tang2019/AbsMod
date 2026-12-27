@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/root",
+  "display": {
+    "icon": {
+      "id": "absmod:ember_silver_ingot"
+    },
+    "title": {
+      "translate": "advancement.absmod.reserve.ember.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.reserve.ember.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

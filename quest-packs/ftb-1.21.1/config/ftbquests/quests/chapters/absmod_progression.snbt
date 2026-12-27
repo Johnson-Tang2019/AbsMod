@@ -5977,6 +5977,144 @@
       ],
       "rewards": [],
       "optional": true
+    },
+    {
+      "id": "56D0715C110000BD",
+      "x": -18,
+      "y": 38,
+      "icon": {
+        "id": "absmod:resonance_heart",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000BD",
+          "type": "advancement",
+          "advancement": "absmod:progression/reserve/fit",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:resonance_heart",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000BE",
+      "x": -16,
+      "y": 38,
+      "icon": {
+        "id": "absmod:meow_blade",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000BE",
+          "type": "advancement",
+          "advancement": "absmod:progression/reserve/trigger",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:meow_blade",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000BF",
+      "x": -14,
+      "y": 38,
+      "icon": {
+        "id": "absmod:resonance_heart",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000BF",
+          "type": "advancement",
+          "advancement": "absmod:progression/reserve/refill",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:resonance_heart",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000C0",
+      "x": -12,
+      "y": 38,
+      "icon": {
+        "id": "absmod:dawn_opal",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000C0",
+          "type": "advancement",
+          "advancement": "absmod:progression/reserve/dawn",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:dawn_opal",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000C1",
+      "x": -10,
+      "y": 38,
+      "icon": {
+        "id": "absmod:ember_silver_ingot",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000C1",
+          "type": "advancement",
+          "advancement": "absmod:progression/reserve/ember",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:ember_silver_ingot",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000C2",
+      "x": -8,
+      "y": 38,
+      "icon": {
+        "id": "absmod:star_tide_crystal",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000C2",
+          "type": "advancement",
+          "advancement": "absmod:progression/reserve/tide",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:star_tide_crystal",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
     }
   ]
 }

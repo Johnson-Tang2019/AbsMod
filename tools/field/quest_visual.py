@@ -20,7 +20,8 @@ TREASURE = PICNIC + "A5 A6 A7 A8 A9 AA".split()
 RANGED = TREASURE + "AB AC AD AE AF B0".split()
 GUN_PRACTICE = RANGED + "B1 B2 B3 B4 B5 B6".split()
 ORIGINAL_GEOLOGY = GUN_PRACTICE + "B7 B8 B9 BA BB BC".split()
-IDS = ["01"] + ORIGINAL_GEOLOGY
+GEOLOGY = ["01"] + ORIGINAL_GEOLOGY
+IDS = GEOLOGY + "BD BE BF C0 C1 C2".split()
 BASE = run.ROOT / "build/field/quest-visual"
 QUESTS = run.ROOT / "quest-packs/ftb-1.21.1/config/ftbquests/quests"
 
@@ -93,7 +94,8 @@ def verify_progress(root):
                                    "absmod:progression/treasure/",
                                    "absmod:progression/ranged/",
                                    "absmod:progression/gun_practice/",
-                                   "absmod:progression/geology/"))
+                                   "absmod:progression/geology/",
+                                   "absmod:progression/reserve/"))
                   for key in read_table(flags)), "Triggered gameplay advancement")
     team, = (world / "ftbquests").glob("*.snbt")
     data = read_table(team)
@@ -124,6 +126,8 @@ def verify(root, jar, original, *, reviewing):
         ids = GUN_PRACTICE
     if reviewing and installed.name.startswith("absmod-neoforge-0.38."):
         ids = ORIGINAL_GEOLOGY
+    if reviewing and installed.name.startswith("absmod-neoforge-0.39."):
+        ids = GEOLOGY
     locale, = re.findall(r"(?m)^lang:(en_us|zh_cn)$", run.read(root / "options.txt"))
     lang, sha = verify_pack(root, original, locale)
     verify_text(run.read(root / "qa.log"), lang, locale, ids)

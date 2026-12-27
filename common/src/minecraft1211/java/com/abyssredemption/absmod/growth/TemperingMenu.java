@@ -34,6 +34,7 @@ public final class TemperingMenu extends AbstractContainerMenu {
     private static final int PLAN = 1 << 20;
     private static final int CONVERT = 1 << 4;
     private static final int TRACK = 1 << 21, CLEAR = 1 << 27;
+    private static final int RESERVE = 1 << 28;
     private final Inventory inventory;
     private final DataSlot selected = addDataSlot(DataSlot.standalone());
     private final DataSlot revision = addDataSlot(DataSlot.standalone());
@@ -239,6 +240,33 @@ public final class TemperingMenu extends AbstractContainerMenu {
         return changed;
     }
 
+    public int reserveAction(int art) {
+        return art >= 1 && art <= WeaponPaths.ARTS ? RESERVE | (version() << 3) | art : -1;
+    }
+
+    public ReserveArts.State reserveCheck(int art) {
+        if (done()) return ReserveArts.State.FINISHED;
+        State state = State.values()[flag.get()];
+        if (state != State.READY) return ReserveArts.State.valueOf(state.name());
+        return ReserveArts.check(inventory, weapon(), art);
+    }
+
+    private boolean installReserve(ServerPlayer player, int button) {
+        int art = button & 7;
+        if (button != reserveAction(art)) return false;
+        readState(player);
+        if (reserveCheck(art) != ReserveArts.State.READY) return false;
+        boolean refill = ReserveArts.read(original).present();
+        if (!ReserveArts.install(player, original, art)) return false;
+        completed.set(1);
+        inventory.setChanged();
+        broadcastChanges();
+        BladeAdvancements.award(player, refill ? "reserve/refill" : "reserve/fit");
+        player.serverLevel().playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME,
+                SoundSource.PLAYERS, .72F, 1.24F);
+        return true;
+    }
+
     @Override public boolean clickMenuButton(Player viewer, int button) {
         if (!(viewer instanceof ServerPlayer player) || player.containerMenu != this
                 || !stillValid(player) || done() || !getCarried().isEmpty()) return false;
@@ -251,6 +279,7 @@ public final class TemperingMenu extends AbstractContainerMenu {
             broadcastChanges();
             return true;
         }
+        if (button >= RESERVE) return installReserve(player, button);
         if (button >= TRACK) return changeSupply(player, button);
         if (button >= PLAN) return viewPlan(player, button);
         if (button < 8 || button / 8 != version()) return false;

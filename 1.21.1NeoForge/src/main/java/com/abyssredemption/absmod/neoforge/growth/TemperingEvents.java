@@ -35,7 +35,7 @@ public final class TemperingEvents {
 
     public static void register(IEventBus modBus) {
         if (ModList.get().isLoaded("tacz")) Guns.bind();
-        MasteryEvents.register(modBus, TemperingEvents::confirmed);
+        MasteryEvents.register(modBus, (WeaponMastery.ArtFeedback) TemperingEvents::confirmed);
         BlossomRelay.bindFeedback((player, cue) -> PacketDistributor.sendToPlayer(player, cue));
         modBus.addListener((RegisterPayloadHandlersEvent event) ->
                 event.registrar("3").playToClient(MasteryCue.TYPE, MasteryCue.CODEC,
@@ -76,8 +76,9 @@ public final class TemperingEvents {
         else RECOVERING.put(player, player.server.overworld().getGameTime() + Math.min(ticks, 20));
     }
 
-    private static void confirmed(ServerPlayer player, LivingEntity victim, ItemStack stack, int gain, boolean triggered) {
+    private static void confirmed(ServerPlayer player, LivingEntity victim, ItemStack stack, int gain, int activatedArt) {
         var record = WeaponMastery.read(stack);
+        boolean triggered = activatedArt != 0;
         var path = WeaponPaths.identify(stack);
         if (path == null) return;
         BladeAdvancements.award(player, "tempering/first");
@@ -89,8 +90,8 @@ public final class TemperingEvents {
         boolean dark = path.route() == BladeRoute.DARK;
         schedule(player, ticks);
         PacketDistributor.sendToPlayer(player, new MasteryCue(player.getId(), dimension, path.role(), record.rank(),
-                record.art(), gain, record.points(), ticks, now, dark, triggered));
-        var aura = !triggered ? Burst.Aura.NONE : switch (record.art()) {
+                triggered ? activatedArt : record.art(), gain, record.points(), ticks, now, dark, triggered));
+        var aura = !triggered ? Burst.Aura.NONE : switch (activatedArt) {
             case 1 -> Burst.Aura.RISE;
             case 2 -> Burst.Aura.TRAIL;
             default -> Burst.Aura.HALO;

@@ -633,3 +633,13 @@ python -B -X utf8 tools/check_handoff.py --instance "D:/Program Files/PCL2/.mine
 - **检查**　0.39-b `2d219c54ab4150963b10330d65ab832f3865fb239570a05860e90f9d088fee94`。307 项主章。`guide_links.py`、`compass.py`、`companion.py`、`guide_fit.py`、`reading_routes.py`、`guide_recipe.py`、工作坊和独服通过。隔离副本 23 种更新与回退检查，仍待集中部署。
 
 **GUIDE-39 · 随行回归**　`1798392494391` 实际关服重开后确认一次寻脉、零次付款。第 129 页可读，108 行按钮映射稳定。
+
+### RESERVE-40 / WORKSHOP-40 · 四职业原件备技
+
+- **改动**　`ReserveArts`、`ReserveHints` 和 `ReservePage`，接入 `TemperingMenu`、`TemperingScreen`、`MasteryCombat`、`WeaponMastery`、`TemperingEvents`。六个新目标，FTB BD–C2，手册 215–220，第 19 签。工作坊备份 `build/season31/workshop-base-40`。
+- **启动**　首场末敌移速受控，被击飞后无法再进近战范围。仅给夹具末敌抗击退，重新开始。中文 a `1798392867986`、英文 b `1798393031721` 各八次击破、关服和冷启，余次 11、5、5。a 上同名暂停的建议有歧义，b 对已镶同名的情况明确要求换主技。对比两个发行包，只改该屏和两语。[记录](RESERVE_ARTS_FIELD.md)。
+- **检查**　`741ad4e655d58a0ecccb350341c508704556075f52e5eb157c901a9830a7b55c`。`tools/field/reserve.py`、`reserve_checks.py`、工坊、独立服务端、双语书和任务、重建与交接。第一人称基准 `1798392866960` 以 a 的旧动作取样。最初探针在自定义手持绘制后才触发，改在原手部事件读取，未改变产品。
+
+**RESERVE-40 · 英文回归**　保留 `1798393174895` 裁字记录。c 只缩短英文第 19 签六行操作，英文委托 `1798393323892` 重跑。
+
+**构建对照**　早一轮队列用 b 作基准比到了已缩短英文的 c，校验准确报出英文单表差异。改用冻结的 c 作为比较输入，重新执行根构建、工作坊、独服和重建，相同候选两次字节一致。

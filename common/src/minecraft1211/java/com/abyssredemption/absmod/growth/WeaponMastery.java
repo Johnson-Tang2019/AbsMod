@@ -39,6 +39,17 @@ public final class WeaponMastery {
         void accept(ServerPlayer player, LivingEntity target, ItemStack weapon, int pointsEarned, boolean triggered);
     }
 
+    /** Optional richer callback. Existing integrations can continue accepting a boolean. */
+    @FunctionalInterface
+    public interface ArtFeedback extends OnDefeat {
+        void acceptArt(ServerPlayer player, LivingEntity target, ItemStack weapon, int pointsEarned, int activatedArt);
+
+        @Override
+        default void accept(ServerPlayer player, LivingEntity target, ItemStack weapon, int pointsEarned, boolean triggered) {
+            acceptArt(player, target, weapon, pointsEarned, triggered ? read(weapon).art() : 0);
+        }
+    }
+
     public static final DataComponentType<Record> COMPONENT =
             DataComponentType.<Record>builder().persistent(Record.CODEC).build();
     private WeaponMastery() {}
@@ -99,6 +110,7 @@ public final class WeaponMastery {
         var copy = before.copy();
         copy.set(COMPONENT, update);
         copy.setDamageValue(after.getDamageValue());
+        if (old != null) ReserveArts.projectSpend(copy, after, kills);
         return ItemStack.isSameItemSameComponents(copy, after);
     }
 }

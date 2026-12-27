@@ -1,5 +1,9 @@
 # 个人足迹达成通知
 
+## 0.40 · 备技
+
+第 19 签，215–220 页。`reserve/{fit,trigger,refill,dawn,ember,tide}` 来自本人镶嵌、实际生效和续充。主技命中或打开界面不计。
+
 ## 0.38 · 矿记
 
 第 18 签，第 209–214 页。`geology/{first,echo,layers,span,methods,worlds}` 在天然矿合格开采后检查。拾取、补登、查看手记和其他玩家付款不能触发。新旧矿来源见[手记](GEOLOGY.md)。

@@ -2240,5 +2240,41 @@
     "Mine a natural sample in each dimension. Use iron or better for Overworld opal and Nether silver. Try netherrack near Y 48.",
     "Craft a diamond pick from 3 diamonds and 2 sticks. Seek Star Tide in End highlands or midlands. Veins start at Y 28 to 70.",
     "Any order. Records survive relogging. Guide in main hand, flint offhand to review. See p. 214."
+  ],
+  "quest.56D0715C110000BD.title": "Reserve · First inlay",
+  "quest.56D0715C110000BD.quest_desc": [
+    "Temper one class weapon to II. See p. 109. Try Dewfall as primary. Mine Star Tide with a diamond pick on the outer End islands.",
+    "In Survival or Adventure, keep 1 plain crystal in your main inventory. Sneak-use the Resonance Heart in air. Pick the weapon, Reserve, then Tailwind.",
+    "Confirm to fit 6 uses. All four classes work. No gun needed. See p. 215."
+  ],
+  "quest.56D0715C110000BE.title": "Reserve · One art per kill",
+  "quest.56D0715C110000BE.quest_desc": [
+    "Try Dewfall plus reserve Tailwind. At full HP wait out the shared 10 second cooldown and any stronger speed effect.",
+    "Use the fitted weapon to finish a hostile. Fully draw a bow, hit directly with a staff or fire a real round. Keep the weapon until the shot lands.",
+    "Only a successful reserve spends a use. See p. 216."
+  ],
+  "quest.56D0715C110000BF.title": "Reserve · Refill",
+  "quest.56D0715C110000BF.quest_desc": [
+    "Reopen the workshop on the same weapon at 1 to 6 uses. A fresh inlay has 6, so you may refill immediately.",
+    "Bring 1 matching mineral. Dawn Opal for Dewfall, Ember Silver Ingot for Petal Ward or Star Tide Crystal for Tailwind.",
+    "Confirm Refill. Limit 12. At zero, fitting again counts as a new inlay. See p. 217."
+  ],
+  "quest.56D0715C110000C0.title": "Reserve · Opal dew",
+  "quest.56D0715C110000C0.quest_desc": [
+    "Mine Dawn Opal near Y 8 with an iron pick. Set Tailwind as primary. Bring one Pink Petals item if switching.",
+    "Fit Dewfall with 1 opal. Drink Swiftness II. Its stronger speed blocks Tailwind.",
+    "While missing HP and off cooldown, finish a hostile with the fitted weapon. The reserve must actually heal. See p. 218."
+  ],
+  "quest.56D0715C110000C1.title": "Reserve · Silver ward",
+  "quest.56D0715C110000C1.quest_desc": [
+    "Near Nether Y 48, mine Ember Silver with an iron pick. Smelt raw silver in a furnace or blast furnace.",
+    "On a Temper II or III weapon with Dewfall, fit Petal Ward using 1 plain Ember Silver Ingot.",
+    "Wait out Resistance and cooldown. At full HP finish a hostile to gain Resistance. See p. 219."
+  ],
+  "quest.56D0715C110000C2.title": "Reserve · Tidal wind",
+  "quest.56D0715C110000C2.quest_desc": [
+    "Use a diamond pick or better on the outer End islands. Search End Highlands or Midlands near Y 28–70.",
+    "On a Temper II or III weapon, set Dewfall as primary. Fit Tailwind with 1 plain Star Tide Crystal.",
+    "Wait out Speed and the shared cooldown. At full HP finish a hostile for Speed. See p. 220."
   ]
 }

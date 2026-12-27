@@ -2,7 +2,13 @@
 
 English | [简体中文](README.zh-CN.md)
 
-**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 214 pages plus five journals for guardians (33 pages), landmarks (15), expeditions (22), patrols (6) and trial scores (8). The optional FTB pack contains 307 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
+**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 220 pages plus five journals for guardians (33 pages), landmarks (15), expeditions (22), patrols (6) and trial scores (8). The optional FTB pack contains 313 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
+
+## 0.40.0 · Reserve Arts
+
+Reach Temper II on your own weapon, sneak-use a Resonance Heart in air and open **Reserve Arts**. For a first try choose healing as your main art and socket a spare defense with one Ember Silver Ingot. Defeat an enemy at full health after the shared cooldown. Check the remaining charges in the workshop.
+
+[Materials and conditions](docs/RESERVE_ARTS.md) · [Gameplay](art/validation/0.40/README.md) · Guide pages 215–220
 
 ## 0.39.0 · What next?
 
