@@ -1,5 +1,11 @@
 # 野外校刀 · 0.30.0 原图
 
+## 同一趟采矿、校刀、回营
+
+隔离单机世界 `1798358474185`。使用游戏内夜视，保留右上角效果图标。天然矿石与受控满血尸壳分别来自原调查区块和实战夹具。
+
+[开采前](tunnel-03-natural.png) → [持刀迎敌](tunnel-10-trial-strike.png) → [一次击破](tunnel-08-trial-return.png) → [原件归位](tunnel-09-trial-done.png) → [回营报告](tunnel-06-complete.png)
+
 ## 从开荒到校刀
 
 [9.3 秒持刀与连斩视频](field-trial-stance.mp4) · [斜后持刀](right-rear.png) · [侧向轮廓](right-edge.png) · [右手关闭刀光](right-cut3-04.png) · [左手开启刀光](left-cut3-04.png)

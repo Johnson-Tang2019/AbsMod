@@ -546,3 +546,9 @@ python -B -X utf8 tools/check_handoff.py --instance "D:/Program Files/PCL2/.mine
 
 - `FieldTemperClock.java`、`FieldTemperProbe.java` 与 `tools/field/field_temper.py --clock-check` 只改变隔离验收。第一场 `1798357786485` 观察到下一刻已扣 1，改为监听服务端右键事件，保留逐刻与边界断言。简中 `1798357847192`、英文 `1798357908078` 各查 29 个状态，分别回读 20、14 张原始截图，含到期后重开与四职三界。[实测](FIELD_TEMPER_FIELD.md)附触发条件和未验证范围。新选项会拒绝缺少证据的旧记录。
 - [接续表](SOLO_HANDOFF.md)补充开发、独立验收与集成分工。由包含新测试类的暂存树再次独立重建，正式 JAR 仍为 `e27b18045adf042d4046174c8acfd2ada4589c44f2e96e681d98f419ee8f3c64`，7,147 项一致。原 `8e06ab34` 推送首轮连接握手失败，重试后通过远端提交核对。安装仍须看真实 miao 的记录，不能用隔离世界结果代替。
+
+## 2026-12-27 · TUNNEL-30 / NATURAL-TRIAL-30
+
+- `src/treknaturalfield`、`tools/field/trek_natural.py` 与 `tools/field/verify_natural_trial.py` 增加同块天然矿石的校刀与勘探测试，独立复读时核对进度、任务、对手、运动、矿物和原始截图。正式包未变。清洁构建 7,147 项与发行包逐字节相同。
+- `1798358343198` 原始亮度、`1798358474185` 夜视均通过。前一轮灯换成镜后画面很暗，用另一副本启用游戏夜视重新采集 5 张展示图，不编辑截帧。关服后分别复验 9 张与 10 张。旧版 `1798356624703` 仅有采样往返，普通回读通过，要求校刀时正确拒绝。用真实日志另做 7 项反例，低血量、一次击破记录异常、重复计数、重复战意、伤害不足、FTB 不符与放回矿石均被拒绝。
+- [玩法顺序](FIELD_TEMPER.md)与[受控条件](FIELD_TEMPER_FIELD.md)已补齐。FTB `78` 与 `8D–90` 不改 ID、依赖或奖励。没有运行私人存档。miao 在 16:02 检查仍为 0.18.3，已准备好本机只读检查及安装入口，需 Windows 的管理员确认后才能复核实际安装。

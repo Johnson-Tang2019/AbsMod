@@ -34,7 +34,7 @@
 | 个人与队伍 | `commission.py`、`board_party.py`，见[两人同队与重开](BOARD_PARTY.md)。多人单独跑，单机无法证明两人隔离。 |
 | 地形、出行 | `vein_route.py`、`patrol.py --journal`。另用 `ores.py --seed 20420 --radius 2` 后接同包的 `trek_natural.py --survey <调查编号>`，见[天然采样](TREK_NATURAL.md)和[巡猎](PATROL_FIELD.md) |
 | 手册与表现 | `reading_routes.py --compact`、`guide_recipe.py --compact`、`pin.py --compact`，见[配方实测](GUIDE_RECIPE_FIELD.md)。再换 `--lang en_us`。 |
-| 三职与校刀 | `technique.py --encore --without-guns`、`field_temper.py`，见[校刀实测](FIELD_TEMPER_FIELD.md)。预置平台矿与受控武器不能代替自然生成和生存研磨。 |
+| 三职与校刀 | `technique.py --encore --without-guns`、`field_temper.py`，见[校刀实测](FIELD_TEMPER_FIELD.md)。用 `trek_natural.py --survey <调查编号> --calibrate` 追加同一块天然欧泊的双线测试。预置敌人和武器不能代替自然刷怪和生存研磨。 |
 
 ## 开发与验收并行
 

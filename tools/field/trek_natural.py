@@ -49,7 +49,7 @@ def records(path):
     return result
 
 
-def actions(lines):
+def actions(lines, trial=False):
     def only(pattern):
         found = [match.groups() for line in lines if (match := re.fullmatch(pattern, line))]
         check(len(found) == 1, f"Expected one record for {pattern}, got {found}")
@@ -57,11 +57,21 @@ def actions(lines):
 
     phases = ("SITE OWNER USE MARK SLOT SWAP VIEW WALK USE SIGNAL VIEW SLOT WALK VIEW BREAK WALK HARVEST "
               "VIEW SLOT VIEW WALK ARRIVED USE GRANT VIEW USE PASS CLOSED").split()
+    slots = ["2", "1", "0"]
+    uses = ["mark shift=true", "signal shift=false", "report shift=false", "again shift=false"]
+    views = list(VIEWS)
+    if trial:
+        phases[4:4] = ["SLOT", "USE"]
+        # Insert the fight only after the fourth original view, before turning back.
+        start = phases.index("HARVEST") + 2
+        phases[start:start] = "SLOT SLOT VIEW VIEW VIEW SLOT".split()
+        views[4:4] = ["07-trial-sample", "08-trial-return", "09-trial-done"]
+        slots = ["3", "2", "1", "2", "4", "2", "0"]
+        uses.insert(1, "trial shift=false")
     check([s.partition(" ")[0] for s in lines if not s.startswith("HINT ")] == phases, "Incomplete action sequence")
-    check([s[5:] for s in lines if s.startswith("VIEW ")] == VIEWS, "Incomplete views")
-    check([s[5:] for s in lines if s.startswith("SLOT ")] == ["2", "1", "0"], "Wrong hotbar sequence")
-    check([s[4:] for s in lines if s.startswith("USE ")] ==
-          ["mark shift=true", "signal shift=false", "report shift=false", "again shift=false"], "Unexpected uses")
+    check([s[5:] for s in lines if s.startswith("VIEW ")] == views, "Incomplete views")
+    check([s[5:] for s in lines if s.startswith("SLOT ")] == slots, "Wrong hotbar sequence")
+    check([s[4:] for s in lines if s.startswith("USE ")] == uses, "Unexpected uses")
     check([s.split()[1] for s in lines if s.startswith("WALK ")] ==
           ["outbound", "approach", "pickup", "back"], "Unexpected walk sequence")
     hints = [s.split(" ", 2)[1:] for s in lines if s.startswith("HINT trek.absmod.")]
@@ -105,7 +115,7 @@ def retention(samples, retained, target, home, block, total):
           "Expected an intact neighboring opal")
 
 
-def movement(walk, target, direction, cm):
+def movement(walk, target, direction, cm, trial=False):
     dx, _, dz = direction
     spots, tools = [], []
     for r in walk:
@@ -115,11 +125,12 @@ def movement(walk, target, direction, cm):
         hands = r["main"], r["off"]
         if not tools or tools[-1] != hands:
             tools.append(hands)
-    check(tools == [("absmod:rose_wayfinder", "absmod:vein_lens"),
-                    ("absmod:cherry_blossom_lantern", "absmod:vein_lens"),
-                    ("absmod:vein_lens", "absmod:cherry_blossom_lantern"),
-                    ("minecraft:iron_pickaxe", "absmod:cherry_blossom_lantern"),
-                    ("absmod:rose_wayfinder", "absmod:cherry_blossom_lantern")], f"Unexpected held items {tools}")
+    needle, lens, lamp = "absmod:rose_wayfinder", "absmod:vein_lens", "absmod:cherry_blossom_lantern"
+    expected = [(needle, lens), (lamp, lens), (lens, lamp), ("minecraft:iron_pickaxe", lamp), (needle, lamp)]
+    if trial:
+        expected.insert(1, ("absmod:field_guide", lens))
+        expected[-1:-1] = [(lens, lamp), (lamp, lens), ("absmod:meow_blade", lens), (lamp, lens), (lens, lamp)]
+    check(tools == expected, f"Unexpected held items {tools}")
     elapsed = [int(r["tick"]) for r in walk]
     check(len(walk) > 260 and elapsed == list(range(elapsed[0], elapsed[0] + len(walk))), "Missing movement ticks")
     turn = spots.index(min(spots))
@@ -132,7 +143,7 @@ def movement(walk, target, direction, cm):
           and steps == sorted(steps) and steps[0] == 0 and steps[-1] == cm, "Wrong pickup or walk total")
 
 
-def verify(session, jar):
+def verify(session, jar, trial=False, night=False):
     check(re.fullmatch(r"\d{13}", session), "Expected a local trek session")
     base = BASE / session
     check(base.resolve() == base, "Linked test folder")
@@ -144,9 +155,18 @@ def verify(session, jar):
           and (not jar or profile.get(jar.name) == digest(jar)), "Unexpected build or dependency")
     for copy, name in COPIES.items():
         check(digest(base / copy) == digest(world.parent / name), f"Changed {copy}")
-    owner, target, home, direction, block, cm, total = actions(records(base / "qa.log"))
+    owner, target, home, direction, block, cm, total = actions(records(base / "qa.log"), trial)
     retention(rows(base / "samples.tsv"), rows(base / "ore-retention.tsv"), target, home, block, total)
-    movement(rows(base / "walk.tsv"), target, direction, cm)
+    movement(rows(base / "walk.tsv"), target, direction, cm, trial)
+    if trial:
+        import verify_natural_trial
+        verify_natural_trial.verify(base, target, owner)
+        if night:
+            log = read(base / "qa.log")
+            check(log.count("NATURAL_TRIAL_LIGHT night_vision=true") == 1
+                  and log.count("NATURAL_TRIAL_STRIKE visible=true") == 1
+                  and (base / "screenshots/10-trial-strike.png").stat().st_size > 5000,
+                  "Missing night vision combat evidence")
     saved, = (base / "saves" / world.name / "advancements").glob("*.json")
     check(saved.stem == owner, "Unexpected player")
     goals = json.loads(read(saved))
@@ -158,20 +178,24 @@ def verify(session, jar):
         image = base / "screenshots" / f"{view}.png"
         check(image.stat().st_size > 5000, f"Missing {view}")
     print("TREK_NATURAL_CHECKED", session, f"survey={origin['survey']} sourceFiles={len(origin['files'])}",
-          f"{block} {home} -> {target} -> camp, walk={cm}cm retained={total - 1}, owner + FTB 78, 6 views")
+          f"{block} {home} -> {target} -> camp, walk={cm}cm retained={total - 1}, owner + FTB 78, {10 if night else 9 if trial else 6} views")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--jar", type=Path)
+    parser.add_argument("--calibrate", action="store_true", help="Use the same ore to complete a solo field trial")
     parser.add_argument("--timeout", type=int, default=540)
+    parser.add_argument("--night-vision", action="store_true", help="Use vanilla night vision and capture a mid-attack frame")
     task = parser.add_mutually_exclusive_group(required=True)
     task.add_argument("--survey", metavar="SESSION")
     task.add_argument("--verify", metavar="SESSION")
     task.add_argument("--compile-only", action="store_true")
     args = parser.parse_args()
+    if args.night_vision and not args.calibrate:
+        parser.error("--night-vision requires --calibrate")
     if args.verify:
-        verify(args.verify, args.jar)
+        verify(args.verify, args.jar, args.calibrate, args.night_vision)
         return
     ore_mining.java_tools()
     run.TESTS = BASE
@@ -191,15 +215,19 @@ def main():
     run.write(base / "origin.json", json.dumps(dict(survey=args.survey, files=before), indent=2) + "\n")
     run.write(base / "options.txt", read(base / "options.txt") + "guiScale:3\ngamma:1.0\nautoJump:false\n")
     props = [f"-Dabsmod.naturalTrek={world.name}", "-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8"]
+    if args.calibrate:
+        props.append("-Dabsmod.naturalTrial=true")
+        if args.night_vision:
+            props.append("-Dabsmod.naturalNightVision=true")
     try:
         code, log = run.launch_client(base, libs, classes, cfg, props, args.timeout)
     finally:
         check(fingerprint(world) == before, "Original survey changed")
     for line in log.splitlines():
-        if line.startswith("TREK_NATURAL_"):
+        if line.startswith(("TREK_NATURAL_", "NATURAL_TRIAL_")):
             print(line)
     check(code == 0, f"See {base / 'qa.log'}")
-    verify(base.name, args.jar)
+    verify(base.name, args.jar, args.calibrate, args.night_vision)
 
 
 if __name__ == "__main__":

@@ -16,6 +16,11 @@ import net.minecraft.client.tutorial.TutorialSteps;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.monster.Husk;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.storage.LevelResource;
 import net.minecraft.world.phys.BlockHitResult;
@@ -34,6 +39,9 @@ public final class NaturalTrekField {
     private final ArrayDeque<Step> steps = new ArrayDeque<>();
     private final String world = System.getProperty("absmod.naturalTrek", "");
     private final NaturalProof proof = new NaturalProof();
+    private final boolean trial = Boolean.getBoolean("absmod.naturalTrial");
+    private final boolean illuminated = Boolean.getBoolean("absmod.naturalNightVision");
+    private boolean struck;
     private SurveyTunnel route;
     private boolean opened, backup, done;
     private int wait, busy;
@@ -46,6 +54,14 @@ public final class NaturalTrekField {
             var game = mc.getSingleplayerServer();
             var owner = mc.player.getUUID();
             route = game.submit(() -> proof.begin(game.getPlayerList().getPlayer(owner))).join();
+        });
+        if (trial) observe("equip", 4, player -> {
+            player.server.setDifficulty(Difficulty.NORMAL, true);
+            NaturalOpponent.equip(player);
+            if (illuminated) {
+                check(player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 6000)), "Missing night vision");
+                System.out.println("NATURAL_TRIAL_LIGHT night_vision=true");
+            }
         });
         act("position", 35, mc -> server(mc, proof::position));
         act("start", 8, mc -> {
@@ -60,6 +76,11 @@ public final class NaturalTrekField {
             server(mc, proof::marked);
             mc.options.keyShift.setDown(false);
         });
+        if (trial) {
+            slot(3);
+            use("trial", false);
+            observe("verify start", 1, p -> NaturalTrialProof.state(p, "start"));
+        }
         slot(2);
         act("swap hands", 15, mc -> {
             check(mc.player.getMainHandItem().is(item(LAMP)) && mc.player.getOffhandItem().is(item(LENS)), "Swap source");
@@ -102,6 +123,7 @@ public final class NaturalTrekField {
         until("collect", 8, mc -> mc.player.getInventory().countItem(item(RAW)) == 1);
         act("harvest", 0, mc -> server(mc, proof::harvest));
         photo("04-collected");
+        if (trial) calibrate();
         slot(0);
         act("turn", 7, mc -> face(mc, false));
         photo("05-return");
@@ -121,6 +143,55 @@ public final class NaturalTrekField {
             System.out.println("TREK_NATURAL_CLOSED");
             mc.stop();
         });
+    }
+
+    private void observe(String label, int delay, Consumer<ServerPlayer> action) {
+        act(label, delay, mc -> {
+            var server = mc.getSingleplayerServer();
+            var id = mc.player.getUUID();
+            server.submit(() -> action.accept(server.getPlayerList().getPlayer(id))).join();
+        });
+    }
+
+    private void calibrate() {
+        observe("verify natural trial sample", 1, p -> NaturalTrialProof.state(p, "mined"));
+        slot(2);
+        act("lens to offhand", 10, mc -> {
+            face(mc, false);
+            KeyMapping.click(mc.options.keySwapOffhand.getKey());
+        });
+        slot(4);
+        photo("07-trial-sample");
+        observe("one natural trial opponent", 1, p -> NaturalOpponent.spawn(p, route));
+        until("earn one combat credit", 15, mc -> {
+            var game = mc.getSingleplayerServer();
+            var id = mc.player.getUUID();
+            boolean won = game.submit(() -> NaturalOpponent.won(game.getPlayerList().getPlayer(id))).join();
+            face(mc, false);
+            mc.player.setXRot(8);
+            if (illuminated && !struck) {
+                for (var entity : mc.level.entitiesForRendering()) {
+                    if (entity instanceof Husk husk && husk.isAlive() && husk.hurtTime > 0 && husk.distanceTo(mc.player) < 4) {
+                        check(mc.player.hasEffect(MobEffects.NIGHT_VISION), "Expected in-game night vision");
+                        Screenshot.grab(mc.gameDirectory, "10-trial-strike.png", mc.getMainRenderTarget(), ignored -> {});
+                        System.out.println("NATURAL_TRIAL_STRIKE visible=true");
+                        struck = true;
+                        break;
+                    }
+                }
+                check(!won || struck, "No combat frame");
+            }
+            mc.options.keyAttack.setDown(!won);
+            return won;
+        });
+        observe("verify trial combat", 1, p -> NaturalTrialProof.state(p, "defeated"));
+        photo("08-trial-return");
+        act("settle with original blade", 28, mc -> mc.options.keyShift.setDown(true));
+        act("stand after trial", 8, mc -> mc.options.keyShift.setDown(false));
+        observe("verify both ledgers", 1, p -> NaturalTrialProof.state(p, "finished"));
+        photo("09-trial-done");
+        slot(2);
+        act("restore lantern", 10, mc -> KeyMapping.click(mc.options.keySwapOffhand.getKey()));
     }
 
     static void check(boolean ok, String message) {
@@ -188,7 +259,8 @@ public final class NaturalTrekField {
     private void photo(String name) {
         act("capture " + name, 3, mc -> {
             if (name.equals("03-natural")) target(mc);
-            check(mc.player.getOffhandItem().is(item(LAMP)), "Lantern missing " + name);
+            String expected = trial && name.contains("-trial-") ? LENS : LAMP;
+            check(mc.player.getOffhandItem().is(item(expected)), "Wrong offhand " + name);
             Screenshot.grab(mc.gameDirectory, name + ".png", mc.getMainRenderTarget(), ignored -> {});
             System.out.println("TREK_NATURAL_VIEW " + name);
         });
