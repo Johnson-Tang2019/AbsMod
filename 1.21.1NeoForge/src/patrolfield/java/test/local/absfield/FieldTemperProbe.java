@@ -171,6 +171,14 @@ final class FieldTemperProbe {
         toggle("stop", false);
         stage("cancel", null, 0);
         run.photo("02-cancel");
+        if (Boolean.getBoolean("absmod.fieldTemperClockTest")) {
+            var clock = new FieldTemperClock();
+            step("observe server timer", 1, clock::arm);
+            toggle("timeout", false);
+            step("sprint trial", 0, clock::sprint);
+            run.until("expires on tick 6000", mc -> clock.completed());
+            stage("timedOut", null, 0);
+        }
         toggle("travel", false);
         stage("leaving", SEARCH, 0);
         run.camp(1, 0);

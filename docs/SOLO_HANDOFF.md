@@ -35,3 +35,16 @@
 | 地形、出行 | `vein_route.py`、`patrol.py --journal`。另用 `ores.py --seed 20420 --radius 2` 后接同包的 `trek_natural.py --survey <调查编号>`，见[天然采样](TREK_NATURAL.md)和[巡猎](PATROL_FIELD.md) |
 | 手册与表现 | `reading_routes.py --compact`、`guide_recipe.py --compact`、`pin.py --compact`，见[配方实测](GUIDE_RECIPE_FIELD.md)。再换 `--lang en_us`。 |
 | 三职与校刀 | `technique.py --encore --without-guns`、`field_temper.py`，见[校刀实测](FIELD_TEMPER_FIELD.md)。预置平台矿与受控武器不能代替自然生成和生存研磨。 |
+
+## 开发与验收并行
+
+本轮按 1.21.1 NeoForge 拆开工作，验收端持有指定版本、JAR 摘要和原始任务表。原表摘要变化时需要复跑受影响的任务面板，即使 JAR 没变。
+
+| 角色 | 可以修改 | 提交给集成人的证据 |
+| --- | --- | --- |
+| 玩法开发 | 本轮分配的 common 逻辑与平台桥 | 触发条件、状态归属、重登行为、旧档读法 |
+| 界面与内容开发 | 本轮分配的界面、翻译、手册或任务源 | 入口、原任务 ID 保留情况、材料和双语文案 |
+| 独立验收 | 测试入口、一次性世界和验证记录 | 场次、输入版本、实际按键、失败首帧、预置条件与未测项 |
+| 主工作区集成 | 审阅差异，合入、构建、安装及推送 | 清洁重建对照、备份与实例读回结果、远端提交核对 |
+
+并行客户端各自用单独游戏目录，先复制再启动。只读发行包可共享，不共享可写存档或 FTB 队伍进度。校刀改动可分别运行 `field_temper.py --clock-check --hud-check --arrow-check` 与 `field_temper.py --clock-check --lang en_us`。独立验收报告失败时，保留原世界和日志，开发修复后另开场次复测。主工作区集中处理同一份版本清单与交付记录。
