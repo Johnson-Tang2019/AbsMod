@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/geology/first",
+  "display": {
+    "icon": {
+      "id": "absmod:dawn_opal"
+    },
+    "title": {
+      "translate": "advancement.absmod.geology.span.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.geology.span.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

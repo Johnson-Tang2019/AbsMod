@@ -1,5 +1,7 @@
 # Ab's Mod 文档入口
 
+[矿脉手记](GEOLOGY.md) · [三界旧档采矿](GEOLOGY_FIELD.md) · [双语截图](../art/validation/0.38/README.md)
+
 [织霞节拍](GUN_PRACTICE.md) · [实弹与装填复核](GUN_PRACTICE_FIELD.md) · [游戏画面](../art/validation/0.37/README.md)
 
 [观风与折枝](RANGED_PRACTICE.md) · [直击、穿透与反向测试](RANGED_FIELD.md) · [游戏原图](../art/validation/0.36/README.md)

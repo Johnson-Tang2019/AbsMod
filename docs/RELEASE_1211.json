@@ -1,11 +1,11 @@
 {
-  "version": "0.37.0+1.21.1",
+  "version": "0.38.0+1.21.1",
   "neoforge": "21.1.265",
-  "file": "absmod-neoforge-0.37.0+1.21.1.jar",
-  "sha256": "23e030085e3c08984e9971844e04a9a4501a88063477f5e65b67e0ce7f0a3ad7",
+  "file": "absmod-neoforge-0.38.0+1.21.1.jar",
+  "sha256": "0b7f2d0e8c152752fff3a990f52faa472f87ea54afdd389ec3edc423b275991d",
   "png_count": 4933,
   "landmarks": 6,
-  "main_quests": 301,
+  "main_quests": 307,
   "local_dependencies": [
     {
       "file": "abyssredemptiondaomod-1.0.0.jar",

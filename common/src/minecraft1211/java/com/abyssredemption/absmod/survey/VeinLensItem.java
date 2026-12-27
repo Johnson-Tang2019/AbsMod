@@ -114,6 +114,7 @@ public final class VeinLensItem extends Item {
         }
         show(player, echo.describe());
         SurveyTrek.heard(player, echo);
+        Geology.heard(player, echo);
         if (Expedition.eligible(player)) BladeAdvancements.award(player, "survey/signal");
     }
 }

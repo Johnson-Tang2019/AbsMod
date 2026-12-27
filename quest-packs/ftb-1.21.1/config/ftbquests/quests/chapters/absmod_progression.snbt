@@ -5839,6 +5839,144 @@
       ],
       "rewards": [],
       "optional": true
+    },
+    {
+      "id": "56D0715C110000B7",
+      "x": -18,
+      "y": 36,
+      "icon": {
+        "id": "minecraft:iron_pickaxe",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000B7",
+          "type": "advancement",
+          "advancement": "absmod:progression/geology/first",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:iron_pickaxe",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000B8",
+      "x": -16,
+      "y": 36,
+      "icon": {
+        "id": "absmod:vein_lens",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000B8",
+          "type": "advancement",
+          "advancement": "absmod:progression/geology/echo",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:vein_lens",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000B9",
+      "x": -14,
+      "y": 36,
+      "icon": {
+        "id": "absmod:deepslate_dawn_opal_ore",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000B9",
+          "type": "advancement",
+          "advancement": "absmod:progression/geology/layers",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:deepslate_dawn_opal_ore",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000BA",
+      "x": -12,
+      "y": 36,
+      "icon": {
+        "id": "absmod:dawn_opal",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000BA",
+          "type": "advancement",
+          "advancement": "absmod:progression/geology/span",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:dawn_opal",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000BB",
+      "x": -10,
+      "y": 36,
+      "icon": {
+        "id": "minecraft:enchanted_book",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000BB",
+          "type": "advancement",
+          "advancement": "absmod:progression/geology/methods",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:enchanted_book",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000BC",
+      "x": -8,
+      "y": 36,
+      "icon": {
+        "id": "absmod:star_tide_crystal",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000BC",
+          "type": "advancement",
+          "advancement": "absmod:progression/geology/worlds",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:star_tide_crystal",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
     }
   ]
 }

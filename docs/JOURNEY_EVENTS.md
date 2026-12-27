@@ -1,5 +1,9 @@
 # 个人足迹达成通知
 
+## 0.38 · 矿记
+
+第 18 签，第 209–214 页。`geology/{first,echo,layers,span,methods,worlds}` 在天然矿合格开采后检查。拾取、补登、查看手记和其他玩家付款不能触发。新旧矿来源见[手记](GEOLOGY.md)。
+
 ## 0.37 · 枪手
 
 第 17 签、第 203–208 页，`gun_practice/{tempo,switch,loop,reload,follow,reserve}`。命中按[织霞节拍](GUN_PRACTICE.md)单次取样，换弹按服务端真实开始、战术装填与完成取样。不授予额外战意，不把队友的 FTB 成绩写成自己的命中。

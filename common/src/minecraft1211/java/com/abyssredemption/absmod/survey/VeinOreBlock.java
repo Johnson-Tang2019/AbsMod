@@ -48,6 +48,7 @@ public final class VeinOreBlock extends DropExperienceBlock {
             SurveyTrek.mined(miner, pos, discovery);
             FieldTemper.mined(miner, pos, discovery);
             BladeAdvancements.award(miner, discovery);
+            Geology.mined(miner, pos, state, tool);
         }
     }
 }

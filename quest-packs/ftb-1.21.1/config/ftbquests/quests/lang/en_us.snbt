@@ -2205,5 +2205,41 @@
     "Optional. Requires TaCZ. Keep spare Petal Charges. At four rounds, switch the Petalweaver to semi-auto with G. Hit a foe, then stop firing.",
     "Start R within 5s with exactly 1–3 rounds left in the magazine. Do not count inventory ammo. Wait until reloading finishes with more rounds.",
     "If empty, reload and retry. Try Fresh Round next. See p. 208."
+  ],
+  "quest.56D0715C110000B7.title": "Geology · First Sample",
+  "quest.56D0715C110000B7.quest_desc": [
+    "In Survival or Adventure craft an iron pick with 3 iron ingots and 2 sticks. Try stone near Y 8 in a meadow.",
+    "Mine natural Dawn Opal, Ember Silver or Star Tide. Placed ores, drops and unmarked legacy ores do not count.",
+    "Hold the guide with flint offhand. Stand and use in air to see notes. Get flint from gravel. Records start after updating. See p. 209."
+  ],
+  "quest.56D0715C110000B8.title": "Geology · Follow the Echo",
+  "quest.56D0715C110000B8.quest_desc": [
+    "Craft a Vein Lens with a copper ingot, glass pane, amethyst shard and pink petals. Hold it and use in air. Sneak-use to select opal.",
+    "After an opal, silver or tide signal, mine matching natural ore within 5 blocks of the signal in 60s. Height counts. Both opals match.",
+    "One sample per signal. No camp needed. Rescan after changing dimensions or rejoining. See p. 210."
+  ],
+  "quest.56D0715C110000B9.title": "Geology · Two Host Rocks",
+  "quest.56D0715C110000B9.quest_desc": [
+    "With an iron pick or better, try Overworld stone near Y 8 and deepslate near Y -16.",
+    "Mine both natural Dawn Opal ores. The lens tracks both together. The notebook records the actual rock, even in a mixed layer.",
+    "Any order and separate trips work. Hold the guide with flint offhand to see which is missing. Try new chunks if needed. See p. 211."
+  ],
+  "quest.56D0715C110000BA.title": "Geology · Depth Profile",
+  "quest.56D0715C110000BA.quest_desc": [
+    "Mine natural Dawn Opal with an iron pick. Check your highest and lowest blocks in the guide with flint offhand.",
+    "Reach a Y gap of 24 or more. Y 8 and Y -16 work. Different veins and either opal type count. The block height matters, not where you stand.",
+    "Plan a Trip shows the gap. Generation starts at Y -48 to 64, centered on 8. See p. 212."
+  ],
+  "quest.56D0715C110000BB.title": "Geology · Two Techniques",
+  "quest.56D0715C110000BB.quest_desc": [
+    "Bring two suitable picks. Use an enchanting table or an anvil and books for Silk Touch on one and Fortune on the other.",
+    "Mine two natural blocks of the same mineral, one per pick. Both opal rocks count together. A Fortune hit still counts if it drops only one.",
+    "Placing and mining a Silk Touch block again does not count. See p. 213."
+  ],
+  "quest.56D0715C110000BC.title": "Geology · Three Realms",
+  "quest.56D0715C110000BC.quest_desc": [
+    "Mine a natural sample in each dimension. Use iron or better for Overworld opal and Nether silver. Try netherrack near Y 48.",
+    "Craft a diamond pick from 3 diamonds and 2 sticks. Seek Star Tide in End highlands or midlands. Veins start at Y 28 to 70.",
+    "Any order. Records survive relogging. Guide in main hand, flint offhand to review. See p. 214."
   ]
 }

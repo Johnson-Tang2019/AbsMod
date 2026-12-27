@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/geology/first",
+  "display": {
+    "icon": {
+      "id": "absmod:vein_lens"
+    },
+    "title": {
+      "translate": "advancement.absmod.geology.echo.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.geology.echo.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

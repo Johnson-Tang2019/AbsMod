@@ -126,7 +126,13 @@ public final class JourneyLog {
                     row("gun_practice/loop", "minecraft:target", 205),
                     row("gun_practice/reload", "minecraft:copper_ingot", 206),
                     row("gun_practice/follow", "minecraft:firework_star", 207),
-                    row("gun_practice/reserve", "minecraft:amethyst_shard", 208)));
+                    row("gun_practice/reserve", "minecraft:amethyst_shard", 208)),
+            List.of(row("geology/first", "minecraft:iron_pickaxe", 209),
+                    row("geology/echo", "absmod:vein_lens", 210),
+                    row("geology/layers", "absmod:deepslate_dawn_opal_ore", 211),
+                    row("geology/span", "absmod:dawn_opal", 212),
+                    row("geology/methods", "minecraft:enchanted_book", 213),
+                    row("geology/worlds", "absmod:star_tide_crystal", 214)));
 
     /** Personal entries occupy the back of the guide, including any newly appended chapter. */
     public static final int LAST_GUIDE_PAGE = PAGES.stream()

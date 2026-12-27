@@ -2,7 +2,13 @@
 
 English | [简体中文](README.zh-CN.md)
 
-**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 208 pages plus five journals for guardians (33 pages), landmarks (15), expeditions (22), patrols (6) and trial scores (8). The optional FTB pack contains 301 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
+**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 214 pages plus five journals for guardians (33 pages), landmarks (15), expeditions (22), patrols (6) and trial scores (8). The optional FTB pack contains 307 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
+
+## 0.38.0 · Field notebook
+
+Stand with the handbook in your main hand and flint in your offhand. Use it in the air to see your samples, the local biome, mining methods and elevation range. Scan with the Vein Lens, then mine a matching natural block within five blocks of its echo. Try comparing stone and deepslate opal.
+
+[Field notes](docs/GEOLOGY.md) · [Gameplay](art/validation/0.38/README.md) · Handbook pages 209–214
 
 ## 0.37.0 · Petalweaver rhythm
 

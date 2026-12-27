@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/geology/first",
+  "display": {
+    "icon": {
+      "id": "absmod:deepslate_dawn_opal_ore"
+    },
+    "title": {
+      "translate": "advancement.absmod.geology.layers.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.geology.layers.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

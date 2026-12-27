@@ -291,7 +291,7 @@ public final class NineReviewField {
                         && player.getOffhandItem().is(item("cherry_crystal")), "guide changed kit");
                 done = true;
                 System.out.println("FIELD_PASS nine reopen=" + reopen
-                        + " wins=9 records=9 regions=3 crests=9 handbook=208 journal=33 chapter=301");
+                        + " wins=9 records=9 regions=3 crests=9 handbook=214 journal=33 chapter=307");
                 mc.stop();
             }
         }

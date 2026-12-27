@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/geology/first",
+  "display": {
+    "icon": {
+      "id": "minecraft:enchanted_book"
+    },
+    "title": {
+      "translate": "advancement.absmod.geology.methods.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.geology.methods.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

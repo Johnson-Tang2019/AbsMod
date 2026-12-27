@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/geology/first",
+  "display": {
+    "icon": {
+      "id": "absmod:star_tide_crystal"
+    },
+    "title": {
+      "translate": "advancement.absmod.geology.worlds.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.geology.worlds.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

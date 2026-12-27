@@ -619,3 +619,9 @@ python -B -X utf8 tools/check_handoff.py --instance "D:/Program Files/PCL2/.mine
 - **改动**　`GunPractice`、`GunRules`、`GunPracticeHints`、`GunPracticeHooks`、`TechniqueTrials`、`PetalGuns` 与 `JourneyLog`、`JourneyHints`。手册 203–208 页，六项进度与 FTB B1–B6。明确必须装枪包才能做可选练习。缩短旧四试英文横移提示。备份 `build/season31/workshop-base-37`。
 - **实战**　`tools/field/gun_practice.py`、`gunpracticefield`、`gunpracticechecks`。第一次 `1798390218959` 在刚换匣时读到滞后的 FTB。按服务器结算和真实派发轮次复测。中文 `1798390317291`、英文 `1798390444195`、无枪 `1798390605654` 均启动游戏并复核。前两场分别冷启动，对照存档确认实际备弹及两枪、两怪身份。[原图与限制](GUN_PRACTICE_FIELD.md)。
 - **复核**　`23e030085e3c08984e9971844e04a9a4501a88063477f5e65b67e0ce7f0a3ad7`。主章 301，研磨与常规工作坊、独服、双语、复建和交接通过。没有替换玩家实例，保留原 TaCZ 版本及按键设置。
+
+### GEO-38 / OLD-WORLD-38 · 在三界保留采样
+
+- **改动**　天然矿采样、个人回声和读档约束，矿脉手记面板、网络与采掘入口。足迹第 18 签，FTB B7–BC，手册 209–214 页。备份 `build/season31/workshop-base-38`。新增 [GEOLOGY](GEOLOGY.md) 和[现场记录](GEOLOGY_FIELD.md)。
+- **实战**　`tools/field/geology.py` 在 `1798358474185` 的两个隔离副本分别启动中文、英文再重开。中文 `1798390912545`、英文 `1798391114634`。把矿放回及错误工具均未记入。测试特意区分球面 25 与 26、高差 23 与 24、末耐久、换维和重登。七个样本和六个新目标均保存。源档摘要不变。
+- **复核**　`0b7f2d0e8c152752fff3a990f52faa472f87ea54afdd389ec3edc423b275991d`，307 项主章。`geology_checks.py`、工作坊、独立服务端、双语排版、字节复建与交接通过。保留真实玩家目录至整体验证。
