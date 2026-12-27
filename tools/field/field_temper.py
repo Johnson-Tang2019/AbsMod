@@ -71,7 +71,7 @@ def check_hud_frame(name, pixels):
           f"{name}: expected {expected} rose accent rows from y=24, found {len(rows)}")
 
 
-def inspect(folder, jar, prior, hud_check=False, guard_check=False, arrow_check=False, clock_check=False):
+def inspect(folder, jar, prior, hud_check=False, guard_check=False, arrow_check=False, clock_check=False, realtime=False):
     log = run.read(folder / "qa.log")
     check("PATROL_FAIL" not in log and "CALIBRATION_PASS hits=6" in log and "CAL_GEAR arrows=9 mastery=1,3,1,1" in log,
           f"Incomplete trial {folder.name}")
@@ -80,6 +80,10 @@ def inspect(folder, jar, prior, hud_check=False, guard_check=False, arrow_check=
             check(run.digest(dep) == run.digest(jar), "Mismatched artifact")
     check(len(list((folder / "mods").glob("absmod-neoforge-*.jar"))) == 1, "Expected one release")
     rows = re.findall(r"(?m)^CAL_STATE (\w+) phase=(\w+) personal=(\d+) ftb=(\d+)", log)
+    if realtime:
+        elapsed = re.findall(r"(?m)^CAL_REALTIME ticks=6000 elapsedMs=(\d+)$", log)
+        check(len(elapsed) == 1 and int(elapsed[0]) >= 299000, "Missing normal-speed trial evidence")
+        print("FIELD_REALTIME", folder.name, "ticks=6000", "elapsedMs=" + elapsed[0])
     states = list(STATES)
     if clock_check:
         states.insert(3, ("timedOut", "null", 0))
@@ -147,7 +151,9 @@ def main():
     parser.add_argument("--jar", required=True, type=Path)
     parser.add_argument("--lang", choices=("zh_cn", "en_us"), default="zh_cn")
     parser.add_argument("--timeout", type=int, default=600)
-    parser.add_argument("--clock-check", action="store_true", help="Sprint the real server through a 6000-tick timeout")
+    clock = parser.add_mutually_exclusive_group()
+    clock.add_argument("--clock-check", action="store_true", help="Sprint the server through a 6000-tick timeout")
+    clock.add_argument("--real-time", action="store_true", help="Wait through the same timeout at normal server speed")
     parser.add_argument("--hud-check", action="store_true",
                         help="Also test the temporary F24 fold binding and hidden F3/F1 input at 320 x 240")
     parser.add_argument("--guard-check", action="store_true", help="Break natural opal with stone and reject a second copy of the returning weapon")
@@ -156,9 +162,11 @@ def main():
     action.add_argument("--compile-only", action="store_true")
     action.add_argument("--verify")
     args = parser.parse_args()
+    args.clock_check |= args.real_time
     if args.verify:
         check(re.fullmatch(r"\d{13}", args.verify), "Expected a session id")
-        inspect(BASE / args.verify, args.jar, True, args.hud_check, args.guard_check or args.arrow_check, args.arrow_check, args.clock_check)
+        inspect(BASE / args.verify, args.jar, True, args.hud_check, args.guard_check or args.arrow_check, args.arrow_check,
+                args.clock_check, args.real_time)
         return
     java_tools()
     run.TESTS = BASE
@@ -172,6 +180,8 @@ def main():
     props = ["-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8", f"-Dabsmod.patrolField=absmod-patrol-{base.name}",
              f"-Dabsmod.patrolLanguage={args.lang}", "-Dabsmod.patrolReopen=false", "-Dabsmod.fieldTemperTest=true",
              "-Dabsmod.patrolGun=true", "-Dabsmod.patrolJournal=true"]
+    if args.real_time:
+        props.append("-Dabsmod.fieldTemperRealtime=true")
     if args.clock_check:
         props.append("-Dabsmod.fieldTemperClockTest=true")
     if args.hud_check:
@@ -185,7 +195,8 @@ def main():
         if line.startswith(("CAL_", "PATROL_FAIL", "PATROL_HIT", "CALIBRATION_")):
             print(line, flush=True)
     check(code == 0, f"See {base / 'qa.log'}")
-    inspect(base, args.jar, False, args.hud_check, args.guard_check or args.arrow_check, args.arrow_check, args.clock_check)
+    inspect(base, args.jar, False, args.hud_check, args.guard_check or args.arrow_check, args.arrow_check,
+            args.clock_check, args.real_time)
 
 
 if __name__ == "__main__":

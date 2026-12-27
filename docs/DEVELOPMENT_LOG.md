@@ -552,3 +552,8 @@ python -B -X utf8 tools/check_handoff.py --instance "D:/Program Files/PCL2/.mine
 - `src/treknaturalfield`、`tools/field/trek_natural.py` 与 `tools/field/verify_natural_trial.py` 增加同块天然矿石的校刀与勘探测试，独立复读时核对进度、任务、对手、运动、矿物和原始截图。正式包未变。清洁构建 7,147 项与发行包逐字节相同。
 - `1798358343198` 原始亮度、`1798358474185` 夜视均通过。前一轮灯换成镜后画面很暗，用另一副本启用游戏夜视重新采集 5 张展示图，不编辑截帧。关服后分别复验 9 张与 10 张。旧版 `1798356624703` 仅有采样往返，普通回读通过，要求校刀时正确拒绝。用真实日志另做 7 项反例，低血量、一次击破记录异常、重复计数、重复战意、伤害不足、FTB 不符与放回矿石均被拒绝。
 - [玩法顺序](FIELD_TEMPER.md)与[受控条件](FIELD_TEMPER_FIELD.md)已补齐。FTB `78` 与 `8D–90` 不改 ID、依赖或奖励。没有运行私人存档。miao 在 16:02 检查仍为 0.18.3，已准备好本机只读检查及安装入口，需 Windows 的管理员确认后才能复核实际安装。
+
+## 2026-12-27 · CLOCK-LIVE-30
+
+- `FieldTemperClock`、`FieldTemperProbe`、`PatrolField` 与 `tools/field/field_temper.py` 新增正常速度选项。`1798358990926` 在 20 刻每秒的初始设置下实际等待 299.984 秒后退出找矿，不重复提示或授予。随后重开测试 29 个状态、四职三界与六条任务。旧加速场仍可回读，作为正常速度证据时正确拒绝。[复查命令与适用范围](FIELD_TEMPER_FIELD.md)。
+- 由包含最终测试类的干净目录重建，7,147 个条目及 JAR 哈希与 0.30.0 发行包一致。此前普通 Git 连接不稳定，`f007692f` 经 GitHub API 核对同一文件树、父提交和提交号后快进 main，无强制推送。测试夹具和图片不随 JAR 安装。

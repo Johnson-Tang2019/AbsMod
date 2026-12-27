@@ -175,8 +175,8 @@ final class FieldTemperProbe {
             var clock = new FieldTemperClock();
             step("observe server timer", 1, clock::arm);
             toggle("timeout", false);
-            step("sprint trial", 0, clock::sprint);
-            run.until("expires on tick 6000", mc -> clock.completed());
+            step("check timer pace", 0, clock::checkPace);
+            run.until("expires on tick 6000", mc -> clock.completed(), 6800);
             stage("timedOut", null, 0);
         }
         toggle("travel", false);

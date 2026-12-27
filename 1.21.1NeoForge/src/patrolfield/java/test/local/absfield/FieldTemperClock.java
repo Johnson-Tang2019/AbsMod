@@ -18,6 +18,8 @@ final class FieldTemperClock {
     private volatile int observed = -1;
     private volatile boolean failed;
     private int expired;
+    private long startedAt;
+    private final boolean realtime = Boolean.getBoolean("absmod.fieldTemperRealtime");
 
     FieldTemperClock() {
         NeoForge.EVENT_BUS.addListener(this::rightClick);
@@ -30,8 +32,12 @@ final class FieldTemperClock {
         owner = player;
     }
 
-    void sprint(ServerPlayer player) {
+    void checkPace(ServerPlayer player) {
         check(player == owner && start >= 0 && !failed, "Missing trial start");
+        if (realtime) {
+            check(player.server.tickRateManager().tickrate() == 20.0F, "Unexpected server tick rate");
+            return;
+        }
         var server = player.server;
         server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), "tick sprint 6000t");
     }
@@ -39,6 +45,7 @@ final class FieldTemperClock {
     private void rightClick(PlayerInteractEvent.RightClickItem event) {
         if (event.getEntity() instanceof ServerPlayer player && player == owner && start < 0) {
             start = player.server.getTickCount();
+            startedAt = System.nanoTime();
             System.out.println("CAL_CLOCK input=" + start);
         }
     }
@@ -61,6 +68,10 @@ final class FieldTemperClock {
         last = age;
         if (age >= 5999) System.out.println("CAL_CLOCK age=" + age + " remaining=" +
                 (view == null ? "none" : view.remainingTicks()));
+        if (realtime && age == 6000) {
+            long elapsedMillis = (System.nanoTime() - startedAt) / 1_000_000;
+            System.out.println("CAL_REALTIME ticks=6000 elapsedMs=" + elapsedMillis);
+        }
         if (age == 6001) owner = null;
         observed = age;
     }

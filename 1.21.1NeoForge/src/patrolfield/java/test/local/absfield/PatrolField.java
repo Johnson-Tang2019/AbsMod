@@ -44,7 +44,9 @@ import net.neoforged.neoforge.common.NeoForge;
 /** Two real game starts, one isolated player, no direct writes to any tracked goal. */
 @Mod(value = "absfield", dist = Dist.CLIENT)
 public final class PatrolField {
-    private record Step(String name, int delay, Predicate<Minecraft> task) {}
+    private record Step(String name, int delay, Predicate<Minecraft> task, int timeout) {
+        Step(String name, int delay, Predicate<Minecraft> task) { this(name, delay, task, 650); }
+    }
     private final String name = System.getProperty("absmod.patrolField", "");
     private final boolean calibration = Boolean.getBoolean("absmod.fieldTemperTest");
     private final boolean reopen = Boolean.getBoolean("absmod.patrolReopen");
@@ -190,6 +192,10 @@ public final class PatrolField {
 
     void act(String label, int after, Consumer<Minecraft> action) {
         steps.addLast(new Step(label, after, mc -> { action.accept(mc); return true; }));
+    }
+
+    void until(String label, Predicate<Minecraft> action, int timeout) {
+        steps.addLast(new Step(label, 0, action, timeout));
     }
 
     void until(String label, Predicate<Minecraft> action) {
@@ -403,7 +409,7 @@ public final class PatrolField {
             mc.getToasts().clear();
             if (wait > 0) { --wait; return; }
             var step = steps.getFirst();
-            check(++busy < 650, "Timeout " + step.name());
+            check(++busy < step.timeout(), "Timeout " + step.name());
             if (step.task().test(mc)) {
                 steps.removeFirst();
                 busy = 0;
