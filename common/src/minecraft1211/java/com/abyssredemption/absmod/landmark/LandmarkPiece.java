@@ -43,6 +43,18 @@ public final class LandmarkPiece extends TemplateStructurePiece {
         super(TYPE, tag, manager, id -> settings(manager, id, Rotation.valueOf(tag.getString("Rotation"))));
     }
 
+    /** Resolve the original chest from this rotated template, without touching live block entities or loot. */
+    @javax.annotation.Nullable
+    BlockPos treasurePosition(Landmark site) {
+        var boxes = template.filterBlocks(templatePosition, placeSettings.copy().setBoundingBox(getBoundingBox()),
+                Blocks.CHEST);
+        if (boxes.size() != 1) return null;
+        var chest = boxes.getFirst();
+        var table = "absmod:chests/landmarks/" + site.getSerializedName();
+        return chest.nbt() != null && table.equals(chest.nbt().getString("LootTable"))
+                && getBoundingBox().isInside(chest.pos()) ? chest.pos() : null;
+    }
+
     public BlockPos entrance(Landmark site) {
         var center = getBoundingBox().getCenter().atY(templatePosition.getY() + 2);
         return site.entrance(center, template.getSize().getZ() / 2, getRotation());

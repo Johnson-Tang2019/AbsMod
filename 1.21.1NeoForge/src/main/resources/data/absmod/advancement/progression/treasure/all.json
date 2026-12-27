@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/treasure/volumes",
+  "display": {
+    "icon": {
+      "id": "minecraft:writable_book"
+    },
+    "title": {
+      "translate": "advancement.absmod.treasure.all.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.treasure.all.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

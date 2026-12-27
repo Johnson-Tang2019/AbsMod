@@ -2097,5 +2097,41 @@
     "Invite the same spirit for five picnics. Each time, use the bell on her and the shake, wait for her to finish, then eat one food.",
     "Try dew cherries, dumplings, tart, honey tea and cordial. See pp. 70–72. Plain shakes work every time.",
     "Use the bell in air. Open her tea notes and Picnic. Choose a food and shake for recipes and stories. Five foods suffice. No need for all 20 pairs. See p. 190."
+  ],
+  "quest.56D0715C110000A5.title": "Six Lost Leaves · First Riddle",
+  "quest.56D0715C110000A5.quest_desc": [
+    "Craft a guide with a book and raw cod. Place an amethyst shard over two copper ingots to make a spyglass.",
+    "In Survival, hold the guide with a spyglass offhand. Stand and use in air. Pick a book, then a page.",
+    "Read the riddle and choose a place. A wrong guess gives a tip. You can switch pages without losing clues. Reopen and choose Resume. See p. 191."
+  ],
+  "quest.56D0715C110000A6.title": "Six Lost Leaves · Old Inscription",
+  "quest.56D0715C110000A6.quest_desc": [
+    "Use the guide with a compass offhand. Choose the solved landmark and Track. Carry the compass and follow the distance hints. Try elsewhere if needed.",
+    "Inside the real Overworld site, stand within 3 blocks of the chest spot. Switch back to the spyglass. Use the guide in air, Resume, then Trace the seal.",
+    "Even a looted or removed chest works. No chest is refilled. See p. 192."
+  ],
+  "quest.56D0715C110000A7.title": "Six Lost Leaves · Mineral Cipher",
+  "quest.56D0715C110000A7.quest_desc": [
+    "After tracing, read the starting row and direction. Move one row. Up from 1 goes to 3. Down from 3 goes to 1.",
+    "Mine Dawn Opal or Ember Silver with an iron pick. Smelt silver into an ingot. Use a diamond pick for Star Tide Crystal in the outer End. See pp. 130–135.",
+    "Carry a finished sample in your hotbar or main pack. Click its name anywhere. You keep it. See p. 193."
+  ],
+  "quest.56D0715C110000A8.title": "Six Lost Leaves · A Leaf Revealed",
+  "quest.56D0715C110000A8.quest_desc": [
+    "Solve the seal first. Keep this page active. Guide + Cherry Crystal shows the ritual.",
+    "In non-Peaceful Overworld Survival, set a flush 3×3 altar, 4 blocks clear. Stand outside. Crystal in hand, offering offhand. Sneak-use center top. Hart at night.",
+    "Summon and win solo within 32 blocks. Earn spirit with a Temper I+ weapon. Retries need fresh supplies. See p. 194."
+  ],
+  "quest.56D0715C110000A9.title": "Six Lost Leaves · Three Books",
+  "quest.56D0715C110000A9.quest_desc": [
+    "Pick either page in each book. Both pages of one book still count as a single book.",
+    "Solve, trace, show a sample, then win a fresh solo fight. Spyglass for clues, compass for tracking, Cherry Crystal for rituals.",
+    "Clues persist across sessions. Switching pages means a new fight. Read Three Books in Contents. See p. 195."
+  ],
+  "quest.56D0715C110000AA.title": "Six Lost Leaves · A Light Left On",
+  "quest.56D0715C110000AA.quest_desc": [
+    "Finish the second page of every book. Even if two pages share a guardian, each needs a new seal and solo win. Bring a Cherry Crystal and the offering for each ritual.",
+    "No rare collectible is required. Chests never refill. Revisit old stories and notes without switching the active puzzle.",
+    "Your record is personal. Read Epilogue after all six pages. See p. 196."
   ]
 }

@@ -601,3 +601,9 @@ python -B -X utf8 tools/check_handoff.py --instance "D:/Program Files/PCL2/.mine
 - **改动**　`BladeCalibration`、`BladeCalibrationScreen`、`BladeFramingStore`、`BladeFraming`、`BladeGrip`、`BladeView` 与第一人称入口，NeoForge 仅客户端注册。`blade_view.py`、`blade_framing.py`、`guard_showcase.py` 和 `guard_reel.py` 负责规则、冷启动、现场和复读。更新手册与两处旧任务说明。
 - **问题**　实测 `1798386890290` 的 K 触发 Iris 关闭光影。换为右方括号，保留按键冲突提示。重测前备份开发任务 `build/season31/workshop-base-34`、`workshop-base-34b`，正式实例尚未动。G 和开火模式可能需要用户自行择键。MakeUp 刀面偏暗，其他组合仍须逐一复核。
 - **结果**　最终 b 为 `4737970fe86e8fec46ab4d46d303d0005b079dbf575e2ec65cc9274483cb4287`。15 项更新测试，4,933 张包内图不变，工作坊、独服、构建、复建均过。双启动和五环境实战已启动 Minecraft。[详细场次与限制](BLADE_CALIBRATION_FIELD.md)。录像只收连续游戏刻，没有补帧。投影、冷启动、录像各自验证，不能互相替代。
+
+### HUNT-35 / OLD-35 · 六境两条路与旧箱
+
+- **改动**　`FieldGuideItem`、`TreasureJournal`、`JournalPanel`、`TreasureJournalPanel`、`TreasureHints`、`JourneyLog`、`TreasureHunt`、`TreasureRules`、`TreasureLedger`、`TreasureLeaf` 和原 `LandmarkPiece`、`GuardianEncounter`、`MasteryCombat` 的单次结算。手册 191–196、双语、六枚个人进度与 FTB A5–AA。开发章节备份 `build/season31/workshop-base-35`。
+- **验收**　`tools/field/treasure.py`、`treasurefield`、`treasureseedfield` 的旧母本 0.33.0 `1798386574427`，中文 `1798387832537`、英文 `1798388114392`。均启动两次并复查。个人总计 6 场、6 胜、30 战意，后记重读无新增。英文只实战第一站。这是受控测量。[全表及复查方法](TREASURE_FIELD.md)。
+- **复测**　`793e61a85e045cabf819439997dc70fbfd3f68a096d4e37b439fda2c0f571698`。720 种顺序与 48 种三站顺序通过规则检查。主章 289 项，4,933 张图未变。任务更新、双语、工作坊、独服和发行复建通过。未替换正式实例。英文短句拟明确手册配樱晶查祭坛，实际召唤仍是主手樱晶，副手祭品。

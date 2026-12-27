@@ -1,6 +1,8 @@
 package com.abyssredemption.absmod.boss;
 
 import com.abyssredemption.absmod.boss.MoonveilHart.Stance;
+import com.abyssredemption.absmod.landmark.TreasureHunt;
+import com.abyssredemption.absmod.landmark.TreasureRules;
 import com.abyssredemption.absmod.spirit.BladeAdvancements;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
@@ -61,6 +63,7 @@ public abstract class GuardianEncounter extends PathfinderMob implements Enemy {
     private Vec3 anchor;
     private boolean finished;
     private SoloAttempt solo;
+    private TreasureHunt.Duel treasure;
     protected Vec3 direction = Vec3.ZERO;
     protected int sequence, turn;
 
@@ -139,8 +142,14 @@ public abstract class GuardianEncounter extends PathfinderMob implements Enemy {
         face();
     }
 
+    /** The delayed mastery claim may read this result, but cannot create a victory. */
+    public final boolean confirmsTreasure(ServerPlayer player, TreasureRules.Book page) {
+        return treasure != null && treasure.confirms(player, page);
+    }
+
     void start(ServerPlayer player) {
         solo = new SoloAttempt(player.getUUID());
+        treasure = TreasureHunt.summoned(player, this);
         participants.add(player);
         bar.addPlayer(player);
         enter(Stance.IDLE, 22, null);
@@ -233,7 +242,9 @@ public abstract class GuardianEncounter extends PathfinderMob implements Enemy {
                 if (contributors.contains(player.getUUID()) && present(player)) MoonveilRitual.reward(player, kind);
             }
             if (solo != null && !source.is(DamageTypes.GENERIC_KILL) && source.getEntity() instanceof ServerPlayer winner) {
-                GuardianReviews.record(winner, kind, solo.finish(winner.getUUID(), tickCount));
+                var result = solo.finish(winner.getUUID(), tickCount);
+                if (result != null && treasure != null) treasure.won(winner);
+                GuardianReviews.record(winner, kind, result);
             }
             MoonveilSigns.bloom((ServerLevel) level(), position());
             sound(SoundEvents.AMETHYST_BLOCK_RESONATE, 1.5F);

@@ -1,5 +1,7 @@
 # Ab's Mod 文档入口
 
+[六境藏卷](TREASURE_HUNT.md) · [旧档与六场独战](TREASURE_FIELD.md) · [实拍](../art/validation/0.35/README.md)
+
 [持刀校准](BLADE_CALIBRATION.md) · [校准与光影测试](BLADE_CALIBRATION_FIELD.md) · [第一人称实录](../art/validation/0.34/README.md)
 
 [花下野餐](PICNIC.md) · [玩法与实测](PICNIC_FIELD.md) · [桌边回忆实拍](../art/validation/0.33/README.md)

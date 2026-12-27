@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/treasure/trace",
+  "display": {
+    "icon": {
+      "id": "absmod:dawn_opal"
+    },
+    "title": {
+      "translate": "advancement.absmod.treasure.attune.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.treasure.attune.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

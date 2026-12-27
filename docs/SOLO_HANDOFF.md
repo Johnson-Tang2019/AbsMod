@@ -1,5 +1,9 @@
 # 0.18.3 → 0.30.0 单人流程接续表
 
+## 0.35 · 旧地标与独战
+
+见[藏卷数据字段](TREASURE_HUNT.md)和[旧档复测](TREASURE_FIELD.md)。保留 `PlayerPersisted/absmod:treasure_hunt`、个人成就和同一时间点的 FTB 资料。退出后临时战斗凭据失效，已验矿的线索仍可重新开战。开发任务备份在 `build/season31/workshop-base-35`。
+
 ## 0.33 · 花下野餐和冻结计时
 
 见[野餐双启动记录](PICNIC_FIELD.md)。原版暂停刻与玩家刻可以分离，听锋和步法只用本地世界时间估算展示，服务端仍决定冷却和奖励。测试保留真实菜单截图、游戏归档和任务进度快照。开发实例更新前备份位置为 `build/season31/workshop-base-33`。野餐册使用 `JournalPanel`，其他结缘铃页仍按原流程渲染。

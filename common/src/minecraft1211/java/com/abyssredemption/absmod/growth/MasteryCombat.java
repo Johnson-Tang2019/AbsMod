@@ -170,6 +170,9 @@ public final class MasteryCombat {
             if (field != null) field.commit(player, victim, weapon);
             if (step != null) step.commit(player, victim, weapon);
             if (guard != null) guard.commit(player, victim, weapon);
+            if (victim instanceof GuardianEncounter guardian && MineralSteps.original(player, weapon)) {
+                com.abyssredemption.absmod.landmark.TreasureHunt.settle(player, guardian);
+            }
             feedback.accept(player, victim, weapon, reward, triggered);
         }
     }

@@ -30,6 +30,10 @@ public final class FieldGuideItem extends WrittenBookItem {
             return net.minecraft.world.InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide());
         }
         if (FieldTemper.matches(player, hand)) return FieldTemper.use(player);
+        if (TreasureJournal.matches(player, hand)) {
+            if (player instanceof ServerPlayer owner && !player.isSpectator()) TreasureJournal.open(owner);
+            return net.minecraft.world.InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide());
+        }
         if (hand == InteractionHand.MAIN_HAND && player.getOffhandItem().is(Items.PAPER)) {
             if (player instanceof ServerPlayer serverPlayer && !player.isSpectator())
                 com.abyssredemption.absmod.commission.CommissionMenu.open(serverPlayer);

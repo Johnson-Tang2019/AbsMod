@@ -2,7 +2,15 @@
 
 English | [简体中文](README.zh-CN.md)
 
-**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 190 pages plus five journals for guardians (33 pages), landmarks (15), expeditions (22), patrols (6) and trial scores (8). The optional FTB pack contains 283 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
+**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 196 pages plus five journals for guardians (33 pages), landmarks (15), expeditions (22), patrols (6) and trial scores (8). The optional FTB pack contains 289 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
+
+## 0.35.0 · Six Lost Leaves
+
+Hold the field guide with a spyglass in your off hand. Solve one riddle in each book, visit the original chest site, and use the mineral cipher. Keep the mineral and the loot. Even a chest that someone opened or removed can leave you a clue.
+
+After checking the mineral, summon the named guardian and win solo with a tempered weapon. Three different books give you an ending. All six sites unlock an epilogue.
+
+[Field instructions](docs/TREASURE_HUNT.md) · [Old-world captures](art/validation/0.35/README.md) · Handbook pages 191–196
 
 ## 0.34.0 · First-person blade framing
 

@@ -5425,6 +5425,144 @@
       ],
       "rewards": [],
       "optional": true
+    },
+    {
+      "id": "56D0715C110000A5",
+      "x": -18,
+      "y": 30,
+      "icon": {
+        "id": "minecraft:spyglass",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000A5",
+          "type": "advancement",
+          "advancement": "absmod:progression/treasure/riddle",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:spyglass",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000A6",
+      "x": -16,
+      "y": 30,
+      "icon": {
+        "id": "minecraft:chest",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000A6",
+          "type": "advancement",
+          "advancement": "absmod:progression/treasure/trace",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:chest",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000A7",
+      "x": -14,
+      "y": 30,
+      "icon": {
+        "id": "absmod:dawn_opal",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000A7",
+          "type": "advancement",
+          "advancement": "absmod:progression/treasure/attune",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:dawn_opal",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000A8",
+      "x": -12,
+      "y": 30,
+      "icon": {
+        "id": "absmod:meow_blade",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000A8",
+          "type": "advancement",
+          "advancement": "absmod:progression/treasure/clear",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:meow_blade",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000A9",
+      "x": -10,
+      "y": 30,
+      "icon": {
+        "id": "minecraft:book",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000A9",
+          "type": "advancement",
+          "advancement": "absmod:progression/treasure/volumes",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:book",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000AA",
+      "x": -8,
+      "y": 30,
+      "icon": {
+        "id": "minecraft:writable_book",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000AA",
+          "type": "advancement",
+          "advancement": "absmod:progression/treasure/all",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:writable_book",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
     }
   ]
 }

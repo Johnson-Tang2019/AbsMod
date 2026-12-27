@@ -75,6 +75,8 @@ public final class JourneyHints {
             case "review.end" -> GuardianHints.region(player, Level.END);
             case "picnic.share", "picnic.wish", "picnic.pair", "picnic.camp", "picnic.moon",
                     "picnic.album" -> PicnicHints.hint(player, entry.key());
+            case "treasure.riddle", "treasure.trace", "treasure.attune", "treasure.clear",
+                    "treasure.volumes", "treasure.all" -> TreasureHints.hint(player, entry.key());
             case "listening_guard.ready", "listening_guard.deflect", "listening_guard.answer",
                     "listening_guard.night", "listening_guard.sidestep", "listening_guard.steadfast" ->
                     GuardHints.hint(player, entry.key());

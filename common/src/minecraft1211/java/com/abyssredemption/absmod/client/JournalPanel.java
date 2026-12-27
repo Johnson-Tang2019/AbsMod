@@ -11,7 +11,9 @@ import net.minecraft.network.chat.Component;
 abstract class JournalPanel {
     @Nullable
     static JournalPanel create(Component data, List<Component> rows, List<Component> controls) {
-        return PicnicJournalPanel.from(data, rows, controls);
+        var picnic = PicnicJournalPanel.from(data, rows, controls);
+        if (picnic != null) return picnic;
+        return TreasureJournalPanel.create(data, rows, controls);
     }
 
     abstract Button button(Component label, Button.OnPress click, int x, int y, int width, int height);

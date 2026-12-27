@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/treasure/clear",
+  "display": {
+    "icon": {
+      "id": "minecraft:book"
+    },
+    "title": {
+      "translate": "advancement.absmod.treasure.volumes.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.treasure.volumes.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

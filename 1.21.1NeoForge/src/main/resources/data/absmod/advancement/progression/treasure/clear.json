@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/treasure/attune",
+  "display": {
+    "icon": {
+      "id": "absmod:meow_blade"
+    },
+    "title": {
+      "translate": "advancement.absmod.treasure.clear.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.treasure.clear.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
