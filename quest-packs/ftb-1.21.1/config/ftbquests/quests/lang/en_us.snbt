@@ -2059,5 +2059,42 @@
     "Parry a zombie, back up and wait for the 2 s cooldown. Stand and tap use just before its next hit.",
     "Missing, breaking stance or changing slot or blade resets the run. Death, travel across dimensions or logout also resets it.",
     "An early tap on cooldown is safe. No kill needed. A team mark cannot replace your own parries."
+  ],
+  "quest.56D0715C1100009F.title": "Picnic · Tea for Two",
+  "quest.56D0715C1100009F.quest_desc": [
+    "Overworld, Survival or Adventure. Set a tray on a Cherry Tea Table. See pp. 55–56 and 71–72.",
+    "Mix a milk bucket and sugar for two shakes. Place one cup. Leave a clear square by the table.",
+    "Sneak-use your Meow Blade. Stand and use the Bond Bell on your spirit, then the cup.",
+    "Both stay within 4 blocks. After she drinks, start and finish an orchard snack within 60s. See p. 185."
+  ],
+  "quest.56D0715C110000A0.title": "Picnic · Her Wish",
+  "quest.56D0715C110000A0.quest_desc": [
+    "Use the Bond Bell in air. Open your spirit's tea notes, then Picnic. Pick either daily wish.",
+    "Honey tea takes a fragrant blossom, honey bottle and glass bottle. Cordial takes 2 dew cherries, sugar and a glass bottle.",
+    "Ring at her and the shake. Check the wishes when she finishes. Within 4 blocks, eat or drink one in 60s. Drinks work at full hunger. See p. 186."
+  ],
+  "quest.56D0715C110000A1.title": "Picnic · Two Corners",
+  "quest.56D0715C110000A1.quest_desc": [
+    "Craft two shakes with a milk bucket and sugar. Put them on opposite corners of the mounted tray. Any two flavors work, even identical ones.",
+    "Ring at your spirit, then one cup. Do not move or replace the other until she drinks.",
+    "Share any orchard food in 60s within 4 blocks. A dumpling skewer takes a fragrant blossom, wheat, sugar and a stick. Take back the spare cup empty-handed. See p. 187."
+  ],
+  "quest.56D0715C110000A2.title": "Picnic · By the Camp",
+  "quest.56D0715C110000A2.quest_desc": [
+    "Mix a compass, Dawn Opal and pink petals. On safe dry ground in the Overworld, sneak-use the Rose Wayfinder in air. See p. 131.",
+    "Use an existing mark if possible. Moving it clears local unfinished patrols and surveys.",
+    "Place the table within 6 blocks of your mark, including height. Keep the landing clear. Serve a shake, then eat together as on p. 185. No trip report needed. See p. 188."
+  ],
+  "quest.56D0715C110000A3.title": "Picnic · Moonlit Table",
+  "quest.56D0715C110000A3.quest_desc": [
+    "Use a safe, lit place in the Overworld. A roof is fine. Mix milk and sugar for two shakes. Put one on the tray.",
+    "Ring at your spirit and the cup. When she finishes, stay within 4 blocks and enjoy an orchard snack within 60s.",
+    "Finish eating at night, world time 13000–22999. Only your finish time counts. Honey tea works even when full. See p. 189."
+  ],
+  "quest.56D0715C110000A4.title": "Picnic · Five Flavors",
+  "quest.56D0715C110000A4.quest_desc": [
+    "Invite the same spirit for five picnics. Each time, use the bell on her and the shake, wait for her to finish, then eat one food.",
+    "Try dew cherries, dumplings, tart, honey tea and cordial. See pp. 70–72. Plain shakes work every time.",
+    "Use the bell in air. Open her tea notes and Picnic. Choose a food and shake for recipes and stories. Five foods suffice. No need for all 20 pairs. See p. 190."
   ]
 }

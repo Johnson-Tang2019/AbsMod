@@ -23,7 +23,7 @@ def verify(base: Path, jar: Path | None, *, archived=False, compact=False):
     package, = (base / "mods").glob("absmod-neoforge-*.jar")
     last, tabs = layout(package, archived=archived)
     screens = sorted((base / "screenshots").glob("*.png"))
-    count = {7: 25, 8: 29, 9: 31, 10: 33, 11: 36, 12: 39, TAB_COUNT: 42}.get(tabs, 20)
+    count = {7: 25, 8: 29, 9: 31, 10: 33, 11: 36, 12: 39, 13: 42, TAB_COUNT: 45}.get(tabs, 20)
     check(len(screens) == count and all(p.stat().st_size > 5000 for p in screens),
           "Missing board photographs")
     if tabs == 7:
@@ -43,6 +43,8 @@ def verify(base: Path, jar: Path | None, *, archived=False, compact=False):
         print("BOARD_WIDTHS", locale, [int(v[2]) for v in widths], flush=True)
         check({s.stem for s in screens} >= {"26-solo", "27-solo-clear", "28-solo-clean", "29-solo-end"},
               "Missing solo review screens")
+    if tabs >= 14:
+        check({s.stem for s in screens} >= {"43-picnic", "44-share", "45-album"}, "Missing picnic screens")
     if tabs >= 13:
         check({s.stem for s in screens} >= {"40-guard", "41-ready", "42-steadfast"}, "Missing guard screens")
     if tabs >= 12:

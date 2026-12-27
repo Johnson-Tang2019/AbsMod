@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/picnic/share",
+  "display": {
+    "icon": {
+      "id": "absmod:rose_wayfinder"
+    },
+    "title": {
+      "translate": "advancement.absmod.picnic.camp.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.picnic.camp.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

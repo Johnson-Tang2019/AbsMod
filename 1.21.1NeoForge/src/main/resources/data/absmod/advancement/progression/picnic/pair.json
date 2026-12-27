@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/picnic/share",
+  "display": {
+    "icon": {
+      "id": "absmod:milkshake_tray"
+    },
+    "title": {
+      "translate": "advancement.absmod.picnic.pair.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.picnic.pair.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

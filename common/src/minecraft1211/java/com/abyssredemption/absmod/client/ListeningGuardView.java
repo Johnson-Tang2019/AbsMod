@@ -25,7 +25,8 @@ public final class ListeningGuardView {
     private static ClientLevel world;
     private static LocalPlayer owner;
     private static Ticket requested, original;
-    private static int expires, raised, impact, fade, success, sample, stance, recovery, answer;
+    private static int expires, raised, impact, fade, success, stance, recovery, answer;
+    private static long sample;
     private static float impactFrom, fadeFrom;
 
     private record Ticket(BladeOrigin origin, HumanoidArm arm, long generation) {
@@ -43,7 +44,8 @@ public final class ListeningGuardView {
         world = null;
         requested = null;
         original = null;
-        expires = sample = stance = recovery = answer = 0;
+        expires = stance = recovery = answer = 0;
+        sample = 0L;
         success = -1;
         stopMotion();
     }
@@ -82,7 +84,8 @@ public final class ListeningGuardView {
         if (!connect(mc) || event < 0 || event > 3) return;
         int now = owner.tickCount;
         float before = strength(now);
-        sample = now;
+        // The local player continues ticking while a server freezes simulation time.
+        sample = world.getGameTime();
         recovery = Math.clamp(cooldown, 0, ListeningGuard.COOLDOWN_TICKS);
         if (event == 1) {
             original = requested != null && now <= expires && requested.matches(owner) ? requested : null;
@@ -120,7 +123,7 @@ public final class ListeningGuardView {
     }
 
     private static int remaining(int ticks) {
-        return owner == null ? 0 : Math.max(0, ticks - Math.max(0, owner.tickCount - sample));
+        return world == null ? 0 : Math.clamp(ticks - (world.getGameTime() - sample), 0, ticks);
     }
 
     public static int stance() { return remaining(stance); }

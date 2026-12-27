@@ -43,7 +43,9 @@ final class TeaJournal {
         var sword = spirit.carrier().orElseThrow().sword().getHoverName();
         CatJournalMenu.show(player, text("title", history.tasted().size(), TeaKeepsakes.FLAVORS.size(), sword),
                 summary, rows, List.of(new Control(text("back"), back), new Control(text("refresh"), refresh),
-                        new Control(text("play"), nearby == null ? null : games)));
+                        new Control(text("play"), nearby == null ? null : games),
+                        new Control(com.abyssredemption.absmod.spirit.Picnic.text("title"),
+                                () -> PicnicJournal.open(player, soul, refresh))));
     }
 
     private static void recipe(ServerPlayer player, UUID soul, MilkshakeVariant flavor, Runnable refresh) {

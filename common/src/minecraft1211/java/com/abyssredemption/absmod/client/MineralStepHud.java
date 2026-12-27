@@ -26,7 +26,8 @@ public final class MineralStepHud {
     private static LocalPlayer player;
     private static MineralStepStyle style;
     private static ItemStack gem = ItemStack.EMPTY;
-    private static int sampledAt, recovery, window;
+    private static int recovery, window;
+    private static long sampledAt;
     private static int start = -1, drawn = -1;
 
     private MineralStepHud() {}
@@ -37,7 +38,8 @@ public final class MineralStepHud {
         player = null;
         style = null;
         gem = ItemStack.EMPTY;
-        sampledAt = recovery = window = 0;
+        recovery = window = 0;
+        sampledAt = 0L;
         start = drawn = -1;
     }
 
@@ -49,7 +51,7 @@ public final class MineralStepHud {
     public static int mode() { return style == null ? 0 : style.step().id(); }
 
     private static int remaining(int ticks) {
-        return player == null ? 0 : Math.max(0, ticks - Math.max(0, player.tickCount - sampledAt));
+        return world == null ? 0 : Math.clamp(ticks - (world.getGameTime() - sampledAt), 0, ticks);
     }
 
     public static int cooldown() { return remaining(recovery); }
@@ -74,11 +76,12 @@ public final class MineralStepHud {
             gem = next.icon();
             start = drawn = -1;
         }
-        sampledAt = player.tickCount;
+        // Deadlines follow the world clock. Trail frames still follow the local animation.
+        sampledAt = world.getGameTime();
         recovery = Math.clamp(cooldown, 0, MineralSteps.COOLDOWN_TICKS);
         window = Math.clamp(duration, 0, MineralSteps.FOLLOW_UP_TICKS);
-        if (activated && (start < 0 || sampledAt - start >= TRAIL_TICKS)) {
-            start = sampledAt;
+        if (activated && (start < 0 || player.tickCount - start >= TRAIL_TICKS)) {
+            start = player.tickCount;
             drawn = -1;
         }
     }

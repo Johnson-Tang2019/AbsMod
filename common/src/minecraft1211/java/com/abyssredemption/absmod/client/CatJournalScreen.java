@@ -17,6 +17,7 @@ public final class CatJournalScreen extends AbstractContainerScreen<CatJournalMe
 
     private final List<Component> rows;
     private final List<Component> controls;
+    private final JournalPanel layout;
 
     public CatJournalScreen(CatJournalMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
@@ -24,6 +25,7 @@ public final class CatJournalScreen extends AbstractContainerScreen<CatJournalMe
         imageHeight = HEIGHT;
         rows = group(title, 2);
         controls = group(title, 3);
+        layout = JournalPanel.create(title, rows, controls);
     }
 
     @Override protected void init() {
@@ -42,12 +44,15 @@ public final class CatJournalScreen extends AbstractContainerScreen<CatJournalMe
     }
 
     private void addButton(Component label, int id, int x, int y, int width, int height) {
-        var button = Button.builder(fit(label, width - 8), widget -> {
+        Button.OnPress click = widget -> {
             var game = Minecraft.getInstance().gameMode;
             if (game != null) {
                 game.handleInventoryButtonClick(menu.containerId, id);
             }
-        }).bounds(x, y, width, height).build();
+        };
+        var button = layout == null
+                ? Button.builder(fit(label, width - 8), click).bounds(x, y, width, height).build()
+                : layout.button(label, click, x, y, width, height);
         button.active = id >= 0;
         addRenderableWidget(button);
     }
@@ -55,11 +60,16 @@ public final class CatJournalScreen extends AbstractContainerScreen<CatJournalMe
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
         renderBackground(graphics, mouseX, mouseY, delta);
         super.render(graphics, mouseX, mouseY, delta);
+        if (layout != null) layout.tooltip(graphics, font, mouseX, mouseY);
     }
 
     @Override protected void renderBg(GuiGraphics graphics, float delta, int mouseX, int mouseY) {
         int x = leftPos;
         int y = topPos;
+        if (layout != null) {
+            layout.background(graphics, x, y);
+            return;
+        }
         graphics.fill(x, y, x + WIDTH, y + HEIGHT, 0xFFAD668D);
         graphics.fill(x + 1, y + 1, x + WIDTH - 1, y + HEIGHT - 1, 0xFFFFF4FA);
         graphics.fill(x + 1, y + 1, x + WIDTH - 1, y + 23, 0xFFF1BCD7);
@@ -70,6 +80,10 @@ public final class CatJournalScreen extends AbstractContainerScreen<CatJournalMe
     }
 
     @Override protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
+        if (layout != null) {
+            layout.labels(graphics, font, mouseX - leftPos, mouseY - topPos);
+            return;
+        }
         var parts = title.getSiblings();
         if (parts.size() < 4) {
             return;

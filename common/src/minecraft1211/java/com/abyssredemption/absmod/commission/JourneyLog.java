@@ -102,7 +102,13 @@ public final class JourneyLog {
                     row("listening_guard/answer", "absmod:meow_blade", 181),
                     row("listening_guard/night", "minecraft:clock", 182),
                     row("listening_guard/sidestep", "absmod:dawn_opal", 183),
-                    row("listening_guard/steadfast", "absmod:ember_honing_file", 184)));
+                    row("listening_guard/steadfast", "absmod:ember_honing_file", 184)),
+            List.of(row("picnic/share", "absmod:cherry_tea_table", 185),
+                    row("picnic/wish", "absmod:blossom_tea", 186),
+                    row("picnic/pair", "absmod:milkshake_tray", 187),
+                    row("picnic/camp", "absmod:rose_wayfinder", 188),
+                    row("picnic/moon", "minecraft:clock", 189),
+                    row("picnic/album", "absmod:cherry_tart", 190)));
 
     /** Personal entries occupy the back of the guide, including any newly appended chapter. */
     public static final int LAST_GUIDE_PAGE = PAGES.stream()

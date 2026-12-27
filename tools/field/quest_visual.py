@@ -13,7 +13,8 @@ from verify import check, read_table
 
 ORIGINAL = "4A 8D 8E 8F 90 91 92".split()
 STEPS = ORIGINAL + "93 94 95 96 97 98".split()
-IDS = STEPS + "99 9A 9B 9C 9D 9E".split()
+LISTENING_GUARD = STEPS + "99 9A 9B 9C 9D 9E".split()
+IDS = LISTENING_GUARD + "9F A0 A1 A2 A3 A4".split()
 BASE = run.ROOT / "build/field/quest-visual"
 QUESTS = run.ROOT / "quest-packs/ftb-1.21.1/config/ftbquests/quests"
 
@@ -81,7 +82,8 @@ def verify_progress(root):
     world = root / "saves" / ("absmod-quest-visual-" + root.name)
     flags, = (world / "advancements").glob("*.json")
     check(not any(key.startswith(("absmod:progression/field_temper/", "absmod:progression/tempering/",
-                                   "absmod:progression/mineral_step/", "absmod:progression/listening_guard/"))
+                                   "absmod:progression/mineral_step/", "absmod:progression/listening_guard/",
+                                   "absmod:progression/picnic/"))
                   for key in read_table(flags)), "Triggered gameplay advancement")
     team, = (world / "ftbquests").glob("*.snbt")
     data = read_table(team)
@@ -98,6 +100,8 @@ def verify(root, jar, original, *, reviewing):
     ids = ORIGINAL if reviewing and installed.name.startswith("absmod-neoforge-0.30.") else IDS
     if reviewing and installed.name.startswith("absmod-neoforge-0.31."):
         ids = STEPS
+    if reviewing and installed.name.startswith("absmod-neoforge-0.32."):
+        ids = LISTENING_GUARD
     locale, = re.findall(r"(?m)^lang:(en_us|zh_cn)$", run.read(root / "options.txt"))
     lang, sha = verify_pack(root, original, locale)
     verify_text(run.read(root / "qa.log"), lang, locale, ids)

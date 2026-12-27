@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/picnic/share",
+  "display": {
+    "icon": {
+      "id": "absmod:cherry_tart"
+    },
+    "title": {
+      "translate": "advancement.absmod.picnic.album.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.picnic.album.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

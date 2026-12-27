@@ -168,7 +168,7 @@ def approach(lines, previous):
     return deadline, int(row[1])
 
 
-def restored(lines, original):
+def restored(lines, original, legacy_clock):
     identity, deadline, saved = original
     check(evidence(lines, "OWNER") == [identity] and not any(evidence(lines, name)
           for name in ("GRANT", "RAISE", "KILL", "FRAME", "DAMAGE", "CONTACT")), "Replayed state on login")
@@ -182,6 +182,8 @@ def restored(lines, original):
     state = re.fullmatch(r"time=(\d+) cd=(\d+) hud=(\d+)", thaw)
     check(state and int(state[1]) >= int(row[1]) and int(state[1]) + int(state[2]) == deadline
           and int(state[3]) <= int(row[3]), "Incorrect thaw")
+    if not legacy_clock:
+        check(state[2] == state[3], "HUD counted player ticks while the server was frozen")
     cooled, = evidence(lines, "COOLED")
     end = re.fullmatch(r"time=(\d+) deadline=(\d+)", cooled)
     check(end and int(end[1]) >= deadline == int(end[2]), "Shortened cooldown")
@@ -196,7 +198,7 @@ def verify(base, jar, prior, extended, first=None):
     lines = log.splitlines()
     check("GUARD_FAIL" not in log and lines.count("GUARD_PASS") == 1, "Incomplete combat run")
     if first is not None:
-        deadline = restored(lines, first)
+        deadline = restored(lines, first, prior and jar.name.startswith("absmod-neoforge-0.32."))
     else:
         deadline = windows(lines)
         progression(lines, extended)

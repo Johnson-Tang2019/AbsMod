@@ -70,6 +70,7 @@ public final class SpiritTea {
             tea.tray = tray;
             tea.slot = slot;
             tea.drink = tray.cup(slot);
+            Picnic.invite(owner, spirit, tray, slot, tea.drink);
             tea.seat = seat;
             tell(owner, "invited");
             return;
@@ -112,12 +113,14 @@ public final class SpiritTea {
                 BladeAdvancements.award(player,"spirit_tea");
                 tell(player,"served");
                 afterTea = TeaKeepsakes.served(player, spirit, served);
+                Picnic.served(player, spirit, tray, slot, served);
             }
             finish(spirit);
         }
         return true;
     }
     private void finish(BladeSpiritEntity spirit) {
+        Picnic.endInvitation(spirit, tray, slot, drink);
         tray = null;
         drink = null;
         seat = null;

@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/picnic/share",
+  "display": {
+    "icon": {
+      "id": "absmod:blossom_tea"
+    },
+    "title": {
+      "translate": "advancement.absmod.picnic.wish.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.picnic.wish.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

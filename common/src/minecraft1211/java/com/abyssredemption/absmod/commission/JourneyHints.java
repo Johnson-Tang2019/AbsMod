@@ -73,6 +73,8 @@ public final class JourneyHints {
             case "review.overworld" -> GuardianHints.region(player, Level.OVERWORLD);
             case "review.nether" -> GuardianHints.region(player, Level.NETHER);
             case "review.end" -> GuardianHints.region(player, Level.END);
+            case "picnic.share", "picnic.wish", "picnic.pair", "picnic.camp", "picnic.moon",
+                    "picnic.album" -> PicnicHints.hint(player, entry.key());
             case "listening_guard.ready", "listening_guard.deflect", "listening_guard.answer",
                     "listening_guard.night", "listening_guard.sidestep", "listening_guard.steadfast" ->
                     GuardHints.hint(player, entry.key());

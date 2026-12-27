@@ -2,7 +2,15 @@
 
 English | [简体中文](README.zh-CN.md)
 
-**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 184 pages plus five journals for guardians (33 pages), landmarks (15), expeditions (22), patrols (6) and trial scores (8). The optional FTB pack contains 277 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
+**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 190 pages plus five journals for guardians (33 pages), landmarks (15), expeditions (22), patrols (6) and trial scores (8). The optional FTB pack contains 283 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
+
+## 0.33.0 · A picnic with your blade spirit
+
+Set a milkshake tray on a low cherry tea table in the Overworld. Invite your spirit with the Bond Bell and pick a milkshake on the tray. Once she drinks, finish one orchard snack within a minute, staying together by the table. Bring honey tea if you are full.
+
+Five foods and four milkshakes tell 20 short stories. Use the bell in the air, open her tea notes, and check the picnic album. Green rows mark today's favorites. A picnic at camp under the moon can add several stamps to a single memory.
+
+[Play guide](docs/PICNIC.md) · [In-game captures](art/validation/0.33/README.md) · Handbook pages 185–190
 
 ## 0.32.0 · Listening Guard
 

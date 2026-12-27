@@ -126,8 +126,8 @@ abstract class RouteProbe {
         });
         await("ordinary book", mc -> {
             if (!(mc.screen instanceof BookViewScreen guide)) return false;
-            check(book != guide && ((GuideBookAccessor) guide).absmod$getBook().pages().size() == 184,
-                    "Expected a new 184-page book");
+            check(book != guide && ((GuideBookAccessor) guide).absmod$getBook().pages().size() == 190,
+                    "Expected a new 190-page book");
             book = guide;
             check(!compact || book.width == 320 && book.height == 240, "Not a compact viewport");
             if (first) System.out.println("FIELD_LAYOUT " + mc.getLanguageManager().getSelected() + " " + book.width

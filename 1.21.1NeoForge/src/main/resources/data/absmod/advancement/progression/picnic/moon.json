@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/picnic/share",
+  "display": {
+    "icon": {
+      "id": "minecraft:clock"
+    },
+    "title": {
+      "translate": "advancement.absmod.picnic.moon.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.picnic.moon.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

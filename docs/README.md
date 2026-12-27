@@ -1,5 +1,7 @@
 # Ab's Mod 文档入口
 
+[花下野餐](PICNIC.md) · [玩法与实测](PICNIC_FIELD.md) · [桌边回忆实拍](../art/validation/0.33/README.md)
+
 [听锋](LISTENING_GUARD.md) · [持刀姿态](LISTENING_GUARD_UI.md) · [行旅手记](GUIDE_JOURNAL.md) · [单人实测](LISTENING_GUARD_FIELD.md) · [截图](../art/validation/0.32/README.md)
 
 [矿辉步法](MINERAL_STEPS.md) · [步法界面](MINERAL_STEP_UI.md) · [四职业实测](MINERAL_STEP_FIELD.md) · [游戏画面](../art/validation/0.31/README.md)

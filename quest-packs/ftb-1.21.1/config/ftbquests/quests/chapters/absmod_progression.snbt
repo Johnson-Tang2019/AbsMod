@@ -5287,6 +5287,144 @@
       ],
       "rewards": [],
       "optional": true
+    },
+    {
+      "id": "56D0715C1100009F",
+      "x": -18,
+      "y": 28,
+      "icon": {
+        "id": "absmod:cherry_tea_table",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C2200009F",
+          "type": "advancement",
+          "advancement": "absmod:progression/picnic/share",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:cherry_tea_table",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000A0",
+      "x": -16,
+      "y": 28,
+      "icon": {
+        "id": "absmod:blossom_tea",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000A0",
+          "type": "advancement",
+          "advancement": "absmod:progression/picnic/wish",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:blossom_tea",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000A1",
+      "x": -14,
+      "y": 28,
+      "icon": {
+        "id": "absmod:milkshake_tray",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000A1",
+          "type": "advancement",
+          "advancement": "absmod:progression/picnic/pair",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:milkshake_tray",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000A2",
+      "x": -12,
+      "y": 28,
+      "icon": {
+        "id": "absmod:rose_wayfinder",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000A2",
+          "type": "advancement",
+          "advancement": "absmod:progression/picnic/camp",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:rose_wayfinder",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000A3",
+      "x": -10,
+      "y": 28,
+      "icon": {
+        "id": "minecraft:clock",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000A3",
+          "type": "advancement",
+          "advancement": "absmod:progression/picnic/moon",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:clock",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000A4",
+      "x": -8,
+      "y": 28,
+      "icon": {
+        "id": "absmod:cherry_tart",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000A4",
+          "type": "advancement",
+          "advancement": "absmod:progression/picnic/album",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:cherry_tart",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
     }
   ]
 }

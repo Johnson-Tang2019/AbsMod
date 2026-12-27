@@ -1,0 +1,21 @@
+package com.abyssredemption.absmod.client;
+
+import java.util.List;
+import javax.annotation.Nullable;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.network.chat.Component;
+
+/** A presentation for a recognized journal page. The original menu owns the rows and actions. */
+abstract class JournalPanel {
+    @Nullable
+    static JournalPanel create(Component data, List<Component> rows, List<Component> controls) {
+        return PicnicJournalPanel.from(data, rows, controls);
+    }
+
+    abstract Button button(Component label, Button.OnPress click, int x, int y, int width, int height);
+    abstract void background(GuiGraphics g, int x, int y);
+    abstract void labels(GuiGraphics g, Font font, int mouseX, int mouseY);
+    abstract void tooltip(GuiGraphics g, Font font, int mouseX, int mouseY);
+}

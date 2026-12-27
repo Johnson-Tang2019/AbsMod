@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/spirit_tea",
+  "display": {
+    "icon": {
+      "id": "absmod:cherry_tea_table"
+    },
+    "title": {
+      "translate": "advancement.absmod.picnic.share.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.picnic.share.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
