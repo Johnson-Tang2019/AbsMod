@@ -1809,7 +1809,9 @@
     "Overworld Survival, not Peaceful. Bell Hare needs cherry planks, a carrot and a crystal. Keep a spare crystal.",
     "Read the guide with crystal offhand. Check p.14. Set planks in a solid 3×3 floor. Clear 4 blocks above.",
     "Stand outside. Crystal in hand, carrot offhand. Sneak-use plank top. Summon and win alone within 32 blocks in 5 min.",
-    "Reopen. Pick the Hare on p.24 for the Role report."
+    "Reopen. Pick the Hare on p.24 for the Role report.",
+    "Free a slot in Survival. Delivery is one per second.",
+    "If saved separately, back up. Keep the old data."
   ],
   "quest.56D0715C1100007C.title": "Rematch",
   "quest.56D0715C1100007C.quest_desc": [
@@ -1978,7 +1980,8 @@
     "Finish any field trial in Survival or Adventure. See guide pp. 167–172.",
     "Craft an Ember Honing File with 2 Ember Silver Ingots, 1 Dawn Opal and 1 stick.",
     "Stand and use the guide in air with the file offhand. Select an unlocked form and close. Keep the file.",
-    "Hold any Temper I+ class weapon. Tap X on dry land. Rebind in Controls. All forms share 6s. Selecting alone does not count."
+    "Hold any Temper I+ class weapon. Tap X on dry land. Rebind in Controls. All forms share 6s. Selecting alone does not count.",
+    "Field Guide p. 173."
   ],
   "quest.56D0715C11000094.title": "Mineral Steps · Dawn Dash",
   "quest.56D0715C11000094.quest_desc": [
@@ -2019,14 +2022,16 @@
     "Tap use in air. Look for the pink bar. Each guard lasts 6 ticks and starts a 2 s cooldown even on a miss.",
     "Release before tapping again. Dark blades and echoes do not work. Sneak-use still summons the spirit.",
     "Read the guide with an empty offhand. Press Ctrl+J and open Guard.",
-    "Slash after a guard to see the return. At rest in first person press ] to adjust."
+    "Slash after a guard to see the return. At rest in first person press ] to adjust.",
+    "Field Guide p. 179."
   ],
   "quest.56D0715C1100009A.title": "Listening Guard · Turn a Blow",
   "quest.56D0715C1100009A.quest_desc": [
     "Put on armor and heal first. Lure one zombie close. Face it within 60 degrees either side, in clear sight.",
     "Tap use just before its melee hit within 3.5 blocks. Do not attack, step or switch before impact.",
     "One parry cuts post-armor damage by 45%. You still take damage and knockback. Lose health or absorption to qualify.",
-    "Shots, explosions, players, pets and recognized bosses do not count."
+    "Shots, explosions, players, pets and recognized bosses do not count.",
+    "Field Guide p. 180."
   ],
   "quest.56D0715C1100009B.title": "Listening Guard · Riposte",
   "quest.56D0715C1100009B.quest_desc": [
@@ -2039,21 +2044,24 @@
   "quest.56D0715C1100009C.quest_desc": [
     "Hold a Temper I+ normal Meow Blade, with an empty offhand. Wait outside in the Overworld.",
     "Move clear of roofs and branches. Parry under open sky between ticks 13000 and 22999. See p. 180.",
-    "Time and sky are checked at impact. No kill needed. Daytime storms, the Nether and the End do not count."
+    "Time and sky are checked at impact. No kill needed. Daytime storms, the Nether and the End do not count.",
+    "Field Guide p. 182."
   ],
   "quest.56D0715C1100009D.title": "Listening Guard · Step In",
   "quest.56D0715C1100009D.quest_desc": [
     "Finish a field trial. Stand and use your guide with an Ember Honing File offhand. Choose a step on p. 173.",
     "Empty offhand. Hold a Temper I+ normal Meow Blade. Step with X. Try Dawn to line up your foe.",
     "Keep that slot and blade. Wait 6 ticks, land and tap use. Parry on ticks 6 through 59, counting the step as 0.",
-    "Only impact time matters. No pursuit kill needed."
+    "Only impact time matters. No pursuit kill needed.",
+    "Field Guide p. 183."
   ],
   "quest.56D0715C1100009E.title": "Listening Guard · Twice",
   "quest.56D0715C1100009E.quest_desc": [
     "Make two successful guards in a row within 10 s, using the same blade and slot. The same foe works.",
     "Parry a zombie, back up and wait for the 2 s cooldown. Stand and tap use just before its next hit.",
     "Missing, breaking stance or changing slot or blade resets the run. Death, travel across dimensions or logout also resets it.",
-    "An early tap on cooldown is safe. No kill needed. A team mark cannot replace your own parries."
+    "An early tap on cooldown is safe. No kill needed. A team mark cannot replace your own parries.",
+    "Field Guide p. 184."
   ],
   "quest.56D0715C1100009F.title": "Picnic · Tea for Two",
   "quest.56D0715C1100009F.quest_desc": [

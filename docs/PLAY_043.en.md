@@ -65,7 +65,7 @@ For Twilight Forest or Cataclysm, use **guide + map** to see [optional expeditio
 
 ## Jump from a quest to its own page
 
-These descriptions refer to preparation steps or explain the action without a page number. Use **Ctrl+F** in the Field Guide and enter the number with `#`. Press Enter to open the selected result. Pick the drill you want.
+Version 0.44 adds the exact page to all six descriptions. Earlier text may refer only to preparation steps. Use **Ctrl+F** in the Field Guide and enter the number with `#`. Press Enter to open the selected result. Pick the drill you want.
 
 | FTB quest | Page | What counts |
 | --- | --- | --- |

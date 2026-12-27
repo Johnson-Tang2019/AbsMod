@@ -62,3 +62,7 @@ py -3.14 -B tools/field/guide_links.py --jar $jar
 py -3.14 -B tools/field/ore_charms.py --realms --lang zh_cn --jar $jar
 py -3.14 -B tools/field/ore_charms.py --realms --lang en_us --jar $jar
 ```
+
+## 0.44 英文复测
+
+英文场 `1798399328999`。`OreEcho` 在距离向上取整为一格时使用独立翻译键。实机检查[两张游戏原图](../art/validation/0.44/README.md)，焰银和星潮现在都显示 `~1 block from the ore`。再次走完两张配方、六次铁砧、两维度四个天然矿位与冷启动。重开时手记总数 4，时运 1、精准 2、普通 1。粗焰银 3、焰银矿石 1、星潮晶 1、星潮矿石 1，个人和队伍 C3–C8 均为 6/6。预置材料和落点。

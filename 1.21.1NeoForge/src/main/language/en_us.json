@@ -547,7 +547,7 @@
   "guide.absmod.page.96": "Moonveil Hart\n\nSurvival, non-Peaceful. At night in the Overworld, set a cherry log in a solid 3×3 floor with four blocks clear above. See next page.",
   "guide.absmod.page.97": "Moonring\n\nSneak-use the log top with a Cherry Crystal and Fragrant Cherry Blossom offhand. Costs one each. Sidestep the charge. Stay inside or beyond the ring.",
   "guide.absmod.page.98": "Starfall\n\nAt half health, leave the marks underfoot. Strike as the hart rests. Deal damage and survive in the area to earn a heart. If everyone leaves the trial ends.",
-  "guide.absmod.page.99": "Moonveil Heart\n\nUse for four extra hearts for 8s. Wait for existing Absorption to end. Recharge 30s. If full, free a slot for automatic delivery.",
+  "guide.absmod.page.99": "Moonveil Heart\n\nUse for four extra hearts for 8s. Wait for existing Absorption to end. Recharge 30s. Full? Free a slot in Survival. One delivery per second. Keep a backup if warned.",
   "guardian.absmod.world": "Summon %s in its home dimension in Survival.",
   "guardian.absmod.difficulty": "Guardians cannot awaken on Peaceful.",
   "guardian.absmod.offering": "Hold a Cherry Crystal and put %s in your offhand.",
@@ -3264,5 +3264,8 @@
   "guide.absmod.roles.empty": "No solo report yet.",
   "guide.absmod.roles.old": "No breakdown saved.\nOld wins stay.",
   "guide.absmod.roles.start": "Summon and win solo.\nMix weapons freely.\nEach new solo win\nreplaces this page.",
-  "guide.absmod.roles.back": "This fight"
+  "guide.absmod.roles.back": "This fight",
+  "guardian.absmod.inbox": "Existing record unreadable. %s was saved separately. Free a slot in Survival and keep a backup.",
+  "guardian.absmod.queue_conflict": "Both pending records are unreadable. Could not reserve %s. Back up the world before investigating.",
+  "ore_charms.absmod.trace_one": "Vein Echo · %s · ~%s block from the ore"
 }

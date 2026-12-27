@@ -106,8 +106,12 @@ public final class TrophyField {
             if (!started || mc.player == null || mc.level == null || mc.getSingleplayerServer() == null
                     || mc.getOverlay() != null) return;
             var server = mc.getSingleplayerServer();
-            check(!server.isPublished() && server.getPlayerCount() == 1
-                    && world.equals(server.getWorldData().getLevelName()), "not the isolated solo world");
+            // Respawn replaces the ServerPlayer. Count it between server ticks, never halfway through the swap.
+            boolean alone = phase == Phase.RESPAWN
+                    ? query(mc, p -> p != null && server.getPlayerCount() == 1)
+                    : server.getPlayerCount() == 1;
+            check(!server.isPublished() && alone && world.equals(server.getWorldData().getLevelName()),
+                    "not the isolated solo world");
             if (phase == Phase.RESPAWN && mc.screen instanceof DeathScreen && mc.player.isDeadOrDying()) {
                 mc.player.respawn();
                 mc.setScreen(null);

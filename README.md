@@ -4,6 +4,12 @@ English | [简体中文](README.zh-CN.md)
 
 **Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 226 pages plus five journals for guardians (42 pages), landmarks (15), expeditions (22), patrols (6) and trial scores (8). The optional FTB pack contains 319 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
 
+## 0.44.0 · Full inventory rewards
+
+In Survival, free a slot and wait about a second. A victory with an unreadable pending record now saves its new reward separately and tells you in chat. Keep a backup. The original record is left in place. If both storage fields are damaged and the bag is full, a warning tells you that delivery failed. Six more quest descriptions now identify their exact guide pages.
+
+[Guide and FTB cross-reference](docs/FTB_1211.md) · [Backup checks](docs/GUARDIAN_RETRY.md) · [Survival screenshots](art/validation/0.44/README.md)
+
 ## 0.43.0 · Solo guardian reports
 
 [Play the solo route](docs/PLAY_043.en.md) · [中文路线](docs/PLAY_043.md) · [Combat screenshots](art/validation/0.43/README.md) · [Blade and observer in the same fight](art/validation/0.43/blade-duo.mp4)

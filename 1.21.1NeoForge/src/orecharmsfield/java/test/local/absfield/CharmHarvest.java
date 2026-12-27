@@ -167,7 +167,8 @@ final class CharmHarvest {
 
     private void notice(ClientChatReceivedEvent.System event) {
         if (!(event.getMessage().getContents() instanceof TranslatableContents key)
-                || !key.getKey().equals("ore_charms.absmod.trace")) return;
+                || !(key.getKey().equals("ore_charms.absmod.trace")
+                || key.getKey().equals("ore_charms.absmod.trace_one"))) return;
         ++notices;
         var args = key.getArgs();
         if (OreCharmField.REALMS && args.length == 2 && args[0] instanceof Component mineral

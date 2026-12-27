@@ -40,6 +40,8 @@ final class TrophyLedger {
     static final String BLADE = "meow_blade_stage_9";
     private static final GuardianKind HARE = GuardianKind.BELL_HARE;
     private static final String QUEUE = "absmod:pending_guardian_trophies";
+    private static final String INBOX = "absmod:guardian_inbox";
+    private final boolean conflict = Boolean.getBoolean("absmod.trophyConflict");
     private ServerPlayer original;
     private GuardianEncounter guardian;
     private UUID owner;
@@ -99,7 +101,11 @@ final class TrophyLedger {
         observed = false;
         int left = GuardianRewards.pending(p, HARE);
         int count = held(p);
-        if (marker != null) {
+        if (conflict) {
+            if (!marker.equals(saved(p).get(QUEUE))) error = "previous record changed in recovery";
+            ++malformed;
+        }
+        if (!conflict && marker != null) {
             if (!marker.equals(saved(p).get(QUEUE)) || left != 0 || count != held) error = "invalid tag was consumed";
             malformed++;
         } else if (before > 0 && slot >= 0) {
@@ -124,7 +130,7 @@ final class TrophyLedger {
         owner = p.getUUID();
         original = p;
         check(p.level().getGameRules().getBoolean(GameRules.RULE_KEEPINVENTORY), "keepInventory missing");
-        if (mode.equals("proof")) {
+        if (mode.equals("proof") || (conflict && mode.equals("drain"))) {
             // The world loader can normalize a list of IntTags to a single IntArrayTag.
             Tag actual = saved(p).get(QUEUE);
             Tag expected = actual instanceof IntArrayTag ? new IntArrayTag(new int[] {431, 432}) : badList();
@@ -155,6 +161,14 @@ final class TrophyLedger {
         for (var armor : p.getArmorSlots()) armor.enchant(protection, 4);
         p.inventoryMenu.broadcastFullState();
         place(p, .5, 2.85);
+        if (conflict) {
+            var data = saved(p);
+            check(!data.contains(QUEUE) && !p.getPersistentData().contains(INBOX), "unexpected starting data");
+            marker = badList();
+            data.put(QUEUE, marker.copy());
+            p.getPersistentData().put(Player.PERSISTED_NBT_TAG, data);
+            System.out.println("TROPHY_CONFLICT values=431,432");
+        }
         audit(p, "open", 0, 0);
     }
 
@@ -176,7 +190,12 @@ final class TrophyLedger {
         check(bag.getFreeSlot() == -1 && bag.countItem(Items.WOODEN_SHOVEL) == 34 - count
                 && bag.countItem(item(BLADE)) == 1 && bag.countItem(item("cherry_crystal")) == 3 - wins
                 && bag.countItem(Items.CARROT) == 3 - wins, "inventory mismatch " + label);
-        if (marker != null) check(marker.equals(data.get(QUEUE)), "wrong test tag");
+        if (conflict) {
+            check(marker.equals(data.get(QUEUE)), "previous data was overwritten");
+            var extra = p.getPersistentData().getList(INBOX, Tag.TAG_STRING);
+            check(extra.size() == left && extra.stream().allMatch(t -> t.getAsString().equals(HARE.trophy()))
+                    && (left > 0) == p.getPersistentData().contains(INBOX), "wrong inbox");
+        } else if (marker != null) check(marker.equals(data.get(QUEUE)), "wrong test tag");
         else if (left == 0) check(!data.contains(QUEUE), "queue not removed");
         else {
             var values = data.getList(QUEUE, Tag.TAG_STRING);
@@ -215,6 +234,11 @@ final class TrophyLedger {
     void inject(ServerPlayer p, boolean list) {
         audit(p, list ? "text_retained" : "drained", 2, 2);
         var data = saved(p);
+        if (conflict) {
+            check(delivered == 2 && malformed >= 2, "old queue not checked");
+            malformed = 0;
+            return;
+        }
         check(delivered == 2 && (list ? malformed >= 2 && marker != null && marker.getId() == Tag.TAG_STRING
                 : marker == null && !data.contains(QUEUE)), "bad injection point");
         marker = list ? badList() : net.minecraft.nbt.StringTag.valueOf("trophy-field-only");
@@ -226,6 +250,7 @@ final class TrophyLedger {
         audit(p, "list_reopened", 2, 2);
         check(malformed >= 2 && (badList().equals(marker)
                 || new IntArrayTag(new int[] {431, 432}).equals(marker)), "untested numeric fixture");
+        if (conflict) return;
         saved(p).remove(QUEUE);
         marker = null;
     }

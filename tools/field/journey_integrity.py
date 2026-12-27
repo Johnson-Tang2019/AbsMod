@@ -42,15 +42,15 @@ TOPICS = [
 
 # Some quests point to prerequisites. Lists and ranges are deliberately distinct.
 LINKS = {
-    173: "167-172", 179: "", 180: "", 182: "180", 183: "167-173", 184: "",
+    173: "167-172,173", 182: "180,182", 183: "167-173,183",
     185: "71,72,185", 188: "131,188", 190: "70-72,190", 193: "130-135,193",
     203: "90,203", 204: "91,204", 206: "95,206", 207: "206,207", 208: "207,208",
     210: "129,210", 215: "109,215", 216: "215,216", 221: "129,221", 222: "221,222",
     223: "221,223", 224: "223,46,224", 225: "221,225", 226: "38,226",
 }
-EN_LINKS = {**LINKS, 183: "173", 185: "55-56,71-72,185", 188: "131,185,188",
+EN_LINKS = {**LINKS, 183: "173,183", 185: "55-56,71-72,185", 188: "131,185,188",
             207: "206-207", 208: "208", 210: "210", 216: "216", 224: "223,46-47,224"}
-NO_LINK = {179: ("Ctrl+J", "Ctrl+J"), 180: ("45%", "45%"), 184: ("连续两次", "in a row")}
+ACTION_HINT = {179: ("Ctrl+J", "Ctrl+J"), 180: ("45%", "45%"), 184: ("连续两次", "in a row")}
 
 
 def check(actual, expected, where):
@@ -137,8 +137,8 @@ def validate(record):
     description = "\n".join(ftb[f"quest.{uid}.quest_desc"])
     links = references(description, locale)
     check(links, (EN_LINKS if english else LINKS).get(page, str(page)), pos + " FTB links")
-    if page in NO_LINK:
-        check(NO_LINK[page][english] in description, True, pos + " instruction")
+    if page in ACTION_HINT:
+        check(ACTION_HINT[page][english] in description, True, pos + " instruction")
     return "direct" if str(page) in re.findall(r"\d+", links) else "prerequisite" if links else "unlinked"
 
 
@@ -192,6 +192,7 @@ def verify(root, jar):
                 if uid.endswith("C4"):
                     rejected += negative_controls(record)
     check(rejected, 8, "negative controls")
+    check(totals["direct"], 108, "Expected every new description to include its target page")
     print(f"JOURNEY_INTEGRITY_PASS quests=54 documented={len(documented)} locales=2 journal=173-226 pin_routes=54 "
           f"direct={totals['direct']} prerequisite={totals['prerequisite']} "
           f"unlinked={totals['unlinked']} rejected={rejected} jar={bool(jar)}")

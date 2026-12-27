@@ -70,7 +70,8 @@ final class OreEcho {
         // The client receives only a short sparkle on the visible side, never a persistent through-wall marker.
         if (!level.sendParticles(player, ParticleTypes.GLOW, false, marker.x, marker.y, marker.z,
                 6, .045, .045, .045, .006)) return false;
-        player.displayClientMessage(Component.translatable("ore_charms.absmod.trace",
+        player.displayClientMessage(Component.translatable(nearest == 1
+                ? "ore_charms.absmod.trace_one" : "ore_charms.absmod.trace",
                 next.getBlock().getName(), (int) Math.ceil(Math.sqrt(nearest))), true);
         return true;
     }

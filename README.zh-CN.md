@@ -4,6 +4,12 @@
 
 **Minecraft 1.21.1 NeoForge 是后续唯一开发版本。** 观察手册共 226 页，另附九守图鉴 42 页、六境图鉴 15 页、远征图鉴 22 页、巡猎录 6 页和复试成绩册 8 页。可选的 FTB 任务包包含 319 项本模组任务与 31 项道途任务。[安装说明](docs/PORT_1211.md) · [玩家路线图](docs/PLAYER_GUIDE.md)
 
+## 0.44.0 · 满包领奖保护
+
+生存模式下背包满了，腾出一格等约一秒。若有格式异常的旧记录，本次奖励会另存并在聊天里提醒。保留原记录和世界备份。若两份记录同时损坏且满包，会明确提示暂存失败。另有六个任务补上本题页码。
+
+[手册与任务对照](docs/FTB_1211.md) · [备份检查](docs/GUARDIAN_RETRY.md) · [游戏实拍](art/validation/0.44/README.md)
+
 ## 0.43.0 · 九守独战职业战报
 
 [单人生存路线](docs/PLAY_043.md) · [English guide](docs/PLAY_043.en.md) · [游戏实拍](art/validation/0.43/README.md) · [持刀与旁观双视角录像](art/validation/0.43/blade-duo.mp4)

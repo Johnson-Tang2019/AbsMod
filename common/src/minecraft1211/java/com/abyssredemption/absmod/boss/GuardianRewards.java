@@ -16,12 +16,19 @@ import net.minecraft.world.item.ItemStack;
 public final class GuardianRewards {
     private static final String PENDING = "absmod:pending_guardian_trophies";
 
+    // A sibling of PlayerPersisted. It must survive a malformed parent or a future queue type.
+    private static final String INBOX = "absmod:guardian_inbox";
+
     private GuardianRewards() {}
 
     public static int pending(ServerPlayer player, GuardianKind kind) {
-        var saved = player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
-        var prizes = saved.getList(PENDING, Tag.TAG_STRING);
-        String id = kind.trophy();
+        var data = player.getPersistentData();
+        var saved = data.getCompound(Player.PERSISTED_NBT_TAG);
+        return count(saved, PENDING, kind.trophy()) + count(data, INBOX, kind.trophy());
+    }
+
+    private static int count(CompoundTag parent, String key, String id) {
+        if (!(parent.get(key) instanceof ListTag prizes) || prizes.getElementType() != Tag.TAG_STRING) return 0;
         int count = 0;
         for (int i = 0; i < prizes.size(); ++i) {
             if (id.equals(prizes.getString(i))) ++count;
@@ -41,26 +48,71 @@ public final class GuardianRewards {
             sync(player);
             MoonveilRitual.tell(player, kind, "victory", name);
         } else {
-            // Entity saves NeoForgeData, and ServerPlayer.restoreFrom retains PlayerPersisted on respawn.
             var data = player.getPersistentData();
-            var saved = data.getCompound(Player.PERSISTED_NBT_TAG);
-            var prizes = saved.getList(PENDING, Tag.TAG_STRING);
-            prizes.add(StringTag.valueOf(kind.trophy()));
-            saved.put(PENDING, prizes);
-            data.put(Player.PERSISTED_NBT_TAG, saved);
-            MoonveilRitual.tell(player, kind, "full", name);
+            boolean separate = !regularQueue(data);
+            if (!reserve(data, kind.trophy())) {
+                // A second independently damaged destination is never silently replaced.
+                player.sendSystemMessage(Component.translatable("guardian.absmod.queue_conflict", name));
+            } else if (separate) {
+                player.sendSystemMessage(Component.translatable("guardian.absmod.inbox", name));
+            } else {
+                MoonveilRitual.tell(player, kind, "full", name);
+            }
         }
         GuardianJournal.onVictory(player, kind);
     }
 
-    /** A type mismatch also makes getList return an empty list. Never treat it as a delivered queue. */
+    private static boolean writable(@Nullable Tag tag) {
+        return tag == null || tag instanceof ListTag list && (list.getElementType() == Tag.TAG_STRING
+                || (list.isEmpty() && list.getElementType() == Tag.TAG_END));
+    }
+
+    private static boolean regularQueue(CompoundTag data) {
+        var root = data.get(Player.PERSISTED_NBT_TAG);
+        return root == null || root instanceof CompoundTag saved && writable(saved.get(PENDING));
+    }
+
+    /** Appending to a new list returned for a mismatched getList would replace the old data. */
+    static boolean reserve(CompoundTag data, String id) {
+        if (regularQueue(data)) {
+            var saved = data.getCompound(Player.PERSISTED_NBT_TAG);
+            append(saved, PENDING, id);
+            data.put(Player.PERSISTED_NBT_TAG, saved);
+            return true;
+        }
+        if (!writable(data.get(INBOX))) return false;
+        append(data, INBOX, id);
+        return true;
+    }
+
+    private static void append(CompoundTag parent, String key, String id) {
+        var prizes = parent.get(key) instanceof ListTag queue ? queue : new ListTag();
+        prizes.add(StringTag.valueOf(id));
+        parent.put(key, prizes);
+    }
+
+    /** Preserve the exact extra field on respawn, including data from a later release. */
+    static void copyInbox(CompoundTag from, CompoundTag to) {
+        var original = from.get(INBOX);
+        if (original != null && !to.contains(INBOX)) to.put(INBOX, original.copy());
+    }
+
+    public static void restore(ServerPlayer original, ServerPlayer replacement) {
+        if (original != replacement && original.getUUID().equals(replacement.getUUID())) {
+            copyInbox(original.getPersistentData(), replacement.getPersistentData());
+        }
+    }
+
     @Nullable
     static ListTag retryQueue(CompoundTag saved) {
-        if (!(saved.get(PENDING) instanceof ListTag prizes)) return null;
-        if (!prizes.isEmpty()) return prizes.getElementType() == Tag.TAG_STRING ? prizes : null;
-        if (prizes.getElementType() == Tag.TAG_END || prizes.getElementType() == Tag.TAG_STRING) {
-            saved.remove(PENDING);
-        }
+        return retryQueue(saved, PENDING);
+    }
+
+    @Nullable
+    private static ListTag retryQueue(CompoundTag parent, String key) {
+        if (!(parent.get(key) instanceof ListTag prizes) || !writable(prizes)) return null;
+        if (!prizes.isEmpty()) return prizes;
+        parent.remove(key);
         return null;
     }
 
@@ -69,10 +121,17 @@ public final class GuardianRewards {
         if (!MoonveilRitual.survival(player) || player.isChangingDimension() || player.isSleeping()
                 || player.server.getPlayerList().getPlayer(player.getUUID()) != player) return;
         var data = player.getPersistentData();
-        if (!data.contains(Player.PERSISTED_NBT_TAG, Tag.TAG_COMPOUND)) return;
-        var saved = data.getCompound(Player.PERSISTED_NBT_TAG);
-        var prizes = retryQueue(saved);
-        if (prizes == null) return;
+        // Even when both queues are valid, at most one token is handled per second.
+        var prizes = retryQueue(data, INBOX);
+        CompoundTag parent = data;
+        String key = INBOX;
+        if (prizes == null) {
+            if (!(data.get(Player.PERSISTED_NBT_TAG) instanceof CompoundTag saved)) return;
+            prizes = retryQueue(saved);
+            if (prizes == null) return;
+            parent = saved;
+            key = PENDING;
+        }
         // Popping the tail keeps the work constant even if a save contains many bogus entries.
         int last = prizes.size() - 1;
         String id = prizes.getString(last);
@@ -85,7 +144,7 @@ public final class GuardianRewards {
             break;
         }
         prizes.remove(last);
-        if (prizes.isEmpty()) saved.remove(PENDING);
+        if (prizes.isEmpty()) parent.remove(key);
         if (name != null) {
             sync(player);
             player.displayClientMessage(Component.translatable("guardian.absmod.claimed", name), true);

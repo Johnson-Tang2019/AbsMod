@@ -22,6 +22,7 @@ import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.event.entity.EntityTravelToDimensionEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -44,6 +45,12 @@ public final class MoonveilEncounters {
         });
         var game = NeoForge.EVENT_BUS;
         game.addListener(EventPriority.LOWEST, MoonveilEncounters::summon);
+        game.addListener((PlayerEvent.Clone event) -> {
+            if (event.getOriginal() instanceof ServerPlayer original
+                    && event.getEntity() instanceof ServerPlayer replacement) {
+                GuardianRewards.restore(original, replacement);
+            }
+        });
         game.addListener((PlayerTickEvent.Post event) -> {
             if (event.getEntity() instanceof ServerPlayer player && !(player instanceof FakePlayer)
                     && player.tickCount % 20 == 0) GuardianRewards.retry(player);

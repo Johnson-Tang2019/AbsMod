@@ -547,7 +547,7 @@
   "guide.absmod.page.96": "月绮灵鹿\n\n主世界非和平生存。夜间在实心 3×3 平地中间嵌一块樱花原木，上方空四格。主手樱晶、副手香樱花，潜行右键原木顶面。成功各耗一份。",
   "guide.absmod.page.97": "鹿角与月环\n\n周围留出奔跑空间。低头蓄势时侧移，前蹄扬起时离开光环，贴近内圈或远退都能躲开。喘息时反击。四个职业都能参战。",
   "guide.absmod.page.98": "半血星落\n\n灵鹿觉醒后，留意脚下的星落光圈，及时跑开。每人都要亲自造成伤害，留在战区存活至击败灵鹿才有奖励。全队离开会结束试炼。",
-  "guide.absmod.page.99": "月绮之心\n\n手持对空气右键，获得 8 秒伤害吸收 II，最多四颗黄心。已有吸收时请稍候。物品不消耗，多颗共用 30 秒冷却。背包满时腾出空位自动补发。",
+  "guide.absmod.page.99": "月绮之心\n\n手持对空气右键，获得 8 秒伤害吸收 II，最多四颗黄心。已有吸收时请稍候。物品不消耗，多颗共用 30 秒冷却。满包在生存模式腾一格，每秒补一件。提示另存时先保留备份。",
   "guardian.absmod.world": "请在对应维度以生存模式召唤%s。",
   "guardian.absmod.difficulty": "和平难度无法唤醒守护者。",
   "guardian.absmod.offering": "主手拿樱晶，副手拿%s。",
@@ -3264,5 +3264,8 @@
   "guide.absmod.roles.empty": "还没有这位的独胜战报。",
   "guide.absmod.roles.old": "上次独胜无完整分项。\n旧战绩保留，不补算。",
   "guide.absmod.roles.start": "自己召唤并独自击败。\n下次独胜会更新此页。\n可混用多种武器。",
-  "guide.absmod.roles.back": "本场复盘"
+  "guide.absmod.roles.back": "本场复盘",
+  "guardian.absmod.inbox": "旧记录格式异常。%s已另存，生存模式腾出一格可领取。请保留备份。",
+  "guardian.absmod.queue_conflict": "两份待领记录均异常，%s未能暂存。请备份世界后检查。",
+  "ore_charms.absmod.trace_one": "循脉 · %s · 距原矿约%s格"
 }

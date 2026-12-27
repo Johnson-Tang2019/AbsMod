@@ -8,10 +8,10 @@ import unittest
 from uuid import UUID
 
 if __package__:
-    from .inspect_trophies import KEY, NAMES, check_backup
+    from .inspect_trophies import INBOX, KEY, NAMES, check_backup
     from .field_nbt import read_player
 else:
-    from inspect_trophies import KEY, NAMES, check_backup
+    from inspect_trophies import INBOX, KEY, NAMES, check_backup
     from field_nbt import read_player
 
 
@@ -46,10 +46,10 @@ def inventory(slot=1, key=HARE, count=1):
             + field(3, "count", struct.pack(">i", count)) + b"\0")
 
 
-def record(pending=b"", items=(), owner=OWNER, persisted=None):
+def record(pending=b"", items=(), owner=OWNER, persisted=None, inbox=b""):
     saved = compound("PlayerPersisted", pending) if persisted is None else persisted
     return (field(11, "UUID", struct.pack(">i", 4) + owner.bytes)
-            + field(9, "Inventory", entries(10, *items)) + compound("NeoForgeData", saved))
+            + field(9, "Inventory", entries(10, *items)) + compound("NeoForgeData", saved + inbox))
 
 
 class InspectionTest(unittest.TestCase):
@@ -94,6 +94,18 @@ class InspectionTest(unittest.TestCase):
         for raw in (record(persisted=field(3, "PlayerPersisted", bytes(4))), record(queue() + queue())):
             with self.subTest(raw=raw), self.assertRaises(ValueError):
                 self.inspect(raw)
+
+    def test_separate_inbox(self):
+        extra = field(9, INBOX, entries(8, text(HARE), text(HARE)))
+        first = record(queue(HART), inbox=extra)
+        self.assertEqual(self.inspect(first).inbox, (HARE, HARE))
+        with self.assertRaisesRegex(ValueError, "records differ"):
+            self.inspect(first, record(queue(HART)))
+        with self.assertRaisesRegex(ValueError, "Unexpected pending"):
+            self.inspect(record(field(8, KEY, text("legacy")), inbox=extra))
+        self.assertEqual(check_backup(self.base, inbox_only=True).inbox, (HARE, HARE))
+        with self.assertRaisesRegex(ValueError, "Unexpected pending"):
+            self.inspect(record(inbox=field(3, INBOX, bytes(4))))
 
     def test_different_owner(self):
         with self.assertRaisesRegex(ValueError, "Different player"):

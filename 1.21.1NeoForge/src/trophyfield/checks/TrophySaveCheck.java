@@ -15,7 +15,7 @@ public final class TrophySaveCheck {
         if (!ok) throw new AssertionError(message);
     }
 
-    private static CompoundTag verify(CompoundTag data, String phase, UUID id) {
+    private static CompoundTag verify(CompoundTag data, String phase, UUID id, boolean conflict) {
         check(id.equals(data.getUUID("UUID")) && data.getInt("playerGameType") == 0
                 && data.getFloat("Health") > 0 && !data.getCompound("abilities").getBoolean("invulnerable"),
                 "wrong player or mode");
@@ -25,7 +25,19 @@ public final class TrophySaveCheck {
         check(row.getInt("wins") == 2 && roles.getDouble("blade") == 96, "wrong solo victories or weapon");
         for (var key : Set.of("wins", "best", "last", "hits", "losses", "clean"))
             check(row.contains(key, Tag.TAG_INT) && row.get(key).equals(roles.get(key)), "row mismatch " + key);
-        if (phase.equals("fresh")) {
+        if (conflict) {
+            var root = data.getCompound("NeoForgeData");
+            String inbox = "absmod:guardian_inbox";
+            var old = saved.get(KEY);
+            var values = old instanceof net.minecraft.nbt.IntArrayTag array ? array.getAsIntArray()
+                    : saved.getList(KEY, Tag.TAG_INT).stream().mapToInt(v -> ((net.minecraft.nbt.IntTag) v).getAsInt()).toArray();
+            check(java.util.Arrays.equals(values, new int[]{431, 432}), "original pending field was lost");
+            var list = root.getList(inbox, Tag.TAG_STRING);
+            if (phase.equals("fresh")) {
+                check(list.size() == 2 && list.stream().allMatch(t -> t.getAsString().equals("bell_hare_crest")),
+                        "missing independent pending tokens");
+            } else check(!root.contains(inbox), "recovery inbox not drained");
+        } else if (phase.equals("fresh")) {
             var list = saved.getList(KEY, Tag.TAG_STRING);
             check(list.size() == 2 && "bell_hare_crest".equals(list.getString(0))
                     && list.getString(0).equals(list.getString(1)), "two pending duplicate IDs required");
@@ -61,9 +73,10 @@ public final class TrophySaveCheck {
         check(level.getCompound("WorldGenSettings").getLong("seed") == 7044 && !level.getBoolean("allowCommands")
                 && level.getInt("GameType") == 0 && level.getCompound("GameRules").getString("keepInventory").equals("true"),
                 "not the survival fixture");
-        var host = verify(level.getCompound("Player"), phase, owner);
+        boolean conflict = Boolean.parseBoolean(args[3]);
+        var host = verify(level.getCompound("Player"), phase, owner, conflict);
         var player = NbtIo.readCompressed(world.resolve("playerdata").resolve(owner + ".dat"), NbtAccounter.create(16L << 20));
-        check(host.equals(verify(player, phase, owner)), "separate player data differs");
+        check(host.equals(verify(player, phase, owner, conflict)), "separate player data differs");
         System.out.println("TROPHY_DISK mode=" + phase + " player=" + owner + " copies=2 wins=2"
                 + " best=" + host.getInt("best") + " clean=" + host.getInt("clean") + " last=" + host.getInt("last"));
     }

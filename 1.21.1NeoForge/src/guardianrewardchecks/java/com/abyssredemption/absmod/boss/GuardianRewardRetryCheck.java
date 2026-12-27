@@ -12,6 +12,7 @@ import net.minecraft.world.entity.player.Player;
 public final class GuardianRewardRetryCheck {
     private static final String KEY = "absmod:pending_guardian_trophies";
     private static final String SAVED = Player.PERSISTED_NBT_TAG;
+    private static final String INBOX = "absmod:guardian_inbox";
     private static int protectedQueues;
 
     private static CompoundTag reload(CompoundTag root) throws Exception {
@@ -49,7 +50,31 @@ public final class GuardianRewardRetryCheck {
             require(root.equals(original));
             root = reload(root);
         }
+        fallback(root);
         ++protectedQueues;
+    }
+
+    private static void fallback(CompoundTag data) throws Exception {
+        var before = data.copy();
+        var original = data.get(SAVED).copy();
+        require(GuardianRewards.reserve(data, "bell_hare_crest"));
+        require(GuardianRewards.reserve(data, "bell_hare_crest"));
+        var roundTrip = reload(data);
+        require(original.equals(roundTrip.get(SAVED)));
+        var batch = roundTrip.getList(INBOX, Tag.TAG_STRING);
+        require(batch.size() == 2 && "bell_hare_crest".equals(batch.getString(0))
+                && batch.get(0).equals(batch.get(1)));
+        var replacement = player(null);
+        GuardianRewards.copyInbox(roundTrip, replacement);
+        GuardianRewards.copyInbox(roundTrip, replacement);
+        require(batch.equals(replacement.get(INBOX)) && replacement.get(INBOX) != batch);
+        batch.remove(1);
+        require(replacement.getList(INBOX, Tag.TAG_STRING).size() == 2);
+        var later = before.copy();
+        later.putInt(INBOX, 44);
+        var blocked = later.copy();
+        GuardianRewards.copyInbox(roundTrip, later);
+        require(!GuardianRewards.reserve(later, "moonveil_heart") && later.equals(blocked));
     }
 
     public static void main(String[] args) throws Exception {
@@ -68,6 +93,15 @@ public final class GuardianRewardRetryCheck {
                 untouched(wrongElement);
             }
         }
+        var malformed = new CompoundTag();
+        malformed.putString(SAVED, "future-player");
+        fallback(malformed);
+        var fresh = new CompoundTag();
+        require(GuardianRewards.reserve(fresh, "moonveil_heart"));
+        require(GuardianRewards.reserve(fresh, "bell_hare_crest"));
+        var regular = reload(fresh).getCompound(SAVED).getList(KEY, Tag.TAG_STRING);
+        require(!fresh.contains(INBOX) && regular.size() == 2
+                && "moonveil_heart".equals(regular.getString(0)) && "bell_hare_crest".equals(regular.getString(1)));
         var blank = player(null);
         require(GuardianRewards.retryQueue(blank.getCompound(SAVED)) == null && player(null).equals(blank));
         var empty = player(new ListTag());
@@ -90,6 +124,6 @@ public final class GuardianRewardRetryCheck {
         var next = GuardianRewards.retryQueue(reload(saved));
         require(next != null && next.size() == 2);
         require(next.getString(0).equals("alpha") && next.getString(1).equals("beta"));
-        System.out.println("GUARDIAN_RETRY_OK protected=" + protectedQueues + " retries=4 valid=3");
+        System.out.println("GUARDIAN_RETRY_OK protected=" + protectedQueues + " retries=4 valid=3 recovery=" + (protectedQueues + 1));
     }
 }
