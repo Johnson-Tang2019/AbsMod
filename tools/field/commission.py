@@ -7,10 +7,11 @@ import re
 import time
 
 import run as field
+from journey_layout import layout
 from verify import check, read_table
 
 
-def verify(base: Path, jar: Path | None):
+def verify(base: Path, jar: Path | None, *, archived=False):
     manifest = read_table(base / "profile.json")
     if jar:
         check(manifest.get(jar.name) == field.digest(jar), "Different packaged mod")
@@ -19,8 +20,17 @@ def verify(base: Path, jar: Path | None):
     log = field.read(base / "qa.log")
     check("FIELD_PASS commission first=3 simulated=15 payments=18 ftb=6" in log
           and not re.search(r"(?m)^FIELD_FAIL\b", log), "Incomplete session")
+    package, = (base / "mods").glob("absmod-neoforge-*.jar")
+    last, tabs = layout(package, archived=archived)
     screens = sorted((base / "screenshots").glob("*.png"))
-    check(len(screens) == 20 and all(p.stat().st_size > 5000 for p in screens), "Missing board photographs")
+    check(len(screens) == (25 if tabs == 7 else 20) and all(p.stat().st_size > 5000 for p in screens),
+          "Missing board photographs")
+    if tabs == 7:
+        check(re.findall(r"(?m)^BOARD_CHAPTER index=(\d+) x=(\d+) width=36$", log)
+              == [(str(i), str(10 + 40 * i)) for i in range(7)], "Missing or misplaced chapter tabs")
+        check("BOARD_STAMPS earned=6 entries=42 last=146" in log, "Missing personal stamp audit")
+        check({s.stem for s in screens} >= {"21-prospect", "22-triad", "23-journey", "24-draw", "25-tide"},
+              "Missing new page photographs")
     world = base / "saves" / ("absmod-commission-" + base.name)
     sheet, = (world / "advancements").glob("*.json")
     scores, = (world / "ftbquests").glob("*.snbt")
@@ -32,7 +42,7 @@ def verify(base: Path, jar: Path | None):
         check(team["task_progress"].get(task) == 1, name)
         for key in (task, quest):
             check(0 < team["started"].get(key, 0) <= team["completed"].get(key, 0), key)
-    print("BOARD_SAVED", base.name, "orders=18 ftb=6 stamps=6/36 views=20")
+    print("BOARD_SAVED", base.name, f"orders=18 ftb=6 stamps=6/{tabs*6} last={last} views={len(screens)}")
 
 
 def main():
@@ -49,7 +59,7 @@ def main():
     if options.verify:
         if not re.fullmatch("[0-9]{13}", options.verify):
             parser.error("Expected a local numeric session")
-        verify(field.TESTS / "commission" / options.verify, options.jar)
+        verify(field.TESTS / "commission" / options.verify, options.jar, archived=True)
         return
     base = field.TESTS / "commission" / stamp
     libs, classes, resources = field.prepare("commission", base, options.jar)

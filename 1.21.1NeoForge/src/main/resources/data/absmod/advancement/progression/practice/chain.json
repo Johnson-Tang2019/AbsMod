@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/practice/draw",
+  "display": {
+    "icon": {
+      "id": "absmod:meow_blade"
+    },
+    "title": {
+      "translate": "advancement.absmod.practice.chain.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.practice.chain.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

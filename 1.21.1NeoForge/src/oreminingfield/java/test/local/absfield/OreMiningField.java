@@ -79,6 +79,7 @@ public final class OreMiningField {
     private Spot spot;
     private int stage, next, duration, beforeOre, beforeDrop, stanceDeadline;
     private Vec3 expectedFeet;
+    private int recenterAt, recenters;
     private boolean priorGoal;
     private String photo;
     private Direction hit;
@@ -319,6 +320,8 @@ public final class OreMiningField {
             case 1 -> {
                 setup(server);
                 stanceDeadline = tick + 180;
+                recenterAt = tick + 40;
+                recenters = 0;
                 next = tick + (photo == null ? 15 : 40);
                 stage++;
             }
@@ -327,7 +330,22 @@ public final class OreMiningField {
                     check(tick < stanceDeadline, "No acknowledged landing at " + expectedFeet
                             + " observed=" + active.position() + " onGround=" + active.onGround()
                             + " dimension=" + active.level().dimension().location() + " target=" + spot.at());
-                    next = tick + 1;
+                    // A fresh passage can arrive on the client after the teleport. Re-aim only after
+                    // a short sideways displacement on solid ground, never relax the final feet check.
+                    if (active.level() == spot.level() && active.onGround() && tick >= recenterAt
+                            && recenters < 2 && active.distanceToSqr(expectedFeet) < 1.0
+                            && Math.abs(active.getY() - expectedFeet.y) < .001) {
+                        var foot = BlockPos.containing(expectedFeet);
+                        check(spot.level().isEmptyBlock(foot) && spot.level().isEmptyBlock(foot.above()),
+                                "Obstructed survey camera at " + foot);
+                        System.out.println("MINING_RECENTER from=" + active.position() + " to=" + expectedFeet);
+                        stand(active, spot, 2);
+                        recenterAt = tick + 40;
+                        recenters++;
+                        next = tick + 15;
+                    } else {
+                        next = tick + 1;
+                    }
                     return null;
                 }
                 if (photo != null) {

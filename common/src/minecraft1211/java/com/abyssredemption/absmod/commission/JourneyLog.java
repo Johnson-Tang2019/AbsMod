@@ -60,7 +60,13 @@ public final class JourneyLog {
                     row("survey/dawn", "absmod:dawn_opal_ore", 137),
                     row("survey/ember", "absmod:ember_silver_ore", 138),
                     row("survey/star", "absmod:star_tide_ore", 139),
-                    row("survey/aurora", "absmod:aurora_geode", 140)));
+                    row("survey/aurora", "absmod:aurora_geode", 140)),
+            List.of(row("practice/draw", "minecraft:target", 141),
+                    row("practice/chain", "absmod:meow_blade", 142),
+                    row("practice/step", "minecraft:leather_boots", 143),
+                    row("trek/opal", "absmod:dawn_opal", 144),
+                    row("trek/silver", "absmod:raw_ember_silver", 145),
+                    row("trek/tide", "absmod:star_tide_crystal", 146)));
 
     // Six two-bit states fit in a signed menu short. Never fabricate a missing advancement as unearned.
     static int snapshot(ServerPlayer player, int page) {

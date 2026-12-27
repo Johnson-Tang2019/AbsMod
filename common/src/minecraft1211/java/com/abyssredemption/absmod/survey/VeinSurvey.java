@@ -77,18 +77,18 @@ final class VeinSurvey {
         return Component.translatable("survey.absmod.lens." + name, args);
     }
 
-    record Signal(Target ore, String bearing, String elevation, String distance) {
+    record Signal(Target ore, BlockPos position, String bearing, String elevation, String distance) {
         Component describe() {
             return text("signal", ore.label(), text(bearing), text(elevation), text(distance));
         }
     }
 
-    private static Signal describe(Target ore, int dx, int dy, int dz) {
+    private static Signal describe(BlockPos origin, Target ore, int dx, int dy, int dz) {
         int horizontal = dx * dx + dz * dz;
         int octant = Math.floorMod((int) Math.round(Math.atan2(dx, dz) * 4 / Math.PI), 8);
         int squared = horizontal + dy * dy;
         int tolerance = horizontal == 0 ? 0 : 2;
-        return new Signal(ore, horizontal == 0 ? "here" : BEARINGS[octant],
+        return new Signal(ore, origin.offset(dx, dy, dz).immutable(), horizontal == 0 ? "here" : BEARINGS[octant],
                 dy > tolerance ? "above" : dy < -tolerance ? "below" : "level",
                 squared <= 25 ? "near" : squared <= 100 ? "middle" : "far");
     }
@@ -137,6 +137,6 @@ final class VeinSurvey {
                 }
             }
         }
-        return ore == null ? null : describe(ore, dx, dy, dz);
+        return ore == null ? null : describe(origin, ore, dx, dy, dz);
     }
 }

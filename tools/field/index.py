@@ -7,6 +7,33 @@ import re
 import time
 
 import run as field
+from journey_layout import layout
+from verify import check, read_table
+
+
+def verify(base, supplied, *, archived=False):
+    jar, = (base / "mods").glob("absmod-neoforge-*.jar")
+    profile = read_table(base / "profile.json")
+    check({path.name: field.digest(path) for path in (base / "mods").glob("*.jar")} == profile, "Profile changed")
+    if supplied:
+        check(field.digest(supplied) == profile[jar.name], "Different candidate")
+    last, _ = layout(jar, archived=archived)
+    log = field.read(base / "qa.log")
+    check(f"FIELD_PASS index pages={last} search=2 saved=117 last={last} links=4 board=1" in log
+          and "FIELD_FAIL" not in log, "Incomplete index check")
+    pages = re.findall(r"(?m)^FIELD_RESULT page=(\d+) lines=(\d+)$", log)
+    check([int(page) for page, _ in pages] == list(range(113, last+1))
+          and all(1 <= int(n) <= 14 for _, n in pages), "Missing or overflowing pages")
+    check([name for name, _ in re.findall(r"(?m)^FIELD_RESULT book=(\S+) link=(\d+)$", log)]
+          == ["09-compass", "10-map", "11-crystal", "12-vanilla"], "Missing book navigation")
+    pictures = sorted((base / "screenshots").glob("*.png"))
+    check(len(pictures) == (14 if last == 146 else 13) and all(p.stat().st_size for p in pictures),
+          "Missing handbook photographs")
+    if last == 146:
+        check((base / "screenshots/14-last.png").is_file(), "Missing last page")
+    notes = json.loads(field.read(base / "config/absmod-guide.json"))
+    check(notes == {"last": last, "stars": [117]}, "Unexpected page notes")
+    print("INDEX_NOTES_PASS", base.name, f"last={last} stars=117", flush=True)
 
 
 def main():
@@ -15,10 +42,15 @@ def main():
     parser.add_argument("--lang", choices=["zh_cn", "en_us"], default="zh_cn")
     parser.add_argument("--compact", action="store_true", help="Use a 320 by 240 viewport at GUI scale 3")
     parser.add_argument("--compile-only", action="store_true")
+    parser.add_argument("--verify", help="Recheck handbook page notes, screenshots and links in a closed run")
     parser.add_argument("--timeout", type=int, default=420)
     options = parser.parse_args()
     stamp = str(time.time_ns() // 1_000_000)
     field.TESTS = field.ROOT / "build/season19"
+    if options.verify:
+        check(re.fullmatch(r"[0-9]{13}", options.verify), "Expected a numeric index session")
+        verify(field.TESTS / "index" / options.verify, options.jar, archived=True)
+        return
     base = field.TESTS / "index" / stamp
     libs, classes, resources = field.prepare("index", base, options.jar)
     if options.compile_only:
@@ -32,15 +64,10 @@ def main():
     for line in log.splitlines():
         if re.match(r"FIELD_(PASS|FAIL|RESULT)\b", line):
             print(line, flush=True)
-    pictures = sorted((base / "screenshots").glob("*.png"))
-    if (code or re.search(r"(?m)^FIELD_FAIL\b", log) or not re.search(r"(?m)^FIELD_PASS index\b", log)
-            or len(pictures) != 13 or any(not shot.stat().st_size for shot in pictures)):
+    if code or "FIELD_FAIL" in log:
         print(log[-1600:])
-        raise SystemExit(f"Handbook checks failed. Inspect {base / 'qa.log'} and {len(pictures)} screenshots.")
-    notes = json.loads(field.read(base / "config/absmod-guide.json"))
-    if notes != {"last": 140, "stars": [117]}:
-        raise SystemExit(f"Unexpected page notes. Inspect {base / 'config/absmod-guide.json'}")
-    print("INDEX_NOTES_PASS last=140 stars=117", flush=True)
+        raise SystemExit(f"Handbook checks failed. Inspect {base / 'qa.log'}")
+    verify(base, options.jar)
 
 
 if __name__ == "__main__":

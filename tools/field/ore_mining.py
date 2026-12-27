@@ -139,6 +139,28 @@ def renderer_checks(base, log, mode):
     print(f"MINING_RENDER_CHECKED {base.name} pack={pack} active={active} readings={len(actual)}")
 
 
+def camera_checks(base, log, mode):
+    """Each new lamp photo must follow stable rendered frames, not just a tick count."""
+    messages = [line for line in log.splitlines() if line.startswith(("MINING_CAMERA ", "MINING_VIEW "))]
+    exposures = [(r["key"], r["phase"]) for r in rows(base / "lantern.tsv") if r["phase"] in ("BASE", "LIT")]
+    check(len(exposures) == 16 and len(messages) == 2 * len(exposures), "Missing camera checks")
+    if json.loads((base / "origin.json").read_text(encoding="utf-8")).get("tunnel_rebuild"):
+        events = [line for line in log.splitlines() if line.startswith(("MINING_MESH ", "MINING_CAMERA "))]
+        check(len(events) == 2 * len(exposures) and all(events[2*i] == f"MINING_MESH {name} {phase}"
+              and events[2*i+1] == messages[2*i] for i, (name, phase) in enumerate(exposures)),
+              "Missing or asymmetric tunnel rebuild")
+    minimum = 10 if mode == "plain" else 48
+    counts = []
+    for i, (name, phase) in enumerate(exposures):
+        match = re.fullmatch(r"MINING_CAMERA ([\w-]+) (BASE|LIT) stable=(\d+) ticks=(\d+)", messages[2 * i])
+        check(match and match.group(1, 2) == (name, phase)
+              and int(match[3]) >= 12 and minimum <= int(match[4]) <= 260, f"Unstable {name} {phase}")
+        shot = "unlit-" + name if phase == "BASE" else name
+        check(messages[2 * i + 1].startswith(f"MINING_VIEW {shot} "), f"Unpaired {shot}")
+        counts.append(int(match[3]))
+    print(f"MINING_CAMERA_CHECKED {base.name} photos=16 minimum_stable_frames={min(counts)}")
+
+
 def contrast_checks(base, log):
     """Compare only the registered ore face in the original 1320 x 816 screenshots."""
     names = [r["key"] for r in rows(base / "lantern.tsv") if r["phase"] == "BASE"]
@@ -213,6 +235,8 @@ def verify(session, jar, require_lantern=False, requested=None):
         check_lantern(base, log)
         if "renderer" in origin or "MINING_RENDER " in log:
             renderer_checks(base, log, mode)
+            if origin.get("camera_frames") or "MINING_CAMERA " in log:
+                camera_checks(base, log, mode)
             contrast_checks(base, log)
     else:
         check("MINING_LIGHT " not in log and not (base / "lantern.tsv").exists(), "Unmarked lantern phase")
@@ -250,7 +274,8 @@ def main():
     copy = base / "saves" / world.name
     shutil.copytree(world, copy, ignore=shutil.ignore_patterns("session.lock"))
     check(snapshot(copy) == before, "Incomplete survey copy")
-    origin = dict(survey=args.survey, files=before, lantern=args.lantern, renderer=mode)
+    origin = dict(survey=args.survey, files=before, lantern=args.lantern, renderer=mode, camera_frames=args.lantern,
+                  tunnel_rebuild=args.lantern)
     run.write(base / "origin.json", json.dumps(origin, indent=2) + "\n")
     shutil.copy2(world.parent / "generate-blocks.tsv", base / "samples.tsv")
     options = read(base / "options.txt") + "guiScale:3\n"

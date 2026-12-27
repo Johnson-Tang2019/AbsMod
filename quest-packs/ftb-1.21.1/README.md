@@ -1,5 +1,11 @@
 # Ab's Mod quest export / 任务导出
 
+## 0.21.0 · 241 + 31
+
+**花下演武与三界归营**　主章选做 236–241。副手纸、主手手册站立右键，进入「我的足迹」看「行记」。搭靶练习要本人按三课顺序完成。三界分别记营、寻矿、开采和报告，样本保留。详见[任务入口和门槛](../../docs/FTB_1211.md)。
+
+**Drills and field trips**　Optional quests 236–241 point to pages 141–146. Complete three blade lessons in order, then try any of the independent ore trips. Use the Field tab of personal stamps to see your own results. Update the main chapter and both language tables by key. Keep existing team data and the optional DaoMod chapters.
+
 ## 0.20.0 · 235 + 31
 
 Back up the world, existing chapter and language tables. Keep all task IDs, team data and any custom entries. Update the main chapter with both language files, using the [merge tool](../../docs/FTB_1211.md) for older installations. Quests 224–235 cover optional surveys. Open the guide with an empty off hand and search for **Vein Lens** or page 129. First combine one amethyst shard, glass pane, copper ingot and pink petals. Scan in fresh chunks. Stand still for three seconds with a shuttle to return to a loaded mark. The guide with paper offhand shows your personal stamps.

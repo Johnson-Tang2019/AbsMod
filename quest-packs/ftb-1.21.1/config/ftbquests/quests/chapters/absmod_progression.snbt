@@ -4312,6 +4312,150 @@
       ],
       "rewards": [],
       "optional": true
+    },
+    {
+      "id": "56D0715C11000075",
+      "x": -18,
+      "y": 14,
+      "icon": {
+        "id": "minecraft:target",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C22000075",
+          "type": "advancement",
+          "advancement": "absmod:progression/practice/draw",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:target",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C11000076",
+      "x": -16,
+      "y": 14,
+      "icon": {
+        "id": "absmod:meow_blade",
+        "count": 1
+      },
+      "dependencies": [
+        "56D0715C11000075"
+      ],
+      "tasks": [
+        {
+          "id": "56D0715C22000076",
+          "type": "advancement",
+          "advancement": "absmod:progression/practice/chain",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:meow_blade",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C11000077",
+      "x": -14,
+      "y": 14,
+      "icon": {
+        "id": "minecraft:leather_boots",
+        "count": 1
+      },
+      "dependencies": [
+        "56D0715C11000076"
+      ],
+      "tasks": [
+        {
+          "id": "56D0715C22000077",
+          "type": "advancement",
+          "advancement": "absmod:progression/practice/step",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:leather_boots",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C11000078",
+      "x": -12,
+      "y": 14,
+      "icon": {
+        "id": "absmod:dawn_opal",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C22000078",
+          "type": "advancement",
+          "advancement": "absmod:progression/trek/opal",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:dawn_opal",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C11000079",
+      "x": -10,
+      "y": 14,
+      "icon": {
+        "id": "absmod:raw_ember_silver",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C22000079",
+          "type": "advancement",
+          "advancement": "absmod:progression/trek/silver",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:raw_ember_silver",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C1100007A",
+      "x": -8,
+      "y": 14,
+      "icon": {
+        "id": "absmod:star_tide_crystal",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C2200007A",
+          "type": "advancement",
+          "advancement": "absmod:progression/trek/tide",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:star_tide_crystal",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
     }
   ]
 }

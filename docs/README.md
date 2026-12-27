@@ -1,5 +1,7 @@
 # Ab's Mod 文档入口
 
+[0.21.0 演武三课](BLADE_PRACTICE.md) · [三界采样](SURVEY_TREKS.md) · [边界测试](TREK_FIELD.md) · [自然矿道](TREK_NATURAL.md) · [提灯光影](ORE_LANTERN_FIELD.md)
+
 [0.20.0 矿石与持刀](../art/validation/0.20/README.md) · [三界矿脉与合成](ORE_SURVEY.md) · [寻脉镜](VEIN_LENS.md) · [归针和星潮梭](WAYPOINTS.md) · [砺锉](EMBER_HONING_FILE.md) · [晶洞](AURORA_GEODE.md) · [个人足迹通知](JOURNEY_EVENTS.md) · [持刀姿势](BLADE_STANCE.md) · [动作回放](BLADE_REPLAY.md)
 
 [0.19.0 玩法和实拍](../art/validation/0.19/README.md) · [手册检索与收藏](GUIDE_INDEX.md) · [委托和个人足迹](COMMISSIONS.md) · [多阶备料](UPGRADE_PLANNER.md) · [战意和接手](COMBAT_FEEDBACK.md) · [花径四试](TECHNIQUE_TRIALS.md) · [六境回响](LANDMARK_ECHOES.md) · [远足](CAT_OUTINGS.md) · [茶后手谈](TEA_KEEPSAKES.md)

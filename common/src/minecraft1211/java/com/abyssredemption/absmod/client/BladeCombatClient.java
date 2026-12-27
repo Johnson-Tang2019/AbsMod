@@ -60,7 +60,10 @@ public final class BladeCombatClient {
 
     private final Consumer<CustomPacketPayload> sender;
 
-    public BladeCombatClient(Consumer<CustomPacketPayload> sender) {
+    private final BladePracticeClient practice;
+
+    public BladeCombatClient(Consumer<CustomPacketPayload> sender, BladePracticeClient practice) {
+        this.practice = practice;
         this.sender = sender;
         instance = this;
     }
@@ -105,6 +108,7 @@ public final class BladeCombatClient {
 
     public void setEnabled(Minecraft minecraft, boolean value) {
         if (connection != minecraft.getConnection()) {
+            practice.disconnect();
             tracker = new AttackInputTracker();
             status = BladeCombatStatusPayload.EMPTY;
             statusLevel = null;
@@ -122,6 +126,7 @@ public final class BladeCombatClient {
         if (combat == null || !minecraft.isSameThread() || combat.connection == null
                 || combat.connection != minecraft.getConnection()) return;
         combat.pendingClick = false;
+        combat.practice.suspendInput(minecraft, false);
         var intent = combat.tracker.suspend();
         if (intent != null && combat.dimension != null) {
             combat.sender.accept(new AttackIntentPayload(intent.epoch(), intent.sequence(), false,
@@ -139,6 +144,7 @@ public final class BladeCombatClient {
 
     public void tick(Minecraft minecraft) {
         if (connection != minecraft.getConnection()) {
+            practice.disconnect();
             connection = minecraft.getConnection();
             enabled = false;
             status = BladeCombatStatusPayload.EMPTY;
@@ -157,6 +163,7 @@ public final class BladeCombatClient {
                 && !minecraft.isPaused() && minecraft.screen == null && minecraft.getOverlay() == null
                 && minecraft.isWindowActive() && player != null && player.isAlive()
                 && !player.isSpectator() && !player.isSleeping();
+        boolean suspendPractice = practice.suspendInput(minecraft, canReadInput);
         boolean eligible = canReadInput && !player.isHandsBusy()
                 && !player.isUsingItem() && !minecraft.options.keyUse.isDown() && !minecraft.gameMode.isDestroying()
                 && accepts(player.getMainHandItem())
@@ -183,13 +190,14 @@ public final class BladeCombatClient {
             previousSlot = player.getInventory().selected;
         }
         // A cleared binding during a world swap is not a release. Wait for a live key-up sample.
-        var intent = canReadInput
+        var intent = canReadInput && !suspendPractice
                 ? tracker.tick(tick, minecraft.options.keyAttack.isDown() || pendingClick, eligible,
                         player.getMainHandItem(), player.getInventory().selected)
                 : tracker.suspend();
         pendingClick = false;
         if (intent != null && dimension != null) {
-            sender.accept(new AttackIntentPayload(intent.epoch(), intent.sequence(), intent.held(), intent.slot(), dimension));
+            var packet = new AttackIntentPayload(intent.epoch(), intent.sequence(), intent.held(), intent.slot(), dimension);
+            if (!practice.route(packet, suspendPractice || !eligible)) sender.accept(packet);
         }
     }
 }

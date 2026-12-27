@@ -8,6 +8,9 @@ import com.abyssredemption.absmod.network.BladeReleasePayload;
 import com.abyssredemption.absmod.network.BladeSwingPayload;
 import com.abyssredemption.absmod.network.BladeSwingStyle;
 import com.abyssredemption.absmod.network.BladeWindupPayload;
+import com.abyssredemption.absmod.network.PracticeInputPayload;
+import com.abyssredemption.absmod.network.PracticeSessionPayload;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import com.abyssredemption.absmod.network.AttackIntentPayload;
 import com.abyssredemption.absmod.spirit.BladeSoulComponents;
@@ -39,6 +42,7 @@ public final class BladeCombatServer {
     private final BiConsumer<ServerPlayer, BladeCombatStatusPayload> sendStatus;
     private final BiConsumer<ServerPlayer, BladeReleasePayload> release;
     private final BiConsumer<ServerPlayer, BladeWindupPayload> sendWindup;
+    private BiConsumer<ServerPlayer, PracticeSessionPayload> sendPractice = (player, mode) -> {};
 
     public BladeCombatServer(BiConsumer<ServerPlayer, BladeSwingPayload> send,
             BiConsumer<ServerPlayer, BladeCombatStatusPayload> sendStatus) {
@@ -68,8 +72,64 @@ public final class BladeCombatServer {
         state.tracing = enabled;
     }
 
-    public void disconnect(ServerPlayer player) { BladeComboAttributes.update(player,0); players.remove(player.getUUID()); }
-    public void clear() { players.clear(); BladeStun.clear(); tick = 0; }
+    public void disconnect(ServerPlayer player) {
+        BladePractice.forget(player);
+        BladeComboAttributes.update(player, 0);
+        players.remove(player.getUUID());
+    }
+    public void clear() { players.clear(); BladePractice.clear(); BladeStun.clear(); tick = 0; }
+
+    public void practiceSender(BiConsumer<ServerPlayer, PracticeSessionPayload> sender) {
+        sendPractice = sender;
+    }
+
+    public void togglePractice(ServerPlayer player, BlockPos pos) {
+        if (BladePractice.current(player) != null) {
+            endPractice(player, "leave");
+            return;
+        }
+        var state = players.computeIfAbsent(player.getUUID(), id -> new State());
+        boolean ready = !state.heavyPending && eligible(player);
+        var drill = ready ? BladePractice.begin(player, pos, tick) : null;
+        if (drill == null) {
+            if (!ready) BladePractice.message(player, "sword");
+            sendPractice.accept(player, new PracticeSessionPayload(PracticeSessionPayload.REJECTED,
+                    pos.immutable(), player.getInventory().selected, false));
+            return;
+        }
+        state.session.stop();
+        state.weapon = null;
+        sendPractice.accept(player, drill.mode(true));
+    }
+
+    public void endPractice(ServerPlayer player, String reason) {
+        var drill = BladePractice.current(player);
+        if (drill == null) return;
+        BladePractice.forget(player);
+        var state = players.get(player.getUUID());
+        if (state != null) {
+            state.session.stop();
+            state.weapon = null;
+            if (state.presentation != null && state.presentation.practice) {
+                if (state.presentation.level == player.level()) {
+                    release.accept(player, new BladeReleasePayload(player.getUUID(), state.presentation.attackId));
+                }
+                state.presentation = null;
+            }
+        }
+        sendPractice.accept(player, drill.mode(false));
+        BladePractice.message(player, reason);
+    }
+
+    public void receivePractice(ServerPlayer player, PracticeInputPayload sample) {
+        var drill = BladePractice.current(player);
+        if (drill == null || !drill.matches(sample.session())) return;
+        if (sample.intent().isEmpty()) {
+            endPractice(player, "leave");
+            return;
+        }
+        receive(player, sample.intent().get(), drill, sample.interrupted());
+    }
 
     public void receiveHeavy(ServerPlayer player,com.abyssredemption.absmod.network.HeavyIntentPayload payload) {
         var state=players.computeIfAbsent(player.getUUID(),id->new State());
@@ -84,6 +144,7 @@ public final class BladeCombatServer {
             || !payload.dimension().equals(player.level().dimension().location())
             || !(player.getMainHandItem().getItem() instanceof MeowBladeItem blade)
             || blade.stage().route()!=com.abyssredemption.absmod.item.BladeRoute.DARK)return;
+        endPractice(player, "leave");
         state.heavyPending = true;
         state.heavyAt = tick + BladeTiming.WINDUP_TICKS;
         state.nextHeavy = tick + BladeTiming.COOLDOWN_TICKS;
@@ -93,13 +154,23 @@ public final class BladeCombatServer {
     }
 
     public void receive(ServerPlayer player, AttackIntentPayload payload) {
+        if (BladePractice.current(player) == null) receive(player, payload, null, false);
+    }
+
+    private void receive(ServerPlayer player, AttackIntentPayload payload, BladePractice drill, boolean interrupted) {
         State state = players.computeIfAbsent(player.getUUID(), id -> new State());
-        state.session.active(tick);
+        boolean wasActive = state.session.active(tick);
         if (payload.slot() < 0 || payload.slot() > 8) { return; }
         boolean newEpoch = payload.epoch() > state.session.epoch();
         if (!state.session.accept(payload.epoch(), payload.sequence(), payload.held(), tick)) { return; }
-        if (!payload.held()) { state.weapon = null; return; }
-        if (payload.dimension().equals(player.level().dimension().location())
+        if (!payload.held()) {
+            if (drill != null) drill.release(player, tick, interrupted || !wasActive || newEpoch
+                    || !sameWeapon(player, state) || payload.slot() != state.slot
+                    || !payload.dimension().equals(player.level().dimension().location()));
+            state.weapon = null;
+            return;
+        }
+        if (drill == null && payload.dimension().equals(player.level().dimension().location())
                 && payload.slot() == player.getInventory().selected
                 && player.isAlive() && !player.isSpectator() && !player.isSleeping() && !player.isUsingItem()
                 && !player.isChangingDimension()
@@ -115,6 +186,11 @@ public final class BladeCombatServer {
             return;
         }
         if (newEpoch) {
+            if (drill != null && (wasActive || !drill.press(tick))) {
+                BladePractice.message(player, "settle");
+                state.session.stop();
+                return;
+            }
             state.weapon = player.getMainHandItem();
             state.soul = state.weapon.get(BladeSoulComponents.REFERENCE);
             state.level = player.level();
@@ -140,9 +216,19 @@ public final class BladeCombatServer {
                 || !Objects.equals(state.heavySoul,player.getMainHandItem().get(BladeSoulComponents.REFERENCE)))) {
                 cancelHeavy(player, state, "interrupted");
             }
+            var drill = BladePractice.current(player);
+            if (drill != null) {
+                String reason = eligible(player) ? drill.update(player, tick, state.session.active(tick)) : "leave";
+                if (reason != null) {
+                    endPractice(player, reason);
+                    drill = null;
+                }
+            }
             boolean heavy=state.heavyPending && tick>=state.heavyAt;
             boolean active = state.session.active(tick) && eligible(player) && sameWeapon(player, state);
             if (!active) { state.session.stop(); state.weapon = null; }
+            // Keep the original press alive for its real release, without spending another action.
+            if (drill != null && !drill.wantsCut()) active = false;
             if(state.heavyPending)active=heavy;
             // The authoritative effective attribute already includes any external modifier once.
             double speed = player.getAttributeValue(Attributes.ATTACK_SPEED);
@@ -153,6 +239,10 @@ public final class BladeCombatServer {
                 state.capReported = true;
             }
             net.minecraft.world.phys.HitResult hit = active ? BladeAttackExecutor.pick(player) : null;
+            if (drill != null && hit != null && !drill.aimed(player, hit, tick)) {
+                state.session.stop();
+                active = false;
+            }
             if (hit != null && hit.getType() == net.minecraft.world.phys.HitResult.Type.BLOCK) {
                 active = false;
                 cancelHeavy(player, state, "blocked");
@@ -164,7 +254,7 @@ public final class BladeCombatServer {
                 var blade = (MeowBladeItem) player.getMainHandItem().getItem();
                 var origin = BladeOrigin.capture(player);
                 state.presentation = new Presentation(player.getMainHandItem(), origin.slot(), player.level(),
-                        state.lastAttackId, tick);
+                        state.lastAttackId, tick, drill != null);
                 int stacksBefore = state.combo.stacks();
                 boolean confirmedHit;
                 var damage=player.getAttribute(Attributes.ATTACK_DAMAGE);
@@ -172,7 +262,7 @@ public final class BladeCombatServer {
                 try {
                     if(heavy)damage.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(
                         heavyId,blade.stage().attackDamage()*.8,net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE));
-                    confirmedHit = (!(hit instanceof EntityHitResult entityHit)
+                    confirmedHit = drill == null && (!(hit instanceof EntityHitResult entityHit)
                             || attackAllowed.test(player, entityHit)) && BladeAttackExecutor.attack(player, hit);
                 } finally { if(heavy){damage.removeModifier(heavyId);state.heavyPending=false;} }
                 var victim = confirmedHit && hit instanceof EntityHitResult entityHit
@@ -210,6 +300,7 @@ public final class BladeCombatServer {
                     if (viewer.level() == player.level() && viewer.distanceToSqr(player) <= 32 * 32)
                         send.accept(viewer, viewer == player ? swing : observer);
                 }
+                if (drill != null) drill.cut(player, tick);
                 if (heavy) {
                     // Queue the impact pose before ending anticipation, and clear the HUD before the result text.
                     syncStatus(player, state);
@@ -222,7 +313,7 @@ public final class BladeCombatServer {
         }
     }
 
-    private record Presentation(ItemStack weapon, int slot, Object level, UUID attackId, long tick) {}
+    private record Presentation(ItemStack weapon, int slot, Object level, UUID attackId, long tick, boolean practice) {}
 
     private void checkPresentation(ServerPlayer player, State state) {
         var shown = state.presentation;

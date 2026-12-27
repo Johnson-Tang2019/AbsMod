@@ -2,6 +2,8 @@ package com.abyssredemption.absmod.network;
 
 /** Client entrypoint installs handlers without loading client classes on a dedicated server. */
 public final class ClientPayloadBridge {
+    public static java.util.function.Consumer<PracticeSessionPayload> practice = payload -> {};
+    public static java.util.function.Consumer<net.minecraft.core.BlockPos> practiceClick = pos -> {};
     public static java.util.function.Consumer<CombatProbePayload> probe=payload->{};
     public static java.util.function.Consumer<BladeSwingPayload> swing=payload->{};
     public static java.util.function.Consumer<BladeCombatStatusPayload> status = payload -> {};

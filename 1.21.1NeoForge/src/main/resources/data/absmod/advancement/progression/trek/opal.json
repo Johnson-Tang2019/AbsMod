@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/survey/opal",
+  "display": {
+    "icon": {
+      "id": "absmod:dawn_opal"
+    },
+    "title": {
+      "translate": "advancement.absmod.trek.opal.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.trek.opal.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

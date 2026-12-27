@@ -187,8 +187,8 @@ public final class IndexField {
                 var book = (BookViewScreen) mc.screen;
                 if (compact) check(book.width == 320 && book.height == 240, "viewport");
                 var access = ((GuideBookAccessor) book).absmod$getBook();
-                check(page(mc) == 1 && access.pages().size() == 140, "wrong book");
-                for (int i = 113; i <= 140; ++i) {
+                check(page(mc) == 1 && access.pages().size() == 146, "wrong book");
+                for (int i = 113; i <= 146; ++i) {
                     var p = access.pages().get(i - 1);
                     int lines = mc.font.split(p, 114).size();
                     System.out.println("FIELD_RESULT page=" + i + " lines=" + lines);
@@ -237,7 +237,15 @@ public final class IndexField {
                 press(mc, "clear");
                 type(mc, "#140");
                 click(mc, result(mc, 140));
-                check(page(mc) == 140, "last page");
+                check(page(mc) == 140, "survey page");
+                press(mc, "open");
+                press(mc, "clear");
+                type(mc, "#146");
+                click(mc, result(mc, 146));
+                check(page(mc) == 146, "last page");
+            }
+            case 90 -> {
+                capture(mc, "14-last");
                 press(mc, "open");
                 press(mc, "clear");
                 press(mc, "favorites");
@@ -246,7 +254,7 @@ public final class IndexField {
             case 96 -> {
                 capture(mc, "07-favorites");
                 press(mc, "read");
-                check(page(mc) == 140, "reading position lost");
+                check(page(mc) == 146, "reading position lost");
                 mc.screen.onClose();
             }
             case 109 -> open(mc, item("field_guide"), ItemStack.EMPTY);
@@ -259,8 +267,8 @@ public final class IndexField {
             }
             case 139 -> {
                 capture(mc, "08-reopen");
-                press(mc, "last", 140);
-                check(page(mc) == 140, "saved position");
+                press(mc, "last", 146);
+                check(page(mc) == 146, "saved position");
                 mc.screen.onClose();
             }
             case 152 -> open(mc, item("field_guide"), new ItemStack(Items.COMPASS));
@@ -286,7 +294,7 @@ public final class IndexField {
             }
             case 301 -> {
                 done = true;
-                System.out.println("FIELD_PASS index pages=140 search=2 saved=117 last=140 links=4 board=1");
+                System.out.println("FIELD_PASS index pages=146 search=2 saved=117 last=146 links=4 board=1");
                 mc.stop();
             }
         }

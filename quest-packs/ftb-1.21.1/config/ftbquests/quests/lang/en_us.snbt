@@ -1711,5 +1711,48 @@
     "Complete all three personally in any order. Wait 5 seconds between colors. You can switch geodes, days and dimensions. Effects need not overlap. No other boss mod, gun or teammate required.",
     "Use the guide with paper offhand. Open My journal and check Ores and Tides. FTB team checks and your own stamps are tracked separately. No duplicate payouts.",
     "For all five tools and one use of each plan for 4 opals, 6 silver ingots, 3 star crystals and 2 pearls. Add 2 pink petals, 2 string and one each of amethyst shard, glass pane, copper ingot, compass, stick, amethyst block, Cherry Crystal and Rose Gold Ingot."
+  ],
+  "quest.56D0715C11000075.title": "Blade Drill · Draw",
+  "quest.56D0715C11000075.quest_desc": [
+    "In Survival or Adventure, find a safe clearing in the Overworld. Craft a target with a hay bale in the center and redstone dust above, below, left and right. Set it on cherry planks flush with the ground. Leave two blocks clear on each side and five behind.",
+    "Face the target from about two blocks away. Hold a normal Meow Blade with durability left in your main hand. A fresh tier I blade works. If it has an owner, use your own. Stand upright, right-click the target and release the button. Sneak-use still calls your spirit.",
+    "Aim between the lights half a block above the top. Tap attack once, release and let the blade return to your hip. If the line is blocked, release attack, clear the obstruction and try again.",
+    "Try the rear third-person view to watch your stance. Practice awards no weapon progress, affection or combat hits. You can still take damage, which ends the drill."
+  ],
+  "quest.56D0715C11000076.title": "Blade Drill · Five Cuts",
+  "quest.56D0715C11000076.quest_desc": [
+    "Set up the target as shown on page 141. Complete Draw and Rest yourself, even if your team has checked it off. Lesson two starts automatically. Wait for the prompt before attacking.",
+    "Stand about two blocks in front of the target with the same normal Meow Blade. Aim half a block above its top. Hold attack through five cuts, then release and let the blade return to your hip.",
+    "Use one hold. Five taps will not work. If you release early, lose aim or meet an obstruction, release and try this drill again. The separate combat trial on page 125 requires real hits on enemies."
+  ],
+  "quest.56D0715C11000077.title": "Blade Drill · Steps",
+  "quest.56D0715C11000077.quest_desc": [
+    "Complete both earlier lessons yourself. Face the target from about two blocks away. The line from your starting position to the target stays fixed. Mint sparks mark where to stand.",
+    "Move one block left of center. Aim between the lights above the target, cut once and release. Wait for the next prompt, then move about two blocks right. Stop one block right of center. Aim at the same spot, cut again and release.",
+    "Turning in place does not count. Keep your usual main hand. Use the target while standing to leave. A weapon swap, taking damage, opening a menu or walking too far also ends practice. Return to resume your first unfinished lesson. This one restarts on the left.",
+    "After all three lessons, you can start again from the first. Replays give no items or experience."
+  ],
+  "quest.56D0715C11000078.title": "Survey · Dawn Opal",
+  "quest.56D0715C11000078.quest_desc": [
+    "In Survival or Adventure, make a Vein Lens and a Rose Wayfinder. See pages 129 and 131. Mine an opal for the wayfinder before starting this trip. Try fresh Overworld chunks near Y 8.",
+    "Stay out of combat for 15 seconds. Stand on a safe, dry full block with two clear blocks above. Put the Rose Wayfinder in your main hand and the Vein Lens in your offhand. Sneak and right-click air to mark camp. Moving the mark replaces the old spot and ends any trip in that dimension.",
+    "Switch the lens to your main hand. Sneak-use in air to select Dawn Opal Ore. Stand upright and right-click air. The lens searches 16 blocks around you. The ore must be 24–96 blocks from camp, including elevation. Wait 5 seconds between scans.",
+    "Wait for an echo to be logged. Use an iron pickaxe or better to mine natural Dawn Opal Ore or its deepslate variant yourself. The block must be within 5 blocks of the last valid echo and still 24–96 blocks from camp. Placed ore does not count.",
+    "Keep a Dawn Opal or intact ore in your inventory or offhand. Use the wayfinder for directions. Within 3 blocks of camp, stand upright and right-click air with the wayfinder in your main hand. You keep the sample."
+  ],
+  "quest.56D0715C11000079.title": "Survey · Ember Silver",
+  "quest.56D0715C11000079.quest_desc": [
+    "This Nether trip is independent of the Opal Survey. Bring a Rose Wayfinder, a Vein Lens and an iron pickaxe or better. Search netherrack in fresh chunks around Y 48.",
+    "Leave combat for 15 seconds. Find safe, dry, solid ground away from lava with two clear blocks above. With the Rose Wayfinder in your main hand and the Vein Lens offhand, sneak and right-click air to set camp. Avoid moving the mark during the trip.",
+    "Hold the lens in your main hand. Sneak-use in air to select Ember Silver Ore. Stand upright and right-click air to scan 16 blocks around you. The ore must be 24–96 blocks from camp, including height.",
+    "Once an echo is logged, mine natural Ember Silver Ore within 5 blocks of the last valid echo and 24–96 blocks from camp. Save Raw Ember Silver or intact ore from Silk Touch. Ingots do not count.",
+    "Return to within 3 blocks of your Nether camp with the sample in your inventory or offhand. Stand upright and right-click air with the wayfinder in your main hand. You can smelt the sample after reporting."
+  ],
+  "quest.56D0715C1100007A.title": "Survey · Star Tide",
+  "quest.56D0715C1100007A.quest_desc": [
+    "Bring a Rose Wayfinder, a Vein Lens and a diamond pickaxe or better. Visit a large outer island in fresh End highlands or midlands. Search end stone at Y 28–70. The central island has no Star Tide Ore.",
+    "Stay clear of the void. Leave combat for 15 seconds and stand on a safe, dry full block with two clear blocks above. Hold the Rose Wayfinder in your main hand and the Vein Lens offhand. Sneak and right-click air to set camp. Each dimension has its own mark. A new location replaces the old one.",
+    "Hold the lens in your main hand. Sneak-use in air to select Star Tide Ore, then stand upright and right-click air to scan 16 blocks. Find ore 24–96 blocks from camp, including height. Once an echo is logged, mine natural Star Tide Ore within 5 blocks of the last valid echo and still 24–96 blocks from camp.",
+    "Bring a Star Tide Crystal or intact ore to within 3 blocks of your End camp. Stand upright and right-click air with the wayfinder in your main hand. You keep the sample. A Star Tide Shuttle can help you travel, but you still need to report with the wayfinder."
   ]
 }

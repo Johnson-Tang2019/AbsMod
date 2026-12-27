@@ -24,7 +24,7 @@ class QuestUpdateTest(unittest.TestCase):
         self.assertEqual(fixed, self.main)
         self.assertEqual(aliases, {})
         self.assertEqual(len(ALIASES), 29)
-        self.assertEqual(sum(len(q.get("dependencies", [])) for q in fixed["quests"]), 178)
+        self.assertEqual(sum(len(q.get("dependencies", [])) for q in fixed["quests"]), 180)
 
     def test_tempering_appends_only(self):
         previous = deepcopy(self.main)
@@ -32,10 +32,25 @@ class QuestUpdateTest(unittest.TestCase):
         updated, changed = plan(previous)
         self.assertEqual(changed, {})
         self.assertEqual(updated["quests"][:191], old_rows)
-        self.assertEqual(len(updated["quests"]), 235)
+        self.assertEqual(len(updated["quests"]), 241)
         self.assertEqual(sum(len(q.get("dependencies", [])) for q in old_rows), 158)
         self.assertTrue(all(row["optional"] and row["tasks"][0]["advancement"].startswith(
             "absmod:progression/tempering/") for row in updated["quests"][191:199]))
+        self.assertEqual(plan(updated), (updated, {}))
+
+    def test_practice_and_treks_preserve_existing_surveys(self):
+        previous = deepcopy(self.main)
+        previous["quests"] = previous["quests"][:235]
+        updated, aliases = plan(previous)
+        self.assertEqual(aliases, {})
+        self.assertEqual(updated["quests"][:235], previous["quests"])
+        steps = updated["quests"][235:241]
+        keys = ["practice/draw", "practice/chain", "practice/step", "trek/opal", "trek/silver", "trek/tide"]
+        for i, (row, key) in enumerate(zip(steps, keys, strict=True)):
+            self.assertTrue(row["optional"])
+            self.assertFalse(row["rewards"])
+            self.assertEqual(row["tasks"][0]["advancement"], "absmod:progression/" + key)
+            self.assertEqual(row.get("dependencies", []), [steps[i - 1]["id"]] if i in (1, 2) else [])
         self.assertEqual(plan(updated), (updated, {}))
 
     def test_surveys_append_to_existing_journeys(self):
@@ -44,7 +59,7 @@ class QuestUpdateTest(unittest.TestCase):
         updated, aliases = plan(previous)
         self.assertEqual(aliases, {})
         self.assertEqual(updated["quests"][:223], previous["quests"])
-        survey = updated["quests"][223:]
+        survey = updated["quests"][223:235]
         self.assertEqual(len(survey), 12)
         self.assertTrue(all(row["optional"] and not row.get("dependencies") and not row["rewards"]
                             and row["tasks"][0]["advancement"].startswith("absmod:progression/survey/")

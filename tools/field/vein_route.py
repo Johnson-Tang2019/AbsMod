@@ -9,6 +9,7 @@ import time
 from zipfile import ZipFile
 
 import run as field
+from journey_layout import layout
 from verify import check, read_table
 
 
@@ -19,7 +20,6 @@ GOALS = {f"56D0715C110000{suffix:02X}": (f"56D0715C220000{suffix:02X}", "absmod:
 TOOLS = "vein_lens rose_wayfinder ember_honing_file star_tide_shuttle aurora_geode".split()
 FEED = ["dawn_opal_ore", "deepslate_dawn_opal_ore", "raw_ember_silver", "ember_silver_ore", "star_tide_ore"]
 PRODUCT = ["dawn_opal", "dawn_opal", "ember_silver_ingot", "ember_silver_ingot", "star_tide_crystal"]
-PAGES = [f"guide.absmod.page.{n}" for n in range(129, 141)]
 SHOTS = ["marks-5", "marks-6", "guide-129", "guide-140", "ftb"]
 STATIONS = ["craft", "smelt", "blast", "shuttle"]
 
@@ -28,11 +28,12 @@ def write(path, data):
     field.write(path, json.dumps(data, ensure_ascii=False, indent=2) + "\n")
 
 
-def language(base, jar):
+def language(base, jar, last=146):
     """Read the exact imported pack and JAR before the first launch and after FTB rewrites them."""
     pack = base / "config/ftbquests/quests"
     chapter = read_table(pack / "chapters/absmod_progression.snbt")
     entries = {q["id"]: q for q in chapter["quests"]}
+    pages = [f"guide.absmod.page.{n}" for n in range(129, last + 1)]
     with ZipFile(jar) as archive:
         for qid, (task, mark) in GOALS.items():
             q = entries[qid]
@@ -46,8 +47,8 @@ def language(base, jar):
             ftb = read_table(pack / f"lang/{locale}.snbt")
             guide = json.loads(archive.read(f"assets/absmod/lang/{locale}.json"))
             keys = [f"quest.{qid}.{suffix}" for qid in GOALS for suffix in ("title", "quest_desc")]
-            expected[locale] = {"ftb": {k: ftb[k] for k in keys}, "pages": {k: guide[k] for k in PAGES}}
-            check(all(ftb[k] for k in keys) and all(guide[k] for k in PAGES), f"Empty guidance in {locale}")
+            expected[locale] = {"ftb": {k: ftb[k] for k in keys}, "pages": {k: guide[k] for k in pages}}
+            check(all(ftb[k] for k in keys) and all(guide[k] for k in pages), f"Empty guidance in {locale}")
     return expected
 
 
@@ -74,21 +75,26 @@ def review(base, supplied=None):
     check({p.name: field.digest(p) for p in (base / "mods").glob("*.jar")} == profile, "Profile changed")
     if supplied is not None:
         check(field.digest(supplied) == profile[jar.name], "The chosen JAR is not the tested one")
+    last, tabs = layout(jar, archived=True)
+    check((last, tabs) in ((140, 6), (146, 7)), "Unknown route layout")
+    shots = SHOTS + (["marks-7", "guide-146"] if tabs == 7 else [])
     expected = read_table(base / "route-expected.json")
-    check(expected == language(base, jar), "Quest pack changed after reload")
+    check(expected == language(base, jar, last), "Quest pack changed after reload")
     check(snapshot(base) == read_table(base / "route-before.json"), "Original completion time, player or team changed")
     logs = [field.read(base / (phase + ".log")) for phase in ("initial", "reopen")]
     for locale, phase, log, count in zip(("zh_cn", "en_us"), ("initial", "reopen"), logs, (12, 0)):
         check(f"FIELD_PASS veinroute={phase} personal=12 ftb=12 forced=0 locale={locale}" in log and "FIELD_FAIL" not in log,
               f"Missing successful stage {phase}")
-        check(f"ROUTE_JOURNEY_EVENTS emitted={count} native={count} entries=36 reopen={str(count == 0).lower()}" in log,
+        check(f"ROUTE_JOURNEY_EVENTS emitted={count} native={count} entries={tabs * 6} reopen={str(count == 0).lower()}" in log,
               f"Unexpected milestone count in {phase}")
+        check(re.findall(r"(?m)^ROUTE_STAMPS group=(\d+) earned=(\d+)$", log)
+              == [("5", "6"), ("6", "6")] + ([("7", "0")] if tabs == 7 else []), "Wrong personal stamps")
         observed = read_table(base / f"route-{locale}.json")
         for section, want in expected[locale].items():
             for key, value in want.items():
                 got = observed[section].get(key)
                 check(got == value, f"Rendered {locale} {key} differs: {got!r} vs {value!r}")
-        for suffix in SHOTS + (STATIONS if phase == "initial" else []):
+        for suffix in shots + (STATIONS if phase == "initial" else []):
             path = base / "screenshots" / f"route-{locale}-{suffix}.png"
             check(path.stat().st_size > 0, f"Missing {path.name}")
     first, second = logs
@@ -104,7 +110,8 @@ def review(base, supplied=None):
     balances = [json.loads(re.search(r"(?m)^ROUTE_BALANCE (.+)$", log)[1]) for log in logs]
     check(balances[0] == balances[1] == read_table(base / "route-balance.json"), "Reopen inventory or XP changed")
     print("VEIN_ROUTE_PASS", base.name, profile[jar.name][:12],
-          "players=1 specimens=4 crafts=5 furnaces=10 personal=12 ftb=12 locales=2 screenshots=14 repeats=0", flush=True)
+          "players=1 specimens=4 crafts=5 furnaces=10 personal=12 ftb=12 locales=2",
+          f"screenshots={len(shots)*2 + len(STATIONS)} repeats=0 stamps={tabs * 6} last={last}", flush=True)
 
 
 def main():
@@ -126,6 +133,7 @@ def main():
     if options.compile_only:
         return
     jar, = (base / "mods").glob("absmod-neoforge-*.jar")
+    layout(jar)
     write(base / "route-expected.json", language(base, jar))
     settings = field.read(base / "options.txt") + "guiScale:3\n"
     for phase, locale in (("initial", "zh_cn"), ("reopen", "en_us")):

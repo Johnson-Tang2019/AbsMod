@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/practice/chain",
+  "display": {
+    "icon": {
+      "id": "minecraft:leather_boots"
+    },
+    "title": {
+      "translate": "advancement.absmod.practice.step.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.practice.step.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

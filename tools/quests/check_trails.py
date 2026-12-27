@@ -85,14 +85,14 @@ def verify(jar, baseline=None, previous=None):
                                      for old, new in ALIASES.items()), "Unexpected legacy ID mapping")
     chapter = read(QUESTS / "chapters/absmod_progression.snbt")
     entries = chapter["quests"]
-    check(len(entries) == 235, "Unexpected chapter size")
+    check(len(entries) == 241, "Unexpected chapter size")
     if previous:
         old = remap(read_table(previous), ALIASES)
         check(old["id"] == chapter["id"], "Unexpected chapter ID")
         if len(old["quests"]) == len(entries):
             check(comparable(old) == comparable(chapter), "Existing quest structure changed")
         else:
-            check(len(old["quests"]) in (175, 191, 199, 223), "Unknown previous chapter size")
+            check(len(old["quests"]) in (175, 191, 199, 223, 235), "Unknown previous chapter size")
             # FTB omits empty rewards, dependencies and count=1 when serializing an existing world.
             if len(old["quests"]) >= 191:
                 prefix = {**chapter, "quests": entries[:len(old["quests"])]}
@@ -129,9 +129,9 @@ def verify(jar, baseline=None, previous=None):
             check(re.fullmatch("[0-7][0-9A-F]{15}", key) and int(key, 16) > 1, "Invalid FTB ID: " + key)
             check(key not in all_ids, "Colliding quest object " + key)
             all_ids.add(key)
-    check(len(graph) == 266 and len(list(TopologicalSorter(graph).static_order())) == len(graph),
+    check(len(graph) == 272 and len(list(TopologicalSorter(graph).static_order())) == len(graph),
           "Missing FTB prerequisite or unexpected quest count")
-    check(sum(len(row.get("dependencies", [])) for row in entries) == 178, "Changed main quest links")
+    check(sum(len(row.get("dependencies", [])) for row in entries) == 180, "Changed main quest links")
     check(set(ALIASES.values()) <= all_ids, "Missing stable replacement ID")
     check(sorted(item_limits) == [3] * 9 + [4, 8, 8, 8, 16, 64], "Unexpected collection targets")
     with ZipFile(jar) as archive:
@@ -153,7 +153,7 @@ def verify(jar, baseline=None, previous=None):
             table = json.loads(archive.read("assets/absmod/lang/" + lang + ".json"))
             for key, value in overlay[lang].items():
                 check(table.get(key) == value and value.strip(), (lang, key))
-            for i in range(1, 141):
+            for i in range(1, 147):
                 check(table.get(f"guide.absmod.page.{i}"), (lang, i))
         for key in overlay["zh_cn"]:
             def parameters(lang):
@@ -225,6 +225,10 @@ def verify(jar, baseline=None, previous=None):
         surveys = ("signal", "opal", "mark", "silver", "smelt", "hone",
                    "tide", "return", "dawn", "ember", "star", "aurora")
         additions.update({suffix: ("survey/" + name, ()) for suffix, name in enumerate(surveys, 0x69)})
+        additions.update({
+            0x75: ("practice/draw", ()), 0x76: ("practice/chain", (0x75,)), 0x77: ("practice/step", (0x76,)),
+            0x78: ("trek/opal", ()), 0x79: ("trek/silver", ()), 0x7A: ("trek/tide", ()),
+        })
         for entry, (suffix, (name, parents)) in zip(entries[199:], additions.items(), strict=True):
             key = "absmod:progression/" + name
             check(entry["id"] == f"56D0715C110000{suffix:02X}" and entry.get("optional")
@@ -247,12 +251,12 @@ def verify(jar, baseline=None, previous=None):
             if "display" in obj:
                 for field in ("title", "description"):
                     check(all(obj["display"][field]["translate"] in table for table in overlay.values()), key)
-        check(len(required) == 60 and len(group) == 10, "Missing trails or expeditions")
+        check(len(required) == 66 and len(group) == 10, "Missing trails or expeditions")
         check(len([k for k in files if k.startswith("data/absmod/enchantment/") and k.endswith(".json")]) >= 2,
               "Missing enchantments")
         verify_release_classes(files)
         print(f"TRAILS_PACK_PASS quests={len(entries)} since_015={len(required)} expeditions={len(group)} tempering={len(expected)} "
-              f"journal=140 overlay={len(overlay['zh_cn'])} ftb_keys={len(translations['zh_cn'])} "
+              f"journal=146 overlay={len(overlay['zh_cn'])} ftb_keys={len(translations['zh_cn'])} "
               f"unchanged_images={len(baseline_images) if baseline else 'not compared'}")
 
 
@@ -260,6 +264,6 @@ if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--jar", required=True, type=Path)
     parser.add_argument("--baseline", type=Path, help="Previous installed JAR for image and content checks")
-    parser.add_argument("--previous", type=Path, help="Previous 0.15.0 through 0.18.3 absmod_progression.snbt for ID checks")
+    parser.add_argument("--previous", type=Path, help="Previous 0.15.0 through 0.21.0 absmod_progression.snbt for ID checks")
     args = parser.parse_args()
     verify(args.jar, args.baseline, args.previous)

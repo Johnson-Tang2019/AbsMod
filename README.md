@@ -1,6 +1,12 @@
 # Ab's Mod
 
-**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 140 pages plus three journals for guardians (13 pages), landmarks (15) and expeditions (11). The optional FTB pack contains 235 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
+**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 146 pages plus three journals for guardians (13 pages), landmarks (15) and expeditions (11). The optional FTB pack contains 241 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
+
+**0.21.0 · Blade practice and field trips**
+
+- Set a vanilla target on cherry planks flush with the ground in the Overworld. Stand upright and use a normal Meow Blade on the target. Aim between the lights half a block above it. Tap and release, hold for five cuts, then step to either side for one cut each. Practice spends no durability, deals no damage and earns no mastery. Return to the first unfinished lesson after a swap or an exit. [Three drills](docs/BLADE_PRACTICE.md)
+- Sneak-use the Rose Wayfinder in your main hand with the Vein Lens in your off hand to set camp. Put the lens in your main hand to locate the local ore 24–96 blocks from camp. Mine a qualifying natural block of that kind within five blocks of the signal. Return to within three blocks of camp and use the wayfinder while standing. Keep your sample. Each realm tracks its own trip. [Field trips](docs/SURVEY_TREKS.md)
+- See pages 141–146 or the Field tab of your personal stamps. Optional FTB main quests 236–241 can all be finished solo. Update both ends of a connection and [merge the chapter and both language tables](docs/FTB_1211.md).
 
 **0.20.0 · Three-realm survey and blade stances**
 

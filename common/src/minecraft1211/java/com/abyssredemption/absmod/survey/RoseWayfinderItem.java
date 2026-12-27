@@ -40,6 +40,7 @@ public final class RoseWayfinderItem extends Item {
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tips, TooltipFlag flags) {
         tips.add(text("mark_tip"));
         tips.add(text("guide_tip"));
+        tips.add(Component.translatable("trek.absmod.tip"));
     }
 
     @Override
@@ -54,15 +55,19 @@ public final class RoseWayfinderItem extends Item {
                 error = WaypointSite.departure(player);
                 if (error == null) error = WaypointSite.check(player, Vec3.atBottomCenterOf(feet));
                 if (error == null) {
-                    boolean replaced = WaypointLedger.marked(player) != null;
+                    var previous = WaypointLedger.marked(player);
                     WaypointLedger.mark(player, feet);
+                    SurveyTrek.marked(player, feet, previous);
                     BladeAdvancements.award(player, "survey/mark");
-                    feedback(player, replaced ? "replaced" : "marked");
+                    feedback(player, previous != null ? "replaced" : "marked");
                 }
             } else if (error == null) {
                 var marker = WaypointLedger.marked(player);
                 if (marker == null) error = "missing";
-                else guide(player, marker);
+                else {
+                    guide(player, marker);
+                    SurveyTrek.checkIn(player, marker);
+                }
             }
             if (error != null) feedback(player, error);
             player.getCooldowns().addCooldown(this, 12);

@@ -113,6 +113,7 @@ public final class VeinLensItem extends Item {
             return;
         }
         show(player, echo.describe());
+        SurveyTrek.heard(player, echo);
         if (Expedition.eligible(player)) BladeAdvancements.award(player, "survey/signal");
     }
 }

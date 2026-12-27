@@ -1,6 +1,9 @@
 package com.abyssredemption.absmod.neoforge;
 
 import com.abyssredemption.absmod.combat.BladeCombatServer;
+import com.abyssredemption.absmod.combat.BladePractice;
+import com.abyssredemption.absmod.network.PracticeSessionPayload;
+import com.abyssredemption.absmod.network.PracticeInputPayload;
 import com.abyssredemption.absmod.spirit.SpiritCompanionTravel;
 import com.abyssredemption.absmod.spirit.ResonanceEscrow;
 import com.abyssredemption.absmod.command.CombatProbeCommands;
@@ -11,6 +14,14 @@ import com.abyssredemption.absmod.network.BladeWindupPayload;
 import com.abyssredemption.absmod.network.ClientPayloadBridge;
 import com.abyssredemption.absmod.network.CombatProbePayload;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.neoforge.common.util.FakePlayer;
+import net.neoforged.neoforge.common.util.TriState;
+import net.neoforged.neoforge.event.entity.EntityTeleportEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
@@ -27,6 +38,21 @@ public final class NeoForgeCombatProbe {
             PacketDistributor::sendToPlayer, PacketDistributor::sendToPlayersTrackingEntityAndSelf);
 
     public NeoForgeCombatProbe(IEventBus modBus) {
+        probe.practiceSender(PacketDistributor::sendToPlayer);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, this::practice);
+        NeoForge.EVENT_BUS.addListener((LivingDamageEvent.Post event) -> {
+            if (event.getEntity() instanceof ServerPlayer player && event.getNewDamage() > 0)
+                probe.endPractice(player, "hurt");
+        });
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerChangedDimensionEvent event) -> {
+            if (event.getEntity() instanceof ServerPlayer player) probe.endPractice(player, "leave");
+        });
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.Clone event) -> {
+            if (event.getOriginal() instanceof ServerPlayer player) probe.endPractice(player, "leave");
+        });
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, (EntityTeleportEvent event) -> {
+            if (event.getEntity() instanceof ServerPlayer player) probe.endPractice(player, "leave");
+        });
         modBus.addListener(this::payloads);
         NeoForge.EVENT_BUS.addListener(this::tick);
         NeoForge.EVENT_BUS.addListener(this::commands);
@@ -35,7 +61,26 @@ public final class NeoForgeCombatProbe {
         NeoForge.EVENT_BUS.addListener(this::stopped);
     }
 
+    private void practice(PlayerInteractEvent.RightClickBlock event) {
+        var player = event.getEntity();
+        var level = event.getLevel();
+        if (event.getHand() != InteractionHand.MAIN_HAND || player.isShiftKeyDown()
+                || player.isSpectator() || player instanceof FakePlayer || event.getUseBlock() == TriState.FALSE
+                || event.getUseItem() == TriState.FALSE || !BladePractice.normalSword(event.getItemStack())
+                || !BladePractice.station(level, event.getPos()) || !level.mayInteract(player, event.getPos())) return;
+        if (level.isClientSide) ClientPayloadBridge.practiceClick.accept(event.getPos());
+        else if (player instanceof ServerPlayer owner) probe.togglePractice(owner, event.getPos());
+        // The station consumes the click locally, but does not use the block, swing or grant block-use criteria.
+        event.setCancellationResult(level.isClientSide ? InteractionResult.CONSUME : InteractionResult.FAIL);
+        event.setCanceled(true);
+    }
+
     private void payloads(RegisterPayloadHandlersEvent event) {
+        var exercises = event.registrar("1");
+        exercises.playToClient(PracticeSessionPayload.TYPE, PracticeSessionPayload.CODEC,
+                (payload, context) -> ClientPayloadBridge.practice.accept(payload));
+        exercises.playToServer(PracticeInputPayload.TYPE, PracticeInputPayload.CODEC,
+                (payload, context) -> probe.receivePractice((ServerPlayer) context.player(), payload));
         var registrar = event.registrar("7");
         registrar.playToClient(BladeReleasePayload.TYPE, BladeReleasePayload.CODEC,
                 (payload, context) -> ClientPayloadBridge.release.accept(payload));

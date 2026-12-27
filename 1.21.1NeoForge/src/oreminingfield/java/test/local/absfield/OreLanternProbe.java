@@ -20,8 +20,11 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.lighting.LayerLightEventListener;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.client.event.RenderFrameEvent;
+import net.neoforged.neoforge.common.NeoForge;
 import test.local.absfield.OreMiningField.Spot;
 
 /** Observe the real offhand light. Never write blocks, fake propagation or alter captured images. */
@@ -60,6 +63,23 @@ final class OreLanternProbe {
     private View baseline, remote;
     private LayerLightEventListener earlier;
 
+    private static final int MIN_FRAMES = 12;
+    private int cameraFrames;
+    private boolean invalidated;
+    private Pose lastPose, unlitPose;
+    private String cameraStatus;
+
+    private record Pose(Vec3 position, Vec3 direction) {
+        boolean matches(Pose other) {
+            return other != null && position.distanceToSqr(other.position) < 1.0E-6
+                    && direction.distanceToSqr(other.direction) < 1.0E-6;
+        }
+    }
+
+    OreLanternProbe() {
+        NeoForge.EVENT_BUS.addListener(this::frame);
+    }
+
     private static void check(boolean success, String problem) {
         if (!success) throw new AssertionError(problem);
     }
@@ -89,13 +109,58 @@ final class OreLanternProbe {
         baseline = null;
         remote = null;
         earlier = null;
+        unlitPose = null;
         enter(Phase.BASE);
     }
 
     private void enter(Phase next) {
         phase = next;
-        attempts = steady = 0;
+        invalidated = false;
+        attempts = 0;
+        resetReadings();
         last = "waiting for both sides";
+    }
+
+    private void resetReadings() {
+        steady = cameraFrames = 0;
+        lastPose = null;
+        cameraStatus = "waiting for stable light";
+    }
+
+    // Tick catch-up can advance many client ticks before Sodium has built the nearby meshes.
+    // Count rendered frames only. Never sample image brightness to choose which frame to keep.
+    private void frame(RenderFrameEvent.Post event) {
+        if (steady == 0 || phase != Phase.BASE && phase != Phase.LIT) return;
+        var mc = Minecraft.getInstance();
+        if (mc.level == null || mc.player == null || mc.screen != null || mc.getOverlay() != null
+                || mc.level.dimension() != home.level().dimension() || !holding(mc.player.getOffhandItem(), phase.lit)
+                || !(mc.hitResult instanceof BlockHitResult hit) || !hit.getBlockPos().equals(home.at())) {
+            cameraFrames = 0;
+            cameraStatus = "waiting for the original ore under the crosshair";
+            return;
+        }
+        var camera = mc.gameRenderer.getMainCamera();
+        var look = Vec3.directionFromRotation(camera.getXRot(), camera.getYRot());
+        var pose = new Pose(camera.getPosition(), look);
+        var eye = Vec3.atBottomCenterOf(feet(home, 2)).add(0, mc.player.getEyeHeight(), 0);
+        if (pose.position.distanceToSqr(eye) > 1.0E-5
+                || look.dot(Vec3.atCenterOf(home.at()).subtract(eye).normalize()) < .9995
+                || phase == Phase.LIT && !pose.matches(unlitPose)) {
+            cameraFrames = 0;
+            cameraStatus = "waiting for matched camera pose " + pose;
+            return;
+        }
+        // Sodium 0.6.13 implements this vanilla query via SodiumWorldRenderer.isSectionReady.
+        var renderer = mc.levelRenderer;
+        if (!renderer.isSectionCompiled(home.at()) || !renderer.isSectionCompiled(home.at().above())
+                || !renderer.isSectionCompiled(feet(home, 1)) || !renderer.isSectionCompiled(camera.getBlockPosition())) {
+            cameraFrames = 0;
+            cameraStatus = "waiting for ore and camera sections";
+            return;
+        }
+        cameraFrames = pose.matches(lastPose) ? cameraFrames + 1 : 1;
+        lastPose = pose;
+        cameraStatus = "steady frames " + cameraFrames;
     }
 
     private static BlockPos feet(Spot site, int distance) {
@@ -168,18 +233,18 @@ final class OreLanternProbe {
     }
 
     void tick(Minecraft mc, MinecraftServer server, ServerPlayer player, Consumer<String> capture) {
-        if (++attempts > 260) throw new AssertionError("No stable lantern reading " + key + " " + phase + " " + last);
+        if (++attempts > 260) throw new AssertionError("No stable lantern reading " + key + " " + phase + " " + last + " " + cameraStatus);
         var site = phase.remote() ? first : home;
         if (attempts < 8 || mc.level.dimension() != site.level().dimension()
                 || mc.level.getChunkSource().getChunkNow(site.at().getX() >> 4, site.at().getZ() >> 4) == null
                 || !mc.player.onGround() || mc.player.distanceToSqr(Vec3.atBottomCenterOf(feet(site, phase.distance))) > 1.0E-5
                 || !holding(mc.player.getOffhandItem(), phase.lit)) {
-            steady = 0;
+            resetReadings();
             return;
         }
         var actual = server.submit(() -> current(player, site)).join();
         if (actual == null) {
-            steady = 0;
+            resetReadings();
             return;
         }
         var client = view(mc.level, site);
@@ -190,12 +255,28 @@ final class OreLanternProbe {
         last = "server=" + actual.light + " client=" + client.light + " expected=" + expected
                 + " sameBlocks=" + actual.blocks.equals(client.blocks) + " detached=" + detached;
         if (!actual.blocks.equals(client.blocks) || !client.light.equals(expected) || earlier != null && !detached) {
-            steady = 0;
+            resetReadings();
             return;
         }
-        // Allow additional frames for chunk meshes and eye adaptation before paired images.
         boolean exposure = phase == Phase.BASE || phase == Phase.LIT;
-        if (++steady < (exposure && !pack.equals("none") ? 48 : 10)) return;
+        if (exposure && !invalidated) {
+            // The test opens a previously solid tunnel and teleports in the same tick. Sodium can
+            // report the pre-excavation mesh as compiled. Invalidate that mesh once for BOTH shots.
+            var start = site.at();
+            var end = feet(site, 4);
+            mc.levelRenderer.setBlocksDirty(Math.min(start.getX(), end.getX()) - 1, start.getY() - 1,
+                    Math.min(start.getZ(), end.getZ()) - 1, Math.max(start.getX(), end.getX()) + 1,
+                    start.getY() + 2, Math.max(start.getZ(), end.getZ()) + 1);
+            invalidated = true;
+            System.out.println("MINING_MESH " + key + " " + phase);
+            resetReadings();
+            return;
+        }
+        if (++steady < (exposure && !pack.equals("none") ? 48 : 10) || exposure && cameraFrames < MIN_FRAMES) return;
+        if (exposure) {
+            if (phase == Phase.BASE) unlitPose = lastPose;
+            System.out.println("MINING_CAMERA " + key + " " + phase + " stable=" + cameraFrames + " ticks=" + steady);
+        }
         checkRenderer();
         check(mc.options.gamma().get() == 1.0, "Expected in-game brightness 100 percent");
         check(actual.light.highest() <= 8, "Excessive ambient block light " + last);

@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/survey/tide",
+  "display": {
+    "icon": {
+      "id": "absmod:star_tide_crystal"
+    },
+    "title": {
+      "translate": "advancement.absmod.trek.tide.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.trek.tide.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

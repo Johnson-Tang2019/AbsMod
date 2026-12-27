@@ -18,11 +18,13 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.client.event.*;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.joml.Vector3f;
+import org.lwjgl.glfw.GLFW;
 @Mod(value="absmod",dist=Dist.CLIENT)
 public final class AbsModNeoForgeClient {
     private final Set<GuardianEncounter> guardians = Collections.newSetFromMap(new IdentityHashMap<>());
     private final MeowSlashEffects effects=new MeowSlashEffects();
-    private final BladeCombatClient combat = new BladeCombatClient(PacketDistributor::sendToServer);
+    private final BladePracticeClient practice = new BladePracticeClient(PacketDistributor::sendToServer);
+    private final BladeCombatClient combat = new BladeCombatClient(PacketDistributor::sendToServer, practice);
     public AbsModNeoForgeClient(IEventBus bus) {
         if (net.neoforged.fml.ModList.get().isLoaded("tacz")) {
             com.abyssredemption.absmod.neoforge.arsenal.PetalBenchScreen.register();
@@ -82,6 +84,23 @@ public final class AbsModNeoForgeClient {
                     context -> new com.abyssredemption.absmod.client.garden.CourtRenderer<>(context, "trial_guard"));
         });
         ClientPayloadBridge.finish=com.abyssredemption.absmod.client.animation.FinisherMotion::begin;
+        ClientPayloadBridge.practice = p -> practice.accept(Minecraft.getInstance(), p);
+        ClientPayloadBridge.practiceClick = practice::click;
+        // A physical edge can fall between two tick samples. Ignore auto-repeat on a rebound attack key.
+        NeoForge.EVENT_BUS.addListener((InputEvent.MouseButton.Post event) -> {
+            if (Minecraft.getInstance().options.keyAttack.matchesMouse(event.getButton())) practice.clearAttackHold();
+        });
+        NeoForge.EVENT_BUS.addListener((InputEvent.Key event) -> {
+            if (event.getAction() != GLFW.GLFW_REPEAT
+                    && Minecraft.getInstance().options.keyAttack.matches(event.getKey(), event.getScanCode()))
+                practice.clearAttackHold();
+        });
+        NeoForge.EVENT_BUS.addListener((InputEvent.InteractionKeyMappingTriggered event) -> {
+            if (practice.suppress(Minecraft.getInstance(), event.isUseItem(), event.isAttack())) {
+                event.setSwingHand(false);
+                event.setCanceled(true);
+            }
+        });
         ClientPayloadBridge.probe=p->combat.setEnabled(Minecraft.getInstance(),p.enabled());
         ClientPayloadBridge.status = p -> combat.acceptStatus(Minecraft.getInstance(), p);
         ClientPayloadBridge.release = effects::release;

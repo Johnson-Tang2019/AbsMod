@@ -234,34 +234,42 @@ public final class VeinRouteField {
             }
             case 24 -> {
                 pages.stamps(mc, 5);
+                RoutePages.click(mc, "chapter.6");
+            }
+            case 25 -> {
+                pages.stamps(mc, 6);
                 mc.screen.onClose();
             }
-            case 25 -> runServer(mc, RouteRun::guide);
-            case 26 -> pages.book(mc);
-            case 27 -> {
+            case 26 -> runServer(mc, RouteRun::guide);
+            case 27 -> pages.book(mc);
+            case 28 -> {
                 pages.page(mc, 129);
                 check(((BookViewScreen) mc.screen).setPage(139), "page 140");
             }
-            case 28 -> {
+            case 29 -> {
                 pages.page(mc, 140);
+                check(((BookViewScreen) mc.screen).setPage(145), "page 146");
+            }
+            case 30 -> {
+                pages.page(mc, 146);
                 mc.screen.onClose();
             }
-            case 29 -> pages.openQuests();
-            case 30 -> pages.selectChapter();
-            case 31 -> pages.details();
-            case 32 -> {
+            case 31 -> pages.openQuests();
+            case 32 -> pages.selectChapter();
+            case 33 -> pages.details();
+            case 34 -> {
                 pages.record(mc);
                 mc.screen.onClose();
                 if (mc.screen != null) mc.setScreen(null);
             }
-            case 33 -> {
+            case 35 -> {
                 var path = mc.gameDirectory.toPath().resolve("route-balance.json");
                 runServer(mc, p -> {
                     checkpoint(p, path, reopen);
                     JourneyEventProbe.verify(p, reopen);
                 });
             }
-            case 34 -> {
+            case 36 -> {
                 done = true;
                 System.out.println("FIELD_PASS veinroute=" + (reopen ? "reopen" : "initial")
                         + " personal=12 ftb=12 forced=0 locale=" + mc.getLanguageManager().getSelected());

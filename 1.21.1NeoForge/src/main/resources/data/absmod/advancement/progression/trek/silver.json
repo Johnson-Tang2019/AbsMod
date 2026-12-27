@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/survey/silver",
+  "display": {
+    "icon": {
+      "id": "absmod:raw_ember_silver"
+    },
+    "title": {
+      "translate": "advancement.absmod.trek.silver.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.trek.silver.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
