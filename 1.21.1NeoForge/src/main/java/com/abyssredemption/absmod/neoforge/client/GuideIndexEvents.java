@@ -29,10 +29,15 @@ public final class GuideIndexEvents {
     @SubscribeEvent
     public static void find(ScreenEvent.KeyPressed.Pre event) {
         int key = event.getKeyCode();
-        if ((key != GLFW.GLFW_KEY_F && key != GLFW.GLFW_KEY_R) || !Screen.hasControlDown()
+        if ((key != GLFW.GLFW_KEY_F && key != GLFW.GLFW_KEY_R && key != GLFW.GLFW_KEY_J)
                 || !(event.getScreen() instanceof BookViewScreen book)) return;
         var session = SESSIONS.get(book);
         if (session != null) {
+            if (key == GLFW.GLFW_KEY_J) {
+                if (session.journalShortcut(book, key, event.getScanCode(), event.getModifiers())) event.setCanceled(true);
+                return;
+            }
+            if (!Screen.hasControlDown()) return;
             event.setCanceled(true);
             if (key == GLFW.GLFW_KEY_R) session.routes(book);
             else session.open(book);

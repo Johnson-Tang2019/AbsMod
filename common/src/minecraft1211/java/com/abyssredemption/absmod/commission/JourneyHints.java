@@ -73,6 +73,9 @@ public final class JourneyHints {
             case "review.overworld" -> GuardianHints.region(player, Level.OVERWORLD);
             case "review.nether" -> GuardianHints.region(player, Level.NETHER);
             case "review.end" -> GuardianHints.region(player, Level.END);
+            case "listening_guard.ready", "listening_guard.deflect", "listening_guard.answer",
+                    "listening_guard.night", "listening_guard.sidestep", "listening_guard.steadfast" ->
+                    GuardHints.hint(player, entry.key());
             case "mineral_step.first", "mineral_step.dawn", "mineral_step.ember", "mineral_step.tide",
                     "mineral_step.complete", "mineral_step.follow_up" -> StepHints.hint(player, entry.key());
             case "field_temper.sample", "field_temper.defeat", "field_temper.complete",

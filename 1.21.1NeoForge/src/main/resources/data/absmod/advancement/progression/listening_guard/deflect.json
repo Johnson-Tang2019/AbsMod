@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/listening_guard/ready",
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_chestplate"
+    },
+    "title": {
+      "translate": "advancement.absmod.listening_guard.deflect.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.listening_guard.deflect.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/listening_guard/ready",
+  "display": {
+    "icon": {
+      "id": "minecraft:clock"
+    },
+    "title": {
+      "translate": "advancement.absmod.listening_guard.night.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.listening_guard.night.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

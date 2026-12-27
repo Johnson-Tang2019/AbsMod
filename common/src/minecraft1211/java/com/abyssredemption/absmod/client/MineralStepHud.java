@@ -141,7 +141,8 @@ public final class MineralStepHud {
         if (style == null || !sameSession(mc) || !BladeCombatClient.hudEnabled()
                 || mc.screen != null || mc.getOverlay() != null || mc.getCameraEntity() != player
                 || mc.options.hideGui || mc.getDebugOverlay().showDebugScreen() || player.isSleeping()
-                || player.isPassenger() || !MineralSteps.holdsWeapon(player.getMainHandItem())) return;
+                || player.isPassenger() || !MineralSteps.holdsWeapon(player.getMainHandItem())
+                || ListeningGuardView.replacesStep(mc)) return;
         var weapon = WeaponPaths.identify(player.getMainHandItem());
         if (weapon == null) return;
 

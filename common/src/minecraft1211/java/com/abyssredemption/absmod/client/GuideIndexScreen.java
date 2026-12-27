@@ -64,6 +64,7 @@ public final class GuideIndexScreen extends Screen {
     public static final class Session {
         private final GuideNotes notes;
         private final GuideRouteScreen.Position routes = new GuideRouteScreen.Position();
+        private final GuideJournalScreen.Position journal = new GuideJournalScreen.Position();
         private String query = "";
         private int offset = -1;
         private boolean savedOnly, opening;
@@ -105,6 +106,36 @@ public final class GuideIndexScreen extends Screen {
 
         public void routes(BookViewScreen book) {
             show(new GuideRouteScreen(book, this, routes, Minecraft.getInstance().screen instanceof GuideIndexScreen));
+        }
+
+        /** Local to this ordinary book. Leave other GUI bindings and injected text widgets alone. */
+        public boolean journalShortcut(BookViewScreen book, int key, int scan, int modifiers) {
+            // A quick release can precede the render-thread callback. Keep the press-time modifiers.
+            int modifier = Minecraft.ON_OSX ? GLFW.GLFW_MOD_SUPER : GLFW.GLFW_MOD_CONTROL;
+            if (key != GLFW.GLFW_KEY_J || ((modifiers & modifier) == 0 && !hasControlDown())
+                    || hasAltDown() || hasShiftDown()
+                    || (modifiers & (GLFW.GLFW_MOD_ALT | GLFW.GLFW_MOD_SHIFT)) != 0) return false;
+            var mc = Minecraft.getInstance();
+            var screen = mc.screen;
+            if (screen == null) return false;
+            var focus = screen.getFocused();
+            if (focus != null && !(focus instanceof Button)
+                    && !(screen instanceof GuideIndexScreen index && focus == index.search)) return false;
+            for (var mapping : mc.options.keyMappings) {
+                if (mapping.matches(key, scan) && mapping.isConflictContextAndModifierActive()) return false;
+            }
+            return journal(book);
+        }
+
+        boolean journal(BookViewScreen book) {
+            var mc = Minecraft.getInstance();
+            var previous = mc.screen;
+            if (previous != book && !(previous instanceof GuideIndexScreen index && index.book == book)
+                    && !(previous instanceof GuideRouteScreen)) return false;
+            Runnable back = previous instanceof GuideRouteScreen route
+                    ? route.resumeAfterJournal() : () -> mc.setScreen(previous);
+            show(new GuideJournalScreen(book, journal, back));
+            return true;
         }
 
         boolean saved(int page) { return notes.saved(page); }
@@ -212,6 +243,7 @@ public final class GuideIndexScreen extends Screen {
     @Override public void onClose() { minecraft.setScreen(book); }
 
     @Override public boolean keyPressed(int key, int scanCode, int modifiers) {
+        if (session.journalShortcut(book, key, scanCode, modifiers)) return true;
         if (key == GLFW.GLFW_KEY_PAGE_UP || key == GLFW.GLFW_KEY_PAGE_DOWN) {
             move(key == GLFW.GLFW_KEY_PAGE_UP ? -1 : 1);
             return true;

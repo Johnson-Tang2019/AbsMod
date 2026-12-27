@@ -40,6 +40,7 @@ public final class NeoForgeCombatProbe {
     public NeoForgeCombatProbe(IEventBus modBus) {
         probe.practiceSender(PacketDistributor::sendToPlayer);
         com.abyssredemption.absmod.growth.MineralSteps.bindWindup(probe::windingUp);
+        com.abyssredemption.absmod.growth.ListeningGuard.bindCombat(probe::attacking);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, this::practice);
         NeoForge.EVENT_BUS.addListener((LivingDamageEvent.Post event) -> {
             if (event.getEntity() instanceof ServerPlayer player && event.getNewDamage() > 0)

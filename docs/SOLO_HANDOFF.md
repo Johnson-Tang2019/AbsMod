@@ -1,5 +1,9 @@
 # 0.18.3 → 0.30.0 单人流程接续表
 
+## 0.32 · 听锋与行旅手记
+
+读[单人测试记录](LISTENING_GUARD_FIELD.md)再做回归。多人尚不共享格挡或答锋。新手册末页取自 `JourneyLog.LAST_GUIDE_PAGE`，六条组成一签。更新时须同时检查完整签名、短名、双语页码、FTB 文案与第三组箭头。打开手册按 Ctrl+J 只读，进度从副手纸张入口读取。
+
 只维护 Minecraft 1.21.1 NeoForge。先读[当前状态](STATUS.md)、[当前任务](CURRENT_TASK.md)与[玩家速查](PLAY_030.md)。玩法类以 [common](../common/src/minecraft1211/java/com/abyssredemption/absmod/) 为根，平台桥以 [NeoForge](../1.21.1NeoForge/src/main/java/com/abyssredemption/absmod/neoforge/) 为根。
 
 ## 从一把刀到一次校刀

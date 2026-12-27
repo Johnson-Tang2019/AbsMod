@@ -109,13 +109,20 @@ public final class MasteryCombat {
         return new Claim(player, victim, role, id, original, reward,
                 LanternPatrol.capture(player, victim.blockPosition(), role),
                 FieldTemper.capture(player, victim, role, id, original, shot),
-                StepPursuit.capture(player, victim, role, id, original, shot));
+                StepPursuit.capture(player, victim, role, id, original, shot),
+                ListeningGuard.capture(player, victim, role, id, original));
     }
 
     /** The platform completes this after every other death listener has had a chance to cancel. */
     public record Claim(ServerPlayer player, LivingEntity victim, Role role, UUID id, ItemStack original, int reward,
                         @Nullable LanternPatrol.Credit patrol, @Nullable FieldTemper.Credit field,
-                        @Nullable StepPursuit.Credit step) {
+                        @Nullable StepPursuit.Credit step, @Nullable ListeningGuard.Credit guard) {
+        public Claim(ServerPlayer player, LivingEntity victim, Role role, UUID id, ItemStack original, int reward,
+                     @Nullable LanternPatrol.Credit patrol, @Nullable FieldTemper.Credit field,
+                     @Nullable StepPursuit.Credit step) {
+            this(player, victim, role, id, original, reward, patrol, field, step, null);
+        }
+
         public Claim(ServerPlayer player, LivingEntity victim, Role role, UUID id, ItemStack original, int reward,
                      @Nullable LanternPatrol.Credit patrol, @Nullable FieldTemper.Credit field) {
             this(player, victim, role, id, original, reward, patrol, field, null);
@@ -162,6 +169,7 @@ public final class MasteryCombat {
             if (patrol != null) patrol.commit();
             if (field != null) field.commit(player, victim, weapon);
             if (step != null) step.commit(player, victim, weapon);
+            if (guard != null) guard.commit(player, victim, weapon);
             feedback.accept(player, victim, weapon, reward, triggered);
         }
     }

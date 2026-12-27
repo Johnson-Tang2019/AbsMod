@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/listening_guard/ready",
+  "display": {
+    "icon": {
+      "id": "absmod:ember_honing_file"
+    },
+    "title": {
+      "translate": "advancement.absmod.listening_guard.steadfast.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.listening_guard.steadfast.description"
+    },
+    "frame": "challenge",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

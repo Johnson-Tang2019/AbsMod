@@ -5149,6 +5149,144 @@
       ],
       "rewards": [],
       "optional": true
+    },
+    {
+      "id": "56D0715C11000099",
+      "x": -18,
+      "y": 26,
+      "icon": {
+        "id": "absmod:meow_blade",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C22000099",
+          "type": "advancement",
+          "advancement": "absmod:progression/listening_guard/ready",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:meow_blade",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C1100009A",
+      "x": -16,
+      "y": 26,
+      "icon": {
+        "id": "minecraft:iron_chestplate",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C2200009A",
+          "type": "advancement",
+          "advancement": "absmod:progression/listening_guard/deflect",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:iron_chestplate",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C1100009B",
+      "x": -14,
+      "y": 26,
+      "icon": {
+        "id": "absmod:meow_blade",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C2200009B",
+          "type": "advancement",
+          "advancement": "absmod:progression/listening_guard/answer",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:meow_blade",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C1100009C",
+      "x": -12,
+      "y": 26,
+      "icon": {
+        "id": "minecraft:clock",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C2200009C",
+          "type": "advancement",
+          "advancement": "absmod:progression/listening_guard/night",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:clock",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C1100009D",
+      "x": -10,
+      "y": 26,
+      "icon": {
+        "id": "absmod:dawn_opal",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C2200009D",
+          "type": "advancement",
+          "advancement": "absmod:progression/listening_guard/sidestep",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:dawn_opal",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C1100009E",
+      "x": -8,
+      "y": 26,
+      "icon": {
+        "id": "absmod:ember_honing_file",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C2200009E",
+          "type": "advancement",
+          "advancement": "absmod:progression/listening_guard/steadfast",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:ember_honing_file",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
     }
   ]
 }

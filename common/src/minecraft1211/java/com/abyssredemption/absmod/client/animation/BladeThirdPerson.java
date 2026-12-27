@@ -1,6 +1,7 @@
 package com.abyssredemption.absmod.client.animation;
 
 import com.abyssredemption.absmod.client.BladeCombatClient;
+import com.abyssredemption.absmod.client.ListeningGuardView;
 import com.abyssredemption.absmod.client.animation.BladeMotionPreset.Pose;
 import com.abyssredemption.absmod.client.animation.BladeMotionPreset.Transform;
 import com.abyssredemption.absmod.item.BladeRoute;
@@ -34,7 +35,8 @@ public final class BladeThirdPerson {
         if (pose != null) return pose;
         if (!BladeCombatClient.isAvailable() || player.swinging && player.swingingArm == InteractionHand.MAIN_HAND)
             return null;
-        return BladeStance.REST;
+        var guard = ListeningGuardView.pose(player, player.getMainHandItem(), age - player.tickCount);
+        return guard != null ? guard : BladeStance.REST;
     }
 
     public static boolean anchored(Pose pose) {

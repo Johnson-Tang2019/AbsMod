@@ -1,6 +1,8 @@
 package test.local.absfield;
 
 import com.abyssredemption.absmod.client.GuideIndexScreen;
+import com.abyssredemption.absmod.client.GuideJournalScreen;
+import com.abyssredemption.absmod.commission.JourneyLog;
 import com.abyssredemption.absmod.client.GuideRecipeScreen;
 import com.abyssredemption.absmod.client.GuideRouteScreen;
 import com.abyssredemption.absmod.client.GuideRoutes;
@@ -57,6 +59,7 @@ public final class ReadingRoutesField extends RouteProbe {
             openRoutes(mc);
             themes(mc);
         });
+        journal();
         photo("02-grid");
         for (int i = 0; i < THEMES.length; ++i) topic(i);
         keyboard();
@@ -188,6 +191,84 @@ public final class ReadingRoutesField extends RouteProbe {
         screen.keyReleased(key, 0, 0);
     }
 
+    private static boolean journalKey(Minecraft mc, int modifiers) {
+        if (mc.screen instanceof BookViewScreen) {
+            var event = new net.neoforged.neoforge.client.event.ScreenEvent.KeyPressed.Pre(
+                    mc.screen, GLFW.GLFW_KEY_J, 0, modifiers);
+            return net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(event).isCanceled();
+        }
+        return mc.screen.keyPressed(GLFW.GLFW_KEY_J, 0, modifiers);
+    }
+
+    private static void noteRows(Minecraft mc, int chapter) {
+        check(mc.screen instanceof GuideJournalScreen, "Missing field notes");
+        var entries = JourneyLog.PAGES.get(chapter);
+        for (int i = 0; i < 6; ++i) {
+            var entry = entries.get(i);
+            String key = "journey.absmod." + entry.key();
+            present(mc, Component.translatable(key + ".name"), 110, 60 + 24 * i);
+            // Both lines span the icon-to-page gap in a single column on this screen.
+            int room = named(mc, key + ".name").getWidth() - 76;
+            int title = mc.font.width(Component.translatable(key + ".name"));
+            int hint = mc.font.width(Component.translatable(key + ".action"));
+            check(title <= room && hint <= room, "Overlong note " + key + " " + title + "/" + hint + " > " + room);
+        }
+    }
+
+    private void journal() {
+        act("notes from route", 2, mc -> {
+            panel(mc, 192, 14);
+            noteRows(mc, 11);
+        });
+        photo("11-notes");
+        act("note groups", 2, mc -> {
+            panel(mc, 287, 37);
+            noteRows(mc, 12);
+            panel(mc, 21, 37);
+            noteRows(mc, 6);
+            panel(mc, 54 + 5 * 40, 37);
+            noteRows(mc, 11);
+            key(mc, GLFW.GLFW_KEY_PAGE_DOWN);
+            noteRows(mc, 12);
+        });
+        photo("12-guard");
+        act("browse all notes", 1, mc -> {
+            key(mc, GLFW.GLFW_KEY_HOME);
+            for (int chapter = 0; chapter < JourneyLog.PAGES.size(); ++chapter) {
+                noteRows(mc, chapter);
+                key(mc, GLFW.GLFW_KEY_RIGHT);
+            }
+            key(mc, GLFW.GLFW_KEY_END);
+            noteRows(mc, JourneyLog.PAGES.size() - 1);
+            key(mc, GLFW.GLFW_KEY_BACKSPACE);
+            themes(mc);
+            key(mc, GLFW.GLFW_KEY_ESCAPE);
+            landed(mc, 1);
+            int modifier = Minecraft.ON_OSX ? GLFW.GLFW_MOD_SUPER : GLFW.GLFW_MOD_CONTROL;
+            check(!journalKey(mc, modifier | GLFW.GLFW_MOD_SHIFT) && mc.screen == book, "Stole Shift+Ctrl+J");
+            check(journalKey(mc, modifier), "Missing Ctrl+J on the guide");
+            noteRows(mc, JourneyLog.PAGES.size() - 1);
+            key(mc, GLFW.GLFW_KEY_HOME);
+            for (int i = 0; i < 12; ++i) key(mc, GLFW.GLFW_KEY_RIGHT);
+            key(mc, GLFW.GLFW_KEY_KP_6);
+            landed(mc, 184);
+            check(journalKey(mc, modifier), "Missing Ctrl+J after landing");
+            check(mc.screen.mouseScrolled(150, 100, 0, 1), "Note wheel");
+            key(mc, GLFW.GLFW_KEY_ENTER);
+            landed(mc, 183);
+            openRoutes(mc);
+            check(journalKey(mc, modifier), "Missing Ctrl+J on routes");
+            panel(mc, 110, 60);
+            landed(mc, 179);
+            book.setPage(0);
+            landed(mc, 1);
+            openRoutes(mc);
+            themes(mc);
+            System.out.println("READ_JOURNAL chapters=" + JourneyLog.PAGES.size()
+                    + " keys=184,183 mouse=179 prior=1 return=true");
+        });
+    }
+
     private void trial() {
         act("survey extra link", 2, mc -> {
             landed(mc, 106);
@@ -265,6 +346,10 @@ public final class ReadingRoutesField extends RouteProbe {
             if (!input.isFocused()) click(mc, input.getX() + 3, input.getY() + 3);
             for (char c : "#117".toCharArray()) check(mc.screen.charTyped(c, 0), "Rejected index input");
             check("#117".equals(query(mc).getValue()), "Missing search query");
+            check(journalKey(mc, Minecraft.ON_OSX ? GLFW.GLFW_MOD_SUPER : GLFW.GLFW_MOD_CONTROL), "Index notes");
+            noteRows(mc, 12);
+            key(mc, GLFW.GLFW_KEY_ESCAPE);
+            check("#117".equals(query(mc).getValue()), "Journal changed search");
         });
         photo("06-index");
         act("return to search", 1, mc -> {
@@ -329,6 +414,9 @@ public final class ReadingRoutesField extends RouteProbe {
                     "Wrong book " + journal);
             String label = Component.translatable("guide.absmod.routes.open").getString();
             check(buttons(mc).stream().noneMatch(b -> b.getMessage().getString().equals(label)), "Route on " + journal);
+            var before = mc.screen;
+            check(!journalKey(mc, Minecraft.ON_OSX ? GLFW.GLFW_MOD_SUPER : GLFW.GLFW_MOD_CONTROL)
+                    && mc.screen == before, "Notes opened on " + journal);
             System.out.println("READ_OTHER " + journal + " pages=" + pages + " routes=false");
             return true;
         });

@@ -23,13 +23,13 @@ final class PinUi {
     private final Set<Integer> actions = new HashSet<>();
 
     static void checkLayout() {
-        check(JourneyLog.PAGES.size() == 12 && JourneyLog.PAGES.stream().allMatch(tab -> tab.size() == 6)
+        check(JourneyLog.PAGES.size() == 13 && JourneyLog.PAGES.stream().allMatch(tab -> tab.size() == 6)
                 && entry(SIGNAL).page() == 129 && entry(DRAW).page() == 141
                 && pin(SIGNAL).equals("absmod:progression/survey/signal")
                 && pin(OPAL).equals("absmod:progression/survey/opal")
                 && pin(DRAW).equals("absmod:progression/practice/draw"), "Missing journal targets");
-        for (int i = 1; i <= 178; ++i) label("guide.absmod.page." + i);
-        System.out.println("PIN_LAYOUT pages=178 stamps=72");
+        for (int i = 1; i <= 184; ++i) label("guide.absmod.page." + i);
+        System.out.println("PIN_LAYOUT pages=184 stamps=78");
     }
 
     private static Object field(Object object, String name) {
@@ -70,7 +70,7 @@ final class PinUi {
         }
         if (mc.screen instanceof CommissionScreen screen) {
             var menu = screen.getMenu();
-            for (int i = 0; i < 72; ++i)
+            for (int i = 0; i < 78; ++i)
                 check(menu.pinned(i / 6, i % 6) == (i == expected), "Wrong client pin " + i);
         }
     }
@@ -116,9 +116,14 @@ final class PinUi {
     void tab(Minecraft mc, int page) {
         int x = 48 + 40 * (page % 6);
         var screen = board(mc);
-        if (screen.children().stream().noneMatch(b -> b instanceof Button button && button.visible
-                && button.getMessage().getString().equals(label("journey.absmod.chapter." + page))))
-            click(mc, page < 6 ? 15 : 281, 37);
+        for (int group = 0; group < JourneyLog.PAGES.size(); group += 6) {
+            String first = label("journey.absmod.chapter." + group);
+            if (!screen.children().stream().anyMatch(b -> b instanceof Button button && button.visible
+                    && first.equals(button.getMessage().getString()))) continue;
+            int delta = page / 6 - group / 6;
+            for (int i = 0; i < Math.abs(delta); ++i) click(mc, delta < 0 ? 15 : 281, 37);
+            break;
+        }
         check(button(screen, x, 37).getMessage().getString().equals(label("journey.absmod.chapter." + page)),
                 "Wrong chapter label " + page);
         click(mc, x, 37);

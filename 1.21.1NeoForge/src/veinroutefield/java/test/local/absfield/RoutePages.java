@@ -22,7 +22,7 @@ import static test.local.absfield.RouteRun.*;
 import static test.local.absfield.RouteWorkshop.*;
 
 final class RoutePages {
-    private static final int FIRST_PAGE = 129, LAST_PAGE = 178;
+    private static final int FIRST_PAGE = 129, LAST_PAGE = 184;
     static final List<String> LAST = List.of("practice/draw", "practice/chain", "practice/step",
             "trek/opal", "trek/silver", "trek/tide",
             "review/clear", "review/again", "review/clean", "review/overworld", "review/nether", "review/end",
@@ -32,7 +32,9 @@ final class RoutePages {
             "field_temper/sample", "field_temper/defeat", "field_temper/complete",
             "field_temper/overworld", "field_temper/nether", "field_temper/end",
             "mineral_step/first", "mineral_step/dawn", "mineral_step/ember",
-            "mineral_step/tide", "mineral_step/complete", "mineral_step/follow_up");
+            "mineral_step/tide", "mineral_step/complete", "mineral_step/follow_up",
+            "listening_guard/ready", "listening_guard/deflect", "listening_guard/answer",
+            "listening_guard/night", "listening_guard/sidestep", "listening_guard/steadfast");
     private final JsonObject pages = new JsonObject();
     private final JsonObject quests = new JsonObject();
     private final String locale = System.getProperty("absmod.testLocale");
@@ -56,7 +58,7 @@ final class RoutePages {
     }
 
     static void click(Minecraft mc, String key) {
-        if (key.equals("chapter.6")) {
+        if (key.equals("chapter.6") || key.equals("chapter.12")) {
             var board = (CommissionScreen) mc.screen;
             check(board.mouseClicked(board.getGuiLeft() + 281, board.getGuiTop() + 37, 0), "next tab group");
             board.mouseReleased(board.getGuiLeft() + 281, board.getGuiTop() + 37, 0);

@@ -1,5 +1,6 @@
 package com.abyssredemption.absmod.mixin.client;
 
+import com.abyssredemption.absmod.client.ListeningGuardView;
 import com.abyssredemption.absmod.client.animation.*;
 import com.abyssredemption.absmod.item.MeowBladeItem;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -32,6 +33,7 @@ public abstract class BladeFirstPersonMixin {
         var client=net.minecraft.client.Minecraft.getInstance();
         if(player.isUsingItem() || client.screen!=null || client.gameMode==null || client.gameMode.isDestroying()) { return; }
         if(pose==null && !com.abyssredemption.absmod.client.BladeCombatClient.isAvailable()) { return; }
+        if (pose == null) pose = ListeningGuardView.pose(player, item, partial);
         stack.pushPose();
         // Attack cooldown and durability updates lower the vanilla hand as if re-equipping.
         // Blend that offset out only for this blade's pose. Real swaps retain vanilla lowering.

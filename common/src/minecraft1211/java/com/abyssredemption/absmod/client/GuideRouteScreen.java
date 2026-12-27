@@ -72,6 +72,11 @@ public final class GuideRouteScreen extends Screen {
         var search = addRenderableWidget(TemperingScreen.button(left + span - 78, top + 4, 68, 19,
                 Component.translatable("guide.absmod.index.open"), b -> session.open(book)));
         search.setTooltip(Tooltip.create(Component.translatable("guide.absmod.index.shortcut")));
+        if (span >= 260) {
+            var journal = addRenderableWidget(TemperingScreen.button(left + span - 150, top + 4, 68, 19,
+                    GuideJournalScreen.text("open"), b -> session.journal(book)));
+            journal.setTooltip(Tooltip.create(GuideJournalScreen.text("shortcut")));
+        }
         int tileWidth = (span - 20 - 4 * (columns - 1)) / columns;
         tiles = new Tile[Math.min(capacity, count - offset)];
         recipes = new Button[tiles.length];
@@ -139,6 +144,27 @@ public final class GuideRouteScreen extends Screen {
         minecraft.setScreen(book);
     }
 
+    /** Preserve both the step and its focused control when returning from the reading journal. */
+    Runnable resumeAfterJournal() {
+        var focus = getFocused();
+        int row = focusIndex();
+        boolean link = trial != null && focus == trial;
+        boolean card = focus != null && row >= offset && row - offset < recipes.length && focus == recipes[row - offset];
+        if (focus instanceof Tile || link || card) {
+            if (position.detail) position.step = row;
+            else if (position.topic != row) {
+                position.topic = row;
+                position.step = 0;
+            }
+        }
+        return () -> {
+            minecraft.setScreen(this);
+            if (link && trial != null) setFocused(trial);
+            if (card && row >= offset && row - offset < recipes.length && recipes[row - offset] != null)
+                setFocused(recipes[row - offset]);
+        };
+    }
+
     private void reopen() {
         minecraft.setScreen(new GuideRouteScreen(book, session, position, fromIndex));
     }
@@ -183,6 +209,7 @@ public final class GuideRouteScreen extends Screen {
     }
 
     @Override public boolean keyPressed(int key, int scanCode, int modifiers) {
+        if (session.journalShortcut(book, key, scanCode, modifiers)) return true;
         if (key == GLFW.GLFW_KEY_F && hasControlDown()) {
             session.open(book);
             return true;
@@ -233,7 +260,7 @@ public final class GuideRouteScreen extends Screen {
         renderTransparentBackground(g);
         TemperingScreen.panel(g, left, top, span, bottom - top + 29, PLUM, PAPER);
         g.fill(left + 1, top + 1, left + span - 1, top + 26, TINT);
-        draw(g, position.detail ? routes.get(position.topic).name() : title, left + 11, top + 10, span - 94, INK);
+        draw(g, position.detail ? routes.get(position.topic).name() : title, left + 11, top + 10, span - (span >= 260 ? 166 : 94), INK);
         var prompt = trial != null ? text("trial_prompt")
                 : hasCards ? GuideRecipeScreen.text("prompt") : text(position.detail ? "choose_step" : "choose_topic");
         draw(g, prompt, left + 11, top + 32, span - 22, PLUM);

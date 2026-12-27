@@ -79,7 +79,7 @@ public final class FieldGuideItem extends WrittenBookItem {
         } else if (guardians) {
             pages.addAll(com.abyssredemption.absmod.boss.GuardianJournal.pages(player));
         } else {
-            for (int i = 1; i <= 178; ++i)
+            for (int i = 1; i <= com.abyssredemption.absmod.commission.JourneyLog.LAST_GUIDE_PAGE; ++i)
                 pages.add(Filterable.passThrough(Component.translatable("guide.absmod.page." + i)));
         }
         var title = expeditions ? "异界远征" : landmarks ? "六境拾珍" : guardians ? "樱境九守" : "猫咪观察手册";

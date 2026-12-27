@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/listening_guard/ready",
+  "display": {
+    "icon": {
+      "id": "absmod:meow_blade"
+    },
+    "title": {
+      "translate": "advancement.absmod.listening_guard.answer.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.listening_guard.answer.description"
+    },
+    "frame": "challenge",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

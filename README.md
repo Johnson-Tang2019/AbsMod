@@ -2,7 +2,15 @@
 
 English | [简体中文](README.zh-CN.md)
 
-**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 178 pages plus five journals for guardians (33 pages), landmarks (15), expeditions (22), patrols (6) and trial scores (8). The optional FTB pack contains 271 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
+**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 184 pages plus five journals for guardians (33 pages), landmarks (15), expeditions (22), patrols (6) and trial scores (8). The optional FTB pack contains 277 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
+
+## 0.32.0 · Listening Guard
+
+A Temper I or higher normal Meow Blade can turn a close melee hit. Empty your offhand, stop attacking, stand on dry ground and **tap use** just before the hit. Face the attacker. You still take 55% of the damage left after armor. You have three seconds to defeat that attacker with your original blade. A new guard replaces the opportunity.
+
+Try two parries in ten seconds, or combine a step and a guard under the night sky. Open the guide and press **Ctrl+J** for Field Notes. Pick Guard, then use keys 1–6 for pages 179–184. Use the guide with paper in your offhand to track your own marks.
+
+[In-game captures](art/validation/0.32/README.md) · [Conditions](docs/LISTENING_GUARD.md) · [Field tests](docs/LISTENING_GUARD_FIELD.md)
 
 ## 0.31.0 · Mineral Steps
 

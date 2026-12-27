@@ -32,7 +32,7 @@ class QuestUpdateTest(unittest.TestCase):
         updated, changed = plan(previous)
         self.assertEqual(changed, {})
         self.assertEqual(updated["quests"][:191], old_rows)
-        self.assertEqual(len(updated["quests"]), 271)
+        self.assertEqual(len(updated["quests"]), 277)
         self.assertEqual(sum(len(q.get("dependencies", [])) for q in old_rows), 158)
         self.assertTrue(all(row["optional"] and row["tasks"][0]["advancement"].startswith(
             "absmod:progression/tempering/") for row in updated["quests"][191:199]))
@@ -90,12 +90,27 @@ class QuestUpdateTest(unittest.TestCase):
         self.assertEqual(aliases, {})
         self.assertEqual(updated["quests"][:265], previous["quests"])
         names = ("first", "dawn", "ember", "tide", "complete", "follow_up")
-        for i, (row, key) in enumerate(zip(updated["quests"][265:], names, strict=True), 0x93):
+        for i, (row, key) in enumerate(zip(updated["quests"][265:271], names, strict=True), 0x93):
             self.assertEqual(row["id"], f"56D0715C110000{i:02X}")
             self.assertTrue(row["optional"] and not row.get("dependencies") and not row["rewards"])
             task, = row["tasks"]
             self.assertEqual(task["id"], f"56D0715C220000{i:02X}")
             self.assertEqual(task["advancement"], "absmod:progression/mineral_step/" + key)
+        self.assertEqual(plan(updated), (updated, {}))
+
+    def test_listening_guard_appends_only(self):
+        previous = deepcopy(self.main)
+        previous["quests"] = previous["quests"][:271]
+        updated, aliases = plan(previous)
+        self.assertEqual(aliases, {})
+        self.assertEqual(updated["quests"][:271], previous["quests"])
+        names = ("ready", "deflect", "answer", "night", "sidestep", "steadfast")
+        for i, (row, key) in enumerate(zip(updated["quests"][271:], names, strict=True), 0x99):
+            self.assertEqual(row["id"], f"56D0715C110000{i:02X}")
+            self.assertTrue(row["optional"] and not row.get("dependencies") and not row["rewards"])
+            task, = row["tasks"]
+            self.assertEqual(task["id"], f"56D0715C220000{i:02X}")
+            self.assertEqual(task["advancement"], "absmod:progression/listening_guard/" + key)
         self.assertEqual(plan(updated), (updated, {}))
 
     def test_reviews_append_without_rewriting_personal_routes(self):

@@ -96,7 +96,17 @@ public final class JourneyLog {
                     row("mineral_step/ember", "absmod:ember_silver_ingot", 175),
                     row("mineral_step/tide", "absmod:star_tide_crystal", 176),
                     row("mineral_step/complete", "absmod:aurora_geode", 177),
-                    row("mineral_step/follow_up", "absmod:meow_blade", 178)));
+                    row("mineral_step/follow_up", "absmod:meow_blade", 178)),
+            List.of(row("listening_guard/ready", "absmod:meow_blade", 179),
+                    row("listening_guard/deflect", "minecraft:iron_chestplate", 180),
+                    row("listening_guard/answer", "absmod:meow_blade", 181),
+                    row("listening_guard/night", "minecraft:clock", 182),
+                    row("listening_guard/sidestep", "absmod:dawn_opal", 183),
+                    row("listening_guard/steadfast", "absmod:ember_honing_file", 184)));
+
+    /** Personal entries occupy the back of the guide, including any newly appended chapter. */
+    public static final int LAST_GUIDE_PAGE = PAGES.stream()
+            .flatMap(List::stream).mapToInt(Entry::page).max().orElseThrow();
 
     static Status status(ServerPlayer player, ResourceLocation id) {
         var holder = player.server.getAdvancements().get(id);

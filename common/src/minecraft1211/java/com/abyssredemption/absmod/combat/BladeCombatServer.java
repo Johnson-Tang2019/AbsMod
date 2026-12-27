@@ -73,6 +73,12 @@ public final class BladeCombatServer {
         return state != null && state.heavyPending;
     }
 
+    /** Inspect the bound press without advancing the attack clock or expiring input. */
+    public boolean attacking(ServerPlayer player) {
+        var state = players.get(player.getUUID());
+        return state != null && (state.weapon != null || state.heavyPending);
+    }
+
     public void enable(ServerPlayer player, boolean enabled) {
         State state = players.computeIfAbsent(player.getUUID(), id -> new State());
         state.tracing = enabled;
@@ -151,6 +157,7 @@ public final class BladeCombatServer {
             || !(player.getMainHandItem().getItem() instanceof MeowBladeItem blade)
             || blade.stage().route()!=com.abyssredemption.absmod.item.BladeRoute.DARK)return;
         endPractice(player, "leave");
+        com.abyssredemption.absmod.growth.ListeningGuard.cancel(player);
         state.heavyPending = true;
         state.heavyAt = tick + BladeTiming.WINDUP_TICKS;
         state.nextHeavy = tick + BladeTiming.COOLDOWN_TICKS;
@@ -203,6 +210,7 @@ public final class BladeCombatServer {
             state.slot = payload.slot();
         }
         if (!sameWeapon(player, state)) { state.session.stop(); }
+        else if (newEpoch) com.abyssredemption.absmod.growth.ListeningGuard.cancel(player);
     }
 
     public void tick(MinecraftServer server) {

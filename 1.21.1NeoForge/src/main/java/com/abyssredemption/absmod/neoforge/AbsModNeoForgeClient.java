@@ -94,6 +94,7 @@ public final class AbsModNeoForgeClient {
         ClientPayloadBridge.practice = p -> practice.accept(Minecraft.getInstance(), p);
         ClientPayloadBridge.practiceClick = practice::click;
         com.abyssredemption.absmod.neoforge.client.MineralStepEvents.register(bus);
+        new com.abyssredemption.absmod.neoforge.client.ListeningGuardClient();
         ClientPayloadBridge.fieldTemper = (payload, connection) -> {
             var mc = Minecraft.getInstance();
             var current = mc.getConnection();

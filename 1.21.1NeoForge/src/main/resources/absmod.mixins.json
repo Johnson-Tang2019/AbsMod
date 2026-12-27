@@ -10,6 +10,7 @@
     "ResonancePlayerStorageMixin",
     "ServerStorageAccessor",
     "MiningStateAccessor",
+    "GuardDamageAccessor",
     "LivingDamageMixin",
     "ServerAttackPacketMixin",
     "BladeDurabilityMixin",

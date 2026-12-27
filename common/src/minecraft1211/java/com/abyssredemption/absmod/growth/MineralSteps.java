@@ -114,7 +114,7 @@ public final class MineralSteps {
         return player.server.overworld().getGameTime();
     }
 
-    private static int cooldown(ServerPlayer player) {
+    static int cooldown(ServerPlayer player) {
         var data = player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
         return MineralStepRules.cooldown(data.getLong(READY), now(player));
     }
@@ -157,14 +157,14 @@ public final class MineralSteps {
         }
     }
 
-    private static boolean busy(ServerPlayer player) {
+    static boolean busy(ServerPlayer player) {
         var mining = (MiningStateAccessor) player.gameMode;
         return player.containerMenu != player.inventoryMenu || !player.inventoryMenu.getCarried().isEmpty()
                 || player.isUsingItem() || mining.absmod$isMining() || mining.absmod$hasDelayedBreak()
                 || BladePractice.snapshot(player) != null || windingUp.test(player) || WeaponPaths.busy(player);
     }
 
-    private static boolean grounded(ServerPlayer player) {
+    static boolean grounded(ServerPlayer player) {
         return player.onGround() && !player.isShiftKeyDown() && player.fallDistance <= 0
                 && player.getDeltaMovement().y <= .08
                 && player.getCamera() == player && !player.isSleeping() && !player.isPassenger() && !player.isVehicle()
@@ -223,6 +223,7 @@ public final class MineralSteps {
         var saved = root.getCompound(Player.PERSISTED_NBT_TAG);
         saved.putLong(READY, now(player) + COOLDOWN_TICKS);
         root.put(Player.PERSISTED_NBT_TAG, saved);
+        ListeningGuard.stepped(player, weapon);
         StepPursuit.start(player, weapon, mode);
         player.setDeltaMovement(motion.x(), motion.lift() == 0 ? player.getDeltaMovement().y : motion.lift(), motion.z());
         player.hasImpulse = true;

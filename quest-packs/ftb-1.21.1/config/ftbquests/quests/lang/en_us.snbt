@@ -2017,5 +2017,47 @@
     "Weaken a hostile target that grants mastery. Tap X on land, then earn a mastery kill within 3s with that same weapon.",
     "Fire arrows or rounds after stepping. Keep the weapon in hand, stay in the same dimension and keep your form.",
     "The step deals no damage or extra mastery. One form is enough. Guns are optional. Guide p. 178."
+  ],
+  "quest.56D0715C11000099.title": "Listening Guard · Listen",
+  "quest.56D0715C11000099.quest_desc": [
+    "Temper a normal Meow Blade to I or higher. Hold the real blade in your main hand with an empty offhand.",
+    "In Survival or Adventure, leave the arena and drills. Stand on dry land. Release sneak and attack.",
+    "Tap use in air. Look for the pink bar. Each guard lasts 6 ticks and starts a 2 s cooldown even on a miss.",
+    "Release before tapping again. Dark blades and echoes do not work. Sneak-use still summons the spirit.",
+    "Read the guide with an empty offhand. Press Ctrl+J and open Guard."
+  ],
+  "quest.56D0715C1100009A.title": "Listening Guard · Turn a Blow",
+  "quest.56D0715C1100009A.quest_desc": [
+    "Put on armor and heal first. Lure one zombie close. Face it within 60 degrees either side, in clear sight.",
+    "Tap use just before its melee hit within 3.5 blocks. Do not attack, step or switch before impact.",
+    "One parry cuts post-armor damage by 45%. You still take damage and knockback. Lose health or absorption to qualify.",
+    "Shots, explosions, players, pets and recognized bosses do not count."
+  ],
+  "quest.56D0715C1100009B.title": "Listening Guard · Riposte",
+  "quest.56D0715C1100009B.quest_desc": [
+    "First parry a melee hit. When the blue timer appears, stay on the same slot and blade.",
+    "Within 3 s, personally finish the same attacker with a mastery kill. Try weakening it beforehand.",
+    "Use your normal attack. No automatic counter. A fresh guard replaces your target.",
+    "No thorns, pets, falls, sweeps or assists. See p. 181."
+  ],
+  "quest.56D0715C1100009C.title": "Listening Guard · Moonrise",
+  "quest.56D0715C1100009C.quest_desc": [
+    "Hold a Temper I+ normal Meow Blade, with an empty offhand. Wait outside in the Overworld.",
+    "Move clear of roofs and branches. Parry under open sky between ticks 13000 and 22999. See p. 180.",
+    "Time and sky are checked at impact. No kill needed. Daytime storms, the Nether and the End do not count."
+  ],
+  "quest.56D0715C1100009D.title": "Listening Guard · Step In",
+  "quest.56D0715C1100009D.quest_desc": [
+    "Finish a field trial. Stand and use your guide with an Ember Honing File offhand. Choose a step on p. 173.",
+    "Empty offhand. Hold a Temper I+ normal Meow Blade. Step with X. Try Dawn to line up your foe.",
+    "Keep that slot and blade. Wait 6 ticks, land and tap use. Parry on ticks 6 through 59, counting the step as 0.",
+    "Only impact time matters. No pursuit kill needed."
+  ],
+  "quest.56D0715C1100009E.title": "Listening Guard · Twice",
+  "quest.56D0715C1100009E.quest_desc": [
+    "Make two successful guards in a row within 10 s, using the same blade and slot. The same foe works.",
+    "Parry a zombie, back up and wait for the 2 s cooldown. Stand and tap use just before its next hit.",
+    "Missing, breaking stance or changing slot or blade resets the run. Death, travel across dimensions or logout also resets it.",
+    "An early tap on cooldown is safe. No kill needed. A team mark cannot replace your own parries."
   ]
 }

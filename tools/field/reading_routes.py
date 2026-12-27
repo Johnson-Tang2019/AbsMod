@@ -45,6 +45,12 @@ def check_routes(base, log, save, owner):
     check(re.findall(r"(?m)^READ_TRIAL .*$", log) == trial, "Missing or unexpected survey trial check")
     if not earlier:
         shots[-3:-3] = ["09-trial", "10-trial-guide"]
+    _, tabs = layout(packaged, archived=True)
+    if tabs >= 13:
+        shots[1:1] = ["11-notes", "12-guard"]
+        check(re.findall(r"(?m)^READ_JOURNAL .*$", log) == [
+            f"READ_JOURNAL chapters={tabs} keys=184,183 mouse=179 prior=1 return=true"
+        ], "Missing journal navigation")
     return "topics=8 steps=48 unique=47 side=4", shots
 
 
@@ -55,7 +61,8 @@ def check_profile(base, jar, *, archived=False):
     check(not jar or manifest.get(jar.name) == run.digest(jar), "Wrong candidate")
     earlier = archived and packaged.name.startswith(("absmod-neoforge-0.28.", "absmod-neoforge-0.29."))
     previous = archived and packaged.name.startswith("absmod-neoforge-0.30.")
-    expected = (166, 10) if earlier else (172, 11) if previous else (LAST_PAGE, TAB_COUNT)
+    steps = archived and packaged.name.startswith("absmod-neoforge-0.31.")
+    expected = (166, 10) if earlier else (172, 11) if previous else (178, 12) if steps else (LAST_PAGE, TAB_COUNT)
     check(layout(packaged, archived=archived) == expected, "Wrong handbook for this route session")
 
 

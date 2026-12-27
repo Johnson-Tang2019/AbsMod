@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/tempering/rank_1",
+  "display": {
+    "icon": {
+      "id": "absmod:meow_blade"
+    },
+    "title": {
+      "translate": "advancement.absmod.listening_guard.ready.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.listening_guard.ready.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
