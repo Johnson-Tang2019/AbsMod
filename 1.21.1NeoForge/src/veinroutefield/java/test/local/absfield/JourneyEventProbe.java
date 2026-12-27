@@ -47,14 +47,14 @@ final class JourneyEventProbe {
     static void verify(ServerPlayer player, boolean reopen) {
         var entries = JourneyLog.PAGES.stream().flatMap(List::stream).map(JourneyLog.Entry::advancement).toList();
         var goals = RouteRun.MARKS.stream().map(name -> key("progression/survey/" + name)).toList();
-        check(JourneyLog.PAGES.size() == 9 && JourneyLog.PAGES.stream().allMatch(page -> page.size() == 6)
-                && entries.size() == 54 && entries.stream().distinct().count() == 54
+        check(JourneyLog.PAGES.size() == 10 && JourneyLog.PAGES.stream().allMatch(page -> page.size() == 6)
+                && entries.size() == 60 && entries.stream().distinct().count() == 60
                 && entries.subList(24, 36).equals(goals), "missing, misplaced or duplicate personal milestones");
         for (int i = 0; i < RoutePages.LAST.size(); ++i) {
             var id = key("progression/" + RoutePages.LAST.get(i));
             var entry = JourneyLog.PAGES.get(6 + i / 6).get(i % 6);
             var advancement = player.server.getAdvancements().get(id);
-            check(entry.advancement().equals(id) && entry.page() == 141 + i && advancement != null
+            check(entry.advancement().equals(id) && entry.page() == RoutePages.targetPage(i) && advancement != null
                     && !player.getAdvancements().getOrStartProgress(advancement).isDone(), "unexpected new stamp " + id);
         }
         check(NATIVE.equals(NOTICES), "different native grants and notifications " + NATIVE + " vs " + NOTICES);

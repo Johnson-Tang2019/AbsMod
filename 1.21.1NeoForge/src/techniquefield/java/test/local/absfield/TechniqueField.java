@@ -52,7 +52,8 @@ public final class TechniqueField {
     private final Map<UUID, Double> origins = new HashMap<>();
     private final Set<UUID> bullets = new HashSet<>();
     private int age, bladeHits, controlHits, arrows, direct, gunEvents, shots;
-    private boolean launched, done;
+    private final boolean encore = Boolean.getBoolean("absmod.encore");
+    private boolean launched, done, reading;
     private String photo;
     private Husk target;
     private AbstractArrow lastArrow;
@@ -101,7 +102,7 @@ public final class TechniqueField {
         launched = true;
         mc.options.pauseOnLostFocus = false;
         mc.getWindow().setFramerateLimit(60);
-        mc.getWindow().setWindowed(1080, 720);
+        mc.getWindow().setWindowed(encore ? 960 : 1080, 720);
         mc.options.tutorialStep = net.minecraft.client.tutorial.TutorialSteps.NONE;
         mc.createWorldOpenFlows().createFreshLevel(world,
                 new LevelSettings(world, GameType.SURVIVAL, false, Difficulty.EASY, false, new GameRules(),
@@ -116,7 +117,7 @@ public final class TechniqueField {
 
     private void setup(ServerPlayer player) {
         var level = player.serverLevel();
-        for (var pos : BlockPos.betweenClosed(-8, Y-1, -10, 8, Y-1, 32))
+        for (var pos : BlockPos.betweenClosed(-8, Y-1, -10, 8, Y-1, encore ? 38 : 32))
             level.setBlockAndUpdate(pos, Blocks.SMOOTH_QUARTZ.defaultBlockState());
         level.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false, player.server);
         move(player, .5);
@@ -274,21 +275,86 @@ public final class TechniqueField {
                 }).join();
             }
             case 602 -> {
+                if (!guns) return;
                 inspect(player, "three", 23);
                 check(bullets.size() == 3 && gunEvents > bullets.size(), "missing split Tacz hits");
             }
             case 663 -> {
+                if (!guns) return;
                 inspect(player, "gun", 31);
                 check(bullets.size() == 7, "wrong bullet count");
             }
         }
         if (guns && ((t >= 580 && t < 598 && shots < 3) || (t >= 632 && t < 651 && shots < 7))
                 && TechniqueGun.fire(me)) shots++;
-        if (t == (guns ? 689 : 547)) {
+        if (encore) {
+            int after = t - (guns ? 689 : 547);
+            switch (after) {
+                case 0 -> {
+                    // Replay a passed bow trial at a longer distance. Only this shot can earn the rematch.
+                    server.submit(() -> {
+                        verifyRecords(player, false);
+                        move(player, .5);
+                        target.moveTo(.5, Y, 34.5, 180, 0);
+                    }).join();
+                    bag.selected = 2;
+                }
+                case 14 -> {
+                    me.setYRot(0);
+                    me.setXRot(-5);
+                }
+                case 26 -> use(mc, true);
+                case 51 -> release(mc, true);
+                case 84 -> {
+                    check(arrows == 4, "new distance failed");
+                    inspect(player, "rematch", guns ? 31 : 23);
+                    server.submit(() -> verifyRecords(player, true)).join();
+                }
+                case 93 -> reading = true;
+            }
+        } else if (t == (guns ? 689 : 547)) {
             done = true;
             System.out.println("FIELD_PASS technique guns=" + guns + " shots=" + shots);
             mc.stop();
         }
+    }
+
+    private void verifyRecords(ServerPlayer player, boolean replay) {
+        var data = player.getPersistentData().getCompound(net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG)
+                .getCompound("absmod:technique_records");
+        check(data.size() == (guns ? 4 : 3), "wrong record count");
+        for (var name : TRIALS.subList(0, guns ? 4 : 3)) {
+            var row = data.getCompound(name);
+            boolean again = name.equals("bow") && replay;
+            check(row.size() == 5 && row.getInt("count") == (again ? 2 : 1), "bad record " + name);
+            int score = row.getInt("last");
+            check(row.getInt("best") == score && row.getInt("previous") == (again ? 27 : -1)
+                    && row.getInt("prior_best") == (again ? 27 : -1), "bad best " + name);
+            check(switch (name) {
+                case "blade" -> score > 0 && score <= 40;
+                case "bow" -> score == (again ? 34 : 27);
+                case "staff" -> score >= 4;
+                case "gun" -> score >= 0 && score <= 20;
+                default -> false;
+            }, "bad score " + name + "/" + score);
+            System.out.println("ENCORE_SCORE " + name + " count=" + row.getInt("count") + " best=" + score);
+        }
+        var file = ServerQuestFile.INSTANCE;
+        var team = file.getTeamData(player).orElseThrow();
+        int personal = 0, ftb = 0, index = 0;
+        for (var id : List.of("start", "repeat", "blade", "bow", "staff", "relay")) {
+            var key = Petalweaver.id("progression/technique_encore/" + id);
+            var goal = player.server.getAdvancements().get(key);
+            if (player.getAdvancements().getOrStartProgress(goal).isDone()) personal |= 1 << index;
+            var quest = file.getQuest(0x56D0715C11000087L + index);
+            if (team.isCompleted(quest)) ftb |= 1 << index;
+            index++;
+        }
+        var stats = com.abyssredemption.absmod.combat.TechniqueRecords.snapshot(player);
+        int active = stats.active().size();
+        check(active == (guns ? 1 : 0) + (replay ? 1 : 0), "bad relay reset " + active);
+        System.out.println("ENCORE_STATE replay=" + replay + " personal=" + personal + " ftb=" + ftb + " active=" + active);
+        check(personal == (replay ? 63 : 53) && personal == ftb, "wrong personal records or FTB");
     }
 
     private void frame(RenderFrameEvent.Post event) {
@@ -303,6 +369,16 @@ public final class TechniqueField {
         var mc = Minecraft.getInstance();
         try {
             if (!launched && mc.screen instanceof TitleScreen) start(mc);
+            if (reading && !done && mc.player != null && mc.level != null) {
+                var owner = mc.getSingleplayerServer().getPlayerList().getPlayer(mc.player.getUUID());
+                check(owner != null, "lost player before reading scores");
+                if (TechniqueBookProbe.tick(mc, owner)) {
+                    done = true;
+                    System.out.println("FIELD_PASS technique guns=" + guns + " shots=" + shots);
+                    mc.stop();
+                }
+                return;
+            }
             if (!launched || done || mc.level == null || mc.player == null || mc.screen != null
                     || mc.getOverlay() != null || mc.gameMode == null) return;
             var player = mc.getSingleplayerServer().getPlayerList().getPlayer(mc.player.getUUID());

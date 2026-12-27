@@ -5,7 +5,9 @@ import com.abyssredemption.absmod.growth.SupplyPlan;
 import com.abyssredemption.absmod.network.ClientPayloadBridge;
 import com.abyssredemption.absmod.network.JourneyPinPayload;
 import com.abyssredemption.absmod.network.PatrolJournalPayload;
+import com.abyssredemption.absmod.network.TechniqueJournalPayload;
 import com.abyssredemption.absmod.survey.PatrolJournal;
+import com.abyssredemption.absmod.combat.TechniqueJournal;
 import java.util.Map;
 import java.util.WeakHashMap;
 import net.minecraft.network.chat.Component;
@@ -28,6 +30,7 @@ public final class JourneyPinBridge {
 
     public JourneyPinBridge(IEventBus modBus) {
         PatrolJournal.bind(PacketDistributor::sendToPlayer);
+        TechniqueJournal.bind(PacketDistributor::sendToPlayer);
         modBus.addListener(this::payloads);
         NeoForge.EVENT_BUS.addListener(this::tick);
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerRespawnEvent event) -> sent.remove(event.getEntity()));
@@ -40,6 +43,8 @@ public final class JourneyPinBridge {
                 (payload, context) -> ClientPayloadBridge.pin.accept(payload));
         event.registrar("1").playToClient(PatrolJournalPayload.TYPE, PatrolJournalPayload.CODEC,
                 (payload, context) -> ClientPayloadBridge.patrol.accept(payload));
+        event.registrar("1").playToClient(TechniqueJournalPayload.TYPE, TechniqueJournalPayload.CODEC,
+                (payload, context) -> ClientPayloadBridge.techniqueJournal.accept(payload));
     }
 
     private void tick(PlayerTickEvent.Post event) {

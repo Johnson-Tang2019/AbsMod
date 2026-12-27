@@ -23,7 +23,7 @@ def verify(base: Path, jar: Path | None, *, archived=False, compact=False):
     package, = (base / "mods").glob("absmod-neoforge-*.jar")
     last, tabs = layout(package, archived=archived)
     screens = sorted((base / "screenshots").glob("*.png"))
-    count = {7: 25, 8: 29, TAB_COUNT: 31}.get(tabs, 20)
+    count = {7: 25, 8: 29, 9: 31, TAB_COUNT: 33}.get(tabs, 20)
     check(len(screens) == count and all(p.stat().st_size > 5000 for p in screens),
           "Missing board photographs")
     if tabs == 7:
@@ -31,9 +31,9 @@ def verify(base: Path, jar: Path | None, *, archived=False, compact=False):
               == [(str(i), str(10 + 40 * i)) for i in range(7)], "Missing or misplaced chapter tabs")
     if tabs >= 8:
         locale = viewport(log, compact=compact)
-        width, step = (29, 31) if tabs == TAB_COUNT else (31, 35)
+        left, width, step = {8: (10, 31, 35), 9: (10, 29, 31), 10: (9, 27, 28)}[tabs]
         widths = re.findall(rf"(?m)^BOARD_CHAPTER index=(\d+) x=(\d+) width={width} text=(\d+) inner=25 scale=([.\d]+)$", log)
-        check([(int(i), int(x)) for i, x, _, _ in widths] == [(i, 10 + step * i) for i in range(tabs)],
+        check([(int(i), int(x)) for i, x, _, _ in widths] == [(i, left + step * i) for i in range(tabs)],
               "Missing or misplaced chapter tabs")
         for i, _, text, scale in widths:
             pixels = int(text)
@@ -42,7 +42,9 @@ def verify(base: Path, jar: Path | None, *, archived=False, compact=False):
         print("BOARD_WIDTHS", locale, [int(v[2]) for v in widths], flush=True)
         check({s.stem for s in screens} >= {"26-solo", "27-solo-clear", "28-solo-clean", "29-solo-end"},
               "Missing solo review screens")
-    if tabs == TAB_COUNT:
+    if tabs >= 10:
+        check({s.stem for s in screens} >= {"32-encore", "33-encore-relay"}, "Missing rematch tab or excerpt")
+    if tabs >= 9:
         check({s.stem for s in screens} >= {"30-patrol", "31-patrol-complete"},
               "Missing patrol tab and its final excerpt")
     if tabs >= 7:

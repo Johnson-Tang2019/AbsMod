@@ -1,5 +1,11 @@
 # Ab's Mod quest export / 任务导出
 
+## 0.27.0 · 259 + 31
+
+尾号 `87–8C` 为六项独立选做。先合并主章和两份语言表。主手手册、副手羽毛可看个人复试成绩，旧四试通关保留。
+
+Merge the main chapter and both language tables. Six optional goals use suffixes `87–8C`. Read your scores with the guide and a feather. Earlier trial wins are retained.
+
 ## 0.26.0 · 253 + 31
 
 合并两份语言表。三色调谐任务 `71–74` 新增本人选色步骤。队伍进度不能代替个人调谐。

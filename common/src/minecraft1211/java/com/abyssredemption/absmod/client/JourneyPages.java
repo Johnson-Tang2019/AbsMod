@@ -20,7 +20,7 @@ final class JourneyPages {
     private final CommissionMenu menu;
     private final Font font;
     private final Button[] chapters = new Button[JourneyLog.PAGES.size()];
-    private static final int TAB_STEP = 31, TAB_WIDTH = 29;
+    private static final int TAB_LEFT = 9, TAB_STEP = 28, TAB_WIDTH = 27;
     private final Line[] entries = new Line[6];
     private final Pin[] pins = new Pin[entries.length];
     private final Button toggle, back;
@@ -40,7 +40,7 @@ final class JourneyPages {
         add.accept(toggle);
         for (int i = 0; i < chapters.length; i++) {
             int index = i;
-            chapters[i] = new Chapter(x + 10 + i * TAB_STEP, y + 28, index,
+            chapters[i] = new Chapter(x + TAB_LEFT + i * TAB_STEP, y + 28, index,
                     text("chapter." + i), button -> {
                         page = index;
                         detail = -1;
@@ -88,7 +88,7 @@ final class JourneyPages {
     }
 
     void labels(GuiGraphics g) {
-        int start = 10 + page * TAB_STEP;
+        int start = TAB_LEFT + page * TAB_STEP;
         g.fill(start + 4, 46, start + TAB_WIDTH - 4, 48, PLUM);
         int earned = 0, available = 0;
         for (int i = 0; i < chapters.length; i++) {
@@ -127,7 +127,7 @@ final class JourneyPages {
         mc.gameMode.handleInventoryButtonClick(menu.containerId, menu.pinAction(page, index));
     }
 
-    /** Nine tabs retain the previous 25-pixel text area without touching adjacent hit boxes. */
+    /** Ten separate tab buttons keep the 25-pixel text area with a one-pixel inset on each side. */
     private final class Chapter extends Button {
         private final int index;
 
@@ -141,7 +141,7 @@ final class JourneyPages {
             boolean hover = isHoveredOrFocused();
             TemperingScreen.panel(g, getX(), getY(), width, height, hover ? INK : selected ? PLUM : RIM,
                     selected ? PLUM : hover ? 0xFFFFD1E2 : 0xFFFFE8EF);
-            TemperingScreen.fit(g, font, getMessage(), getX() + 2, getY() + 5, width - 4,
+            TemperingScreen.fit(g, font, getMessage(), getX() + 1, getY() + 5, width - 2,
                     selected ? 0xFFFFFFFF : INK, true);
         }
     }

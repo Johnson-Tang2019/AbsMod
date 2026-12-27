@@ -85,14 +85,14 @@ def verify(jar, baseline=None, previous=None):
                                      for old, new in ALIASES.items()), "Unexpected legacy ID mapping")
     chapter = read(QUESTS / "chapters/absmod_progression.snbt")
     entries = chapter["quests"]
-    check(len(entries) == 253, "Unexpected chapter size")
+    check(len(entries) == 259, "Unexpected chapter size")
     if previous:
         old = remap(read_table(previous), ALIASES)
         check(old["id"] == chapter["id"], "Unexpected chapter ID")
         if len(old["quests"]) == len(entries):
             check(comparable(old) == comparable(chapter), "Existing quest structure changed")
         else:
-            check(len(old["quests"]) in (175, 191, 199, 223, 235, 241, 247), "Unknown previous chapter size")
+            check(len(old["quests"]) in (175, 191, 199, 223, 235, 241, 247, 253), "Unknown previous chapter size")
             # FTB omits empty rewards, dependencies and count=1 when serializing an existing world.
             if len(old["quests"]) >= 191:
                 prefix = {**chapter, "quests": entries[:len(old["quests"])]}
@@ -103,7 +103,7 @@ def verify(jar, baseline=None, previous=None):
                         check(row.get(field) == old_row.get(field), (field, row["id"]))
     translations = {lang: read(QUESTS / "lang" / (lang + ".snbt")) for lang in LOCALES}
     verify_locales(chapter, translations)
-    check(len(translations["zh_cn"]) == 607, "Unexpected FTB language size")
+    check(len(translations["zh_cn"]) == 619, "Unexpected FTB language size")
     overlay = {lang: read(PORT / "src/main/language" / (lang + ".json")) for lang in LOCALES}
     check(overlay["zh_cn"].keys() == overlay["en_us"].keys(), "Unpaired language keys")
     all_ids, positions = set(), set()
@@ -130,7 +130,7 @@ def verify(jar, baseline=None, previous=None):
             check(re.fullmatch("[0-7][0-9A-F]{15}", key) and int(key, 16) > 1, "Invalid FTB ID: " + key)
             check(key not in all_ids, "Colliding quest object " + key)
             all_ids.add(key)
-    check(len(graph) == 284 and len(list(TopologicalSorter(graph).static_order())) == len(graph),
+    check(len(graph) == 290 and len(list(TopologicalSorter(graph).static_order())) == len(graph),
           "Missing FTB prerequisite or unexpected quest count")
     check(sum(len(row.get("dependencies", [])) for row in entries) == 181, "Changed main quest links")
     check(sum(map(len, graph.values())) == 219, "Changed combined quest links")
@@ -155,7 +155,7 @@ def verify(jar, baseline=None, previous=None):
             table = json.loads(archive.read("assets/absmod/lang/" + lang + ".json"))
             for key, value in overlay[lang].items():
                 check(table.get(key) == value and value.strip(), (lang, key))
-            for i in range(1, 161):
+            for i in range(1, 167):
                 check(table.get(f"guide.absmod.page.{i}"), (lang, i))
         for key in overlay["zh_cn"]:
             def parameters(lang):
@@ -237,6 +237,8 @@ def verify(jar, baseline=None, previous=None):
         })
         patrol = ("overworld", "nether", "end", "focus", "relay", "complete")
         additions.update({suffix: ("patrol/" + name, ()) for suffix, name in enumerate(patrol, 0x81)})
+        encore = ("start", "repeat", "blade", "bow", "staff", "relay")
+        additions.update({suffix: ("technique_encore/" + name, ()) for suffix, name in enumerate(encore, 0x87)})
         for entry, (suffix, (name, parents)) in zip(entries[199:], additions.items(), strict=True):
             key = "absmod:progression/" + name
             check(entry["id"] == f"56D0715C110000{suffix:02X}" and entry.get("optional")
@@ -264,7 +266,7 @@ def verify(jar, baseline=None, previous=None):
               "Missing enchantments")
         verify_release_classes(files)
         print(f"TRAILS_PACK_PASS quests={len(entries)} since_015={len(required)} expeditions={len(group)} tempering={len(expected)} "
-              f"journal=160 overlay={len(overlay['zh_cn'])} ftb_keys={len(translations['zh_cn'])} "
+              f"journal=166 overlay={len(overlay['zh_cn'])} ftb_keys={len(translations['zh_cn'])} "
               f"unchanged_images={len(baseline_images) if baseline else 'not compared'}")
 
 

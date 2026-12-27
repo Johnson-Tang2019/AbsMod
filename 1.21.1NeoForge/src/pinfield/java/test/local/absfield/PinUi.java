@@ -23,13 +23,13 @@ final class PinUi {
     private final Set<Integer> actions = new HashSet<>();
 
     static void checkLayout() {
-        check(JourneyLog.PAGES.size() == 9 && JourneyLog.PAGES.stream().allMatch(tab -> tab.size() == 6)
+        check(JourneyLog.PAGES.size() == 10 && JourneyLog.PAGES.stream().allMatch(tab -> tab.size() == 6)
                 && entry(SIGNAL).page() == 129 && entry(DRAW).page() == 141
                 && pin(SIGNAL).equals("absmod:progression/survey/signal")
                 && pin(OPAL).equals("absmod:progression/survey/opal")
                 && pin(DRAW).equals("absmod:progression/practice/draw"), "Missing journal targets");
-        for (int i = 1; i <= 160; ++i) label("guide.absmod.page." + i);
-        System.out.println("PIN_LAYOUT pages=160 stamps=54");
+        for (int i = 1; i <= 166; ++i) label("guide.absmod.page." + i);
+        System.out.println("PIN_LAYOUT pages=166 stamps=60");
     }
 
     private static Object field(Object object, String name) {
@@ -70,7 +70,7 @@ final class PinUi {
         }
         if (mc.screen instanceof CommissionScreen screen) {
             var menu = screen.getMenu();
-            for (int i = 0; i < 54; ++i)
+            for (int i = 0; i < 60; ++i)
                 check(menu.pinned(i / 6, i % 6) == (i == expected), "Wrong client pin " + i);
         }
     }
@@ -114,7 +114,7 @@ final class PinUi {
     }
 
     void tab(Minecraft mc, int page) {
-        int x = 24 + 31 * page;
+        int x = 22 + 28 * page;
         var screen = board(mc);
         check(button(screen, x, 37).getMessage().getString().equals(label("journey.absmod.chapter." + page)),
                 "Wrong chapter label " + page);

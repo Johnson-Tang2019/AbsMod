@@ -1666,7 +1666,8 @@
   "quest.56D0715C11000068.quest_desc": [
     "Outside the arena, pass any three of the blade, bow, staff and rifle trials. Try three cuts, a distant full draw and a lateral spell combo.",
     "Real hits count without a killing blow. Allies, targets marked for training and foes without AI do not qualify. Play across several encounters.",
-    "A team can share FTB tasks, but one player must complete three trials. The rifle is optional. These challenges never gate upgrades."
+    "A team can share FTB tasks, but one player must complete three trials. The rifle is optional. These challenges never gate upgrades.",
+    "Keep earlier stamps. See pp. 161–166 for repeatable trials. Stand and use the guide with a feather offhand for personal scores."
   ],
   "quest.56D0715C11000069.title": "Survey I · The first signal",
   "quest.56D0715C11000069.quest_desc": [
@@ -1887,5 +1888,42 @@
     "Use the guide with paper offhand. Check My journal > Patrol for your own realm stamps. The guide with a lamp displays active trips, so completed ones show as idle. Keep unfinished camps in place.",
     "Use a mastery weapon. Foes must fall 12–64 blocks out horizontally and within 24 vertically. Stay within 80 horizontally. The first kill on each of three sides sets the record.",
     "Use the guide with the lamp to read the log. Within 3 blocks of camp use the wayfinder upright with the lamp offhand. No fee. Moving camp cancels both unfinished local trips."
+  ],
+  "quest.56D0715C11000087.title": "Encore · First score",
+  "quest.56D0715C11000087.quest_desc": [
+    "In Survival or Adventure outside the arena, take any class weapon and fight a hostile mob with active AI. Clear one original trial on pp. 125–128. No kill needed. If you already passed, do it again to log your first score.",
+    "Guide p. 161. Stand and use the guide in air with a feather offhand to read your scores. Keep the feather. Swap it for paper and pin a goal in My journal > Runs.",
+    "Your own accepted hits against hostile mobs count. Practice targets, allies and mobs with AI disabled do not. No party or item reward."
+  ],
+  "quest.56D0715C11000088.title": "Encore · Rematch",
+  "quest.56D0715C11000088.quest_desc": [
+    "Repeat a recorded class trial. You can change the target or come back later. Two different classes do not count. Try two separate sets of three clean blade hits.",
+    "Guide p. 162. Stand and use the guide in air with a feather offhand to read your scores. Keep the feather. Swap it for paper and pin a goal in My journal > Runs.",
+    "Your own accepted hits against hostile mobs count. Practice targets, allies and mobs with AI disabled do not. No party or item reward."
+  ],
+  "quest.56D0715C11000089.title": "Encore · Swift cuts",
+  "quest.56D0715C11000089.quest_desc": [
+    "Hold attack with one Meow Blade. Land three consecutive primary hits within 40 server ticks from first to third. You may change targets. Swapping weapons, missing or using a heavy attack breaks the sequence. Sweeps do not count.",
+    "Guide p. 163. Stand and use the guide in air with a feather offhand to read your scores. Keep the feather. Swap it for paper and pin a goal in My journal > Runs.",
+    "Your own accepted hits against hostile mobs count. Practice targets, allies and mobs with AI disabled do not. No party or item reward."
+  ],
+  "quest.56D0715C1100008A.title": "Encore · Far shot",
+  "quest.56D0715C1100008A.quest_desc": [
+    "Bring a class bow and arrows to open ground. Allow about 35 blocks. Wait for the full draw cross. The target must be at least 32 horizontal blocks from the release position at impact. Retreating after release does not help.",
+    "Guide p. 164. Stand and use the guide in air with a feather offhand to read your scores. Keep the feather. Swap it for paper and pin a goal in My journal > Runs.",
+    "Your own accepted hits against hostile mobs count. Practice targets, allies and mobs with AI disabled do not. No party or item reward."
+  ],
+  "quest.56D0715C1100008B.title": "Encore · Side cast",
+  "quest.56D0715C1100008B.quest_desc": [
+    "Mark five floor blocks in a row. Land a direct staff hit, move at least four blocks sideways relative to the first cast and land the next direct hit within 80 server ticks. Turning, moving forward and splash damage do not count.",
+    "Guide p. 165. Stand and use the guide in air with a feather offhand to read your scores. Keep the feather. Swap it for paper and pin a goal in My journal > Runs.",
+    "Your own accepted hits against hostile mobs count. Practice targets, allies and mobs with AI disabled do not. No party or item reward."
+  ],
+  "quest.56D0715C1100008C.title": "Encore · Three arts",
+  "quest.56D0715C1100008C.quest_desc": [
+    "Bring a blade, bow, arrows and staff. In one realm, clear three different original trials within 3,600 server ticks, starting on your first success. No advanced scores required. Try a 24-block full draw, a three-block sidestep with two direct casts in four seconds, then three cuts in three seconds. A loaded class gun can substitute with four hits on one foe in a second.",
+    "Guide p. 166. Stand and use the guide in air with a feather offhand to read your scores. Keep the feather. Swap it for paper and pin a goal in My journal > Runs.",
+    "Your own accepted hits against hostile mobs count. Practice targets, allies and mobs with AI disabled do not. No party or item reward.",
+    "Reopen the journal at p. 6 for time remaining. Repeats add no time. Leaving, respawning, changing realm or timing out ends the round. Your scores stay."
   ]
 }

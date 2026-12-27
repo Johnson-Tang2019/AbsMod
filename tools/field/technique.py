@@ -25,10 +25,16 @@ def verify(base, jar):
                 "short": 1, "bow": 3, "still": 3, "staff": 23}
     if guns:
         expected.update(three=23, gun=31)
+    extra = base / "encore.json"
+    if extra.exists():
+        expected["rematch"] = 31 if guns else 23
     checkpoints = re.findall(r"(?m)^TECH_RESULT (\w+) personal=(\d+) ftb=(\d+)", log)
     check(checkpoints == [(name, str(mask), str(mask)) for name, mask in expected.items()], "Progress or timing")
     frames = {image.stem for image in (base / "screenshots").glob("*.png")}
-    check(frames == set(expected), f"Missing or extra screenshots {frames}")
+    required = set(expected)
+    if extra.exists():
+        required.update(f"journal-{n}" for n in range(1, 9))
+    check(frames == required, f"Missing or extra screenshots {frames}")
     for name in frames:
         with Image.open(base / "screenshots" / (name + ".png")) as image:
             image.verify()
@@ -39,8 +45,11 @@ def verify(base, jar):
     check(len(steps) == 3 and abs(steps[0][1] - steps[1][1]) < .1 and abs(steps[1][1] - steps[2][1]) >= 3
           and 0 < steps[2][0] - steps[1][0] <= 80, f"Staff steps {steps}")
     arrows = re.findall(r"(?m)^TECH_ARROW full=(\w+) launch=([\d.]+) hit=([\d.]+) slot=(\d+)", log)
-    check(arrows == [("true", "21.0", "29.0", "3"), ("false", "27.0", "27.0", "2"),
-                     ("true", "27.0", "19.0", "3")], f"Shot distance or swap {arrows}")
+    wanted_arrows = [("true", "21.0", "29.0", "3"), ("false", "27.0", "27.0", "2"),
+                     ("true", "27.0", "19.0", "3")]
+    if extra.exists():
+        wanted_arrows.append(("true", "34.0", "34.0", "2"))
+    check(arrows == wanted_arrows, f"Shot distance or swap {arrows}")
     hits = re.findall(r"(?m)^TECH_BULLET id=([\w-]+) tick=(\d+)", log)
     if guns:
         times = [int(tick) for tick in dict(hits).values()]
@@ -61,6 +70,21 @@ def verify(base, jar):
         task = f"{0x56D0715C22000064 + i:X}"
         check(saved["task_progress"].get(task, 0) == int(wanted) and
               all((saved["completed"].get(key, 0) > 0) == wanted for key in (quest, task)), "FTB " + name)
+    if extra.exists():
+        lang = read_table(extra)["lang"]
+        states = re.findall(r"(?m)^ENCORE_STATE replay=(\w+) personal=(\d+) ftb=(\d+) active=(\d+)", log)
+        check(states == [("false", "53", "53", str(int(guns))), ("true", "63", "63", str(1+int(guns)))],
+              "Extra trace " + str(states))
+        check(re.findall(r"(?m)^ENCORE_SCORE bow count=(\d+) best=(\d+)", log) == [("1", "27"), ("2", "34")],
+              "Replay did not improve the first score")
+        journal = re.findall(r"(?m)^TECH_JOURNAL_PASS pages=8 maxLines=(\d+) links=14 shots=8 mask=63 active=\d+ locale=(\w+)", log)
+        check(len(journal) == 1 and journal[0][1] == lang and 0 < int(journal[0][0]) <= 14, "Missing journal")
+        for i, name in enumerate(("start", "repeat", "blade", "bow", "staff", "relay")):
+            check(progress.get("absmod:progression/technique_encore/" + name, {}).get("done"), "No stamp " + name)
+            quest, task = (f"{start + i:X}" for start in (0x56D0715C11000087, 0x56D0715C22000087))
+            check(saved["task_progress"].get(task) == 1 and
+                  all(saved["completed"].get(key, 0) > 0 for key in (task, quest)), "Additional FTB " + name)
+        print("ENCORE_SAVED", base.name, states, journal, flush=True)
     print("TECHNIQUE_SAVED", base.name, f"guns={guns} frames={len(frames)} checks={len(checkpoints)}"
           f" bullet_parts={len(hits)} trials={4 if guns else 3} complete=1", flush=True)
 
@@ -70,6 +94,8 @@ def main():
     parser.add_argument("--jar", type=Path)
     parser.add_argument("--without-guns", action="store_true", help="Omit only the isolated TaCZ copy at runtime")
     parser.add_argument("--compile-only", action="store_true")
+    parser.add_argument("--encore", action="store_true", help="Repeat the bow trial and read the personal score book")
+    parser.add_argument("--lang", choices=("zh_cn", "en_us"), default="zh_cn")
     parser.add_argument("--verify", help="Recheck a closed session without starting Minecraft")
     parser.add_argument("--timeout", type=int, default=450)
     args = parser.parse_args()
@@ -96,12 +122,17 @@ def main():
             raise ValueError("Unexpected TaCZ package")
         tacz.rename(base / (tacz.name + ".disabled"))
         run.write(base / "profile.json", json.dumps(manifest, indent=2) + "\n")
-    run.write(base / "options.txt", run.read(base / "options.txt") + "guiScale:2\n")
+    if args.encore:
+        run.write(base / "encore.json", json.dumps({"lang": args.lang}))
+    options = run.read(base / "options.txt").replace("lang:zh_cn", "lang:" + args.lang)
+    run.write(base / "options.txt", options + ("guiScale:3\n" if args.encore else "guiScale:2\n"))
     code, log = run.launch_client(base, libs, classes, resources,
-                                  [f"-Dabsmod.techniqueField=absmod-technique-{stamp}",
+                                  ["-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8",
+                                   f"-Dabsmod.encore={str(args.encore).lower()}",
+                                   f"-Dabsmod.techniqueField=absmod-technique-{stamp}",
                                    f"-Dabsmod.techniqueGuns={str(not args.without_guns).lower()}"], args.timeout)
     for line in log.splitlines():
-        if re.match(r"FIELD_(PASS|FAIL)|TECH_", line):
+        if re.match(r"FIELD_(PASS|FAIL)|TECH_|ENCORE_", line):
             print(line, flush=True)
     if code or "FIELD_FAIL" in log:
         raise SystemExit(f"Test failed, inspect {base / 'qa.log'}")

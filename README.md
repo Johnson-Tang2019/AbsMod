@@ -1,5 +1,9 @@
 # Ab's Mod
 
+**0.27.0 · Repeat the trials and run a solo relay**
+
+Stand and use the guide with a feather offhand to compare your runs. For the solo relay, try a long bow shot, a sidestepping spell and three close cuts in one realm. Finish three classes in three minutes at normal tick speed. You can earn all six marks without TaCZ. [Pages 161–166](docs/TECHNIQUE_RECORDS.md) · [Screenshots](art/validation/0.27/README.md)
+
 **0.26.0 · Match your blade to the minerals**
 
 Tune an Aurora Geode with Dawn Opal, an Ember Silver Ingot and a Star Tide Crystal outside the arena. **Stand and use the guide in air with the geode offhand** to pick a color. Complete all three to cycle through five forms. Switching back to pink is free. [Page 160](docs/BLADE_COLORS.md) · [In-game comparison](art/validation/0.26/README.md)
@@ -21,7 +25,7 @@ Stand and use the field guide in air with paper offhand. In My journal, pin an o
 - Stand and use the field guide in air. Hold a cherry crystal offhand for the guardian journal. Page 14 checks altars, supplies and pending rewards. An empty or filled vanilla map opens the expedition journal. Page 12 checks mod availability, progression and gear. Reopen to refresh. [Boss checklists](docs/BOSS_PREFLIGHT.md)
 - Summon a guardian, deal the damage yourself and stay within 32 blocks until you win. Page 24 lists solo records, including your best and latest times, hits and clean wins. Direct hits that cost absorption count. Leaving, dying or receiving damage assistance disqualifies the attempt. Older wins remain intact. Guide pages 147–152 and optional FTB main quests 242–247 explain the goals. [Solo records](docs/SOLO_REVIEW.md)
 
-**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 160 pages plus four journals for guardians (33 pages), landmarks (15), expeditions (22) and patrols (6). The optional FTB pack contains 253 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
+**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 166 pages plus five journals for guardians (33 pages), landmarks (15), expeditions (22) patrols (6) and trial scores (8). The optional FTB pack contains 259 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
 
 **0.21.0 · Blade practice and field trips**
 

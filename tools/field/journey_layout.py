@@ -7,10 +7,10 @@ from zipfile import ZipFile
 from verify import check
 
 
-LAST_PAGE, TAB_COUNT = 160, 9
+LAST_PAGE, TAB_COUNT = 166, 10
 CHAPTERS = {
-    "zh_cn": "委托 六境 武艺 纪念 寻矿 归途 行记 独战 巡夜".split(),
-    "en_us": "Jobs Echo Trials Album Ores Tides Field Solo Patrol".split(),
+    "zh_cn": "委托 六境 武艺 纪念 寻矿 归途 行记 独战 巡夜 复试".split(),
+    "en_us": "Jobs Echo Trials Album Ores Tides Field Solo Patrol Runs".split(),
 }
 REVIEWS = "clear again clean overworld nether end".split()
 PATROLS = "overworld nether end focus relay complete".split()
@@ -18,8 +18,8 @@ PATROLS = "overworld nether end focus relay complete".split()
 
 def pack_size(tabs):
     """Current and archived releases with full catalogue measurements."""
-    check(tabs in (8, TAB_COUNT), "No measured journey layout for this chapter")
-    return (247, 595) if tabs == 8 else (253, 607)
+    check(tabs in (8, 9, TAB_COUNT), "No measured journey layout for this chapter")
+    return {8: (247, 595), 9: (253, 607), 10: (259, 619)}[tabs]
 
 
 def viewport(log, *, locale=None, compact=False):
@@ -51,6 +51,8 @@ def layout(jar, *, archived=False):
         pages, tabs = 158, 9
     elif archived and jar.name.startswith("absmod-neoforge-0.25."):
         pages, tabs = 159, 9
+    elif archived and jar.name.startswith("absmod-neoforge-0.26."):
+        pages, tabs = 160, 9
     with ZipFile(jar) as archive:
         for locale in ("zh_cn", "en_us"):
             text = json.loads(archive.read(f"assets/absmod/lang/{locale}.json"))
@@ -63,8 +65,10 @@ def layout(jar, *, archived=False):
                 check([text[f"journey.absmod.chapter.{i}"] for i in range(tabs)] == CHAPTERS[locale][:tabs],
                       f"Wrong {locale} journal labels")
                 routes = {"review": REVIEWS}
-                if tabs == TAB_COUNT:
+                if tabs >= 9:
                     routes["patrol"] = PATROLS
+                if tabs >= 10:
+                    routes["technique_encore"] = "start repeat blade bow staff relay".split()
                 for group, goals in routes.items():
                     for goal in goals:
                         for label in ("name", "action"):

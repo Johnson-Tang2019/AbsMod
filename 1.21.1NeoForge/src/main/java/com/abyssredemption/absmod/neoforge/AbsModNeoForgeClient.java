@@ -99,6 +99,8 @@ public final class AbsModNeoForgeClient {
         };
         ClientPayloadBridge.patrol = payload -> com.abyssredemption.absmod.client.PatrolJournalScreen.open(
                 Minecraft.getInstance(), payload);
+        ClientPayloadBridge.techniqueJournal = payload -> com.abyssredemption.absmod.client.TechniqueJournalScreen.open(
+                Minecraft.getInstance(), payload);
         ClientPayloadBridge.pin = payload -> com.abyssredemption.absmod.client.JourneyPinHud.accept(
                 Minecraft.getInstance(), payload);
         // A physical edge can fall between two tick samples. Ignore auto-repeat on a rebound attack key.

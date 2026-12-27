@@ -22,11 +22,13 @@ import static test.local.absfield.RouteRun.*;
 import static test.local.absfield.RouteWorkshop.*;
 
 final class RoutePages {
-    private static final int FIRST_PAGE = 129, LAST_PAGE = 160;
+    private static final int FIRST_PAGE = 129, LAST_PAGE = 166;
     static final List<String> LAST = List.of("practice/draw", "practice/chain", "practice/step",
             "trek/opal", "trek/silver", "trek/tide",
             "review/clear", "review/again", "review/clean", "review/overworld", "review/nether", "review/end",
-            "patrol/overworld", "patrol/nether", "patrol/end", "patrol/focus", "patrol/relay", "patrol/complete");
+            "patrol/overworld", "patrol/nether", "patrol/end", "patrol/focus", "patrol/relay", "patrol/complete",
+            "technique_encore/start", "technique_encore/repeat", "technique_encore/blade",
+            "technique_encore/bow", "technique_encore/staff", "technique_encore/relay");
     private final JsonObject pages = new JsonObject();
     private final JsonObject quests = new JsonObject();
     private final String locale = System.getProperty("absmod.testLocale");
@@ -54,7 +56,7 @@ final class RoutePages {
         if (key.startsWith("chapter.")) {
             var board = (CommissionScreen) mc.screen;
             int tab = Integer.parseInt(key.substring("chapter.".length()));
-            check(button.getX() == board.getGuiLeft() + 10 + 31 * tab && button.getWidth() == 29
+            check(button.getX() == board.getGuiLeft() + 9 + 28 * tab && button.getWidth() == 27
                     && mc.font.width(button.getMessage()) <= 31
                     && button.getY() == board.getGuiTop() + 28 && button.getHeight() == 18, "tab layout " + key);
         }
@@ -62,6 +64,11 @@ final class RoutePages {
                 && button.getY() >= 0 && button.getY() + button.getHeight() <= mc.screen.height
                 && mc.screen.mouseClicked(button.getX() + button.getWidth() / 2, button.getY() + button.getHeight() / 2, 0),
                 "failed to click " + key);
+    }
+
+    // Pages 159 and 160 explain tools. Neither grants a stamp.
+    static int targetPage(int tail) {
+        return tail < 18 ? 141 + tail : 161 + (tail - 18);
     }
 
     void stamps(Minecraft mc, int tab) {
@@ -73,7 +80,7 @@ final class RoutePages {
             String path = tab >= 6 ? LAST.get(index - MARKS.size()) : "survey/" + MARKS.get(index);
             var status = tab >= 6 ? JourneyLog.Status.OPEN : JourneyLog.Status.EARNED;
             check(row.advancement().equals(key("progression/" + path))
-                    && row.page() == 129 + index && menu.stamp(tab, i) == status, "personal row " + row);
+                    && row.page() == (tab < 6 ? 129 + index : targetPage(index - MARKS.size())) && menu.stamp(tab, i) == status, "personal row " + row);
             find(mc, label(row.key() + ".name") + " " + label(row.key() + ".action")
                     + " " + label(tab >= 6 ? "pending" : "done"));
         }

@@ -4735,6 +4735,144 @@
       ],
       "rewards": [],
       "optional": true
+    },
+    {
+      "id": "56D0715C11000087",
+      "x": -18,
+      "y": 20,
+      "icon": {
+        "id": "minecraft:feather",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C22000087",
+          "type": "advancement",
+          "advancement": "absmod:progression/technique_encore/start",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:feather",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C11000088",
+      "x": -16,
+      "y": 20,
+      "icon": {
+        "id": "minecraft:book",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C22000088",
+          "type": "advancement",
+          "advancement": "absmod:progression/technique_encore/repeat",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:book",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C11000089",
+      "x": -14,
+      "y": 20,
+      "icon": {
+        "id": "absmod:meow_blade",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C22000089",
+          "type": "advancement",
+          "advancement": "absmod:progression/technique_encore/blade",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:meow_blade",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C1100008A",
+      "x": -12,
+      "y": 20,
+      "icon": {
+        "id": "absmod:blossom_bow",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C2200008A",
+          "type": "advancement",
+          "advancement": "absmod:progression/technique_encore/bow",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:blossom_bow",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C1100008B",
+      "x": -10,
+      "y": 20,
+      "icon": {
+        "id": "absmod:blossom_staff",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C2200008B",
+          "type": "advancement",
+          "advancement": "absmod:progression/technique_encore/staff",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:blossom_staff",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C1100008C",
+      "x": -8,
+      "y": 20,
+      "icon": {
+        "id": "minecraft:pink_petals",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C2200008C",
+          "type": "advancement",
+          "advancement": "absmod:progression/technique_encore/relay",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:pink_petals",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
     }
   ]
 }
