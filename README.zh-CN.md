@@ -1,5 +1,9 @@
 # Ab's Mod
 
+**0.29.0 · 把缺的材料带回来**
+
+拿到书或生鳕鱼，就能在工作台配方书查观察手册。打开手册按 Ctrl+R，选带「配方」的步骤并按 C。一格一件，绿格够，红框缺。只算背包与快捷栏。[18 项发现条件](docs/RECIPE_DISCOVERY.md) · [19 张配方](docs/RECIPE_VIEW.md) · [实拍](art/validation/0.29/README.md)
+
 **0.28.0 · 八条手册路线**
 
 主手手册，副手空，站立对空右键。点「游玩路线」或按 Ctrl+R。选一个主题，点步骤就能看原文。Ctrl+F 可按页码和文字查找。[八条路线](docs/READING_ROUTES.md) · [实拍](art/validation/0.28/README.md)

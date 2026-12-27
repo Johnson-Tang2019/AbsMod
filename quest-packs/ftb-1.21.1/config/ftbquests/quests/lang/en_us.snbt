@@ -769,7 +769,8 @@
     "Use a Bond Bell to assign a Moonfelt Cat Nest to one of your tamed cats.",
     "See Ab's Field Guide (book + raw cod) for controls and recipes.",
     "Put string in the top corners and leave the center empty. Fill the middle row with 3 white wool and the bottom row with 3 planks of any kind.",
-    "Right-click your tamed cat with the Bond Bell, then right-click a placed nest to bind it. Right-click the nest with an empty hand to send the cat home. Sneak and right-click to unbind it. The cat needs a clear path and must be within 16 blocks."
+    "Right-click your tamed cat with the Bond Bell, then right-click a placed nest to bind it. Right-click the nest with an empty hand to send the cat home. Sneak and right-click to unbind it. The cat needs a clear path and must be within 16 blocks.",
+    "Open the cat route with Ctrl+R and view the bed recipe. Use any one of the displayed planks in each matching slot. One plank fills one slot. Keep empty cells clear."
   ],
   "quest.0F0848705704F039.title": "Meet a New Friend",
   "quest.0F0848705704F039.quest_desc": [
@@ -871,7 +872,8 @@
   "quest.2EE6DAB584A476BC.quest_desc": [
     "Craft Ab's Field Guide with a book and raw cod. Right-click the air to read it or right-click a cat to observe it.",
     "See Ab's Field Guide (book + raw cod) for controls and recipes.",
-    "Stand and use the guide in air with your offhand empty. Click Routes or press Ctrl+R to choose a theme and jump to a step. Ctrl+F searches the text and page numbers."
+    "Stand and use the guide in air with your offhand empty. Click Routes or press Ctrl+R to choose a theme and jump to a step. Ctrl+F searches the text and page numbers.",
+    "Get a book or raw cod. Check the crafting table recipe book for a guide. Turn off Craftable Only to see missing items. In guide routes (Ctrl+R), click Recipe or select the row and press C. Green slots are covered, red ones still need one item each."
   ],
   "quest.4A47756BA2B0D3F5.title": "A Little Grooming",
   "quest.4A47756BA2B0D3F5.quest_desc": [
@@ -953,7 +955,8 @@
     "See Ab's Field Guide (book + raw cod) for controls and recipes.",
     "Right-click with the Resonance Heart in your main hand. Place your recalled original blade in the upper-left slot of the pink panel and add the materials on the right.",
     "Hover over each required material to see how many you still need. Check the affection gap, click Resonate, then retrieve your blade. Each session upgrades one stage. Reopen the panel for the next upgrade.",
-    "If a session is interrupted, log back in. Unconfirmed blades and materials are returned. A saved upgrade finishes exactly once. If your inventory is full, make room and reopen the workshop with the Resonance Heart to collect your items."
+    "If a session is interrupted, log back in. Unconfirmed blades and materials are returned. A saved upgrade finishes exactly once. If your inventory is full, make room and reopen the workshop with the Resonance Heart to collect your items.",
+    "Find an amethyst shard to discover the heart recipe. In the guide, press Ctrl+R and use the Recipe button next to Plan tier costs in First steps. The count ignores your offhand, cursor and containers."
   ],
   "quest.5093C5A19DFEFCB0.title": "A Blade and a Bond",
   "quest.5093C5A19DFEFCB0.quest_desc": [
@@ -1148,7 +1151,8 @@
   "quest.4AB30C381479BA4D.title": "Spring Cherry Tart",
   "quest.4AB30C381479BA4D.quest_desc": [
     "Make a Spring Cherry Tart with fruit and a blossom.",
-    "Spring Sweets\n\nFor a Blossom Dumpling Skewer, use 1 Fragrant Cherry Blossom, 1 wheat, 1 sugar and 1 stick. For a Spring Cherry Tart, combine one each of Dew Cherries, Fragrant Cherry Blossom, wheat, egg and sugar. Both recipes work in any arrangement on a crafting table."
+    "Spring Sweets\n\nFor a Blossom Dumpling Skewer, use 1 Fragrant Cherry Blossom, 1 wheat, 1 sugar and 1 stick. For a Spring Cherry Tart, combine one each of Dew Cherries, Fragrant Cherry Blossom, wheat, egg and sugar. Both recipes work in any arrangement on a crafting table.",
+    "Press Ctrl+R in the guide and look under Home and kitchen. Use the arrow buttons on the dessert card to switch between tart and dumpling. Discover each recipe separately."
   ],
   "quest.4EC12E877A6B9481.title": "First Spring Bath",
   "quest.4EC12E877A6B9481.quest_desc": [
@@ -1186,7 +1190,8 @@
   "quest.71E0E638CC9A9004.title": "A Breath of Blossoms",
   "quest.71E0E638CC9A9004.quest_desc": [
     "Combine honeycomb, charcoal and sugar for 3 Incense Bases. Make Cherry Incense with 1 base, 1 glass bottle, 1 block of cherry leaves and 1 Fragrant Cherry Blossom. Right-click the air to give yourself and players within 3 blocks Regeneration I for 30 seconds. You get the empty bottle back.",
-    "Combine 1 Incense Base and 1 glass bottle with a flower. A rose bush gives Strength, a dandelion gives Speed, an oxeye daisy gives Haste, a cornflower gives Night Vision and a blue orchid gives Water Breathing. All effects are level I. Hold the incense and right-click to release its scent."
+    "Combine 1 Incense Base and 1 glass bottle with a flower. A rose bush gives Strength, a dandelion gives Speed, an oxeye daisy gives Haste, a cornflower gives Night Vision and a blue orchid gives Water Breathing. All effects are level I. Hold the incense and right-click to release its scent.",
+    "Find honeycomb for the base recipe. Carry a base and its matching flower together to discover that scent at a crafting table. Keep a glass bottle for crafting, plus cherry leaves for the cherry scent."
   ],
   "quest.71E0E638CC9A9005.title": "Perfumed Home",
   "quest.71E0E638CC9A9005.quest_desc": [
@@ -1698,7 +1703,8 @@
   "quest.56D0715C1100006D.title": "Survey V · The first ingot",
   "quest.56D0715C1100006D.quest_desc": [
     "Put Raw Ember Silver or intact Ember Silver Ore above fuel. Each unit yields one ingot. Allow 10 seconds in a furnace or 5 in a blast furnace.",
-    "Take the ingot directly from the output. Hopper collection and item pickup do not count. Reserve two ingots for the file and one more for the first repair."
+    "Take the ingot directly from the output. Hopper collection and item pickup do not count. Reserve two ingots for the file and one more for the first repair.",
+    "Bring raw ember silver or the ore to your furnace or blast furnace and check its recipe book. The guide only previews selected crafting table recipes."
   ],
   "quest.56D0715C1100006E.title": "Survey VI · Field repairs",
   "quest.56D0715C1100006E.quest_desc": [

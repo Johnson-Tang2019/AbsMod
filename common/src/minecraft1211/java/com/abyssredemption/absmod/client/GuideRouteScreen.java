@@ -24,6 +24,8 @@ public final class GuideRouteScreen extends Screen {
     private final int pageCount, current;
     private int left, top, span, bottom, columns, capacity, count, offset;
     private Tile[] tiles;
+    private Button[] recipes;
+    private boolean hasCards;
 
     // The weakly keyed session may retain integers, never a screen, its book or a widget callback.
     static final class Position {
@@ -69,16 +71,40 @@ public final class GuideRouteScreen extends Screen {
         search.setTooltip(Tooltip.create(Component.translatable("guide.absmod.index.shortcut")));
         int tileWidth = (span - 20 - 4 * (columns - 1)) / columns;
         tiles = new Tile[Math.min(capacity, count - offset)];
+        recipes = new Button[tiles.length];
+        hasCards = false;
         for (int i = 0; i < tiles.length; ++i) {
             int x = left + 10 + i % columns * (tileWidth + 4);
             int y = top + 46 + i / columns * pitch;
-            tiles[i] = addRenderableWidget(new Tile(x, y, tileWidth, pitch - (position.detail ? 1 : 3), offset + i));
+            int row = offset + i;
+            boolean card = position.detail && !GuideRecipeCards.ids(routes.get(position.topic).steps().get(row)).isEmpty();
+            tiles[i] = addRenderableWidget(new Tile(x, y, tileWidth - (card ? 42 : 0), pitch - (position.detail ? 1 : 3), row));
+            if (card) {
+                hasCards = true;
+                recipes[i] = addRenderableWidget(TemperingScreen.button(x + tileWidth - 40, y + 1, 40, 21,
+                        GuideRecipeScreen.text("open"), button -> viewRecipe(row)));
+                recipes[i].active = tiles[i].active;
+                recipes[i].setTooltip(Tooltip.create(GuideRecipeScreen.text("shortcut", tiles[i].getMessage())));
+            }
         }
         if (position.detail)
             addRenderableWidget(TemperingScreen.button(left + 10, bottom, 78, 19, text("themes"), b -> back()));
         addRenderableWidget(TemperingScreen.button(left + span - 100, bottom, 90, 19,
                 Component.translatable("guide.absmod.index.read"), b -> minecraft.setScreen(book)));
         if (tiles.length > 0 && tiles[index - offset].active) setInitialFocus(tiles[index - offset]);
+    }
+
+    @Override protected void setInitialFocus() {
+        // Preserve the restored row even when Minecraft applies its default keyboard focus after init.
+        if (getFocused() == null) super.setInitialFocus();
+    }
+
+    private void viewRecipe(int index) {
+        if (minecraft.screen != this || !position.detail || index < offset || index >= offset + tiles.length) return;
+        var button = recipes[index - offset];
+        if (button == null || !button.active) return;
+        position.step = index;
+        minecraft.setScreen(new GuideRecipeScreen(minecraft, routes.get(position.topic).steps().get(index), this::reopen));
     }
 
     private void choose(int index) {
@@ -112,7 +138,10 @@ public final class GuideRouteScreen extends Screen {
     @Override public void onClose() { back(); }
 
     private int focusIndex() {
-        return getFocused() instanceof Tile tile ? tile.index : offset;
+        if (getFocused() instanceof Tile tile) return tile.index;
+        for (int i = 0; i < recipes.length; i++)
+            if (recipes[i] != null && getFocused() == recipes[i]) return offset + i;
+        return offset;
     }
 
     private void moveTo(int target) {
@@ -152,6 +181,12 @@ public final class GuideRouteScreen extends Screen {
                 return true;
             }
             int here = focusIndex();
+            if (key == GLFW.GLFW_KEY_C && position.detail && here - offset < recipes.length
+                    && recipes[here - offset] != null
+                    && (getFocused() instanceof Tile || getFocused() == recipes[here - offset])) {
+                viewRecipe(here);
+                return true;
+            }
             switch (key) {
                 case GLFW.GLFW_KEY_LEFT -> moveTo(here - 1);
                 case GLFW.GLFW_KEY_RIGHT -> moveTo(here + 1);
@@ -177,7 +212,8 @@ public final class GuideRouteScreen extends Screen {
         TemperingScreen.panel(g, left, top, span, bottom - top + 29, PLUM, PAPER);
         g.fill(left + 1, top + 1, left + span - 1, top + 26, TINT);
         draw(g, position.detail ? routes.get(position.topic).name() : title, left + 11, top + 10, span - 94, INK);
-        draw(g, text(position.detail ? "choose_step" : "choose_topic"), left + 11, top + 32, span - 22, PLUM);
+        var prompt = hasCards ? GuideRecipeScreen.text("prompt") : text(position.detail ? "choose_step" : "choose_topic");
+        draw(g, prompt, left + 11, top + 32, span - 22, PLUM);
         int start = position.detail ? 94 : 11;
         var caption = count > capacity ? text("range", offset + 1, offset + tiles.length, count)
                 : text(position.detail ? "keys_step" : "keys_topic", tiles.length);
@@ -211,7 +247,7 @@ public final class GuideRouteScreen extends Screen {
                 corner = Component.empty();
                 icon = route.icon();
             }
-            int room = position.detail ? w - 81 : w - 35;
+            int room = position.detail ? w - 70 : w - 35;
             if (font.width(getMessage()) * .78F > room || font.width(summary) * .78F > room)
                 setTooltip(Tooltip.create(getMessage().copy().append("\n").append(summary)));
         }
@@ -228,15 +264,15 @@ public final class GuideRouteScreen extends Screen {
             if (here || focus) g.fill(x + 1, y + 2, x + 3, y + height - 2, here ? JADE : ROSE);
             g.renderItem(icon, x + 5, y + (height - 16) / 2);
             g.drawString(font, key, x + 24, y + (height - 8) / 2, PLUM, false);
-            int room = position.detail ? width - 81 : width - 35;
+            int room = position.detail ? width - 70 : width - 35;
             draw(g, getMessage(), x + 32, y + (position.detail ? 2 : 5), room, INK);
             draw(g, summary, x + 32, y + (position.detail ? 12 : 19), room, PLUM);
             if (!position.detail) return;
-            int labelX = x + width - 46;
-            TemperingScreen.fit(g, font, corner, labelX, y + 2, 43, here ? JADE : PLUM, true);
+            int labelX = x + width - 36;
+            TemperingScreen.fit(g, font, corner, labelX, y + 2, 33, here ? JADE : PLUM, true);
             boolean saved = active && session.saved(page);
             var status = here ? text(saved ? "here_saved" : "here") : Component.literal(saved ? "★" : ">");
-            TemperingScreen.fit(g, font, status, labelX, y + 12, 43, here ? JADE : ROSE, true);
+            TemperingScreen.fit(g, font, status, labelX, y + 12, 33, here ? JADE : ROSE, true);
         }
     }
 }

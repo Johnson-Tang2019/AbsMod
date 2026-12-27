@@ -1,5 +1,7 @@
 # Ab's Mod 文档入口
 
+[0.29.0 配方发现](RECIPE_DISCOVERY.md) · [手册配方](RECIPE_VIEW.md) · [实测](GUIDE_RECIPE_FIELD.md)
+
 [0.28.0 八条路线](READING_ROUTES.md) · [双语落页核对](READING_ROUTES_FIELD.md)
 
 [0.27.0 花径复试](TECHNIQUE_RECORDS.md) · [成绩册与实测](TECHNIQUE_JOURNAL.md)

@@ -1,5 +1,11 @@
 # Ab's Mod quest export / 任务导出
 
+## 0.29.0 · 259 + 31
+
+合并两份语言表，更新手册、共鸣之心、甜点、猫窝、制香和焰银六项说明。
+
+Merge both language files for the guide, Resonance Heart, dessert, cat bed, incense and Ember Silver tips.
+
 ## 0.28.0 · 259 + 31
 
 合并两份语言表。原观察手册、个人足迹和复试首项补充游玩路线入口。

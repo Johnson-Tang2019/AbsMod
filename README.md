@@ -1,5 +1,9 @@
 # Ab's Mod
 
+**0.29.0 · Check what is missing**
+
+Find a book or raw cod to discover the guide in the crafting table recipe book. Press Ctrl+R in the guide, select a step with a Recipe button and press C. Green slots are covered and red ones need another item. Only inventory and hotbar count. [18 discoveries](docs/RECIPE_DISCOVERY.md) · [19 recipes](docs/RECIPE_VIEW.md) · [Screenshots](art/validation/0.29/README.md)
+
 **0.28.0 · Eight routes through the guide**
 
 Stand and use the guide in air with an empty offhand. Click Routes or press Ctrl+R, choose a topic and pick a step. Ctrl+F searches the text and page numbers. [All eight routes](docs/READING_ROUTES.md) · [Screenshots](art/validation/0.28/README.md)
