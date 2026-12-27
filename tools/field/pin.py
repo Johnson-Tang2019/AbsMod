@@ -10,6 +10,7 @@ import time
 from zipfile import ZipFile
 
 import run
+from journey_layout import LAST_PAGE, TAB_COUNT, layout, pack_size
 from ore_mining import java_tools
 from verify import check, read_table
 
@@ -42,24 +43,26 @@ FRAMES = {
 VISIBLE = {"07-hud", "09-shown", "10-nether", "11-saved", "12-restored", "13-ready"}
 
 
-def validate_data(base, jar):
+def validate_data(base, jar, *, archived=False):
     manifest = read_table(base / "profile.json")
     check(manifest == {p.name: run.digest(p) for p in (base / "mods").glob("*.jar")}
           and (not jar or manifest.get(jar.name) == run.digest(jar)), "Different test profile")
     packaged, = (base / "mods").glob("absmod-neoforge-*.jar")
+    last, tabs = layout(packaged, archived=archived)
+    count, fields = pack_size(tabs)
     quests = base / "config/ftbquests/quests"
     chapter = read_table(quests / "chapters/absmod_progression.snbt")
     entries = {q["id"]: q for q in chapter["quests"]}
-    check(len(entries) == len(chapter["quests"]) == 247, "Unexpected main chapter")
+    check(len(entries) == len(chapter["quests"]) == count, "Unexpected main chapter")
     for suffix, goal in TASKS.items():
         task, = entries[f"56D0715C110000{suffix:02X}"]["tasks"]
         check(task["id"] == f"56D0715C220000{suffix:02X}" and task["advancement"] == PREFIX + goal,
               f"Unexpected journey task {suffix:02X}")
     with ZipFile(packaged) as archive:
         for lang in ("zh_cn", "en_us"):
-            check(len(read_table(quests / f"lang/{lang}.snbt")) == 595, f"Unexpected {lang} fields")
+            check(len(read_table(quests / f"lang/{lang}.snbt")) == fields, f"Unexpected {lang} fields")
             labels = json.loads(archive.read(f"assets/absmod/lang/{lang}.json"))
-            for prefix, numbers in (("guide.absmod.page.", range(1, 153)), ("journey.absmod.chapter.", range(8))):
+            for prefix, numbers in (("guide.absmod.page.", range(1, last + 1)), ("journey.absmod.chapter.", range(tabs))):
                 keys = {prefix + str(i) for i in numbers}
                 check(keys == {key for key in labels if re.fullmatch(re.escape(prefix) + r"\d+", key)}
                       and all(labels[key].strip() for key in keys), f"Unexpected {lang} {prefix}")
@@ -67,6 +70,8 @@ def validate_data(base, jar):
                         "pin.absmod.hint.lens.hold", "pin.absmod.hint.lens.use", "pin.absmod.hint.ore.iron",
                         "pin.absmod.hint.practice.blade", "pin.absmod.hint.travel.overworld"):
                 check(labels.get(key, "").strip(), f"Missing {lang} {key}")
+
+    return last, tabs
 
 
 def records(path):
@@ -84,21 +89,21 @@ def flag(value):
     return str(value).lower()
 
 
-def audit(phase, lines):
+def audit(phase, lines, last=LAST_PAGE, tabs=TAB_COUNT):
     first = phase == "first"
 
     def events(key):
         prefix = "PIN_" + key + " "
         return [line.removeprefix(prefix) for line in lines if line.startswith(prefix)]
 
-    check(not events("FAIL") and lines[-1:] == ["PIN_CLOSED"] and events("LAYOUT") == ["pages=152 stamps=48"]
+    check(not events("FAIL") and lines[-1:] == ["PIN_CLOSED"] and events("LAYOUT") == [f"pages={last} stamps={tabs * 6}"]
           and events("PASS") == [f"reopen={flag(not first)} signals={int(not first)}"], f"Incomplete {phase}")
     check(events("SETUP") == (["controlled=true ore=4,174,5 guide=1 lens=1 paper=2 cherries=3 bread=2"]
                               if first else []), "Unexpected supplies or sample")
     check(events("USE") == (["field_guide"] * 3 if first else ["field_guide", "vein_lens", "field_guide"])
           and events("SLOT") == ([] if first else ["1", "0"]), "Unexpected main-hand uses")
-    check(events("CHAPTER") == ([f"page={i} rows=6 unique={i * 6}" for i in range(1, 9)] if first else []),
-          "Expected eight independent chapters")
+    check(events("CHAPTER") == ([f"page={i} rows=6 unique={i * 6}" for i in range(1, tabs + 1)] if first else []),
+          "Expected every independent chapter")
     check(events("PREVIEW") == (["selected=false receipt=-1", "selected=true receipt=-1",
                                 "selected=false receipt=-1"] if first else []), "Commission preview or receipt changed")
     check(events("CLICK") == ([f"152 {SIGNAL}", f"153 {OPAL}", f"164 {DRAW}", f"292 {DRAW}",
@@ -166,17 +171,17 @@ def verify(session, jar):
     check(re.fullmatch(r"\d{13}", session), "Expected a numeric pin session")
     base = BASE / session
     check(base.resolve() == base, "Linked test directory")
-    validate_data(base, jar)
+    last, tabs = validate_data(base, jar, archived=True)
     owners = set()
     for phase in STATES:
         lines = records(base / f"{phase}.log")
-        owners.add(audit(phase, lines))
+        owners.add(audit(phase, lines, last, tabs))
         frames(base, phase, lines)
     owner, = owners
     before = saved(base / "first-save", owner, True)
     after = saved(base / "saves" / f"absmod-pin-{session}", owner, False)
     check(before == after, "The board achievement was issued again")
-    print("PIN_CHECKED", session, "one player, two launches, 48 rows, 16 frames, 26 checks, one signal, no payments")
+    print("PIN_CHECKED", session, f"one player, two launches, {tabs * 6} rows, 16 frames, 26 checks, one signal, no payments")
 
 
 def main():

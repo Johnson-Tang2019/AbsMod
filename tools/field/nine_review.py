@@ -12,6 +12,7 @@ import tempfile
 import time
 
 import run
+from journey_layout import LAST_PAGE, TAB_COUNT, layout, pack_size
 from verify import check, profile, read_table, records
 
 
@@ -89,11 +90,12 @@ def progression(save, rows):
     return player.stem, team_file.stem, result, team["claimed_rewards"]
 
 
-def languages(base, locales):
+def languages(base, locales, tabs=TAB_COUNT):
+    count, field_count = pack_size(tabs)
     pack = base / "config/ftbquests/quests"
     chapter = read_table(pack / "chapters/absmod_progression.snbt")
     quests = {q["id"]: q for q in chapter["quests"]}
-    check(len(quests) == len(chapter["quests"]) == 247, "Wrong chapter")
+    check(len(quests) == len(chapter["quests"]) == count, "Wrong chapter")
     for suffix, key in GOALS.items():
         quest, task = (f"56D0715C{part}0000{suffix:02X}" for part in ("11", "22"))
         entry, = quests[quest]["tasks"]
@@ -101,7 +103,7 @@ def languages(base, locales):
               and entry["advancement"] == "absmod:progression/" + key
               and not entry.get("criterion") and not quests[quest].get("rewards"), "Wrong quest binding " + key)
     fields = {locale: read_table(pack / "lang" / (locale + ".snbt")) for locale in ("en_us", "zh_cn")}
-    check(len(fields["zh_cn"]) == 595 and fields["zh_cn"].keys() == fields["en_us"].keys(), "Wrong key set")
+    check(len(fields["zh_cn"]) == field_count and fields["zh_cn"].keys() == fields["en_us"].keys(), "Wrong key set")
     keys = [f"chapter.{chapter['id']}.title"] + [f"quest.{q}.{key}" for q in quests for key in ("title", "quest_desc")]
     for phase, locale in zip(PHASES, locales, strict=True):
         rendered = read_table(base / (phase + "-ftb.json"))
@@ -180,7 +182,8 @@ def combat(lines, owner):
     return result
 
 
-def sessions(base, owner, locales):
+def sessions(base, owner, locales, last=LAST_PAGE, tabs=TAB_COUNT):
+    count, _ = pack_size(tabs)
     rows = []
     snapshots = []
     for phase, locale in zip(PHASES, locales, strict=True):
@@ -188,7 +191,7 @@ def sessions(base, owner, locales):
         reopen = str(phase == "reopen").lower()
         check(records(lines, "NINE_PROFILE") == [dict(locale=locale, player=owner, reopen=reopen)], "Player or locale")
         check(not records(lines, "FIELD_FAIL") and [line for line in lines if line.startswith("FIELD_PASS ")]
-              == [f"FIELD_PASS nine reopen={reopen} wins=9 records=9 regions=3 crests=9 handbook=152 journal=33 chapter=247"],
+              == [f"FIELD_PASS nine reopen={reopen} wins=9 records=9 regions=3 crests=9 handbook={last} journal=33 chapter={count}"],
               "Incomplete " + phase)
         if phase == "initial":
             rows = combat(lines, owner)
@@ -222,8 +225,10 @@ def verify(base, jar):
     check(language in ("zh_cn", "en_us"), "Unknown locale")
     locales = ["zh_cn", language]
     owner = closed_files(world(base))[1].stem
-    rows = sessions(base, owner, locales)
-    languages(base, locales)
+    package, = (base / "mods").glob("absmod-neoforge-*.jar")
+    last, tabs = layout(package, archived=True)
+    rows = sessions(base, owner, locales, last, tabs)
+    languages(base, locales, tabs)
     check(progression(base / "initial-save", rows) == progression(world(base), rows), "Changed credit after reopening")
     disk(base, owner, rows)
     expected = {key + "-" + shot for key in KINDS for shot in ("warning", "ascend", "counter", "victory")}
@@ -269,6 +274,8 @@ def main():
     libs, classes, resources = run.prepare("ninereview", base, args.jar)
     if args.compile_only:
         return
+    package, = (base / "mods").glob("absmod-neoforge-*.jar")
+    layout(package)
     language = "en_us" if args.reopen_en else "zh_cn"
     run.write(base / "reopen-locale.txt", language + "\n")
     started = time.monotonic()

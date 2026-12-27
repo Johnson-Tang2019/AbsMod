@@ -8,9 +8,11 @@ import com.abyssredemption.absmod.expedition.Expedition;
 import com.abyssredemption.absmod.growth.WeaponPaths;
 import com.abyssredemption.absmod.item.Petalweaver;
 import com.abyssredemption.absmod.landmark.Landmark;
+import com.abyssredemption.absmod.survey.LanternPatrol;
 import com.abyssredemption.absmod.survey.SurveyHints;
 import java.util.EnumSet;
 import java.util.Locale;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -71,6 +73,8 @@ public final class JourneyHints {
             case "review.overworld" -> GuardianHints.region(player, Level.OVERWORLD);
             case "review.nether" -> GuardianHints.region(player, Level.NETHER);
             case "review.end" -> GuardianHints.region(player, Level.END);
+            case "patrol.overworld", "patrol.nether", "patrol.end", "patrol.focus", "patrol.relay",
+                    "patrol.complete" -> patrol(player, entry.key());
             default -> text("guide");
         };
     }
@@ -193,6 +197,58 @@ public final class JourneyHints {
             }
         }
         return next == null ? text("guide") : SurveyHints.hint(player, "survey." + next);
+    }
+
+    private static Component patrol(ServerPlayer player, String key) {
+        var dimension = player.level().dimension();
+        if (dimension == CherryArena.DIMENSION) return text("travel.arena");
+        String here = dimension == Level.OVERWORLD ? "overworld" : dimension == Level.NETHER ? "nether"
+                : dimension == Level.END ? "end" : "";
+        boolean focus = key.equals("patrol.focus"), relay = key.equals("patrol.relay");
+        if (key.equals("patrol.complete")) {
+            // Resolve the current world first, then the first remaining personal realm.
+            if (here.isEmpty() || JourneyLog.earned(player, "patrol/" + here)) {
+                for (String world : new String[]{"overworld", "nether", "end"})
+                    if (!JourneyLog.earned(player, "patrol/" + world)) return text("travel." + world);
+            }
+        } else if (!focus && !relay && !key.equals("patrol." + here)) {
+            return text("travel." + key.substring("patrol.".length()));
+        }
+        if (here.isEmpty()) return text("travel.overworld");
+        var patrol = LanternPatrol.snapshot(player);
+        int count = patrol.count();
+        if (!patrol.hasLantern()) return text("patrol.lantern");
+        if (!patrol.active() || count == 3) {
+            if (patrol.active() && !patrol.atCamp()) return text("patrol.home");
+            if (!has(player, item("rose_wayfinder"))) return SurveyHints.hint(player, "survey.mark");
+            if (!player.getMainHandItem().is(item("rose_wayfinder"))) return text("mark.hold");
+            if (!player.getOffhandItem().is(item("cherry_blossom_lantern"))) return text("patrol.offhand");
+            if (!patrol.active()) return SurveyHints.hint(player, "survey.mark");
+            if ((focus && patrol.distinctRoles() != 1) || (relay && patrol.distinctRoles() != 3))
+                return text("patrol.retry");
+            return text("patrol.report");
+        }
+        if (patrol.tooFar()) return text("patrol.near");
+        // A direction records only the first credited class defeat on that side of camp.
+        boolean mixed = (focus && patrol.distinctRoles() > 1) || (relay && patrol.distinctRoles() < count);
+        var held = role(player.getMainHandItem());
+        if (!mixed && focus && count > 0) {
+            Role needed = patrol.roles().values().iterator().next();
+            if (held != needed) return text("hold." + key(needed));
+        }
+        if (!mixed && relay && count > 0 && (held == null || patrol.roles().containsValue(held))) {
+            for (Role next : weapons(player)) if (!patrol.roles().containsValue(next)) return text("hold." + key(next));
+            return text("patrol.swap");
+        }
+        if (held == null) return text("patrol.weapon");
+        if (count == 0) return text(focus ? "patrol.one" : relay ? "patrol.three" : "patrol.hunt");
+        var open = Component.empty();
+        for (var side : Direction.Plane.HORIZONTAL) {
+            if (patrol.roles().containsKey(side)) continue;
+            if (!open.getSiblings().isEmpty()) open.append("/");
+            open.append(text("patrol." + side.getName()));
+        }
+        return text(mixed ? "patrol.finish" : "patrol.next", count, open);
     }
 
     private static Component practice(ServerPlayer player) {

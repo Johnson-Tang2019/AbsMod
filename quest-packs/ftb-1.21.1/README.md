@@ -1,5 +1,11 @@
 # Ab's Mod quest export / 任务导出
 
+## 0.24.0 · 253 + 31
+
+提灯巡猎。六个选做任务在主章末行，尾号 81–86。保留旧 ID。更新主章、中文和英文表。手册 153–158 页。[起点、范围和结算](../../docs/FTB_1211.md)
+
+Six new optional patrol quests at the bottom of the main chapter, IDs ending in 81–86. Merge the chapter and both language tables. Keep team data and existing IDs. See guide pp. 153–158.
+
 ## 0.23.0 · 247 + 31
 
 个人随行只核对你自己的记录。合并两份任务语言表，保留原章、所有编号与队伍进度。入口见观察手册第 113 页。[操作方法](../../docs/FTB_1211.md)

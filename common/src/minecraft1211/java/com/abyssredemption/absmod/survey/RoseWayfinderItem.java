@@ -41,6 +41,7 @@ public final class RoseWayfinderItem extends Item {
         tips.add(text("mark_tip"));
         tips.add(text("guide_tip"));
         tips.add(Component.translatable("trek.absmod.tip"));
+        tips.add(Component.translatable("patrol.absmod.tip"));
     }
 
     @Override
@@ -58,6 +59,7 @@ public final class RoseWayfinderItem extends Item {
                     var previous = WaypointLedger.marked(player);
                     WaypointLedger.mark(player, feet);
                     SurveyTrek.marked(player, feet, previous);
+                    LanternPatrol.marked(player, feet, previous);
                     BladeAdvancements.award(player, "survey/mark");
                     feedback(player, previous != null ? "replaced" : "marked");
                 }
@@ -66,7 +68,7 @@ public final class RoseWayfinderItem extends Item {
                 if (marker == null) error = "missing";
                 else {
                     guide(player, marker);
-                    SurveyTrek.checkIn(player, marker);
+                    if (!LanternPatrol.checkIn(player, marker)) SurveyTrek.checkIn(player, marker);
                 }
             }
             if (error != null) feedback(player, error);

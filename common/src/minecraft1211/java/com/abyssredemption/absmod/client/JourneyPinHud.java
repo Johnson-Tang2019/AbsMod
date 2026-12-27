@@ -75,10 +75,12 @@ public final class JourneyPinHud {
 
         TemperingScreen.panel(g, X, y, width, HEIGHT, 0xF4DE90B1, 0xEAFFF6F9);
         g.fill(X + 1, y + 3, X + 3, y + HEIGHT - 3, 0xFFE681AB);
-        g.renderItem(icon, X + 6, y + 5);
+        // Keep both text lines clear of the icon, including the tall lantern and the three-digit page label.
+        g.renderItem(icon, X + 6, y + (HEIGHT - 16) / 2);
         int left = X + 26;
         int space = width - 31;
-        int number = Math.min(40, mc.font.width(reference));
+        int natural = Math.min(40, mc.font.width(reference));
+        int number = Math.clamp(space - mc.font.width(title) - 4, (int) Math.ceil(natural * .8), natural);
         TemperingScreen.fit(g, mc.font, title, left, y + 4, space - number - 4, 0xFF621D41, false);
         TemperingScreen.fit(g, mc.font, reference, left + space - number, y + 4, number, 0xFF924463, false);
         var hint = current.hint();

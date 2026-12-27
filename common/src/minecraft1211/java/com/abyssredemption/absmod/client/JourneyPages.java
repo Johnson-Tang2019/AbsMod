@@ -20,7 +20,7 @@ final class JourneyPages {
     private final CommissionMenu menu;
     private final Font font;
     private final Button[] chapters = new Button[JourneyLog.PAGES.size()];
-    private final int tabStep = 280 / chapters.length;
+    private static final int TAB_STEP = 31, TAB_WIDTH = 29;
     private final Line[] entries = new Line[6];
     private final Pin[] pins = new Pin[entries.length];
     private final Button toggle, back;
@@ -40,7 +40,7 @@ final class JourneyPages {
         add.accept(toggle);
         for (int i = 0; i < chapters.length; i++) {
             int index = i;
-            chapters[i] = TemperingScreen.button(x + 10 + i * tabStep, y + 28, tabStep - 4, 18,
+            chapters[i] = new Chapter(x + 10 + i * TAB_STEP, y + 28, index,
                     text("chapter." + i), button -> {
                         page = index;
                         detail = -1;
@@ -88,8 +88,8 @@ final class JourneyPages {
     }
 
     void labels(GuiGraphics g) {
-        int start = 10 + page * tabStep;
-        g.fill(start + 4, 46, start + tabStep - 8, 48, PLUM);
+        int start = 10 + page * TAB_STEP;
+        g.fill(start + 4, 46, start + TAB_WIDTH - 4, 48, PLUM);
         int earned = 0, available = 0;
         for (int i = 0; i < chapters.length; i++) {
             for (int j = 0; j < entries.length; j++) {
@@ -125,6 +125,25 @@ final class JourneyPages {
                 || mc.player.containerMenu != menu || menu.stamp(page, index) != Status.OPEN) return;
         // The menu encodes an explicit select or cancel. Do not toggle local state on a click.
         mc.gameMode.handleInventoryButtonClick(menu.containerId, menu.pinAction(page, index));
+    }
+
+    /** Nine tabs retain the previous 25-pixel text area without touching adjacent hit boxes. */
+    private final class Chapter extends Button {
+        private final int index;
+
+        Chapter(int x, int y, int index, Component label, OnPress onPress) {
+            super(x, y, TAB_WIDTH, 18, label, onPress, DEFAULT_NARRATION);
+            this.index = index;
+        }
+
+        @Override protected void renderWidget(GuiGraphics g, int mx, int my, float partial) {
+            boolean selected = page == index;
+            boolean hover = isHoveredOrFocused();
+            TemperingScreen.panel(g, getX(), getY(), width, height, hover ? INK : selected ? PLUM : RIM,
+                    selected ? PLUM : hover ? 0xFFFFD1E2 : 0xFFFFE8EF);
+            TemperingScreen.fit(g, font, getMessage(), getX() + 2, getY() + 5, width - 4,
+                    selected ? 0xFFFFFFFF : INK, true);
+        }
     }
 
     /** A separate button leaves handbook clicks, narration and keyboard focus independent. */
@@ -205,10 +224,14 @@ final class JourneyPages {
             boolean hover = isHoveredOrFocused();
             TemperingScreen.panel(g, x, y, width, height, hover ? PLUM : RIM,
                     hover ? 0xFFFFE3EB : state == Status.EARNED ? PALE : 0xFFFFFCFD);
-            g.renderItem(icon, x + 5, y + 2);
-            draw(g, name, x + 25, y + 7, 77, INK);
-            draw(g, action, x + 106, y + 7, 101, PLUM);
-            draw(g, status(), x + 211, y + 7, 36, color());
+            g.renderItem(icon, x + 4, y + 2);
+            // Keep the status legible and let a short label give the action more room.
+            Component status = status();
+            int end = width - 4, label = Math.clamp(font.width(status), 24, 36);
+            int actionStart = 104;
+            draw(g, name, x + 23, y + 7, 77, INK);
+            draw(g, action, x + actionStart, y + 7, end - label - 4 - actionStart, PLUM);
+            draw(g, status, x + end - label, y + 7, label, color());
         }
     }
 }

@@ -7,7 +7,7 @@ import re
 import time
 
 import run as field
-from journey_layout import LAST_PAGE, layout, viewport
+from journey_layout import layout, viewport
 from verify import check, read_table
 
 
@@ -22,18 +22,18 @@ def verify(base, supplied, *, archived=False, compact=False):
     check(f"FIELD_PASS index pages={last} search=2 saved=117 last={last} links=4 board=1" in log
           and "FIELD_FAIL" not in log, "Incomplete index check")
     pages = re.findall(r"(?m)^FIELD_RESULT page=(\d+) lines=(\d+)$", log)
-    first = 1 if last == LAST_PAGE else 113
+    first = 1 if last >= 152 else 113
     check([int(page) for page, _ in pages] == list(range(first, last+1))
           and all(1 <= int(n) <= 14 for _, n in pages), "Missing or overflowing pages")
     check([name for name, _ in re.findall(r"(?m)^FIELD_RESULT book=(\S+) link=(\d+)$", log)]
           == ["09-compass", "10-map", "11-crystal", "12-vanilla"], "Missing book navigation")
     pictures = sorted((base / "screenshots").glob("*.png"))
-    expected_pictures = 18 if last == LAST_PAGE else 14 if last == 146 else 13
+    expected_pictures = 18 if last >= 152 else 14 if last == 146 else 13
     check(len(pictures) == expected_pictures and all(p.stat().st_size for p in pictures),
           "Missing handbook photographs")
     if last >= 146:
         check((base / "screenshots/14-last.png").is_file(), "Missing last page")
-    if last == LAST_PAGE:
+    if last >= 152:
         viewport(log, compact=compact)
         for name, count in (("landmarks", 15), ("trips", 22), ("guardians", 33)):
             details = re.findall(rf"(?m)^INDEX_BOOK {name} page=(\d+) lines=(\d+)$", log)

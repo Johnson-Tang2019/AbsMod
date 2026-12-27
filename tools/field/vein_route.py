@@ -76,10 +76,12 @@ def review(base, supplied=None, *, compact=False):
     if supplied is not None:
         check(field.digest(supplied) == profile[jar.name], "The chosen JAR is not the tested one")
     last, tabs = layout(jar, archived=True)
-    check((last, tabs) in ((140, 6), (146, 7), (LAST_PAGE, TAB_COUNT)), "Unknown route layout")
+    check((last, tabs) in ((140, 6), (146, 7), (152, 8), (LAST_PAGE, TAB_COUNT)), "Unknown route layout")
     shots = SHOTS + (["marks-7", "guide-146"] if tabs >= 7 else [])
-    if tabs == TAB_COUNT:
+    if tabs >= 8:
         shots += ["marks-8", "guide-152"]
+    if tabs == TAB_COUNT:
+        shots += ["marks-9", "guide-158"]
     expected = read_table(base / "route-expected.json")
     check(expected == language(base, jar, last), "Quest pack changed after reload")
     check(snapshot(base) == read_table(base / "route-before.json"), "Original completion time, player or team changed")
@@ -91,7 +93,7 @@ def review(base, supplied=None, *, compact=False):
               f"Unexpected milestone count in {phase}")
         check(re.findall(r"(?m)^ROUTE_STAMPS group=(\d+) earned=(\d+)$", log)
               == [("5", "6"), ("6", "6")] + [(str(i), "0") for i in range(7, tabs + 1)], "Wrong personal stamps")
-        if tabs == TAB_COUNT:
+        if tabs >= 8:
             viewport(log, locale=locale, compact=compact)
             pages = re.findall(r"(?m)^ROUTE_PAGE number=(\d+) lines=(\d+) extract=(\d+)$", log)
             check([int(n) for n, _, _ in pages] == list(range(129, last + 1))

@@ -4597,6 +4597,144 @@
       ],
       "rewards": [],
       "optional": true
+    },
+    {
+      "id": "56D0715C11000081",
+      "x": -18,
+      "y": 18,
+      "icon": {
+        "id": "absmod:cherry_blossom_lantern",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C22000081",
+          "type": "advancement",
+          "advancement": "absmod:progression/patrol/overworld",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:cherry_blossom_lantern",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C11000082",
+      "x": -16,
+      "y": 18,
+      "icon": {
+        "id": "absmod:ember_silver_ingot",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C22000082",
+          "type": "advancement",
+          "advancement": "absmod:progression/patrol/nether",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:ember_silver_ingot",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C11000083",
+      "x": -14,
+      "y": 18,
+      "icon": {
+        "id": "absmod:star_tide_crystal",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C22000083",
+          "type": "advancement",
+          "advancement": "absmod:progression/patrol/end",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:star_tide_crystal",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C11000084",
+      "x": -12,
+      "y": 18,
+      "icon": {
+        "id": "absmod:meow_blade",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C22000084",
+          "type": "advancement",
+          "advancement": "absmod:progression/patrol/focus",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:meow_blade",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C11000085",
+      "x": -10,
+      "y": 18,
+      "icon": {
+        "id": "absmod:blossom_bow",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C22000085",
+          "type": "advancement",
+          "advancement": "absmod:progression/patrol/relay",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:blossom_bow",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C11000086",
+      "x": -8,
+      "y": 18,
+      "icon": {
+        "id": "absmod:rose_wayfinder",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C22000086",
+          "type": "advancement",
+          "advancement": "absmod:progression/patrol/complete",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:rose_wayfinder",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
     }
   ]
 }

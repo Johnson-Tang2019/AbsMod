@@ -38,7 +38,7 @@ import org.lwjgl.glfw.GLFW;
 /** Click the synchronized books, including their original component links, in a fresh profile only. */
 @Mod(value = "absfield", dist = Dist.CLIENT)
 public final class IndexField {
-    private static final int LAST = 152;
+    private static final int LAST = 158;
     private final String world = System.getProperty("absmod.indexField", "");
     private final boolean compact = Boolean.getBoolean("absfield.compact");
     private final IndexBookFit fit = new IndexBookFit();

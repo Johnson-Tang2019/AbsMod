@@ -72,7 +72,13 @@ public final class JourneyLog {
                     row("review/clean", "absmod:dew_crane_crest", 149),
                     row("review/overworld", "absmod:moonveil_heart", 150),
                     row("review/nether", "absmod:ember_phoenix_crest", 151),
-                    row("review/end", "absmod:eclipse_drake_crest", 152)));
+                    row("review/end", "absmod:eclipse_drake_crest", 152)),
+            List.of(row("patrol/overworld", "absmod:cherry_blossom_lantern", 153),
+                    row("patrol/nether", "absmod:ember_silver_ingot", 154),
+                    row("patrol/end", "absmod:star_tide_crystal", 155),
+                    row("patrol/focus", "absmod:meow_blade", 156),
+                    row("patrol/relay", "absmod:blossom_bow", 157),
+                    row("patrol/complete", "absmod:rose_wayfinder", 158)));
 
     static Status status(ServerPlayer player, ResourceLocation id) {
         var holder = player.server.getAdvancements().get(id);

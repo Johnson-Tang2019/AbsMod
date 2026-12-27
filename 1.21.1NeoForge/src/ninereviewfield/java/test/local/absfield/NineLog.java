@@ -38,7 +38,7 @@ final class NineLog {
         check(audit.problem == null, audit.problem);
         check(p.isAlive() && !p.getAbilities().invulnerable && p.gameMode.getGameModeForPlayer() == GameType.SURVIVAL
                 && audit.rank == (reopen ? 0 : count) && audit.rank == audit.wins, "wrong session or rank");
-        check(ServerQuestFile.INSTANCE.getChapter(CHAPTER).getQuests().size() == 247, "wrong quest chapter");
+        check(ServerQuestFile.INSTANCE.getChapter(CHAPTER).getQuests().size() == 253, "wrong quest chapter");
         var bag = p.getInventory();
         check(bag.countItem(item("cherry_crystal")) == 10 - count && bag.countItem(Items.GOLDEN_APPLE) == 9 - count
                 && bag.countItem(item("field_guide")) == 1 && bag.countItem(Items.GLASS_BOTTLE) == (count == 9 ? 1 : 0)

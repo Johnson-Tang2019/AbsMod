@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/root",
+  "display": {
+    "icon": {
+      "id": "absmod:rose_wayfinder"
+    },
+    "title": {
+      "translate": "advancement.absmod.patrol.complete.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.patrol.complete.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

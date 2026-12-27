@@ -23,16 +23,17 @@ def verify(base: Path, jar: Path | None, *, archived=False, compact=False):
     package, = (base / "mods").glob("absmod-neoforge-*.jar")
     last, tabs = layout(package, archived=archived)
     screens = sorted((base / "screenshots").glob("*.png"))
-    count = 29 if tabs == TAB_COUNT else 25 if tabs == 7 else 20
+    count = {7: 25, 8: 29, TAB_COUNT: 31}.get(tabs, 20)
     check(len(screens) == count and all(p.stat().st_size > 5000 for p in screens),
           "Missing board photographs")
     if tabs == 7:
         check(re.findall(r"(?m)^BOARD_CHAPTER index=(\d+) x=(\d+) width=36$", log)
               == [(str(i), str(10 + 40 * i)) for i in range(7)], "Missing or misplaced chapter tabs")
-    if tabs == TAB_COUNT:
+    if tabs >= 8:
         locale = viewport(log, compact=compact)
-        widths = re.findall(r"(?m)^BOARD_CHAPTER index=(\d+) x=(\d+) width=31 text=(\d+) inner=25 scale=([.\d]+)$", log)
-        check([(int(i), int(x)) for i, x, _, _ in widths] == [(i, 10 + 35 * i) for i in range(8)],
+        width, step = (29, 31) if tabs == TAB_COUNT else (31, 35)
+        widths = re.findall(rf"(?m)^BOARD_CHAPTER index=(\d+) x=(\d+) width={width} text=(\d+) inner=25 scale=([.\d]+)$", log)
+        check([(int(i), int(x)) for i, x, _, _ in widths] == [(i, 10 + step * i) for i in range(tabs)],
               "Missing or misplaced chapter tabs")
         for i, _, text, scale in widths:
             pixels = int(text)
@@ -41,6 +42,9 @@ def verify(base: Path, jar: Path | None, *, archived=False, compact=False):
         print("BOARD_WIDTHS", locale, [int(v[2]) for v in widths], flush=True)
         check({s.stem for s in screens} >= {"26-solo", "27-solo-clear", "28-solo-clean", "29-solo-end"},
               "Missing solo review screens")
+    if tabs == TAB_COUNT:
+        check({s.stem for s in screens} >= {"30-patrol", "31-patrol-complete"},
+              "Missing patrol tab and its final excerpt")
     if tabs >= 7:
         check(f"BOARD_STAMPS earned=6 entries={tabs*6} last={last}" in log, "Missing personal stamp audit")
         check({s.stem for s in screens} >= {"21-prospect", "22-triad", "23-journey", "24-draw", "25-tide"},

@@ -6,8 +6,10 @@ import com.abyssredemption.absmod.combat.BlossomRelay.Role;
 import com.abyssredemption.absmod.combat.TechniqueTrials;
 import com.abyssredemption.absmod.expedition.Expedition;
 import com.abyssredemption.absmod.garden.TrialGuard;
+import com.abyssredemption.absmod.survey.LanternPatrol;
 import java.util.UUID;
 import java.util.function.BooleanSupplier;
+import javax.annotation.Nullable;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -100,7 +102,12 @@ public final class MasteryCombat {
     }
 
     /** The platform completes this after every other death listener has had a chance to cancel. */
-    public record Claim(ServerPlayer player, LivingEntity victim, Role role, UUID id, ItemStack original, int reward) {
+    public record Claim(ServerPlayer player, LivingEntity victim, Role role, UUID id, ItemStack original, int reward,
+                        @Nullable LanternPatrol.Credit patrol) {
+        public Claim(ServerPlayer player, LivingEntity victim, Role role, UUID id, ItemStack original, int reward) {
+            this(player, victim, role, id, original, reward, LanternPatrol.capture(player, victim.blockPosition(), role));
+        }
+
         private ItemStack resolve() {
             ItemStack match = ItemStack.EMPTY;
             var inventory = player.getInventory();
@@ -130,6 +137,7 @@ public final class MasteryCombat {
             player.inventoryMenu.broadcastChanges();
             boolean triggered = activate(player, next);
             com.abyssredemption.absmod.commission.CommissionLedger.onDefeat(player, reward, triggered);
+            if (patrol != null) patrol.commit();
             feedback.accept(player, victim, weapon, reward, triggered);
         }
     }

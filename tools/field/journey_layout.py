@@ -7,12 +7,19 @@ from zipfile import ZipFile
 from verify import check
 
 
-LAST_PAGE, TAB_COUNT = 152, 8
+LAST_PAGE, TAB_COUNT = 158, 9
 CHAPTERS = {
-    "zh_cn": "委托 六境 武艺 纪念 寻矿 归途 行记 独战".split(),
-    "en_us": "Jobs Echo Trials Album Ores Tides Field Solo".split(),
+    "zh_cn": "委托 六境 武艺 纪念 寻矿 归途 行记 独战 巡夜".split(),
+    "en_us": "Jobs Echo Trials Album Ores Tides Field Solo Patrol".split(),
 }
 REVIEWS = "clear again clean overworld nether end".split()
+PATROLS = "overworld nether end focus relay complete".split()
+
+
+def pack_size(tabs):
+    """Current and archived releases with full catalogue measurements."""
+    check(tabs in (8, TAB_COUNT), "No measured journey layout for this chapter")
+    return (247, 595) if tabs == 8 else (253, 607)
 
 
 def viewport(log, *, locale=None, compact=False):
@@ -38,6 +45,8 @@ def layout(jar, *, archived=False):
         pages, tabs = 140, 6
     elif archived and jar.name.startswith("absmod-neoforge-0.21."):
         pages, tabs = 146, 7
+    elif archived and jar.name.startswith(("absmod-neoforge-0.22.", "absmod-neoforge-0.23.")):
+        pages, tabs = 152, 8
     with ZipFile(jar) as archive:
         for locale in ("zh_cn", "en_us"):
             text = json.loads(archive.read(f"assets/absmod/lang/{locale}.json"))
@@ -46,14 +55,19 @@ def layout(jar, *, archived=False):
                 actual = {k for k in text if re.fullmatch(re.escape(prefix) + "[0-9]+", k)}
                 check(actual == {prefix + str(i) for i in numbers} and all(text[k].strip() for k in actual),
                       f"Wrong {locale} {prefix} entries in {jar.name}")
-            if tabs == TAB_COUNT:
-                check([text[f"journey.absmod.chapter.{i}"] for i in range(tabs)] == CHAPTERS[locale],
+            if tabs >= 8:
+                check([text[f"journey.absmod.chapter.{i}"] for i in range(tabs)] == CHAPTERS[locale][:tabs],
                       f"Wrong {locale} journal labels")
-                for goal in REVIEWS:
-                    for label in ("name", "action"):
-                        key = f"journey.absmod.review.{goal}.{label}"
-                        check(text.get(key, "").strip(), f"Missing {locale} {key}")
-                    entry = json.loads(archive.read(f"data/absmod/advancement/progression/review/{goal}.json"))
-                    check(set(entry["criteria"]) == {"complete"} and not entry.get("rewards"),
-                          f"Unexpected criterion or reward for review/{goal}")
+                routes = {"review": REVIEWS}
+                if tabs == TAB_COUNT:
+                    routes["patrol"] = PATROLS
+                for group, goals in routes.items():
+                    for goal in goals:
+                        for label in ("name", "action"):
+                            key = f"journey.absmod.{group}.{goal}.{label}"
+                            check(text.get(key, "").strip(), f"Missing {locale} {key}")
+                        path = f"{group}/{goal}"
+                        entry = json.loads(archive.read(f"data/absmod/advancement/progression/{path}.json"))
+                        check(set(entry["criteria"]) == {"complete"} and not entry.get("rewards"),
+                              f"Unexpected criterion or reward for {path}")
     return pages, tabs

@@ -4,6 +4,7 @@ package com.abyssredemption.absmod.network;
 public final class ClientPayloadBridge {
     public static java.util.function.Consumer<PracticeSessionPayload> practice = payload -> {};
     public static java.util.function.Consumer<JourneyPinPayload> pin = payload -> {};
+    public static java.util.function.Consumer<PatrolJournalPayload> patrol = payload -> {};
     public static java.util.function.Consumer<net.minecraft.core.BlockPos> practiceClick = pos -> {};
     public static java.util.function.Consumer<CombatProbePayload> probe=payload->{};
     public static java.util.function.Consumer<BladeSwingPayload> swing=payload->{};

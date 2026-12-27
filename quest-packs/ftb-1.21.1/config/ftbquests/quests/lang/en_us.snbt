@@ -1830,5 +1830,51 @@
     "Set the altar block flush in a solid 3×3 floor, leaving four clear blocks above. Stand outside. Hold a crystal in the main hand with the offering offhand. Sneak-use the center block on top. Each fight costs one of each.",
     "Astral Ray takes end stone and chorus fruit. Slip between the rails, dodge diagonally and move again when they rotate. Eclipse Drake takes a purpur block and dragon's breath. The bottle is returned on success. Flank its breath and watch for the ring after both crosses.",
     "Fight in either order. Summon each yourself and deal all damage. Stay within 32 blocks until victory and win within five minutes. Leaving, disconnecting or another player taking health off the boss breaks that attempt. Reopen the journal to review page 24."
+  ],
+  "quest.56D0715C11000081.title": "Patrol · Overworld",
+  "quest.56D0715C11000081.quest_desc": [
+    "Craft the Rose Wayfinder from a compass, Dawn Opal and Pink Petals. Put a lantern in the middle of a crafting table, a chain above, cherry planks below and Pink Petals on both sides.",
+    "Find a safe Overworld camp. With wayfinder in hand and the blossom lantern offhand, sneak-use in air. Check the patrol message. Earn a mastery kill with a class weapon on any three compass sides.",
+    "Use a mastery weapon. Foes must fall 12–64 blocks out horizontally and within 24 vertically. Stay within 80 horizontally. The first kill on each of three sides sets the record.",
+    "Use the guide with the lamp to read the log. Within 3 blocks of camp use the wayfinder upright with the lamp offhand. No fee. Moving camp cancels both unfinished local trips."
+  ],
+  "quest.56D0715C11000082.title": "Patrol · Nether",
+  "quest.56D0715C11000082.quest_desc": [
+    "Guide p.154. Rose Wayfinder main hand, blossom lantern offhand. Sneak-use in air to start and use upright for directions. Keep the lamp offhand or in your main inventory during combat. Wearing it alone does not count.",
+    "Mark a separate safe Nether camp. Clear the area before using the wayfinder with the lamp offhand. Your Overworld camp stays intact.",
+    "Earn mastery kills in three directions, 12–64 blocks from camp horizontally and at most 24 above or below. Stay within 80 blocks horizontally yourself. Bows and staves help keep your distance.",
+    "Use the guide with the lamp to read the log. Within 3 blocks of camp use the wayfinder upright with the lamp offhand. No fee. Moving camp cancels both unfinished local trips."
+  ],
+  "quest.56D0715C11000083.title": "Patrol · End shore",
+  "quest.56D0715C11000083.quest_desc": [
+    "Guide p.155. Rose Wayfinder main hand, blossom lantern offhand. Sneak-use in air to start and use upright for directions. Keep the lamp offhand or in your main inventory during combat. Wearing it alone does not count.",
+    "Set camp on a broad End island with three routes away from the edge. Try a blade against individual endermen. A teleport can change which side gets credit. The death position matters.",
+    "The larger horizontal offset sets the side. Ties use east or west. For example, 16 east and 16 south counts as east only.",
+    "Use a mastery weapon. Foes must fall 12–64 blocks out horizontally and within 24 vertically. Stay within 80 horizontally. The first kill on each of three sides sets the record.",
+    "Use the guide with the lamp to read the log. Within 3 blocks of camp use the wayfinder upright with the lamp offhand. No fee. Moving camp cancels both unfinished local trips."
+  ],
+  "quest.56D0715C11000084.title": "Patrol · One calling",
+  "quest.56D0715C11000084.quest_desc": [
+    "Guide p.156. Rose Wayfinder main hand, blossom lantern offhand. Sneak-use in air to start and use upright for directions. Keep the lamp offhand or in your main inventory during combat. Wearing it alone does not count.",
+    "Start a fresh patrol in any realm. The easiest option is a lamp and one Meow Blade. Earn mastery kills with direct strikes on three sides. Normal and dark weapons of the same role may be mixed.",
+    "The first credit on each side stands. Three sides lock the result. Report, then start a new trip, or follow page 6 of the patrol book to reset only the current patrol.",
+    "Use a mastery weapon. Foes must fall 12–64 blocks out horizontally and within 24 vertically. Stay within 80 horizontally. The first kill on each of three sides sets the record.",
+    "Use the guide with the lamp to read the log. Within 3 blocks of camp use the wayfinder upright with the lamp offhand. No fee. Moving camp cancels both unfinished local trips."
+  ],
+  "quest.56D0715C11000085.title": "Patrol · Three arts",
+  "quest.56D0715C11000085.quest_desc": [
+    "Guide p.157. Rose Wayfinder main hand, blossom lantern offhand. Sneak-use in air to start and use upright for directions. Keep the lamp offhand or in your main inventory during combat. Wearing it alone does not count.",
+    "Do this yourself in one trip. Try a direct blade strike east, a full bow shot south and a direct staff hit west. If TaCZ is installed, live rifle rounds may replace any one role.",
+    "Each finish must grant weapon mastery. Partial draws, sweep bystanders, spell splash, assists and practice targets do not count. Two roles still finish the realm patrol.",
+    "Use a mastery weapon. Foes must fall 12–64 blocks out horizontally and within 24 vertically. Stay within 80 horizontally. The first kill on each of three sides sets the record.",
+    "Use the guide with the lamp to read the log. Within 3 blocks of camp use the wayfinder upright with the lamp offhand. No fee. Moving camp cancels both unfinished local trips."
+  ],
+  "quest.56D0715C11000086.title": "Patrol · Three realms",
+  "quest.56D0715C11000086.quest_desc": [
+    "Guide p.158. Rose Wayfinder main hand, blossom lantern offhand. Sneak-use in air to start and use upright for directions. Keep the lamp offhand or in your main inventory during combat. Wearing it alone does not count.",
+    "Report one trip each in the Overworld, Nether and End. You can log out between trips. Neither of the role challenges is required.",
+    "Use the guide with paper offhand. Check My journal > Patrol for your own realm stamps. The guide with a lamp displays active trips, so completed ones show as idle. Keep unfinished camps in place.",
+    "Use a mastery weapon. Foes must fall 12–64 blocks out horizontally and within 24 vertically. Stay within 80 horizontally. The first kill on each of three sides sets the record.",
+    "Use the guide with the lamp to read the log. Within 3 blocks of camp use the wayfinder upright with the lamp offhand. No fee. Moving camp cancels both unfinished local trips."
   ]
 }

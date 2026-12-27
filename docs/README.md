@@ -1,5 +1,7 @@
 # Ab's Mod 文档入口
 
+[0.24.0 提灯巡猎](LANTERN_PATROL.md) · [三界巡猎录](PATROL_LOG.md) · [实测与边界](PATROL_FIELD.md)
+
 [0.23.0 随行目标](JOURNEY_HINTS.md) · [双语实测](JOURNEY_PIN_FIELD.md)
 
 [0.22.0 行前核对](BOSS_PREFLIGHT.md) · [独战复盘](SOLO_REVIEW.md) · [九守单人全程](NINE_REVIEW_FIELD.md) · [图鉴实测](PREFLIGHT_FIELD.md)

@@ -3,6 +3,8 @@ package com.abyssredemption.absmod.neoforge.journey;
 import com.abyssredemption.absmod.commission.JourneyPins;
 import com.abyssredemption.absmod.network.ClientPayloadBridge;
 import com.abyssredemption.absmod.network.JourneyPinPayload;
+import com.abyssredemption.absmod.network.PatrolJournalPayload;
+import com.abyssredemption.absmod.survey.PatrolJournal;
 import java.util.Map;
 import java.util.WeakHashMap;
 import net.minecraft.server.level.ServerPlayer;
@@ -21,6 +23,7 @@ public final class JourneyPinBridge {
     private final Map<ServerPlayer, Last> sent = new WeakHashMap<>();
 
     public JourneyPinBridge(IEventBus modBus) {
+        PatrolJournal.bind(PacketDistributor::sendToPlayer);
         modBus.addListener(this::payloads);
         NeoForge.EVENT_BUS.addListener(this::tick);
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent event) -> sent.remove(event.getEntity()));
@@ -30,6 +33,8 @@ public final class JourneyPinBridge {
     private void payloads(RegisterPayloadHandlersEvent event) {
         event.registrar("1").playToClient(JourneyPinPayload.TYPE, JourneyPinPayload.CODEC,
                 (payload, context) -> ClientPayloadBridge.pin.accept(payload));
+        event.registrar("1").playToClient(PatrolJournalPayload.TYPE, PatrolJournalPayload.CODEC,
+                (payload, context) -> ClientPayloadBridge.patrol.accept(payload));
     }
 
     private void tick(PlayerTickEvent.Post event) {

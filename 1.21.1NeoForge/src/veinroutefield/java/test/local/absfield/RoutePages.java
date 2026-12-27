@@ -24,7 +24,8 @@ import static test.local.absfield.RouteWorkshop.*;
 final class RoutePages {
     static final List<String> LAST = List.of("practice/draw", "practice/chain", "practice/step",
             "trek/opal", "trek/silver", "trek/tide",
-            "review/clear", "review/again", "review/clean", "review/overworld", "review/nether", "review/end");
+            "review/clear", "review/again", "review/clean", "review/overworld", "review/nether", "review/end",
+            "patrol/overworld", "patrol/nether", "patrol/end", "patrol/focus", "patrol/relay", "patrol/complete");
     private final JsonObject pages = new JsonObject();
     private final JsonObject quests = new JsonObject();
     private final String locale = System.getProperty("absmod.testLocale");
@@ -52,7 +53,7 @@ final class RoutePages {
         if (key.startsWith("chapter.")) {
             var board = (CommissionScreen) mc.screen;
             int tab = Integer.parseInt(key.substring("chapter.".length()));
-            check(button.getX() == board.getGuiLeft() + 10 + 35 * tab && button.getWidth() == 31
+            check(button.getX() == board.getGuiLeft() + 10 + 31 * tab && button.getWidth() == 29
                     && mc.font.width(button.getMessage()) <= 31
                     && button.getY() == board.getGuiTop() + 28 && button.getHeight() == 18, "tab layout " + key);
         }
@@ -82,8 +83,8 @@ final class RoutePages {
     void book(Minecraft mc) {
         var book = (BookViewScreen) mc.screen;
         var access = ((GuideBookAccessor) book).absmod$getBook();
-        check(access.pages().size() == 152, "handbook pages " + access.pages().size());
-        for (int number = 129; number <= 152; number++) {
+        check(access.pages().size() == 158, "handbook pages " + access.pages().size());
+        for (int number = 129; number <= 158; number++) {
             var page = access.pages().get(number - 1);
             var key = "guide.absmod.page." + number;
             check(!page.getString().isBlank() && !page.getString().contains("guide.absmod."), "handbook " + key);
@@ -125,7 +126,7 @@ final class RoutePages {
 
     void record(Minecraft mc) throws IOException {
         check(mc.screen instanceof IScreenWrapper wrapper && wrapper.getGui() == screen, "FTB screen closed");
-        check(quests.size() == 24 && pages.size() == 24, "incomplete texts");
+        check(quests.size() == 24 && pages.size() == 30, "incomplete texts");
         var rendered = new JsonObject();
         rendered.add("ftb", quests);
         rendered.add("pages", pages);

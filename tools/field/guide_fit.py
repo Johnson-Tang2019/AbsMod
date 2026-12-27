@@ -16,11 +16,12 @@ LANGUAGES = ("zh_cn", "en_us")
 BOOKS = {"handbook": LAST_PAGE, "landmarks": 15, "trips": 22, "guardians": 33}
 
 
-def audit(log, locale, lang):
+def audit(log, locale, lang, last=LAST_PAGE):
     """Read in-game Font results. Do not infer rendered widths from Python strings."""
     rows = [json.loads(line.removeprefix("INDEX_FIT ")) for line in log.splitlines()
             if line.startswith("INDEX_FIT ")]
-    expected = [(book, n) for book, count in BOOKS.items() for n in range(1, count + 1)]
+    books = BOOKS | {"handbook": last}
+    expected = [(book, n) for book, count in books.items() for n in range(1, count + 1)]
     actual = [(row["book"], row["page"]) for row in rows]
     if actual != expected:
         offset = next((i for i, pair in enumerate(zip(actual, expected)) if pair[0] != pair[1]),
@@ -45,13 +46,13 @@ def audit(log, locale, lang):
         if reason:
             errors.append(f"{locale} {book}/{page} " + ", ".join(reason))
     check(not errors, "\n".join(errors))
-    return {book: max(row["lines"] for row in rows if row["book"] == book) for book in BOOKS}
+    return {book: max(row["lines"] for row in rows if row["book"] == book) for book in books}
 
 
 def verify(base, jar=None, *, compact=False, locale=None):
     package, = (base / "mods").glob("absmod-neoforge-*.jar")
     last, _ = layout(package, archived=True)
-    if last != LAST_PAGE:
+    if last < 152:
         # Legacy logs only measured selected pages. Preserve their old validation scope.
         index.verify(base, jar, archived=True)
         print("GUIDE_FIT_LEGACY", base.name, f"last={last} full_audit=unavailable", flush=True)
@@ -60,9 +61,9 @@ def verify(base, jar=None, *, compact=False, locale=None):
     actual = viewport(log, locale=locale, compact=compact)
     with ZipFile(package) as archive:
         lang = json.loads(archive.read(f"assets/absmod/lang/{actual}.json"))
-    maxima = audit(log, actual, lang)
+    maxima = audit(log, actual, lang, last)
     index.verify(base, jar, archived=True, compact=compact)
-    print("GUIDE_FIT_PASS", base.name, actual, "pages=" + str(sum(BOOKS.values())), "max_lines=" + str(maxima),
+    print("GUIDE_FIT_PASS", base.name, actual, "pages=" + str(sum(BOOKS.values()) - LAST_PAGE + last), "max_lines=" + str(maxima),
           "states=fresh", flush=True)
     return actual, field.digest(package)
 

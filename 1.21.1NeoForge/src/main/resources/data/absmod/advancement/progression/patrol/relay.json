@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/root",
+  "display": {
+    "icon": {
+      "id": "absmod:blossom_bow"
+    },
+    "title": {
+      "translate": "advancement.absmod.patrol.relay.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.patrol.relay.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

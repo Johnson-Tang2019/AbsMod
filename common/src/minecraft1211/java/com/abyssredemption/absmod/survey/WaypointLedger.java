@@ -4,8 +4,10 @@ import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
 
 /** Markers belong to the person and dimension. Warmup and cooldown never live on tradeable items. */
 final class WaypointLedger {
@@ -37,8 +39,14 @@ final class WaypointLedger {
 
     @Nullable
     static BlockPos marked(ServerPlayer player) {
+        return marked(player, player.level().dimension());
+    }
+
+    /** A ledger-only lookup for personal records. Never access the destination level or its chunks. */
+    @Nullable
+    static BlockPos marked(ServerPlayer player, ResourceKey<Level> realm) {
         var stops = read(player).getCompound(STOPS);
-        String dimension = here(player);
+        String dimension = realm.location().toString();
         return stops.contains(dimension, Tag.TAG_LONG) ? BlockPos.of(stops.getLong(dimension)) : null;
     }
 
