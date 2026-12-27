@@ -122,6 +122,7 @@ public final class AbsModNeoForge {
         new NeoForgeCombatProbe(modEventBus);
         new com.abyssredemption.absmod.neoforge.journey.JourneyPinBridge(modEventBus);
         new com.abyssredemption.absmod.neoforge.growth.BladeColorBridge(modEventBus);
+        com.abyssredemption.absmod.neoforge.growth.FieldTemperBridge.register(modEventBus);
         COMPONENTS.register(modEventBus);
         var structures = DeferredRegister.create(Registries.STRUCTURE_TYPE, AbsMod.MOD_ID);
         structures.register("landmark", () -> com.abyssredemption.absmod.landmark.LandmarkStructure.TYPE);

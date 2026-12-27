@@ -73,6 +73,9 @@ public final class JourneyHints {
             case "review.overworld" -> GuardianHints.region(player, Level.OVERWORLD);
             case "review.nether" -> GuardianHints.region(player, Level.NETHER);
             case "review.end" -> GuardianHints.region(player, Level.END);
+            case "field_temper.sample", "field_temper.defeat", "field_temper.complete",
+                    "field_temper.overworld", "field_temper.nether", "field_temper.end" ->
+                    com.abyssredemption.absmod.survey.FieldTemperHints.hint(player, entry.key());
             case "technique_encore.start", "technique_encore.repeat", "technique_encore.blade",
                     "technique_encore.bow", "technique_encore.staff", "technique_encore.relay" ->
                     com.abyssredemption.absmod.combat.TechniqueHints.hint(player, entry.key());

@@ -84,7 +84,13 @@ public final class JourneyLog {
                     row("technique_encore/blade", "absmod:meow_blade", 163),
                     row("technique_encore/bow", "absmod:blossom_bow", 164),
                     row("technique_encore/staff", "absmod:blossom_staff", 165),
-                    row("technique_encore/relay", "minecraft:pink_petals", 166)));
+                    row("technique_encore/relay", "minecraft:pink_petals", 166)),
+            List.of(row("field_temper/sample", "absmod:vein_lens", 167),
+                    row("field_temper/defeat", "absmod:meow_blade", 168),
+                    row("field_temper/complete", "absmod:field_guide", 169),
+                    row("field_temper/overworld", "absmod:dawn_opal", 170),
+                    row("field_temper/nether", "absmod:ember_silver_ingot", 171),
+                    row("field_temper/end", "absmod:star_tide_crystal", 172)));
 
     static Status status(ServerPlayer player, ResourceLocation id) {
         var holder = player.server.getAdvancements().get(id);

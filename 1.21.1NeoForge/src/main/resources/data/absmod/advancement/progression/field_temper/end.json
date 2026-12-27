@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/root",
+  "display": {
+    "icon": {
+      "id": "absmod:star_tide_crystal"
+    },
+    "title": {
+      "translate": "advancement.absmod.field_temper.end.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.field_temper.end.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

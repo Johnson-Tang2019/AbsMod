@@ -68,11 +68,13 @@ public final class JourneyPinHud {
         if ((connection != null && connection != owner) || !owner.getConnection().isConnected()) clear();
     }
 
-    /** Keep the left combat rows and the right toast lane clear even at GUI size 320 by 240. */
-    public static void render(Minecraft mc, GuiGraphics g, int bossLeft, int bossBottom) {
-        if (current == null || owner != mc.getConnection() || mc.player == null || mc.level == null
-                || mc.screen != null || mc.getOverlay() != null || mc.options.hideGui || mc.getDebugOverlay().showDebugScreen()
-                || !mc.player.isAlive() || mc.player.isSpectator() || mc.player.isSleeping()) return;
+    record Column(int x, int y, int width, int ceiling) {}
+
+    /** Both optional reminders reserve the same space for boss bars, combat, chat and the toast lane. */
+    static Column column(Minecraft mc, GuiGraphics g, int bossLeft, int bossBottom, boolean belowPin) {
+        if (mc.player == null || mc.level == null || mc.screen != null || mc.getOverlay() != null
+                || mc.options.hideGui || mc.getDebugOverlay().showDebugScreen()
+                || !mc.player.isAlive() || mc.player.isSpectator() || mc.player.isSleeping()) return null;
 
         int width = Math.min(MAX_WIDTH, g.guiWidth() - X - 168);
         int y = TOP;
@@ -84,8 +86,15 @@ public final class JourneyPinHud {
         var chat = mc.gui.getChat();
         int chatTop = g.guiHeight() - 40 - (int) Math.ceil(chat.getHeight() * chat.getScale());
         int ceiling = Math.min(BladeCombatHud.feedbackY(mc, g.guiHeight()) - 26, chatTop - 4);
-        // Give crowded boss bars, combat messages, the crosshair and oversized chat priority.
-        if (width < 128 || y + HEIGHT > ceiling) return;
+        if (belowPin && current != null && owner == mc.getConnection()) y += HEIGHT + 3;
+        return width < 128 ? null : new Column(X, y, width, ceiling);
+    }
+
+    public static void render(Minecraft mc, GuiGraphics g, int bossLeft, int bossBottom) {
+        if (current == null || owner != mc.getConnection()) return;
+        var room = column(mc, g, bossLeft, bossBottom, false);
+        if (room == null || room.y() + HEIGHT > room.ceiling()) return;
+        int width = room.width(), y = room.y();
 
         TemperingScreen.panel(g, X, y, width, HEIGHT, 0xF4DE90B1, 0xEAFFF6F9);
         g.fill(X + 1, y + 3, X + 3, y + HEIGHT - 3, 0xFFE681AB);

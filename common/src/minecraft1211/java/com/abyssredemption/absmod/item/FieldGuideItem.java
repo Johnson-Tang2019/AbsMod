@@ -1,6 +1,7 @@
 package com.abyssredemption.absmod.item;
 
 import com.abyssredemption.absmod.cat.*;
+import com.abyssredemption.absmod.survey.FieldTemper;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -8,12 +9,19 @@ import net.minecraft.server.network.Filterable;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.*;
 import net.minecraft.world.entity.animal.Cat;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.InteractionHand;
 import java.util.*;
 
 /** Open the handbook, a contextual journal, the personal commission board, or the cat collection. */
 public final class FieldGuideItem extends WrittenBookItem {
     public FieldGuideItem(Properties properties) {super(properties.stacksTo(1));}
+    @Override public int getUseDuration(ItemStack stack, net.minecraft.world.entity.LivingEntity owner) {
+        if (owner instanceof Player player && stack == player.getMainHandItem()
+                && FieldTemper.matches(player, InteractionHand.MAIN_HAND)) return 72000;
+        return super.getUseDuration(stack, owner);
+    }
+
     @Override public net.minecraft.world.InteractionResultHolder<ItemStack> use(net.minecraft.world.level.Level level,net.minecraft.world.entity.player.Player player,InteractionHand hand) {
         if (player.isShiftKeyDown()) {
             if (player instanceof ServerPlayer serverPlayer) {
@@ -21,6 +29,7 @@ public final class FieldGuideItem extends WrittenBookItem {
             }
             return net.minecraft.world.InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide());
         }
+        if (FieldTemper.matches(player, hand)) return FieldTemper.use(player);
         if (hand == InteractionHand.MAIN_HAND && player.getOffhandItem().is(Items.PAPER)) {
             if (player instanceof ServerPlayer serverPlayer && !player.isSpectator())
                 com.abyssredemption.absmod.commission.CommissionMenu.open(serverPlayer);
@@ -65,7 +74,7 @@ public final class FieldGuideItem extends WrittenBookItem {
         } else if (guardians) {
             pages.addAll(com.abyssredemption.absmod.boss.GuardianJournal.pages(player));
         } else {
-            for (int i = 1; i <= 166; ++i)
+            for (int i = 1; i <= 172; ++i)
                 pages.add(Filterable.passThrough(Component.translatable("guide.absmod.page." + i)));
         }
         var title = expeditions ? "异界远征" : landmarks ? "六境拾珍" : guardians ? "樱境九守" : "猫咪观察手册";

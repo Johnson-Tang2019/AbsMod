@@ -76,7 +76,7 @@ def review(base, supplied=None, *, compact=False):
     if supplied is not None:
         check(field.digest(supplied) == profile[jar.name], "The chosen JAR is not the tested one")
     last, tabs = layout(jar, archived=True)
-    check((last, tabs) in ((140, 6), (146, 7), (152, 8), (158, 9), (159, 9), (160, 9), (LAST_PAGE, TAB_COUNT)), "Unknown route layout")
+    check((last, tabs) in ((140, 6), (146, 7), (152, 8), (158, 9), (159, 9), (160, 9), (166, 10), (LAST_PAGE, TAB_COUNT)), "Unknown route layout")
     shots = SHOTS + (["marks-7", "guide-146"] if tabs >= 7 else [])
     if tabs >= 8:
         shots += ["marks-8", "guide-152"]
@@ -84,6 +84,8 @@ def review(base, supplied=None, *, compact=False):
         shots += ["marks-9", "guide-158"]
     if tabs >= 10:
         shots += ["marks-10", "guide-166"]
+    if tabs >= 11:
+        shots += ["marks-11", "guide-172"]
     expected = read_table(base / "route-expected.json")
     check(expected == language(base, jar, last), "Quest pack changed after reload")
     check(snapshot(base) == read_table(base / "route-before.json"), "Original completion time, player or team changed")

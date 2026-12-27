@@ -1,5 +1,20 @@
 # Ab's Mod
 
+English | [简体中文](README.zh-CN.md)
+
+**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 172 pages plus five journals for guardians (33 pages), landmarks (15), expeditions (22), patrols (6) and trial scores (8). The optional FTB pack contains 265 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
+
+## 0.30.0 · Field trial
+
+[Solo quick start](docs/PLAY_030.en.md) · [Trial screenshots](art/validation/0.30/README.md) · [Blade footage](art/validation/0.20/README.md) · [FTB upgrade](docs/FTB_1211.md)
+
+- **First time here** — Craft a book with raw cod. Stand and use the guide in air with an empty offhand. Press Ctrl+R for First steps. Press C on a row marked Recipe to check a known recipe and your missing supplies.
+- **Already at Temper I** — Take a pickaxe, a Vein Lens and a tempered blade, bow, staff or gun. Find a suitable natural ore. Stand and use your guide in air with the lens offhand. Mine the ore, defeat a foe nearby and return with the exact weapon to crouch for one second. Changing dimensions ends the attempt.
+- **Find the next step** — Press Ctrl+R, open Veins and patrols and click Trial on the opal row. Use your guide with paper offhand for My journal. The Wild tab lets you read or pin six personal objectives.
+
+<details>
+<summary>Changes and earlier tests through 0.29.0</summary>
+
 **0.29.0 · Check what is missing**
 
 Find a book or raw cod to discover the guide in the crafting table recipe book. Press Ctrl+R in the guide, select a step with a Recipe button and press C. Green slots are covered and red ones need another item. Only inventory and hotbar count. [18 discoveries](docs/RECIPE_DISCOVERY.md) · [19 recipes](docs/RECIPE_VIEW.md) · [Screenshots](art/validation/0.29/README.md)
@@ -32,8 +47,6 @@ Stand and use the field guide in air with paper offhand. In My journal, pin an o
 
 - Stand and use the field guide in air. Hold a cherry crystal offhand for the guardian journal. Page 14 checks altars, supplies and pending rewards. An empty or filled vanilla map opens the expedition journal. Page 12 checks mod availability, progression and gear. Reopen to refresh. [Boss checklists](docs/BOSS_PREFLIGHT.md)
 - Summon a guardian, deal the damage yourself and stay within 32 blocks until you win. Page 24 lists solo records, including your best and latest times, hits and clean wins. Direct hits that cost absorption count. Leaving, dying or receiving damage assistance disqualifies the attempt. Older wins remain intact. Guide pages 147–152 and optional FTB main quests 242–247 explain the goals. [Solo records](docs/SOLO_REVIEW.md)
-
-**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 166 pages plus five journals for guardians (33 pages), landmarks (15), expeditions (22) patrols (6) and trial scores (8). The optional FTB pack contains 259 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
 
 **0.21.0 · Blade practice and field trips**
 
@@ -140,7 +153,7 @@ A loaded spirit catches up at safe spots. When you change dimensions, wait on sa
 
 The default blade spirit now uses the user-supplied **Nurse Wine Fox** model and original texture (196 bones), rendered through the existing Bedrock adapter. Both loader builds pass; NeoForge in-world views and resource reload were checked with no fallback. Basic spirit animation is bound; the original Gecko/Molang animation pack is not supported. See [integration evidence](docs/IMPLEMENTATION_NURSE_WINE_FOX.md), [game screenshots](art/blade_spirit/preview.html), and [asset provenance](art/blade_spirit/nurse-wine-fox/NOTICE.md).
 
-English | [简体中文](README.zh-CN.md)
+</details>
 
 Base package: `com.abyssredemption.absmod`. Mod ID: `absmod`.
 
@@ -152,7 +165,7 @@ The Milkshake Tray displays up to four drinks for anyone to take. Right-click a 
 
 ## Build and run
 
-Install JDK 25 for Gradle and JDK 21 for the game. Import the repository root in your IDE. The root build produces `1.21.1NeoForge/build/libs/absmod-neoforge-0.14.0+1.21.1.jar`.
+Install JDK 25 for Gradle and JDK 21 for the game. Import the repository root in your IDE. The root build produces `1.21.1NeoForge/build/libs/absmod-neoforge-0.30.0+1.21.1.jar`.
 
 ```powershell
 ./gradlew.bat build

@@ -6,6 +6,7 @@ import com.abyssredemption.absmod.combat.BlossomRelay.Role;
 import com.abyssredemption.absmod.combat.TechniqueTrials;
 import com.abyssredemption.absmod.expedition.Expedition;
 import com.abyssredemption.absmod.garden.TrialGuard;
+import com.abyssredemption.absmod.survey.FieldTemper;
 import com.abyssredemption.absmod.survey.LanternPatrol;
 import java.util.UUID;
 import java.util.function.BooleanSupplier;
@@ -52,6 +53,7 @@ public final class MasteryCombat {
         data.putUUID(FIRED_FROM, id);
         data.putUUID(FIRED_BY, player.getUUID());
         TechniqueTrials.launched(player, shot, role, id);
+        FieldTemper.launched(player, shot, weapon, role, id);
     }
 
     /** Scope only the direct staff hit, never its splash, retaliation or particle effects. */
@@ -87,7 +89,7 @@ public final class MasteryCombat {
             if (shot.getOwner() != player || !data.hasUUID(FIRED_FROM) || !data.hasUUID(FIRED_BY)
                     || !data.getUUID(FIRED_BY).equals(player.getUUID())) return null;
             Role role = shot instanceof AbstractArrow ? Role.BOW : Role.GUN;
-            return new Claim(player, victim, role, data.getUUID(FIRED_FROM), ItemStack.EMPTY, reward);
+            return claim(player, victim, role, data.getUUID(FIRED_FROM), ItemStack.EMPTY, reward, shot);
         }
         if (source.getDirectEntity() != player) return null;
         var spell = DIRECT.get();
@@ -98,12 +100,24 @@ public final class MasteryCombat {
         var role = direct ? Role.STAFF : Role.BLADE;
         if (WeaponMastery.role(item) != role) return null;
         var record = item.get(WeaponMastery.COMPONENT);
-        return new Claim(player, victim, role, record == null ? null : record.id(), item, reward);
+        return claim(player, victim, role, record == null ? null : record.id(), item, reward, null);
+    }
+
+    private static Claim claim(ServerPlayer player, LivingEntity victim, Role role, @Nullable UUID id,
+                               ItemStack original, int reward, @Nullable Projectile shot) {
+        return new Claim(player, victim, role, id, original, reward,
+                LanternPatrol.capture(player, victim.blockPosition(), role),
+                FieldTemper.capture(player, victim, role, id, original, shot));
     }
 
     /** The platform completes this after every other death listener has had a chance to cancel. */
     public record Claim(ServerPlayer player, LivingEntity victim, Role role, UUID id, ItemStack original, int reward,
-                        @Nullable LanternPatrol.Credit patrol) {
+                        @Nullable LanternPatrol.Credit patrol, @Nullable FieldTemper.Credit field) {
+        public Claim(ServerPlayer player, LivingEntity victim, Role role, UUID id, ItemStack original, int reward,
+                     @Nullable LanternPatrol.Credit patrol) {
+            this(player, victim, role, id, original, reward, patrol, null);
+        }
+
         public Claim(ServerPlayer player, LivingEntity victim, Role role, UUID id, ItemStack original, int reward) {
             this(player, victim, role, id, original, reward, LanternPatrol.capture(player, victim.blockPosition(), role));
         }
@@ -138,6 +152,7 @@ public final class MasteryCombat {
             boolean triggered = activate(player, next);
             com.abyssredemption.absmod.commission.CommissionLedger.onDefeat(player, reward, triggered);
             if (patrol != null) patrol.commit();
+            if (field != null) field.commit(player, victim, weapon);
             feedback.accept(player, victim, weapon, reward, triggered);
         }
     }

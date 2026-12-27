@@ -1,5 +1,7 @@
 # Ab's Mod 文档入口
 
+[0.30.0 游玩速查](PLAY_030.md) · [Quick start](PLAY_030.en.md) · [野外校刀](FIELD_TEMPER.md) · [界面](FIELD_TEMPER_HUD.md) · [独立验证](FIELD_TEMPER_FIELD.md) · [FTB 升级](FTB_1211.md)
+
 [0.29.0 配方发现](RECIPE_DISCOVERY.md) · [手册配方](RECIPE_VIEW.md) · [实测](GUIDE_RECIPE_FIELD.md)
 
 [0.28.0 八条路线](READING_ROUTES.md) · [双语落页核对](READING_ROUTES_FIELD.md)

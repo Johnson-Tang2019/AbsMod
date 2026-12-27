@@ -4873,6 +4873,144 @@
       ],
       "rewards": [],
       "optional": true
+    },
+    {
+      "id": "56D0715C1100008D",
+      "x": -18,
+      "y": 22,
+      "icon": {
+        "id": "absmod:vein_lens",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C2200008D",
+          "type": "advancement",
+          "advancement": "absmod:progression/field_temper/sample",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:vein_lens",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C1100008E",
+      "x": -16,
+      "y": 22,
+      "icon": {
+        "id": "absmod:meow_blade",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C2200008E",
+          "type": "advancement",
+          "advancement": "absmod:progression/field_temper/defeat",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:meow_blade",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C1100008F",
+      "x": -14,
+      "y": 22,
+      "icon": {
+        "id": "absmod:field_guide",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C2200008F",
+          "type": "advancement",
+          "advancement": "absmod:progression/field_temper/complete",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:field_guide",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C11000090",
+      "x": -12,
+      "y": 22,
+      "icon": {
+        "id": "absmod:dawn_opal",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C22000090",
+          "type": "advancement",
+          "advancement": "absmod:progression/field_temper/overworld",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:dawn_opal",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C11000091",
+      "x": -10,
+      "y": 22,
+      "icon": {
+        "id": "absmod:ember_silver_ingot",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C22000091",
+          "type": "advancement",
+          "advancement": "absmod:progression/field_temper/nether",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:ember_silver_ingot",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C11000092",
+      "x": -8,
+      "y": 22,
+      "icon": {
+        "id": "absmod:star_tide_crystal",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C22000092",
+          "type": "advancement",
+          "advancement": "absmod:progression/field_temper/end",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:star_tide_crystal",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
     }
   ]
 }

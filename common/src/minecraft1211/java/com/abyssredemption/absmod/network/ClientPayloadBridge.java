@@ -6,6 +6,8 @@ public final class ClientPayloadBridge {
     public static java.util.function.Consumer<JourneyPinPayload> pin = payload -> {};
     public static java.util.function.Consumer<PatrolJournalPayload> patrol = payload -> {};
     public static java.util.function.Consumer<TechniqueJournalPayload> techniqueJournal = payload -> {};
+    public static java.util.function.BiConsumer<FieldTemperPayload, net.minecraft.network.Connection> fieldTemper =
+            (payload, connection) -> {};
     public static java.util.function.BiConsumer<BladeColorPayload, net.minecraft.network.Connection> bladeColor =
             (payload, connection) -> {};
     public static java.util.function.Consumer<net.minecraft.core.BlockPos> practiceClick = pos -> {};

@@ -1483,7 +1483,8 @@
     "Bring a physical blade, bow, staff or Petalweaver. Use the arrows and look at Tier guide. Your gear stays in its slot.",
     "Upgrade blades in Resonance, bows and staves at a smithing table and guns at the gun bench. Tempering skips no tier requirements.",
     "Open the tempering panel to complete this task. See guide pages 107–112.",
-    "Use Tier guide > Plan supplies > Save total to track a route. No materials are taken and upgrades remain manual. See p. 159."
+    "Use Tier guide > Plan supplies > Save total to track a route. No materials are taken and upgrades remain manual. See p. 159.",
+    "After tempering a weapon, take your lens and guide for a Field trial. Find Dawn Opal before you begin, then mine it during the trial. Press Ctrl+R, choose Veins and patrols, select opal and press T for p. 167."
   ],
   "quest.56D0715C11000045.title": "Spirit · Make the final hit",
   "quest.56D0715C11000045.quest_desc": [
@@ -1513,15 +1514,15 @@
   ],
   "quest.56D0715C11000049.title": "Temper II · Crystal and rose gold",
   "quest.56D0715C11000049.quest_desc": [
-    "Reach twelve total spirit on the same weapon. Bring two cherry crystals, one rose gold ingot and two XP levels.",
-    "In new cherry groves, mine cherry ore with a stone pick or better. Mine rose gold ore with an iron pick, then smelt the raw ore.",
-    "Reopen Tempering and confirm your choice. At rank II Dewfall heals two HP, Tailwind lasts five seconds and Petal Ward lasts three."
+    "Reach 12 spirit on one Temper I weapon. Bring 2 cherry crystals, 1 rose gold ingot and 2 XP levels.",
+    "Use a stone pick or better for cherry ore in new cherry groves. Mine rose gold ore with an iron pick or better and smelt the raw metal.",
+    "Sneak and use the Heart. Select that weapon and its art, then confirm. Dewfall heals 2 HP. Tailwind lasts 5 seconds and Petal Ward lasts 3."
   ],
   "quest.56D0715C1100004A.title": "Temper III · Deep echoes",
   "quest.56D0715C1100004A.quest_desc": [
-    "Reach thirty spirit on a rank II weapon. Carry four cherry crystals, two rose gold ingots, one echo shard and three XP levels.",
-    "Look for echo shards in ancient city chests. Sneak and use the Heart, select the weapon and temper it again.",
-    "Dewfall heals three HP. Tailwind lasts seven seconds and Petal Ward four. You can still retune. The normal nine and dark eight tiers remain separate."
+    "Reach 30 spirit with a Temper II weapon. Bring 4 cherry crystals, 2 rose gold ingots, 1 echo shard and 3 XP levels.",
+    "Find an echo shard in an ancient city chest. Sneak and use the Heart. Select the same weapon and confirm Temper III.",
+    "Dewfall heals 3 HP. Tailwind lasts 7 seconds and Petal Ward lasts 4. You can still retune. The nine normal and eight dark tiers are separate."
   ],
   "quest.56D0715C1100004B.title": "Spirit · A boss remembered",
   "quest.56D0715C1100004B.quest_desc": [
@@ -1680,7 +1681,8 @@
   "quest.56D0715C11000069.quest_desc": [
     "Combine an amethyst shard, a glass pane, a copper ingot and pink petals in any order to make the Vein Lens.",
     "In survival or adventure, hold it in your main hand and right-click air to scan 16 blocks. Sneak-use to filter. Follow the direction and elevation, then try again after 5 seconds. Get one signal.",
-    "Try fresh chunks. Placed survey ores are ignored. Legacy Cherry and Rose Gold ores have no origin marker. The other surveys work independently. Start at guide page 129."
+    "Try fresh chunks. Placed survey ores are ignored. Legacy Cherry and Rose Gold ores have no origin marker. The other surveys work independently. Start at guide page 129.",
+    "After tempering a weapon, take your lens and guide for a Field trial. Find Dawn Opal before you begin, then mine it during the trial. Press Ctrl+R, choose Veins and patrols, select opal and press T for p. 167."
   ],
   "quest.56D0715C1100006A.title": "Survey II · Daybreak in stone",
   "quest.56D0715C1100006A.quest_desc": [
@@ -1934,5 +1936,44 @@
     "Guide p. 166. Stand and use the guide in air with a feather offhand to read your scores. Keep the feather. Swap it for paper and pin a goal in My journal > Runs.",
     "Your own accepted hits against hostile mobs count. Practice targets, allies and mobs with AI disabled do not. No party or item reward.",
     "Reopen the journal at p. 6 for time remaining. Repeats add no time. Leaving, respawning, changing realm or timing out ends the round. Your scores stay."
+  ],
+  "quest.56D0715C1100008D.title": "Field trial · First strike",
+  "quest.56D0715C1100008D.quest_desc": [
+    "Temper a class weapon to I or higher. Bring it, the guide, a Vein Lens and a pick. Find a vein first.",
+    "In Survival or Adventure, stand and use the guide in air with the lens offhand. Repeat to cancel. Mine, defeat a foe and return in 5 minutes.",
+    "The first natural ore sets your site. Mine Dawn Opal in the Overworld, Ember Silver in the Nether or Star Tide in the End. Placed blocks do not count. Guide p. 167."
+  ],
+  "quest.56D0715C1100008E.title": "Field trial · One weapon",
+  "quest.56D0715C1100008E.quest_desc": [
+    "Bring a Temper I or better weapon. Stand and use the guide with a Vein Lens offhand. Mine the local ore.",
+    "Keep yourself and your foe within 32 blocks horizontally and 16 vertically of the site. Earn a mastery kill with the tempered weapon.",
+    "Try a cut, full draw, direct staff hit or live round. Fire after mining. Keep the weapon for the return. Finish in 5 minutes. Guide p. 168."
+  ],
+  "quest.56D0715C1100008F.title": "Field trial · Return to site",
+  "quest.56D0715C1100008F.quest_desc": [
+    "Start with a Temper I weapon in your pack and use the guide with a Vein Lens offhand. Mine, then earn a mastery kill near the ore.",
+    "Return within 4 blocks of the first site. Hold the very same weapon with the lens offhand. Crouch on the ground in one block for 20 ticks without using items.",
+    "Standing up, swapping gear or leaving your block resets the hold. Finish in 5 minutes. Guide p. 169."
+  ],
+  "quest.56D0715C11000090.title": "Field trial · Opal trial",
+  "quest.56D0715C11000090.quest_desc": [
+    "In the Overworld, find Dawn Opal at Y −48 to 64, near 8. Use an iron pick or better. Deepslate ore also counts.",
+    "Carry a Temper I or better weapon. Stand and use the guide with a Vein Lens offhand. Mine the ore, then earn a mastery kill nearby.",
+    "Return within 4 blocks with the same weapon and the lens offhand. Crouch on the ground for 1 second. Finish in 5 minutes. Changing dimensions, dying or leaving ends the run.",
+    "See guide pp. 167–169 and 170."
+  ],
+  "quest.56D0715C11000091.title": "Field trial · Ember trial",
+  "quest.56D0715C11000091.quest_desc": [
+    "Find Ember Silver in netherrack at Y 12–84, near 48. Use an iron pick or better. Make a safe path back.",
+    "Carry a Temper I or better weapon. Stand and use the guide with a Vein Lens offhand. Mine the ore, then earn a mastery kill nearby.",
+    "Return within 4 blocks with the same weapon and the lens offhand. Crouch on the ground for 1 second. Finish in 5 minutes. Changing dimensions, dying or leaving ends the run.",
+    "See guide pp. 167–169 and 171."
+  ],
+  "quest.56D0715C11000092.title": "Field trial · Tide trial",
+  "quest.56D0715C11000092.quest_desc": [
+    "Find Star Tide in End Highlands or End Midlands at Y 28–70. Use a diamond pick or better. Secure a landing first.",
+    "Carry a Temper I or better weapon. Stand and use the guide with a Vein Lens offhand. Mine the ore, then earn a mastery kill nearby.",
+    "Return within 4 blocks with the same weapon and the lens offhand. Crouch on the ground for 1 second. Finish in 5 minutes. Changing dimensions, dying or leaving ends the run.",
+    "See guide pp. 167–169 and 172."
   ]
 }

@@ -1,5 +1,11 @@
 # Ab's Mod quest export / 任务导出
 
+## 0.30.0 · 265 + 31
+
+主章在末尾追加六个可选目标，编号尾号 8D–92。合并主章、简体中文和英文两表。原有章节、队伍和领取记录保留。开练用观察手册配副手寻脉镜。
+
+Append six optional objectives, suffixes 8D–92. Merge the main chapter and both language tables. Keep prior chapters, teams and claims. Use the guide with a Vein Lens offhand to begin.
+
 ## 0.29.0 · 259 + 31
 
 合并两份语言表，更新手册、共鸣之心、甜点、猫窝、制香和焰银六项说明。

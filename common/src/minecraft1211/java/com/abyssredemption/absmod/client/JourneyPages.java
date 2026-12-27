@@ -3,15 +3,18 @@ package com.abyssredemption.absmod.client;
 import com.abyssredemption.absmod.commission.CommissionMenu;
 import com.abyssredemption.absmod.commission.JourneyLog;
 import com.abyssredemption.absmod.commission.JourneyLog.Status;
+import java.time.Duration;
 import java.util.function.Consumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.item.ItemStack;
+import org.lwjgl.glfw.GLFW;
 
 /** In-place handbook extracts. Reading a page never changes the guide stack or opens a new menu. */
 final class JourneyPages {
@@ -20,7 +23,7 @@ final class JourneyPages {
     private final CommissionMenu menu;
     private final Font font;
     private final Button[] chapters = new Button[JourneyLog.PAGES.size()];
-    private static final int TAB_LEFT = 9, TAB_STEP = 28, TAB_WIDTH = 27;
+    private static final int TAB_LEFT = 5, TAB_STEP = 26, TAB_WIDTH = 25;
     private final Line[] entries = new Line[6];
     private final Pin[] pins = new Pin[entries.length];
     private final Button toggle, back;
@@ -41,11 +44,7 @@ final class JourneyPages {
         for (int i = 0; i < chapters.length; i++) {
             int index = i;
             chapters[i] = new Chapter(x + TAB_LEFT + i * TAB_STEP, y + 28, index,
-                    text("chapter." + i), button -> {
-                        page = index;
-                        detail = -1;
-                        update();
-                    });
+                    text("chapter." + i), button -> openChapter(index));
             add.accept(chapters[i]);
         }
         for (int i = 0; i < entries.length; i++) {
@@ -63,6 +62,29 @@ final class JourneyPages {
     }
 
     boolean visible() { return visible; }
+
+    private void openChapter(int index) {
+        page = index;
+        detail = -1;
+        update();
+    }
+
+    /** Move only inside this journal. Never redirect a key from an injected search box or another widget. */
+    Button navigate(int key, GuiEventListener focus) {
+        if (!visible || (focus != null && focus != toggle && focus != back
+                && !(focus instanceof Chapter || focus instanceof Line || focus instanceof Pin))) return null;
+        int target = switch (key) {
+            case GLFW.GLFW_KEY_PAGE_UP -> page - 1;
+            case GLFW.GLFW_KEY_PAGE_DOWN -> page + 1;
+            case GLFW.GLFW_KEY_HOME -> 0;
+            case GLFW.GLFW_KEY_END -> chapters.length - 1;
+            default -> page;
+        };
+        if (target < 0 || target >= chapters.length || target == page) return null;
+        openChapter(target);
+        // Do not carry keyboard focus from a pin or an entry onto its new meaning on another page.
+        return chapters[target];
+    }
 
     void back() {
         if (detail < 0) visible = false;
@@ -98,7 +120,8 @@ final class JourneyPages {
                 if (state != Status.UNAVAILABLE) available++;
             }
         }
-        draw(g, text("count", earned, available), 11, 9, 184, INK);
+        draw(g, text("count", earned, available), 11, 9, 116, INK);
+        TemperingScreen.fit(g, font, text("tabs.keys"), 131, 9, 63, PLUM, true);
         if (detail < 0) {
             draw(g, text(page == 2 ? "gun" : "personal"), 13, 192, 270, PLUM);
             draw(g, text("pin.instructions"), 13, 205, 270, INK);
@@ -127,18 +150,27 @@ final class JourneyPages {
         mc.gameMode.handleInventoryButtonClick(menu.containerId, menu.pinAction(page, index));
     }
 
-    /** Ten separate tab buttons keep the 25-pixel text area with a one-pixel inset on each side. */
+    /** Eleven tabs with a 23-pixel text area and a one-pixel gap between adjacent buttons. */
     private final class Chapter extends Button {
         private final int index;
+        private final Tooltip help;
 
         Chapter(int x, int y, int index, Component label, OnPress onPress) {
             super(x, y, TAB_WIDTH, 18, label, onPress, DEFAULT_NARRATION);
             this.index = index;
+            help = Tooltip.create(text("tabs.title." + index).copy().append("\n").append(text("tabs.help")));
+            setTooltipDelay(Duration.ofMillis(350));
+        }
+
+        @Override protected MutableComponent createNarrationMessage() {
+            return text("tabs.title." + index).copy().append(" ").append(text("tabs.help"));
         }
 
         @Override protected void renderWidget(GuiGraphics g, int mx, int my, float partial) {
             boolean selected = page == index;
             boolean hover = isHoveredOrFocused();
+            // A keyboard turn should leave the newly opened entries unobstructed.
+            if (getTooltip() != (isHovered() ? help : null)) setTooltip(isHovered() ? help : null);
             TemperingScreen.panel(g, getX(), getY(), width, height, hover ? INK : selected ? PLUM : RIM,
                     selected ? PLUM : hover ? 0xFFFFD1E2 : 0xFFFFE8EF);
             TemperingScreen.fit(g, font, getMessage(), getX() + 1, getY() + 5, width - 2,

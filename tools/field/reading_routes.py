@@ -1,4 +1,4 @@
-"""Check all 48 handbook route destinations in a fresh real Minecraft client."""
+"""Check all 48 handbook steps and the field trial shortcut in a fresh Minecraft client."""
 
 import argparse
 import json
@@ -39,15 +39,23 @@ def check_routes(base, log, save, owner):
     shots = ["01-guide", "02-grid", "topic-start", "03-marked", "05-here", "topic-blade", "topic-arsenal",
              "topic-trials", "04-trials", "topic-survey", "topic-cats", "topic-home", "topic-expedition",
              "06-index", "07-reopened", "08-side"]
+    packaged, = (base / "mods").glob("absmod-neoforge-*.jar")
+    earlier = packaged.name.startswith(("absmod-neoforge-0.28.", "absmod-neoforge-0.29."))
+    trial = [] if earlier else ["READ_TRIAL click=167 key=167 ordinary=130 recipes=3"]
+    check(re.findall(r"(?m)^READ_TRIAL .*$", log) == trial, "Missing or unexpected survey trial check")
+    if not earlier:
+        shots[-3:-3] = ["09-trial", "10-trial-guide"]
     return "topics=8 steps=48 unique=47 side=4", shots
 
 
-def check_profile(base, jar):
+def check_profile(base, jar, *, archived=False):
     manifest = read_table(base / "profile.json")
     packaged, = (base / "mods").glob("absmod-neoforge-*.jar")
     check({p.name: run.digest(p) for p in (base / "mods").glob("*.jar")} == manifest, "Profile changed")
     check(not jar or manifest.get(jar.name) == run.digest(jar), "Wrong candidate")
-    check(layout(packaged) == (166, 10), "Expected a ten-tab handbook")
+    earlier = archived and packaged.name.startswith(("absmod-neoforge-0.28.", "absmod-neoforge-0.29."))
+    expected = (166, 10) if earlier else (172, 11)
+    check(layout(packaged, archived=archived) == expected, "Wrong handbook for this route session")
 
 
 def frames(base, names):
@@ -65,7 +73,7 @@ def frames(base, names):
 
 
 def verify(base, args, group, audit):
-    check_profile(base, args.jar)
+    check_profile(base, args.jar, archived=bool(args.verify))
     log = run.read(base / "qa.log")
     locale = viewport(log, locale=args.lang, compact=args.compact)
     passed = re.findall(rf"(?m)^READ_PASS {group} (.+) shots=(\d+) owner=([0-9a-f-]{{36}})$", log)

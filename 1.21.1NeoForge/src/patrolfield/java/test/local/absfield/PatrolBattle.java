@@ -105,22 +105,27 @@ final class PatrolBattle {
         return x * x + z * z;
     }
 
-    void spawn(ServerPlayer p, Fight test) {
+    void spawn(ServerPlayer p, Fight test, boolean calibration) {
         check(current == null && locker.isEmpty() && p.level().dimension() == WORLDS.get(test.world())
                 && p.blockPosition().equals(BlockPos.containing(test.shooter())) && p.onGround()
                 && p.getInventory().selected == test.slot() && WeaponMastery.supports(p.getMainHandItem())
                 && !p.getCooldowns().isOnCooldown(p.getMainHandItem().getItem()), "Unexpected station " + test);
-        if (test.name().equals("unlit")) {
-            locker = p.getOffhandItem();
-            check(locker.is(item("cherry_blossom_lantern")), "Missing control lamp");
-            p.setItemSlot(EquipmentSlot.OFFHAND, ItemStack.EMPTY);
-            p.inventoryMenu.broadcastFullState();
+        if (calibration) {
+            check(p.getOffhandItem().is(item("vein_lens")), "Missing trial lens");
+            lamp = "unused";
+        } else {
+            if (test.name().equals("unlit")) {
+                locker = p.getOffhandItem();
+                check(locker.is(item("cherry_blossom_lantern")), "Missing control lamp");
+                p.setItemSlot(EquipmentSlot.OFFHAND, ItemStack.EMPTY);
+                p.inventoryMenu.broadcastFullState();
+            }
+            lamp = !locker.isEmpty() ? "none" : p.getOffhandItem().is(item("cherry_blossom_lantern")) ? "held" : "bag";
+            var route = LanternPatrol.snapshot(p);
+            check(route.active() && route.hasLantern() == locker.isEmpty()
+                    && route.tooFar() == (distance(p.blockPosition()) > 6400), "Invalid starting patrol " + route);
+            if (lamp.equals("bag")) check(p.getInventory().getItem(5).is(item("cherry_blossom_lantern")), "Missing stored lamp");
         }
-        lamp = !locker.isEmpty() ? "none" : p.getOffhandItem().is(item("cherry_blossom_lantern")) ? "held" : "bag";
-        var route = LanternPatrol.snapshot(p);
-        check(route.active() && route.hasLantern() == locker.isEmpty()
-                && route.tooFar() == (distance(p.blockPosition()) > 6400), "Invalid starting patrol " + route);
-        if (lamp.equals("bag")) check(p.getInventory().getItem(5).is(item("cherry_blossom_lantern")), "Missing stored lamp");
         current = test;
         owner = p;
         shots.clear();

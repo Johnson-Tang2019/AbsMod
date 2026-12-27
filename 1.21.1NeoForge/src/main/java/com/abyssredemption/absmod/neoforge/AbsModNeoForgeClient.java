@@ -79,6 +79,7 @@ public final class AbsModNeoForgeClient {
         bus.addListener((RegisterKeyMappingsEvent event) -> {
             event.register(BladeKeys.HEAVY);
             event.register(BladeKeys.COMBAT_HUD);
+            event.register(com.abyssredemption.absmod.client.FieldTemperHud.FOLD);
         });
         bus.addListener((EntityRenderersEvent.RegisterRenderers e)->e.registerEntityRenderer(com.abyssredemption.absmod.entity.SpiritEntityType.get(),com.abyssredemption.absmod.client.spirit.BladeSpiritRenderer::new));
         bus.addListener((EntityRenderersEvent.RegisterRenderers e) -> {
@@ -90,6 +91,13 @@ public final class AbsModNeoForgeClient {
         ClientPayloadBridge.finish=com.abyssredemption.absmod.client.animation.FinisherMotion::begin;
         ClientPayloadBridge.practice = p -> practice.accept(Minecraft.getInstance(), p);
         ClientPayloadBridge.practiceClick = practice::click;
+        ClientPayloadBridge.fieldTemper = (payload, connection) -> {
+            var mc = Minecraft.getInstance();
+            var current = mc.getConnection();
+            if (current != null && current.getConnection() == connection && connection.isConnected()) {
+                com.abyssredemption.absmod.client.FieldTemperHud.accept(mc, payload);
+            }
+        };
         ClientPayloadBridge.bladeColor = (payload, connection) -> {
             var mc = Minecraft.getInstance();
             var current = mc.getConnection();

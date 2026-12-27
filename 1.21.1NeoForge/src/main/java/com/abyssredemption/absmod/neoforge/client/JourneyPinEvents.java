@@ -1,5 +1,6 @@
 package com.abyssredemption.absmod.neoforge.client;
 
+import com.abyssredemption.absmod.client.FieldTemperHud;
 import com.abyssredemption.absmod.client.JourneyPinHud;
 import net.minecraft.client.Minecraft;
 import net.neoforged.api.distmarker.Dist;
@@ -25,7 +26,7 @@ public final class JourneyPinEvents {
 
     @SubscribeEvent
     public static void boss(CustomizeGuiOverlayEvent.BossEventProgress event) {
-        if (!JourneyPinHud.active()) return;
+        if (!JourneyPinHud.active() && !FieldTemperHud.active()) return;
         int center = event.getGuiGraphics().guiWidth() / 2;
         int width = Minecraft.getInstance().font.width(event.getBossEvent().getName());
         bossLeft = Math.min(bossLeft, Math.min(event.getX(), center - (width + 1) / 2));
@@ -37,15 +38,20 @@ public final class JourneyPinEvents {
         if (JourneyPinHud.active()) {
             JourneyPinHud.render(Minecraft.getInstance(), event.getGuiGraphics(), bossLeft, bossBottom);
         }
+        if (FieldTemperHud.active()) {
+            FieldTemperHud.render(Minecraft.getInstance(), event.getGuiGraphics(), bossLeft, bossBottom);
+        }
     }
 
     @SubscribeEvent
     public static void tick(ClientTickEvent.Post event) {
         if (JourneyPinHud.active()) JourneyPinHud.tick(Minecraft.getInstance());
+        FieldTemperHud.tick(Minecraft.getInstance());
     }
 
     @SubscribeEvent
     public static void disconnect(ClientPlayerNetworkEvent.LoggingOut event) {
         JourneyPinHud.clear();
+        FieldTemperHud.clear();
     }
 }

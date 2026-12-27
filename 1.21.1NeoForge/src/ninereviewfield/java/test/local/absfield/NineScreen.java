@@ -52,7 +52,7 @@ final class NineScreen {
 
     void clientQuests(Minecraft mc) throws IOException {
         var chapter = ClientQuestFile.getInstance().getChapter(NineLog.CHAPTER);
-        check(chapter != null && chapter.getQuests().size() == 259, "client chapter");
+        check(chapter != null && chapter.getQuests().size() == 265, "client chapter");
         var gson = new Gson();
         var fields = new JsonObject();
         fields.addProperty("chapter." + chapter.getCodeString() + ".title", chapter.getTitle().getString());
@@ -68,8 +68,8 @@ final class NineScreen {
     boolean manual(Minecraft mc, BookViewScreen book) {
         if (++frames == 4) {
             var pages = ((GuideBookAccessor)book).absmod$getBook().pages();
-            check(pages.size() == 166, "wrong handbook size " + pages.size());
-            for (int i = 147; i <= 166; i++) {
+            check(pages.size() == 172, "wrong handbook size " + pages.size());
+            for (int i = 147; i <= 172; i++) {
                 var text = pages.get(i - 1);
                 int lines = mc.font.split(text, 114).size();
                 check(!text.getString().contains("guide.absmod.") && lines > 0 && lines <= 14, "handbook " + i);

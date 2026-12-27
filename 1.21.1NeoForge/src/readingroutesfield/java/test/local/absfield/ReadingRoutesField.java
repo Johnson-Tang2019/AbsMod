@@ -1,6 +1,7 @@
 package test.local.absfield;
 
 import com.abyssredemption.absmod.client.GuideIndexScreen;
+import com.abyssredemption.absmod.client.GuideRecipeScreen;
 import com.abyssredemption.absmod.client.GuideRouteScreen;
 import com.abyssredemption.absmod.client.GuideRoutes;
 import com.abyssredemption.absmod.mixin.client.GuideBookAccessor;
@@ -59,6 +60,7 @@ public final class ReadingRoutesField extends RouteProbe {
         photo("02-grid");
         for (int i = 0; i < THEMES.length; ++i) topic(i);
         keyboard();
+        trial();
         index();
         reopen();
         alternate("landmarks", () -> Items.COMPASS.getDefaultInstance(), 15);
@@ -101,6 +103,9 @@ public final class ReadingRoutesField extends RouteProbe {
 
     private static void rows(Minecraft mc, int i) {
         check(mc.screen instanceof GuideRouteScreen, "Expected steps " + THEMES[i]);
+        Component trial = Component.translatable("guide.absmod.routes.trial");
+        check(buttons(mc).stream().filter(b -> b.getMessage().equals(trial)).count() == (i == 4 ? 1 : 0),
+                "Misplaced trial button on " + THEMES[i]);
         for (int j = 0; j < 6; ++j)
             present(mc, GuideRoutes.all().get(i).steps().get(j).name(), 120, 57 + 24 * j);
     }
@@ -172,6 +177,77 @@ public final class ReadingRoutesField extends RouteProbe {
             key(mc, GLFW.GLFW_KEY_ESCAPE);
             landed(mc, 106);
             System.out.println("READ_KEYS arrows wheel enter backspace escape number keypad");
+        });
+    }
+
+    private static void ignored(Minecraft mc, int key) {
+        var screen = mc.screen;
+        var focus = screen.getFocused();
+        screen.keyPressed(key, 0, 0);
+        check(mc.screen == screen && screen.getFocused() == focus, "Unexpected navigation on " + key);
+        screen.keyReleased(key, 0, 0);
+    }
+
+    private void trial() {
+        act("survey extra link", 2, mc -> {
+            landed(mc, 106);
+            openRoutes(mc);
+            themes(mc);
+            key(mc, GLFW.GLFW_KEY_1);
+            rows(mc, 0);
+            ignored(mc, GLFW.GLFW_KEY_T);
+            key(mc, GLFW.GLFW_KEY_ESCAPE);
+            key(mc, GLFW.GLFW_KEY_5);
+            rows(mc, 4);
+            key(mc, GLFW.GLFW_KEY_HOME);
+            ignored(mc, GLFW.GLFW_KEY_T);
+            key(mc, GLFW.GLFW_KEY_DOWN);
+            focused(mc, GuideRoutes.all().get(4).steps().get(1).name());
+            ignored(mc, GLFW.GLFW_KEY_C);
+            present(mc, Component.translatable("guide.absmod.routes.trial"), 278, 81);
+        });
+        photo("09-trial");
+        act("trial button", 2, mc -> {
+            panel(mc, 278, 81);
+            landed(mc, 167);
+        });
+        photo("10-trial-guide");
+        act("trial key and ordinary links", 1, mc -> {
+            Component opal = GuideRoutes.all().get(4).steps().get(1).name();
+            openRoutes(mc);
+            rows(mc, 4);
+            focused(mc, opal);
+            key(mc, GLFW.GLFW_KEY_T);
+            landed(mc, 167);
+            openRoutes(mc);
+            focused(mc, opal);
+            key(mc, GLFW.GLFW_KEY_2);
+            landed(mc, 130);
+            openRoutes(mc);
+            focused(mc, opal);
+            key(mc, GLFW.GLFW_KEY_ENTER);
+            landed(mc, 130);
+            openRoutes(mc);
+            panel(mc, 120, 81);
+            landed(mc, 130);
+            openRoutes(mc);
+            for (int row : new int[]{0, 2, 5}) {
+                key(mc, GLFW.GLFW_KEY_HOME);
+                for (int i = 0; i < row; ++i) key(mc, GLFW.GLFW_KEY_DOWN);
+                Component name = GuideRoutes.all().get(4).steps().get(row).name();
+                focused(mc, name);
+                ignored(mc, GLFW.GLFW_KEY_T);
+                key(mc, GLFW.GLFW_KEY_C);
+                check(mc.screen instanceof GuideRecipeScreen, "Lost recipe on survey step " + (row + 1));
+                key(mc, GLFW.GLFW_KEY_ESCAPE);
+                rows(mc, 4);
+                focused(mc, name);
+            }
+            key(mc, GLFW.GLFW_KEY_ESCAPE);
+            themes(mc);
+            key(mc, GLFW.GLFW_KEY_ESCAPE);
+            landed(mc, 130);
+            System.out.println("READ_TRIAL click=167 key=167 ordinary=130 recipes=3");
         });
     }
 

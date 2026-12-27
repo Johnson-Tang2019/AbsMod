@@ -46,6 +46,7 @@ public final class VeinOreBlock extends DropExperienceBlock {
         if (state.getValue(NATURAL) && player instanceof ServerPlayer miner
                 && Expedition.eligible(miner) && tool.isCorrectToolForDrops(state)) {
             SurveyTrek.mined(miner, pos, discovery);
+            FieldTemper.mined(miner, pos, discovery);
             BladeAdvancements.award(miner, discovery);
         }
     }

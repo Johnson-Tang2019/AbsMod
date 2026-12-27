@@ -109,3 +109,7 @@ python -B -X utf8 tools/field/first_steps.py --full --verify 1798307890786 --jar
 编译和每次开局分别创建新的 `build/forge18/first-steps/<编号>/`。日志为 `qa.log`，模组摘要为 `profile.json`，简中截图保留在 `screenshots/`。两条 `--verify` 命令中的编号换成对应路线实际输出的数字。`--verify` 只读复核已关闭的测试世界，从启动参数识别五次和 33 次两条路线，附加 `--full` 时只接受 33 次路线。同时指定 `--jar` 可比对完整模组摘要。若测试其他打包文件，启动和复核均用同一个 `--jar <路径>`。实机成功标记为 `FIELD_PASS first_steps`，关服回读成功标记为 `FIRST_STEPS_SAVED`。脚本见 [first_steps.py](../tools/field/first_steps.py)。
 
 首次回读时，独立 NBT 读取进程使这两次测试的 `logs/latest.log` 自动轮转到了同目录的压缩日志。两次的 `qa.log` 和世界文件均保留。读取进程现使用临时工作目录，重复回读已核对原场次文件名、大小和修改时间不变。
+
+## 0.30.0 复测
+
+`1798356420747` 完成了 33 次真实击破、三笔研磨和关服复核。全程同一件初阶武器。[材料与结算](FIELD_TEMPER_FIELD.md) · [实拍](../art/validation/0.30/README.md)

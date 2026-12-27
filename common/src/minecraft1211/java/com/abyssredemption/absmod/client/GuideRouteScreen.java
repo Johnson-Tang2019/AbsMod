@@ -14,6 +14,7 @@ import org.lwjgl.glfw.GLFW;
 
 /** A local table of contents. Navigation always returns to the very same vanilla book. */
 public final class GuideRouteScreen extends Screen {
+    private static final int FIELD_TRIAL_PAGE = 167;
     private static final int INK = 0xFF54243D, PLUM = 0xFF82375D, ROSE = 0xFFBF5079, JADE = 0xFF20665B;
     private static final int PAPER = 0xFFFFF7FA, RIM = 0xFFE2ABC4, TINT = 0xFFFFDFEB;
     private final BookViewScreen book;
@@ -26,6 +27,8 @@ public final class GuideRouteScreen extends Screen {
     private Tile[] tiles;
     private Button[] recipes;
     private boolean hasCards;
+    private Button trial;
+    private int trialStep;
 
     // The weakly keyed session may retain integers, never a screen, its book or a widget callback.
     static final class Position {
@@ -73,18 +76,28 @@ public final class GuideRouteScreen extends Screen {
         tiles = new Tile[Math.min(capacity, count - offset)];
         recipes = new Button[tiles.length];
         hasCards = false;
+        trial = null;
         for (int i = 0; i < tiles.length; ++i) {
             int x = left + 10 + i % columns * (tileWidth + 4);
             int y = top + 46 + i / columns * pitch;
             int row = offset + i;
-            boolean card = position.detail && !GuideRecipeCards.ids(routes.get(position.topic).steps().get(row)).isEmpty();
-            tiles[i] = addRenderableWidget(new Tile(x, y, tileWidth - (card ? 42 : 0), pitch - (position.detail ? 1 : 3), row));
+            var step = position.detail ? routes.get(position.topic).steps().get(row) : null;
+            boolean card = step != null && !GuideRecipeCards.ids(step).isEmpty();
+            boolean link = step != null && !card && pageCount >= FIELD_TRIAL_PAGE
+                    && routes.get(position.topic).key().equals("survey") && step.key().equals("opal");
+            int rowWidth = tileWidth - (card || link ? 42 : 0);
+            tiles[i] = addRenderableWidget(new Tile(x, y, rowWidth, pitch - (position.detail ? 1 : 3), row));
             if (card) {
                 hasCards = true;
                 recipes[i] = addRenderableWidget(TemperingScreen.button(x + tileWidth - 40, y + 1, 40, 21,
                         GuideRecipeScreen.text("open"), button -> viewRecipe(row)));
                 recipes[i].active = tiles[i].active;
                 recipes[i].setTooltip(Tooltip.create(GuideRecipeScreen.text("shortcut", tiles[i].getMessage())));
+            } else if (link) {
+                trialStep = row;
+                trial = addRenderableWidget(TemperingScreen.button(x + tileWidth - 40, y + 1, 40, 21,
+                        text("trial"), button -> readPage(row, FIELD_TRIAL_PAGE)));
+                trial.setTooltip(Tooltip.create(text("trial_tip", FIELD_TRIAL_PAGE)));
             }
         }
         if (position.detail)
@@ -115,12 +128,15 @@ public final class GuideRouteScreen extends Screen {
             position.detail = true;
             reopen();
         } else {
-            int page = routes.get(position.topic).steps().get(index).page();
-            if (page < 1 || page > pageCount) return;
-            position.step = index;
-            book.setPage(page - 1);
-            minecraft.setScreen(book);
+            readPage(index, routes.get(position.topic).steps().get(index).page());
         }
+    }
+
+    private void readPage(int index, int page) {
+        if (minecraft.screen != this || page < 1 || page > pageCount) return;
+        position.step = index;
+        book.setPage(page - 1);
+        minecraft.setScreen(book);
     }
 
     private void reopen() {
@@ -139,6 +155,7 @@ public final class GuideRouteScreen extends Screen {
 
     private int focusIndex() {
         if (getFocused() instanceof Tile tile) return tile.index;
+        if (trial != null && getFocused() == trial) return trialStep;
         for (int i = 0; i < recipes.length; i++)
             if (recipes[i] != null && getFocused() == recipes[i]) return offset + i;
         return offset;
@@ -181,6 +198,11 @@ public final class GuideRouteScreen extends Screen {
                 return true;
             }
             int here = focusIndex();
+            if (key == GLFW.GLFW_KEY_T && !hasShiftDown() && trial != null && here == trialStep
+                    && (getFocused() instanceof Tile || getFocused() == trial)) {
+                readPage(here, FIELD_TRIAL_PAGE);
+                return true;
+            }
             if (key == GLFW.GLFW_KEY_C && position.detail && here - offset < recipes.length
                     && recipes[here - offset] != null
                     && (getFocused() instanceof Tile || getFocused() == recipes[here - offset])) {
@@ -212,7 +234,8 @@ public final class GuideRouteScreen extends Screen {
         TemperingScreen.panel(g, left, top, span, bottom - top + 29, PLUM, PAPER);
         g.fill(left + 1, top + 1, left + span - 1, top + 26, TINT);
         draw(g, position.detail ? routes.get(position.topic).name() : title, left + 11, top + 10, span - 94, INK);
-        var prompt = hasCards ? GuideRecipeScreen.text("prompt") : text(position.detail ? "choose_step" : "choose_topic");
+        var prompt = trial != null ? text("trial_prompt")
+                : hasCards ? GuideRecipeScreen.text("prompt") : text(position.detail ? "choose_step" : "choose_topic");
         draw(g, prompt, left + 11, top + 32, span - 22, PLUM);
         int start = position.detail ? 94 : 11;
         var caption = count > capacity ? text("range", offset + 1, offset + tiles.length, count)

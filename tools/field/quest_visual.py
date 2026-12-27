@@ -1,0 +1,164 @@
+"""Photograph seven Simplified Chinese FTB panels without awarding progress."""
+
+import argparse
+import json
+from pathlib import Path
+import re
+import shutil
+import time
+
+import run
+from verify import check, read_table
+
+
+IDS = "4A 8D 8E 8F 90 91 92".split()
+BASE = run.ROOT / "build/field/quest-visual"
+QUESTS = run.ROOT / "quest-packs/ftb-1.21.1/config/ftbquests/quests"
+
+
+def hashes(root):
+    return {p.relative_to(root).as_posix(): run.digest(p) for p in sorted(root.rglob("*.snbt"))}
+
+
+def session(stamp):
+    """Also locate an earlier development capture without writing to it."""
+    check(re.fullmatch(r"[0-9]{13}", stamp), "Expected a numeric field session")
+    path = BASE / stamp
+    if path.is_dir():
+        return path
+    matches = list((run.ROOT / "build").glob(f"*/quest-visual-stage/instances/{stamp}"))
+    check(len(matches) == 1 and matches[0].is_dir(), f"Missing or ambiguous session {stamp}")
+    return matches[0]
+
+
+def structure(chapter):
+    """Compare identifiers and criteria even when FTB has normalized default properties."""
+    def task(t):
+        return t["id"], t.get("type"), t.get("advancement"), t.get("criterion", "")
+
+    return chapter["id"], [(q["id"], [task(t) for t in q.get("tasks", [])]) for q in chapter["quests"]]
+
+
+def verify_pack(root, original):
+    files = root / "config/ftbquests/quests"
+    snapshot = read_table(root / "quests.json")
+    check(hashes(original) == snapshot, "Source quest pack differs from pre-launch capture")
+    # FTB adds default groups/settings and reserializes chapter SNBT when saving.
+    after = hashes(files)
+    check(set(after) - set(snapshot) <= {"data.snbt", "chapter_groups.snbt"}
+          and set(snapshot) <= set(after), "Unexpected quest files after saving")
+    for rel, digest in snapshot.items():
+        if rel.startswith("chapters/"):
+            check(structure(read_table(original / rel)) == structure(read_table(files / rel)),
+                  "Changed chapter, task or criterion in " + rel)
+        else:
+            check(after[rel] == digest, "Changed quest file " + rel)
+    return read_table(files / "lang/zh_cn.snbt"), snapshot["lang/zh_cn.snbt"]
+
+
+def verify_text(log, lang):
+    check(re.findall(r"(?m)^QUEST_VISUAL_PASS panels=(\d+)$", log) == [str(len(IDS))]
+          and "QUEST_VISUAL_FAIL" not in log, "Missing successful FTB exit")
+    check(re.findall(r"(?m)^QUEST_PHOTO quest-(\w+)$", log) == IDS, "Bad screenshot order")
+    check(f"received translation table zh_cn (with {len(lang)} entries)" in log, "FTB locale mismatch")
+    details = re.findall(r"(?m)^QUEST_VIEW (\w+) gui=(\d+)x(\d+) box=(\d+)x(\d+) "
+                         r"body=(\d+)x(\d+) content=(\d+) name=(.*)$", log)
+    check([row[0] for row in details] == IDS, "Incomplete or duplicate FTB panel measurements")
+    for tag, *sizes, title in details:
+        key = "quest.56D0715C110000" + tag
+        check(title == lang[key + ".title"], "Different title for " + tag)
+        lines = re.findall(r"(?m)^QUEST_LINE " + tag + " (.*)$", log)
+        check(lines and lines == lang[key + ".quest_desc"], "Different description for " + tag)
+        gui_w, gui_h, box_w, box_h, body_w, body_h, used = map(int, sizes)
+        check(0 < body_w <= box_w <= gui_w and 0 < used <= body_h <= box_h <= gui_h,
+              "Content needs scrolling on " + tag)
+        print("QUEST_VISUAL_PANEL", tag, "rows", len(lines), "fits", used, "/", body_h, title)
+
+
+def verify_progress(root):
+    world = root / "saves" / ("absmod-quest-visual-" + root.name)
+    flags, = (world / "advancements").glob("*.json")
+    check(not any(key.startswith(("absmod:progression/field_temper/", "absmod:progression/tempering/"))
+                  for key in read_table(flags)), "Triggered gameplay advancement")
+    team, = (world / "ftbquests").glob("*.snbt")
+    data = read_table(team)
+    for key in ("task_progress", "started", "completed", "claimed_rewards"):
+        check(data.get(key) == {}, "Unexpected FTB progress " + key)
+
+
+def verify(root, jar, original, *, reviewing):
+    files = read_table(root / "profile.json")
+    check({f.name: run.digest(f) for f in (root / "mods").glob("*.jar")} == files, "Changed profile")
+    installed, = (root / "mods").glob("absmod-neoforge-*.jar")
+    if jar is not None:
+        check(run.digest(jar) == files[installed.name], "Different packaged mod")
+    lang, sha = verify_pack(root, original)
+    verify_text(run.read(root / "qa.log"), lang)
+    verify_progress(root)
+    photos = sorted((root / "screenshots").glob("*.png"))
+    check([p.stem for p in photos] == ["quest-" + tag for tag in IDS], "Missing FTB screenshots")
+    for p in photos:
+        raw = p.read_bytes()
+        check(raw.startswith(b"\x89PNG\r\n\x1a\n") and raw.endswith(b"IEND\xae\x42\x60\x82")
+              and len(raw) > 5000, "Incomplete image " + p.name)
+    catalog = {p.name: run.digest(p) for p in photos}
+    check(len(set(catalog.values())) == len(IDS), "Repeated image")
+    if reviewing:
+        check(read_table(root / "images.json") == catalog, "Changed screenshots")
+    else:
+        with (root / "images.json").open("x", encoding="utf-8") as out:
+            json.dump(catalog, out, indent=2)
+            out.write("\n")
+    print("QUEST_VISUAL_VERIFIED", root.name, "jar=" + files[installed.name][:12],
+          "panels=" + str(len(IDS)), "zh_cn=" + str(len(lang)), "lang_sha=" + sha, flush=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--jar", type=Path, help="Packaged candidate or expected JAR for a closed run")
+    parser.add_argument("--quests", type=Path, help="Exported FTB quests directory to use or compare")
+    parser.add_argument("--wide", action="store_true", help="Use 1650x1050 instead of 1320x816 at GUI scale 3")
+    parser.add_argument("--timeout", type=int, default=340)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--compile-only", action="store_true")
+    mode.add_argument("--verify", metavar="SESSION", help="Check an existing capture without starting Minecraft")
+    args = parser.parse_args()
+    if args.verify:
+        root = session(args.verify)
+        source = args.quests or root / "original-quests"
+        if args.quests is None and not source.is_dir() and root.parent != BASE:
+            source = root.parents[1] / "original-quests"
+        verify(root, args.jar, source, reviewing=True)
+        return
+
+    source = (args.quests or QUESTS).resolve()
+    check((source / "lang/zh_cn.snbt").is_file() and (source / "chapters/absmod_progression.snbt").is_file(),
+          "Missing FTB export")
+    base = BASE / str(time.time_ns() // 1_000_000)
+    run.TESTS = BASE
+    lib, classes, cfg = run.prepare("questvisual", base, args.jar, quests_from=source)
+    if args.compile_only:
+        return
+    # Keep a copy of the original export for closed-session verification across updates.
+    original = base / "original-quests"
+    shutil.copytree(base / "config/ftbquests/quests", original)
+    snapshot = hashes(original)
+    check(snapshot == hashes(source), "Different FTB copy")
+    run.write(base / "quests.json", json.dumps(snapshot, indent=2) + "\n")
+    print("QUEST_VISUAL_PACK", snapshot["lang/zh_cn.snbt"], flush=True)
+    run.write(base / "options.txt", run.read(base / "options.txt") + "guiScale:3\n")
+    props = ["-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8",
+             "-Dabsmod.questVisual=absmod-quest-visual-" + base.name]
+    if args.wide:
+        props.append("-Dabsmod.questWide=true")
+    code, log = run.launch_client(base, lib, classes, cfg, props, args.timeout)
+    for line in log.splitlines():
+        if line.startswith("QUEST_"):
+            print(line, flush=True)
+    if code:
+        raise SystemExit(f"Game failed, inspect {base / 'qa.log'}")
+    verify(base, args.jar, original, reviewing=False)
+
+
+if __name__ == "__main__":
+    main()

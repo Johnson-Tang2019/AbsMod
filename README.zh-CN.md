@@ -1,5 +1,20 @@
 # Ab's Mod
 
+[English](README.md) | 简体中文
+
+**Minecraft 1.21.1 NeoForge 是后续唯一开发版本。** 观察手册共 172 页，另附九守图鉴 33 页、六境图鉴 15 页、远征图鉴 22 页、巡猎录 6 页和复试成绩册 8 页。可选的 FTB 任务包包含 265 项本模组任务与 31 项道途任务。[安装说明](docs/PORT_1211.md) · [玩家路线图](docs/PLAYER_GUIDE.md)
+
+## 0.30.0 · 野外校刀
+
+[单人游玩速查](docs/PLAY_030.md) · [校刀实拍](art/validation/0.30/README.md) · [挥刀录像](art/validation/0.20/README.md) · [FTB 任务升级](docs/FTB_1211.md)
+
+- **第一次玩**　书加生鳕鱼合成观察手册，副手留空，站立对空右键。按 Ctrl+R 选「开荒与备料」。标有「配方」的步骤可以按 C 查已学会的配方和缺料。
+- **已经研磨到 I**　带镐和寻脉镜，选一件刀、弓、杖或铳。先找到合适的天然矿。主手手册、副手镜，站立对空右键开练。采矿，在矿点附近击破敌怪，再带原武器回矿点潜行一秒。换维度会结束本轮。
+- **查下一步**　Ctrl+R 进「三界矿脉与巡猎」，点欧泊行的「校刀」。副手换纸配合手册打开「我的足迹」，点「校刀」可查看和随行追踪六项个人目标。
+
+<details>
+<summary>查看 0.29.0 及更早版本的改动与历史测试</summary>
+
 **0.29.0 · 把缺的材料带回来**
 
 拿到书或生鳕鱼，就能在工作台配方书查观察手册。打开手册按 Ctrl+R，选带「配方」的步骤并按 C。一格一件，绿格够，红框缺。只算背包与快捷栏。[18 项发现条件](docs/RECIPE_DISCOVERY.md) · [19 张配方](docs/RECIPE_VIEW.md) · [实拍](art/validation/0.29/README.md)
@@ -32,8 +47,6 @@
 
 - 主手观察手册，站立对空右键。副手樱晶打开九守图鉴，第 14 页先查祭坛、材料和待领物品。副手空地图或已展开的原版地图打开远征图鉴，第 12 页看外部首领的前置进度与物品。合书再开刷新。[行前核对](docs/BOSS_PREFLIGHT.md)
 - 亲自召唤，独自打出伤害，留在祭坛 32 格内直到胜利。九守图鉴第 24 页查最快和上次的秒数、命中、中招与无伤胜场。护盾吸收了伤害也算中招。死亡、撤场或其他玩家帮忙打掉血量不会记为独战。保留历史通关。手册 147–152 页，可选 FTB 主章 242–247。[独战复盘](docs/SOLO_REVIEW.md)
-
-**Minecraft 1.21.1 NeoForge 是后续唯一开发版本。** 观察手册共 166 页，另附九守图鉴 33 页、六境图鉴 15 页、远征图鉴 22 页、巡猎录 6 页和复试成绩册 8 页。可选的 FTB 任务包包含 259 项本模组任务与 31 项道途任务。[安装说明](docs/PORT_1211.md) · [玩家路线图](docs/PLAYER_GUIDE.md)
 
 **0.21.0 · 花下演武与三界归营**
 
@@ -140,7 +153,7 @@
 
 剑灵默认使用用户提供的**护士酒狐**原模型及贴图（196骨骼），沿用Bedrock渲染器。双加载器构建通过，NeoForge已进入世界检查四视图及资源重载，确认未回退。已绑定基础剑灵动作，尚不支持原包Gecko/Molang完整动画。查看[接入与验证](docs/IMPLEMENTATION_NURSE_WINE_FOX.md)、[游戏截图](art/blade_spirit/preview.html)和[资源来源](art/blade_spirit/nurse-wine-fox/NOTICE.md)。
 
-[English](README.md) | 简体中文
+</details>
 
 包名：`com.abyssredemption.absmod`，模组 ID：`absmod`。
 
@@ -152,7 +165,7 @@
 
 ## 构建与启动
 
-Gradle 使用 JDK 25，游戏使用 JDK 21。在 IDE 导入仓库根目录，默认生成 `1.21.1NeoForge/build/libs/absmod-neoforge-0.14.0+1.21.1.jar`。
+Gradle 使用 JDK 25，游戏使用 JDK 21。在 IDE 导入仓库根目录，默认生成 `1.21.1NeoForge/build/libs/absmod-neoforge-0.30.0+1.21.1.jar`。
 
 ```powershell
 ./gradlew.bat build

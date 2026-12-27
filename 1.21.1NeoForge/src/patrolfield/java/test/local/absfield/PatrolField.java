@@ -46,6 +46,7 @@ import net.neoforged.neoforge.common.NeoForge;
 public final class PatrolField {
     private record Step(String name, int delay, Predicate<Minecraft> task) {}
     private final String name = System.getProperty("absmod.patrolField", "");
+    private final boolean calibration = Boolean.getBoolean("absmod.fieldTemperTest");
     private final boolean reopen = Boolean.getBoolean("absmod.patrolReopen");
     private final boolean gun = Boolean.getBoolean("absmod.patrolGun");
     private final boolean journal = Boolean.getBoolean("absmod.patrolJournal");
@@ -62,6 +63,21 @@ public final class PatrolField {
         NeoForge.EVENT_BUS.addListener(this::tick);
         NeoForge.EVENT_BUS.addListener(this::frame);
         NeoForge.EVENT_BUS.addListener(this::notice);
+        if (calibration) {
+            check(!reopen && journal && gun, "Bad field temper scenario");
+            new FieldTemperProbe(this).schedule();
+            act("save trial", 30, mc -> {
+                release(mc);
+                check(hits == 6 && photo == null, "Missing combat checks");
+                server(mc, p -> p.server.saveEverything(true, true, true));
+                System.out.println("CALIBRATION_PASS hits=" + hits);
+            });
+            act("exit trial", 0, mc -> {
+                done = true;
+                mc.stop();
+            });
+            return;
+        }
         act("prepare", 32, mc -> server(mc, p -> {
             if (!reopen) PatrolBattle.setup(p, gun, journal);
             audit.attach(p);
@@ -166,17 +182,17 @@ public final class PatrolField {
         if (!ok) throw new AssertionError(message);
     }
 
-    private static void server(Minecraft mc, Consumer<ServerPlayer> action) {
+    static void server(Minecraft mc, Consumer<ServerPlayer> action) {
         var game = mc.getSingleplayerServer();
         var owner = mc.player.getUUID();
         game.submit(() -> action.accept(game.getPlayerList().getPlayer(owner))).join();
     }
 
-    private void act(String label, int after, Consumer<Minecraft> action) {
+    void act(String label, int after, Consumer<Minecraft> action) {
         steps.addLast(new Step(label, after, mc -> { action.accept(mc); return true; }));
     }
 
-    private void until(String label, Predicate<Minecraft> action) {
+    void until(String label, Predicate<Minecraft> action) {
         steps.addLast(new Step(label, 0, action));
     }
 
@@ -188,18 +204,18 @@ public final class PatrolField {
         act("gear " + label, 1, mc -> server(mc, p -> PatrolAudit.gear(p, label, gun, blade, bow, staff, shots)));
     }
 
-    private void camp(int world, int east) {
+    void camp(int world, int east) {
         act("move to camp " + world, 22, mc -> server(mc, p -> PatrolBattle.camp(p, world, east)));
         until("land " + world, mc -> mc.level.dimension() == WORLDS.get(world) && mc.player.onGround()
                 && mc.player.blockPosition().equals(HOME.east(east)));
     }
 
-    private void slot(int index) {
+    void slot(int index) {
         act("select " + index, 8, mc -> KeyMapping.click(mc.options.keyHotbarSlots[index].getKey()));
         until("hotbar " + index, mc -> mc.player.getInventory().selected == index);
     }
 
-    private void swap(int index) {
+    void swap(int index) {
         slot(index);
         act("swap " + index, 10, mc -> {
             KeyMapping.click(mc.options.keySwapOffhand.getKey());
@@ -235,24 +251,24 @@ public final class PatrolField {
         verify(label, notes, mask);
     }
 
-    private static void release(Minecraft mc) {
+    static void release(Minecraft mc) {
         mc.options.keyUse.setDown(false);
         mc.options.keyAttack.setDown(false);
         mc.options.keyShift.setDown(false);
     }
 
-    private void fight(String label, int world, Role role, int x, int y, int z, int west, String notes, int mask) {
+    void fight(String label, int world, Role role, int x, int y, int z, int west, String notes, int mask) {
         var test = new PatrolBattle.Fight(label, world, role, x, y, z, west);
         slot(test.slot());
         act("move " + label, role == GUN ? 65 : 22, mc -> server(mc, p -> PatrolBattle.position(p, test)));
         until("settle " + label, mc -> mc.level.dimension() == WORLDS.get(world) && mc.player.onGround()
                 && mc.player.position().distanceToSqr(test.shooter()) < .0001);
-        act("spawn " + label, 18, mc -> server(mc, p -> battle.spawn(p, test)));
+        act("spawn " + label, 18, mc -> server(mc, p -> battle.spawn(p, test, calibration)));
         until("target " + label, mc -> mc.level.getEntity(battle.targetId()) != null
                 && (role != BLADE || mc.hitResult instanceof EntityHitResult hit && hit.getEntity().getId() == battle.targetId()));
         if (role == GUN) {
             until("fire " + label, mc -> PatrolGun.fire(mc.player));
-            photo("12-end");
+            if (!calibration) photo("12-end");
         } else {
             act("attack " + label, role == BOW ? 23 : 3, mc -> {
                 check(mc.player.getInventory().selected == test.slot() && !mc.player.isUsingItem()
@@ -282,7 +298,7 @@ public final class PatrolField {
             server(mc, battle::verify);
             ++hits;
         });
-        verify(label, notes, mask);
+        if (!calibration) verify(label, notes, mask);
     }
 
     private void journal(String label, int target) {
@@ -318,7 +334,7 @@ public final class PatrolField {
         });
     }
 
-    private void photo(String label) {
+    void photo(String label) {
         act("request " + label, 0, mc -> photo = label);
         until("frame " + label, mc -> photo == null);
     }
@@ -346,14 +362,14 @@ public final class PatrolField {
             var folder = mc.gameDirectory.toPath().toRealPath();
             var save = folder.resolve("saves").resolve(name);
             if (!opened && mc.screen instanceof TitleScreen) {
-                check(folder.getParent().endsWith("season24/patrol") && name.equals("absmod-patrol-" + folder.getFileName())
+                check(folder.getParent().endsWith(calibration ? "season30/field-temper" : "season24/patrol") && name.equals("absmod-patrol-" + folder.getFileName())
                         && Files.isRegularFile(folder.resolve("profile.json")) && Files.exists(save) == reopen,
                         "Expected an isolated test profile");
                 check(mc.getLanguageManager().getSelected().equals(System.getProperty("absmod.patrolLanguage")), "Wrong language");
                 opened = true;
                 mc.options.tutorialStep = TutorialSteps.NONE;
                 mc.options.pauseOnLostFocus = false;
-                mc.getWindow().setWindowed(1320, 816);
+                mc.getWindow().setWindowed(calibration ? 960 : 1320, calibration ? 720 : 816);
                 if (reopen) {
                     check(save.toRealPath().equals(save) && Files.isRegularFile(folder.resolve("first.log")),
                             "Expected the initial test save");

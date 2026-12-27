@@ -108,7 +108,7 @@ final class PinState {
                 "Tracking changed commission state " + board);
         check(menu ? player.containerMenu instanceof CommissionMenu : player.containerMenu == player.inventoryMenu,
                 "Wrong server menu");
-        for (int i = 0; i < 60; ++i) {
+        for (int i = 0; i < 66; ++i) {
             var goal = player.server.getAdvancements().get(entry(i).advancement());
             boolean done = goal != null && player.getAdvancements().getOrStartProgress(goal).isDone();
             check(done == (i == 0 && opened || i == SIGNAL && finished), "Unexpected personal stamp " + entry(i));

@@ -74,7 +74,12 @@ public final class CommissionScreen extends AbstractContainerScreen<CommissionMe
             journey.back();
             return true;
         }
-        return super.keyPressed(key, scanCode, modifiers);
+        if (super.keyPressed(key, scanCode, modifiers)) return true;
+        if (!journey.visible() || modifiers != 0) return false;
+        var chapter = journey.navigate(key, getFocused());
+        if (chapter == null) return false;
+        setFocused(chapter);
+        return true;
     }
 
     @Override protected void containerTick() {

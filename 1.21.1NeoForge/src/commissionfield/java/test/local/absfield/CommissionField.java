@@ -19,6 +19,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.function.Consumer;
 import net.minecraft.client.Minecraft;
+import org.lwjgl.glfw.GLFW;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.TitleScreen;
@@ -57,7 +58,9 @@ public final class CommissionField {
             "review/clear", "review/again", "review/clean", "review/overworld", "review/nether", "review/end",
             "patrol/overworld", "patrol/nether", "patrol/end", "patrol/focus", "patrol/relay", "patrol/complete",
             "technique_encore/start", "technique_encore/repeat", "technique_encore/blade",
-            "technique_encore/bow", "technique_encore/staff", "technique_encore/relay");
+            "technique_encore/bow", "technique_encore/staff", "technique_encore/relay",
+            "field_temper/sample", "field_temper/defeat", "field_temper/complete",
+            "field_temper/overworld", "field_temper/nether", "field_temper/end");
     private final String world = System.getProperty("absmod.commissionField", "");
     private final boolean compact = Boolean.getBoolean("absfield.compact");
     private boolean launched, done, hovering;
@@ -184,23 +187,59 @@ public final class CommissionField {
         return scale;
     }
 
+    private static boolean visibleRows(Minecraft mc) {
+        var screen = (CommissionScreen) mc.screen;
+        return screen.children().stream().filter(Button.class::isInstance).map(Button.class::cast)
+                .anyMatch(b -> b.visible && b.active && b.getX() <= screen.getGuiLeft() + 110
+                        && b.isMouseOver(screen.getGuiLeft() + 110, screen.getGuiTop() + 63));
+    }
+
+    private static void navigate(Minecraft mc, int key, int expected) {
+        check(mc.screen.keyPressed(key, 0, 0), "chapter key ignored " + key);
+        check(mc.screen.getFocused() instanceof Button button
+                && button.getMessage().getString().equals(label("chapter." + expected))
+                && visibleRows(mc), "lost chapter focus " + expected);
+    }
+
+    private static void checkKeys(Minecraft mc) {
+        check(!visibleRows(mc), "expected last excerpt");
+        mc.screen.keyPressed(GLFW.GLFW_KEY_END, 0, 0);
+        mc.screen.keyPressed(GLFW.GLFW_KEY_HOME, 0, GLFW.GLFW_MOD_CONTROL);
+        check(!visibleRows(mc), "same tab or modified key closed the excerpt");
+        navigate(mc, GLFW.GLFW_KEY_PAGE_UP, 9);
+        navigate(mc, GLFW.GLFW_KEY_PAGE_DOWN, 10);
+        check(!mc.screen.keyPressed(GLFW.GLFW_KEY_PAGE_DOWN, 0, 0), "wrapped after last");
+        navigate(mc, GLFW.GLFW_KEY_HOME, 0);
+        check(!mc.screen.keyPressed(GLFW.GLFW_KEY_PAGE_UP, 0, 0), "wrapped before first");
+        navigate(mc, GLFW.GLFW_KEY_END, 10);
+        System.out.println("BOARD_KEYS default=true detail=true modifiers=false wrap=false");
+    }
+
     private static void chapter(Minecraft mc, int index) {
         var screen = (CommissionScreen) mc.screen;
         String title = label("chapter." + index);
         var buttons = screen.children().stream().filter(Button.class::isInstance).map(Button.class::cast).toList();
         Button tab = buttons.stream().filter(b -> b.visible && b.active && title.equals(b.getMessage().getString()))
                 .findFirst().orElseThrow();
-        int x = 9 + 28 * index;
+        int x = 5 + 26 * index;
         check(tab.getX() == screen.getGuiLeft() + x && tab.getY() == screen.getGuiTop() + 28
-                && tab.getWidth() == 27 && tab.getHeight() == 18
+                && tab.getWidth() == 25 && tab.getHeight() == 18
                 && tab.getX() >= 0 && tab.getX() + tab.getWidth() <= screen.width
                 && tab.getY() >= 0 && tab.getY() + tab.getHeight() <= screen.height, "wrong tab bounds " + title);
         int pixels = mc.font.width(tab.getMessage());
         check(tab.getClass().getName().endsWith("JourneyPages$Chapter"), "unexpected renderer " + tab.getClass());
         float scale = fitted(pixels, tab.getWidth() - 2);
+        fitted(mc.font.width(label("tabs.keys")), 63);
+        check(!label("tabs.title." + index).isBlank() && !label("tabs.help").isBlank(), "missing tab help");
         click(mc, x + tab.getWidth() / 2, 37);
         for (int row = 0; row < 6; ++row) {
-            String prefix = JourneyLog.PAGES.get(index).get(row).key();
+            var entry = JourneyLog.PAGES.get(index).get(row);
+            String prefix = entry.key();
+            var lines = mc.font.split(Component.translatable("guide.absmod.page." + entry.page()), 254);
+            check(!lines.isEmpty() && lines.size() <= 9 && lines.stream().allMatch(line -> mc.font.width(line) <= 254),
+                    "excerpt overflow " + entry.page());
+            System.out.println("BOARD_EXCERPT tab=" + index + " row=" + row + " page=" + entry.page()
+                    + " lines=" + lines.size());
             int stateWidth = mc.font.width(label(index == 0 ? "done" : "pending"));
             int statusRoom = Math.clamp(stateWidth, 24, 36);
             fitted(mc.font.width(label(prefix + ".name")), 77);
@@ -212,7 +251,7 @@ public final class CommissionField {
             check(buttons.stream().anyMatch(b -> b.visible && b.active && b.getY() == y
                     && text.equals(b.getMessage().getString())), "wrong visible entry " + prefix);
         }
-        System.out.println("BOARD_CHAPTER index=" + index + " x=" + x + " width=27 text=" + pixels
+        System.out.println("BOARD_CHAPTER index=" + index + " x=" + x + " width=25 text=" + pixels
                 + " inner=" + (tab.getWidth() - 2) + " scale=" + scale);
     }
 
@@ -347,7 +386,7 @@ public final class CommissionField {
     private void run(Minecraft mc, int tick) {
         switch (tick) {
             case 1 -> {
-                for (int i = 1; i <= 166; ++i) {
+                for (int i = 1; i <= 172; ++i) {
                     if (i != 1 && i <= 112) continue;
                     var value = Component.translatable("guide.absmod.page." + i);
                     int count = mc.font.split(value, 114).size();
@@ -475,9 +514,9 @@ public final class CommissionField {
                 if (compact) check(mc.screen.width == 320 && mc.screen.height == 240, "wrong compact board");
                 System.out.println("FIELD_LAYOUT " + mc.getLanguageManager().getSelected() + " " + mc.screen.width
                         + "x" + mc.screen.height + " compact=" + compact);
-                check(JourneyLog.PAGES.size() == 10 && JourneyLog.PAGES.stream().allMatch(p -> p.size() == 6)
+                check(JourneyLog.PAGES.size() == 11 && JourneyLog.PAGES.stream().allMatch(p -> p.size() == 6)
                         && JourneyLog.PAGES.stream().flatMap(List::stream).map(JourneyLog.Entry::advancement)
-                                .distinct().count() == 60, "wrong personal stamp layout");
+                                .distinct().count() == 66, "wrong personal stamp layout");
                 chapter(mc, 0);
                 int completed = 0;
                 for (int page = 0; page < JourneyLog.PAGES.size(); ++page) {
@@ -490,7 +529,7 @@ public final class CommissionField {
                         if (page >= 6) {
                             int tail = (page - 6) * 6 + row;
                             var expected = ResourceLocation.fromNamespaceAndPath("absmod", "progression/" + LAST.get(tail));
-                            check(entry.advancement().equals(expected) && entry.page() == (page == 9 ? 161 + row : 141 + tail),
+                            check(entry.advancement().equals(expected) && entry.page() == (141 + tail + (page >= 9 ? 2 : 0)),
                                     "wrong final page " + tail);
                         }
                         var value = Component.translatable("guide.absmod.page." + entry.page());
@@ -499,7 +538,7 @@ public final class CommissionField {
                     }
                 }
                 check(completed == 6, "wrong stamp count " + completed);
-                System.out.println("BOARD_STAMPS earned=6 entries=60 last=166");
+                System.out.println("BOARD_STAMPS earned=6 entries=66 last=172");
                 capture(mc, "13-personal");
                 chapter(mc, 1);
             }
@@ -587,21 +626,36 @@ public final class CommissionField {
                 capture(mc, "33-encore-relay");
                 mc.screen.keyPressed(org.lwjgl.glfw.GLFW.GLFW_KEY_ESCAPE, 0, 0);
                 check(mc.screen instanceof CommissionScreen, "escape after last rematch page");
+                chapter(mc, 10);
+            }
+            case 503 -> {
+                capture(mc, "34-field");
+                click(mc, 110, 178);
+            }
+            case 510 -> {
+                capture(mc, "35-field-end");
+                checkKeys(mc);
+                click(mc, 110, 63);
+            }
+            case 517 -> {
+                capture(mc, "36-field-sample");
+                mc.screen.keyPressed(GLFW.GLFW_KEY_ESCAPE, 0, 0);
+                check(visibleRows(mc), "escape after sampling excerpt");
                 click(mc, 230, 12);
             }
-            case 502 -> {
+            case 528 -> {
                 capture(mc, "19-back");
                 check(menu(mc).completed(Route.HUNT) == 6, "reading the journal had side effects");
                 mc.screen.onClose();
             }
-            case 517 -> quests = ClientQuestFile.openGui();
-            case 525 -> quests.selectChapter(ClientQuestFile.getInstance().getChapter(0x1C4E810187B7DDC2L));
-            case 532 -> quests.addZoom((16 - quests.getZoom()) / 4.0);
-            case 538 -> quests.questPanel.scrollTo(-13, 1);
-            case 553 -> capture(mc, "11-quests");
-            case 560 -> quests.viewQuest(ClientQuestFile.getInstance().getQuest(OPEN + 3));
-            case 578 -> capture(mc, "12-hunt-quest");
-            case 591 -> {
+            case 543 -> quests = ClientQuestFile.openGui();
+            case 551 -> quests.selectChapter(ClientQuestFile.getInstance().getChapter(0x1C4E810187B7DDC2L));
+            case 558 -> quests.addZoom((16 - quests.getZoom()) / 4.0);
+            case 564 -> quests.questPanel.scrollTo(-13, 1);
+            case 579 -> capture(mc, "11-quests");
+            case 586 -> quests.viewQuest(ClientQuestFile.getInstance().getQuest(OPEN + 3));
+            case 604 -> capture(mc, "12-hunt-quest");
+            case 617 -> {
                 done = true;
                 System.out.println("FIELD_PASS commission first=3 simulated=15 payments=18 ftb=6 tabs=3");
                 mc.stop();

@@ -7,10 +7,10 @@ from zipfile import ZipFile
 from verify import check
 
 
-LAST_PAGE, TAB_COUNT = 166, 10
+LAST_PAGE, TAB_COUNT = 172, 11
 CHAPTERS = {
-    "zh_cn": "委托 六境 武艺 纪念 寻矿 归途 行记 独战 巡夜 复试".split(),
-    "en_us": "Jobs Echo Trials Album Ores Tides Field Solo Patrol Runs".split(),
+    "zh_cn": "委托 六境 武艺 纪念 寻矿 归途 行记 独战 巡夜 复试 校刀".split(),
+    "en_us": "Jobs Echo Trials Album Ores Tides Field Solo Watch Runs Wild".split(),
 }
 REVIEWS = "clear again clean overworld nether end".split()
 PATROLS = "overworld nether end focus relay complete".split()
@@ -18,8 +18,8 @@ PATROLS = "overworld nether end focus relay complete".split()
 
 def pack_size(tabs):
     """Current and archived releases with full catalogue measurements."""
-    check(tabs in (8, 9, TAB_COUNT), "No measured journey layout for this chapter")
-    return {8: (247, 595), 9: (253, 607), 10: (259, 619)}[tabs]
+    check(tabs in (8, 9, 10, TAB_COUNT), "No measured journey layout for this chapter")
+    return {8: (247, 595), 9: (253, 607), 10: (259, 619), 11: (265, 631)}[tabs]
 
 
 def viewport(log, *, locale=None, compact=False):
@@ -53,6 +53,8 @@ def layout(jar, *, archived=False):
         pages, tabs = 159, 9
     elif archived and jar.name.startswith("absmod-neoforge-0.26."):
         pages, tabs = 160, 9
+    elif archived and jar.name.startswith(("absmod-neoforge-0.27.", "absmod-neoforge-0.28.", "absmod-neoforge-0.29.")):
+        pages, tabs = 166, 10
     with ZipFile(jar) as archive:
         for locale in ("zh_cn", "en_us"):
             text = json.loads(archive.read(f"assets/absmod/lang/{locale}.json"))
@@ -62,13 +64,21 @@ def layout(jar, *, archived=False):
                 check(actual == {prefix + str(i) for i in numbers} and all(text[k].strip() for k in actual),
                       f"Wrong {locale} {prefix} entries in {jar.name}")
             if tabs >= 8:
-                check([text[f"journey.absmod.chapter.{i}"] for i in range(tabs)] == CHAPTERS[locale][:tabs],
+                expected = CHAPTERS[locale][:tabs]
+                if locale == "en_us" and 9 <= tabs <= 10:
+                    expected[8] = "Patrol"
+                check([text[f"journey.absmod.chapter.{i}"] for i in range(tabs)] == expected,
                       f"Wrong {locale} journal labels")
                 routes = {"review": REVIEWS}
                 if tabs >= 9:
                     routes["patrol"] = PATROLS
                 if tabs >= 10:
                     routes["technique_encore"] = "start repeat blade bow staff relay".split()
+                if tabs >= 11:
+                    routes["field_temper"] = "sample defeat complete overworld nether end".split()
+                    check(all(text.get(f"journey.absmod.tabs.title.{i}", "").strip() for i in range(tabs))
+                          and all(text.get("journey.absmod.tabs." + k, "").strip() for k in ("keys", "help")),
+                          f"Missing {locale} chapter title or key guide")
                 for group, goals in routes.items():
                     for goal in goals:
                         for label in ("name", "action"):

@@ -262,7 +262,7 @@ public final class SupplyPlanField {
         swapPaper();
         open(5, CommissionScreen.class);
         click(244, 12);
-        click(134, 37);
+        click(121, 37);
         click(274, 63);
         act("close", 15, mc -> mc.screen.onClose());
         swapPaper();
