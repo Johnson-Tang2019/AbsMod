@@ -70,6 +70,13 @@ public final class BladeMotionPlayer {
     public static long generation() { return generation; }
     public static boolean active(UUID owner) { return ACTIVE.containsKey(owner); }
 
+    /** Check the existing animation only. An idle pose can outlive its playback record. */
+    public static boolean heavyPose(Player player) {
+        var active = ACTIVE.get(player.getUUID());
+        return active != null && active.style.isHeavy() && active.hand.matches(player)
+                || BladeCombatClient.motionStatus(Minecraft.getInstance()).windupTicks() > 0;
+    }
+
     private static boolean locallyBlocked(Player player) {
         var client = Minecraft.getInstance();
         return player == client.player && (client.screen != null || client.gameMode == null

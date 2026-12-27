@@ -1,5 +1,9 @@
 # 1.21.1 光影兼容与回归
 
+## 0.34 · 第一人称校准和听锋
+
+[实际五场](BLADE_CALIBRATION_FIELD.md)覆盖无 Iris、Iris 关闭光影、Complementary Reimagined 和 Unbound r5.9.3、MakeUp Ultra Fast 9.6a。早期用 K 会触发 Iris 停用光影，默认改为右方括号 **]**。更改后校准、冲步与反击期间各组保持所选管线。MakeUp 的刀面和敌人明显偏暗，未改写外部曝光。[实拍对照](../art/validation/0.34/README.md)。
+
 ## 0.18.3 · 持刀往返下界
 
 [三场双端复测](BLADE_FIELD.md#0183-跨维度换刀)覆盖无 Iris、MakeUp-UltraFast 9.6a、Complementary Reimagined 与 Unbound r5.9.3。每次转移后分别核对持刀端与旁观端的实际光影包、Iris 的回退标志和本模组的柔和模式。两组开光影的场次中，Iris 1.8.12 和 Sodium 0.6.13 均回到各自选定的包。下界只由 MakeUp 和 Reimagined 持刀端进入，Unbound 只作主世界观察。

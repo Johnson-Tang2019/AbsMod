@@ -222,10 +222,10 @@
   ],
   "quest.56D0715C11000016.title": "Blade · Close In",
   "quest.56D0715C11000016.quest_desc": [
-    "Hit a hostile with a Meow Blade.",
-    "Hold attack for continuous cuts. Build ordinary combos or press G with a dark blade for a heavy attack. The court is melee only.",
-    "Guardians and expedition bosses use tier-scaled melee damage. Ordinary combos add 1% damage per stack here, with normal speed growth. Move out on telegraphs.",
-    "Hold attack on the enemy. Losing durability does not require a new press. Release and press again after switching slots, eating or opening a menu. Aim at an open Hydra mouth."
+    "Hit a hostile with a Meow Blade. Hold Attack to keep cutting, even as durability drops. Release and press again after swapping, eating or opening menus.",
+    "Against guardians and expedition bosses, melee scales by tier. Normal combos add 1% per stack there and keep their speed boost.",
+    "Press G for dark heavy attacks. Dodge warnings. Aim for an open Hydra mouth. The court is melee only.",
+    "Rest in first person. Press ] to adjust grip or hide between cuts. Space compares. Save or Esc. Damage cancels."
   ],
   "quest.56D0715C11000017.title": "Archer · Full Draw",
   "quest.56D0715C11000017.quest_desc": [
@@ -2024,7 +2024,8 @@
     "In Survival or Adventure, leave the arena and drills. Stand on dry land. Release sneak and attack.",
     "Tap use in air. Look for the pink bar. Each guard lasts 6 ticks and starts a 2 s cooldown even on a miss.",
     "Release before tapping again. Dark blades and echoes do not work. Sneak-use still summons the spirit.",
-    "Read the guide with an empty offhand. Press Ctrl+J and open Guard."
+    "Read the guide with an empty offhand. Press Ctrl+J and open Guard.",
+    "Blade in the way? Rest in first person and press ] to adjust."
   ],
   "quest.56D0715C1100009A.title": "Listening Guard · Turn a Blow",
   "quest.56D0715C1100009A.quest_desc": [

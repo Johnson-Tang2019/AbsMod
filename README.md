@@ -4,6 +4,12 @@ English | [简体中文](README.zh-CN.md)
 
 **Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 190 pages plus five journals for guardians (33 pages), landmarks (15), expeditions (22), patrols (6) and trial scores (8). The optional FTB pack contains 283 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
 
+## 0.34.0 · First-person blade framing
+
+Ready a normal or dark Meow Blade in first person. Once your attack ends, release the controls and press **]**. Adjust the grip and tilt while looking at the actual blade. You can hide the blade between attacks. Hold Space to compare, choose Save to keep it, or press Esc to cancel. Taking damage discards edits. The panel does not pause the game.
+
+[Controls](docs/BLADE_CALIBRATION.md) · [Five gameplay clips](art/validation/0.34/README.md) · [Renderer checks](docs/BLADE_CALIBRATION_FIELD.md)
+
 ## 0.33.0 · A picnic with your blade spirit
 
 Set a milkshake tray on a low cherry tea table in the Overworld. Invite your spirit with the Bond Bell and pick a milkshake on the tray. Once she drinks, finish one orchard snack within a minute, staying together by the table. Bring honey tea if you are full.

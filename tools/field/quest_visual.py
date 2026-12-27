@@ -14,7 +14,8 @@ from verify import check, read_table
 ORIGINAL = "4A 8D 8E 8F 90 91 92".split()
 STEPS = ORIGINAL + "93 94 95 96 97 98".split()
 LISTENING_GUARD = STEPS + "99 9A 9B 9C 9D 9E".split()
-IDS = LISTENING_GUARD + "9F A0 A1 A2 A3 A4".split()
+ALBUM = LISTENING_GUARD + "9F A0 A1 A2 A3 A4".split()
+IDS = ["16"] + ALBUM
 BASE = run.ROOT / "build/field/quest-visual"
 QUESTS = run.ROOT / "quest-packs/ftb-1.21.1/config/ftbquests/quests"
 
@@ -102,6 +103,8 @@ def verify(root, jar, original, *, reviewing):
         ids = STEPS
     if reviewing and installed.name.startswith("absmod-neoforge-0.32."):
         ids = LISTENING_GUARD
+    if reviewing and installed.name.startswith("absmod-neoforge-0.33."):
+        ids = ALBUM
     locale, = re.findall(r"(?m)^lang:(en_us|zh_cn)$", run.read(root / "options.txt"))
     lang, sha = verify_pack(root, original, locale)
     verify_text(run.read(root / "qa.log"), lang, locale, ids)

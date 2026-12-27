@@ -14,6 +14,9 @@ final class BladeView {
     private BladeView() {}
 
     private static final String ANGLES = "view angles";
+    static final String CARRY_BLEND = "view carry";
+    private static final Transform DRAWN = new Transform(new Vector3f(), new Quaternionf());
+    private static final Transform AT_REST = new Transform(new Vector3f(1, 0, 0), new Quaternionf());
 
     static Transform carry() {
         // Trail the edge out from the hip. Keep the pommel clear of the hotbar on narrow screens.
@@ -50,11 +53,13 @@ final class BladeView {
         float tail = Math.max(0, age - cue.strike());
         if (tail >= 7) {
             bones.put("grip", carry());
+            bones.put(CARRY_BLEND, AT_REST);
             bones.put(ANGLES, new Transform(new Vector3f(-7, -9, -16), new Quaternionf()));
             return;
         }
         float fold = ease(tail / 3.6F);
         float home = ease((tail - 2.65F) / 4.35F);
+        bones.put(CARRY_BLEND, home == 0 ? DRAWN : new Transform(new Vector3f(home, 0, 0), new Quaternionf()));
         float turn = (float) Math.sin(tail * Math.PI / 7);
         float flourish = cue.rank() * turn;
         x = mix(mix(x, .35F, fold) + .005F * flourish, .43F, home);

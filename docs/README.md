@@ -1,5 +1,7 @@
 # Ab's Mod 文档入口
 
+[持刀校准](BLADE_CALIBRATION.md) · [校准与光影测试](BLADE_CALIBRATION_FIELD.md) · [第一人称实录](../art/validation/0.34/README.md)
+
 [花下野餐](PICNIC.md) · [玩法与实测](PICNIC_FIELD.md) · [桌边回忆实拍](../art/validation/0.33/README.md)
 
 [听锋](LISTENING_GUARD.md) · [持刀姿态](LISTENING_GUARD_UI.md) · [行旅手记](GUIDE_JOURNAL.md) · [单人实测](LISTENING_GUARD_FIELD.md) · [截图](../art/validation/0.32/README.md)

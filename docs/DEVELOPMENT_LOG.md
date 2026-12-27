@@ -595,3 +595,9 @@ python -B -X utf8 tools/check_handoff.py --instance "D:/Program Files/PCL2/.mine
 - **实测**　[野餐八次启动](PICNIC_FIELD.md)与[冻结复测](LISTENING_GUARD_FIELD.md)。中文和英文分别取游戏原图。野餐先验证原菜单数据，再增加浅粉布局、角色对话与心愿高亮。英语最后改清双方各自的餐点。听锋重开 38/38。手册 `1798385786513`、`1798385890670` 共 520 页，任务 `1798386322175`、`1798386427875` 各 25 张。全部来自隔离世界。
 - **核验**　候选 c SHA-256 `7fc8d4ce183917f9aa9990b82ca58068de3c418360ac05799a6ba9d84f7404c7`。活动与根构建、Java 规则、听锋投影、15 项 FTB 更新测试、旧图 4,933 对照、工作坊 283 项、独服与 7,231 条发行包复建通过。开发实例备份 `build/season31/workshop-base-33`，主章从 277 到 283。尚未更新正式实例。
 - **待核**　真实玩家同时邀约、其他食物模组、手工全图册和多人网络未验。实测重登时应复查两份档案和八次返桶，不能只看菜单文字。新增专题页保留原通用布局和野餐组件。
+
+### FRAME-34 / IRIS-34 · 持刀校准、冲步和答锋实拍
+
+- **改动**　`BladeCalibration`、`BladeCalibrationScreen`、`BladeFramingStore`、`BladeFraming`、`BladeGrip`、`BladeView` 与第一人称入口，NeoForge 仅客户端注册。`blade_view.py`、`blade_framing.py`、`guard_showcase.py` 和 `guard_reel.py` 负责规则、冷启动、现场和复读。更新手册与两处旧任务说明。
+- **问题**　实测 `1798386890290` 的 K 触发 Iris 关闭光影。换为右方括号，保留按键冲突提示。重测前备份开发任务 `build/season31/workshop-base-34`、`workshop-base-34b`，正式实例尚未动。G 和开火模式可能需要用户自行择键。MakeUp 刀面偏暗，其他组合仍须逐一复核。
+- **结果**　最终 b 为 `4737970fe86e8fec46ab4d46d303d0005b079dbf575e2ec65cc9274483cb4287`。15 项更新测试，4,933 张包内图不变，工作坊、独服、构建、复建均过。双启动和五环境实战已启动 Minecraft。[详细场次与限制](BLADE_CALIBRATION_FIELD.md)。录像只收连续游戏刻，没有补帧。投影、冷启动、录像各自验证，不能互相替代。

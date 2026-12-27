@@ -1,5 +1,9 @@
 # 喵刀实机回放
 
+## 0.34 · 第一步到反击
+
+`tools/field/guard_reel.py <场次号> --jar <当场模组包> --ffmpeg <编码器路径>` 读取 `guard_showcase.py` 实拍。丢刻的场次只看单帧，不能导出连续录像。按 20 刻每秒存为 `guard-20.mp4`，逐帧 RGB 回读。可选 `--fps 10` 导出半速，追加 `--verify` 可复查原图、游戏证据、哈希和录像。录像没有重绘、插值或合成声轨。仓库的[五份浏览器版](../art/validation/0.34/README.md)是另行转码的 H.264 4∶2∶0，按原尺寸、顺序和速率保留。验证边界见[实测](BLADE_CALIBRATION_FIELD.md)。
+
 `tools/field/stance_reel.py` 读取 1.21.1 NeoForge 隔离测试保存的真实截图。它不会启动游戏，也不会把录像或编码器装入模组。动作、命中及光影环境的验收仍按 [持刀检查](BLADE_STANCE.md) 和 [实战检查](BLADE_FIELD.md) 执行。
 
 ## 连续采集与回读

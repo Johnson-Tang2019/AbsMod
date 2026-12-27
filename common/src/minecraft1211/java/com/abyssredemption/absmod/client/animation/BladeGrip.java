@@ -13,6 +13,11 @@ public final class BladeGrip {
 
     public static void firstPerson(PoseStack stack, BladeMotionPreset.Pose pose, HumanoidArm arm,
                                    BladeStage stage, float aspect) {
+        firstPerson(stack, pose, arm, stage, aspect, BladeFraming.DEFAULT);
+    }
+
+    public static void firstPerson(PoseStack stack, BladeMotionPreset.Pose pose, HumanoidArm arm,
+                                   BladeStage stage, float aspect, BladeFraming framing) {
         float mirror = arm == HumanoidArm.RIGHT ? 1 : -1;
         boolean animated = pose != null && pose.bone("grip") != null;
         var frame = animated ? BladeView.blend(pose) : BladeView.carry();
@@ -40,6 +45,8 @@ public final class BladeGrip {
             push = Math.max(push, point.z + projected);
         }
         stack.translate(position.x * mirror, position.y, position.z - push);
+        if (stage != null && !framing.equals(BladeFraming.DEFAULT))
+            framing.apply(stack, BladeFraming.influence(pose), mirror, aspect, push - position.z);
         stack.mulPose(new Quaternionf(rotation.x, rotation.y * mirror, rotation.z * mirror, rotation.w));
         // Mirroring depth with X preserves front-face winding for left-handed players.
         stack.scale(length * mirror, .77F, .14F * mirror);

@@ -1,5 +1,6 @@
 package com.abyssredemption.absmod.mixin.client;
 
+import com.abyssredemption.absmod.client.BladeCalibration;
 import com.abyssredemption.absmod.client.ListeningGuardView;
 import com.abyssredemption.absmod.client.animation.*;
 import com.abyssredemption.absmod.item.MeowBladeItem;
@@ -31,9 +32,15 @@ public abstract class BladeFirstPersonMixin {
         if(!player.getMainHandItem().is(item.getItem())) { return; }
         var pose=BladeMotionPlayer.pose(player,partial);
         var client=net.minecraft.client.Minecraft.getInstance();
-        if(player.isUsingItem() || client.screen!=null || client.gameMode==null || client.gameMode.isDestroying()) { return; }
+        if(player.isUsingItem() || client.screen!=null && !BladeCalibration.preview(client, player, item)
+                || client.gameMode==null || client.gameMode.isDestroying()) { return; }
         if(pose==null && !com.abyssredemption.absmod.client.BladeCombatClient.isAvailable()) { return; }
         if (pose == null) pose = ListeningGuardView.pose(player, item, partial);
+        var framing = BladeCalibration.framing(client, player, item, pose);
+        if (!framing.showIdle() && BladeFraming.influence(pose) >= 1) {
+            ci.cancel();
+            return;
+        }
         stack.pushPose();
         // Attack cooldown and durability updates lower the vanilla hand as if re-equipping.
         // Blend that offset out only for this blade's pose. Real swaps retain vanilla lowering.
@@ -43,7 +50,7 @@ public abstract class BladeFirstPersonMixin {
             var window = client.getWindow();
             float aspect = (float) window.getWidth() / Math.max(1, window.getHeight());
             BladeGrip.firstPerson(stack, pose, player.getMainArm(),
-                    item.getItem() instanceof MeowBladeItem blade ? blade.stage() : null, aspect);
+                    item.getItem() instanceof MeowBladeItem blade ? blade.stage() : null, aspect, framing);
             renderItem(player,item,ItemDisplayContext.NONE,false,stack,collector,light);
         } finally {
             stack.popPose();
