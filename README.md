@@ -2,7 +2,15 @@
 
 English | [简体中文](README.zh-CN.md)
 
-**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 220 pages plus five journals for guardians (33 pages), landmarks (15), expeditions (22), patrols (6) and trial scores (8). The optional FTB pack contains 313 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
+**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 226 pages plus five journals for guardians (33 pages), landmarks (15), expeditions (22), patrols (6) and trial scores (8). The optional FTB pack contains 319 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
+
+## 0.42.0 · Two mining enchantments
+
+Bring an iron pick to an Overworld cave near Y 8. Keep two neighboring Dawn Opal ores exposed. With one book and one Dawn Opal each, craft **Vein Echo** by adding a copper ingot and an amethyst shard, or **Glimmer Gathering** with an iron ingot and string.
+
+Use an anvil to enchant the pick with Echo and a chestplate with Glimmer. Wear it, stand on a clear dry floor and break one ore. The other can sparkle while the drop comes to your feet. Each effect starts at four blocks and reaches six on matching Rose gear.
+
+[Crafting and range](docs/ORE_CHARMS.md) · [In-game examples](art/validation/0.42/README.md) · Guide pages 221–226
 
 ## 0.41.0 · Five blade returns
 

@@ -47,8 +47,8 @@ final class JourneyEventProbe {
     static void verify(ServerPlayer player, boolean reopen) {
         var entries = JourneyLog.PAGES.stream().flatMap(List::stream).map(JourneyLog.Entry::advancement).toList();
         var goals = RouteRun.MARKS.stream().map(name -> key("progression/survey/" + name)).toList();
-        check(JourneyLog.PAGES.size() == 19 && JourneyLog.PAGES.stream().allMatch(page -> page.size() == 6)
-                && entries.size() == 114 && entries.stream().distinct().count() == 114
+        check(JourneyLog.PAGES.size() == 20 && JourneyLog.PAGES.stream().allMatch(page -> page.size() == 6)
+                && entries.size() == 120 && entries.stream().distinct().count() == 120
                 && entries.subList(24, 36).equals(goals), "missing, misplaced or duplicate personal milestones");
         for (int i = 0; i < RoutePages.LAST.size(); ++i) {
             var id = key("progression/" + RoutePages.LAST.get(i));

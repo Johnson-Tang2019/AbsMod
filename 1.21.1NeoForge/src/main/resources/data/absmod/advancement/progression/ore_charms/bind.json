@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:enchanted_book"
+    },
+    "title": {
+      "translate": "advancement.absmod.ore_charms.bind.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.ore_charms.bind.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -56,6 +56,7 @@ def verify_release_classes(files):
                  "combat/GunPractice", "combat/GunRules", "commission/GunPracticeHints",
                  "survey/Geology", "survey/GeologyLedger", "survey/GeologyNotes", "cat/GeologyJournal", "client/GeologyJournalPanel",
                  "growth/ReserveArts", "client/ReservePage", "commission/ReserveHints",
+                 "enchantment/OreCharms", "enchantment/OreEcho", "commission/OreCharmHints",
                  "mixin/client/BladeWristMixin", "neoforge/growth/TemperingEvents"):
         check(prefix + part in classes, f"Missing player-facing class {part}")
     # Gradle can add a verification source set directly to main. Catch its inner classes as well.
@@ -102,14 +103,14 @@ def verify(jar, baseline=None, previous=None):
                                      for old, new in ALIASES.items()), "Unexpected legacy ID mapping")
     chapter = read(QUESTS / "chapters/absmod_progression.snbt")
     entries = chapter["quests"]
-    check(len(entries) == 313, "Unexpected chapter size")
+    check(len(entries) == 319, "Unexpected chapter size")
     if previous:
         old = remap(read_table(previous), ALIASES)
         check(old["id"] == chapter["id"], "Unexpected chapter ID")
         if len(old["quests"]) == len(entries):
             check(comparable(old) == comparable(chapter), "Existing quest structure changed")
         else:
-            check(len(old["quests"]) in (175, 191, 199, 223, 235, 241, 247, 253, 259, 265, 271, 277, 283, 289, 295, 301, 307), "Unknown previous chapter size")
+            check(len(old["quests"]) in (175, 191, 199, 223, 235, 241, 247, 253, 259, 265, 271, 277, 283, 289, 295, 301, 307, 313), "Unknown previous chapter size")
             # FTB omits empty rewards, dependencies and count=1 when serializing an existing world.
             if len(old["quests"]) >= 191:
                 prefix = {**chapter, "quests": entries[:len(old["quests"])]}
@@ -120,7 +121,7 @@ def verify(jar, baseline=None, previous=None):
                         check(row.get(field) == old_row.get(field), (field, row["id"]))
     translations = {lang: read(QUESTS / "lang" / (lang + ".snbt")) for lang in LOCALES}
     verify_locales(chapter, translations)
-    check(len(translations["zh_cn"]) == 727, "Unexpected FTB language size")
+    check(len(translations["zh_cn"]) == 739, "Unexpected FTB language size")
     overlay = {lang: read(PORT / "src/main/language" / (lang + ".json")) for lang in LOCALES}
     check(overlay["zh_cn"].keys() == overlay["en_us"].keys(), "Unpaired language keys")
     all_ids, positions = set(), set()
@@ -147,7 +148,7 @@ def verify(jar, baseline=None, previous=None):
             check(re.fullmatch("[0-7][0-9A-F]{15}", key) and int(key, 16) > 1, "Invalid FTB ID: " + key)
             check(key not in all_ids, "Colliding quest object " + key)
             all_ids.add(key)
-    check(len(graph) == 344 and len(list(TopologicalSorter(graph).static_order())) == len(graph),
+    check(len(graph) == 350 and len(list(TopologicalSorter(graph).static_order())) == len(graph),
           "Missing FTB prerequisite or unexpected quest count")
     check(sum(len(row.get("dependencies", [])) for row in entries) == 181, "Changed main quest links")
     check(sum(map(len, graph.values())) == 219, "Changed combined quest links")
@@ -172,10 +173,10 @@ def verify(jar, baseline=None, previous=None):
             table = json.loads(archive.read("assets/absmod/lang/" + lang + ".json"))
             for key, value in overlay[lang].items():
                 check(table.get(key) == value and value.strip(), (lang, key))
-            for i in range(1, 221):
+            for i in range(1, 227):
                 check(table.get(f"guide.absmod.page.{i}"), (lang, i))
                 # The journal prints each forced break even in its wider nine-line excerpt.
-                if 167 <= i <= 220:
+                if 167 <= i <= 226:
                     check(table[f"guide.absmod.page.{i}"].count("\n") < 9,
                           f"{lang} field trial page {i} exceeds the journal before wrapping")
         for key in overlay["zh_cn"]:
@@ -278,6 +279,8 @@ def verify(jar, baseline=None, previous=None):
         additions.update({suffix: ("geology/" + name, ()) for suffix, name in enumerate(geology, 0xB7)})
         reserve = ("fit", "trigger", "refill", "dawn", "ember", "tide")
         additions.update({suffix: ("reserve/" + name, ()) for suffix, name in enumerate(reserve, 0xBD)})
+        ore_charms = ("bind", "trace", "gather", "silk", "duet", "bloom")
+        additions.update({suffix: ("ore_charms/" + name, ()) for suffix, name in enumerate(ore_charms, 0xC3)})
         for entry, (suffix, (name, parents)) in zip(entries[199:], additions.items(), strict=True):
             key = "absmod:progression/" + name
             check(entry["id"] == f"56D0715C110000{suffix:02X}" and entry.get("optional")
@@ -305,7 +308,7 @@ def verify(jar, baseline=None, previous=None):
               "Missing enchantments")
         verify_release_classes(files)
         print(f"TRAILS_PACK_PASS quests={len(entries)} since_015={len(required)} expeditions={len(group)} tempering={len(expected)} "
-              f"journal=220 overlay={len(overlay['zh_cn'])} ftb_keys={len(translations['zh_cn'])} "
+              f"journal=226 overlay={len(overlay['zh_cn'])} ftb_keys={len(translations['zh_cn'])} "
               f"unchanged_images={len(baseline_images) if baseline else 'not compared'}")
 
 

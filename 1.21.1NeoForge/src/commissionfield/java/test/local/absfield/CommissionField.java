@@ -76,7 +76,9 @@ public final class CommissionField {
             "geology/first", "geology/echo", "geology/layers",
             "geology/span", "geology/methods", "geology/worlds",
             "reserve/fit", "reserve/trigger", "reserve/refill",
-            "reserve/dawn", "reserve/ember", "reserve/tide");
+            "reserve/dawn", "reserve/ember", "reserve/tide",
+            "ore_charms/bind", "ore_charms/trace", "ore_charms/gather",
+            "ore_charms/silk", "ore_charms/duet", "ore_charms/bloom");
     private final String world = System.getProperty("absmod.commissionField", "");
     private final boolean compact = Boolean.getBoolean("absfield.compact");
     private boolean launched, done, hovering;
@@ -419,7 +421,7 @@ public final class CommissionField {
     private void run(Minecraft mc, int tick) {
         switch (tick) {
             case 1 -> {
-                for (int i = 1; i <= 220; ++i) {
+                for (int i = 1; i <= 226; ++i) {
                     if (i != 1 && i <= 112) continue;
                     var value = Component.translatable("guide.absmod.page." + i);
                     int count = mc.font.split(value, 114).size();
@@ -547,9 +549,9 @@ public final class CommissionField {
                 if (compact) check(mc.screen.width == 320 && mc.screen.height == 240, "wrong compact board");
                 System.out.println("FIELD_LAYOUT " + mc.getLanguageManager().getSelected() + " " + mc.screen.width
                         + "x" + mc.screen.height + " compact=" + compact);
-                check(JourneyLog.PAGES.size() == 19 && JourneyLog.PAGES.stream().allMatch(p -> p.size() == 6)
+                check(JourneyLog.PAGES.size() == 20 && JourneyLog.PAGES.stream().allMatch(p -> p.size() == 6)
                         && JourneyLog.PAGES.stream().flatMap(List::stream).map(JourneyLog.Entry::advancement)
-                                .distinct().count() == 114, "wrong personal stamp layout");
+                                .distinct().count() == 120, "wrong personal stamp layout");
                 chapter(mc, 0);
                 int completed = 0;
                 for (int page = 0; page < JourneyLog.PAGES.size(); ++page) {
@@ -571,7 +573,7 @@ public final class CommissionField {
                     }
                 }
                 check(completed == 6, "wrong stamp count " + completed);
-                System.out.println("BOARD_STAMPS earned=6 entries=114 last=220");
+                System.out.println("BOARD_STAMPS earned=6 entries=120 last=226");
                 capture(mc, "13-personal");
                 chapter(mc, 1);
             }
@@ -785,22 +787,36 @@ public final class CommissionField {
             }
             case 685 -> {
                 capture(mc, "60-tide");
+                mc.screen.keyPressed(GLFW.GLFW_KEY_ESCAPE, 0, 0);
+                chapter(mc, 19);
+            }
+            case 692 -> {
+                capture(mc, "61-books");
+                click(mc, 110, 63);
+            }
+            case 699 -> {
+                capture(mc, "62-bind");
+                mc.screen.keyPressed(GLFW.GLFW_KEY_ESCAPE, 0, 0);
+                click(mc, 110, 178);
+            }
+            case 706 -> {
+                capture(mc, "63-bloom");
                 checkKeys(mc);
                 click(mc, 230, 12);
             }
-            case 696 -> {
+            case 717 -> {
                 capture(mc, "19-back");
                 check(menu(mc).completed(Route.HUNT) == 6, "reading the journal had side effects");
                 mc.screen.onClose();
             }
-            case 711 -> quests = ClientQuestFile.openGui();
-            case 719 -> quests.selectChapter(ClientQuestFile.getInstance().getChapter(0x1C4E810187B7DDC2L));
-            case 726 -> quests.addZoom((16 - quests.getZoom()) / 4.0);
-            case 732 -> quests.questPanel.scrollTo(-13, 1);
-            case 747 -> capture(mc, "11-quests");
-            case 754 -> quests.viewQuest(ClientQuestFile.getInstance().getQuest(OPEN + 3));
-            case 772 -> capture(mc, "12-hunt-quest");
-            case 785 -> {
+            case 732 -> quests = ClientQuestFile.openGui();
+            case 740 -> quests.selectChapter(ClientQuestFile.getInstance().getChapter(0x1C4E810187B7DDC2L));
+            case 747 -> quests.addZoom((16 - quests.getZoom()) / 4.0);
+            case 753 -> quests.questPanel.scrollTo(-13, 1);
+            case 768 -> capture(mc, "11-quests");
+            case 775 -> quests.viewQuest(ClientQuestFile.getInstance().getQuest(OPEN + 3));
+            case 793 -> capture(mc, "12-hunt-quest");
+            case 806 -> {
                 done = true;
                 System.out.println("FIELD_PASS commission first=3 simulated=15 payments=18 ftb=6 tabs=3");
                 mc.stop();

@@ -1,5 +1,6 @@
 package com.abyssredemption.absmod.survey;
 
+import com.abyssredemption.absmod.enchantment.OreCharms;
 import com.abyssredemption.absmod.expedition.Expedition;
 import com.abyssredemption.absmod.spirit.BladeAdvancements;
 import net.minecraft.core.BlockPos;
@@ -42,7 +43,8 @@ public final class VeinOreBlock extends DropExperienceBlock {
     public void playerDestroy(Level level, Player player, BlockPos pos, BlockState state,
                               @Nullable BlockEntity entity, ItemStack tool) {
         // The harvest callback receives the pre-wear tool, including the pickaxe's final use.
-        super.playerDestroy(level, player, pos, state, entity, tool);
+        OreCharms.harvest(level, player, pos, state, tool,
+                () -> super.playerDestroy(level, player, pos, state, entity, tool));
         if (state.getValue(NATURAL) && player instanceof ServerPlayer miner
                 && Expedition.eligible(miner) && tool.isCorrectToolForDrops(state)) {
             SurveyTrek.mined(miner, pos, discovery);

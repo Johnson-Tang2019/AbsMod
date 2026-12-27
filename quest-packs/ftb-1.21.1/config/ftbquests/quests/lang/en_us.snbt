@@ -2276,5 +2276,39 @@
     "Use a diamond pick or better on the outer End islands. Search End Highlands or Midlands near Y 28–70.",
     "On a Temper II or III weapon, set Dewfall as primary. Fit Tailwind with 1 plain Star Tide Crystal.",
     "Wait out Speed and the shared cooldown. At full HP finish a hostile for Speed. See p. 220."
+  ],
+  "quest.56D0715C110000C3.title": "Ore charms · Miner’s book",
+  "quest.56D0715C110000C3.quest_desc": [
+    "Try meadow caves at Y 8 with an iron pick. Mine Dawn Opal. See the lens on p. 129.",
+    "Each shapeless book needs 1 book, 1 opal and two more items. Add 1 copper ingot and 1 amethyst shard for Vein Echo, or 1 iron ingot and 1 string for Glimmer Gathering.",
+    "Take either result yourself in Survival or Adventure. Anvil the item on the left and book on the right. See p. 221."
+  ],
+  "quest.56D0715C110000C4.title": "Ore charms · A vein in sight",
+  "quest.56D0715C110000C4.quest_desc": [
+    "Make Vein Echo on p. 221. Anvil an iron pick on the left and the book on the right. Find two natural opal ores, including deepslate, up to 4 blocks apart. A Rose Pickaxe reaches 6.",
+    "Clear the rock and stand close with a clear view of both. Break one with that pick. Check the nearest exposed face for personal sparks. Glass, water and walls block the signal. See p. 222."
+  ],
+  "quest.56D0715C110000C5.title": "Ore charms · At your feet",
+  "quest.56D0715C110000C5.quest_desc": [
+    "Craft the Glimmer Gathering book on p. 221. Anvil an iron chestplate on the left, the book on the right, then wear it.",
+    "Stand on solid ground with clear feet. Keep your eyes within 4 blocks of natural opal ore, or 6 in a Rose Chestplate. Use an iron pick. Your own drops move to your feet. Wait for pickup or clear space in your inventory. No extra loot or XP. See p. 223."
+  ],
+  "quest.56D0715C110000C6.title": "Ore charms · Unbroken",
+  "quest.56D0715C110000C6.quest_desc": [
+    "Equip Glimmer Gathering on a chestplate, p. 223. Add Silk Touch to a suitable pick with an anvil or enchanting table.",
+    "A Rose Gold Pickaxe also works. Smith an upgrade template, a diamond pick and a rose gold ingot in that order, pp. 46–47.",
+    "Stand close and gather a whole natural ore block. Fortune and player-placed blocks cannot substitute. See p. 224."
+  ],
+  "quest.56D0715C110000C7.title": "Ore charms · Two signs",
+  "quest.56D0715C110000C7.quest_desc": [
+    "Make both books with 2 books, 2 Dawn Opals and one each of copper ingot, iron ingot, amethyst shard and string. See p. 221.",
+    "Equip Glimmer armor and an Echo iron pick. Expose adjacent natural opal ores. Face both on dry ground, about 2 blocks away.",
+    "Mine one. Its drops must come to your feet while another ore glows on that same break. See p. 225."
+  ],
+  "quest.56D0715C110000C8.title": "Ore charms · Rose glow",
+  "quest.56D0715C110000C8.quest_desc": [
+    "Use a smithing table standing with a real Meow Blade in hand and an amethyst shard offhand. See p. 38.",
+    "Smith pink dye, an iron chestplate and the Paw Crystal. Anvil Glimmer Gathering onto it, wear it and gather a natural drop. Or trigger Vein Echo on a Rose Pickaxe.",
+    "Rose gear makes level I act as II. Range is 6 instead of 4. Mining reach stays the same. See p. 226."
   ]
 }

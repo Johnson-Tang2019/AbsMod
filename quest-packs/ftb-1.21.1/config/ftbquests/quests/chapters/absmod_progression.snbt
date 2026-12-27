@@ -6115,6 +6115,144 @@
       ],
       "rewards": [],
       "optional": true
+    },
+    {
+      "id": "56D0715C110000C3",
+      "x": -18,
+      "y": 40,
+      "icon": {
+        "id": "minecraft:enchanted_book",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000C3",
+          "type": "advancement",
+          "advancement": "absmod:progression/ore_charms/bind",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:enchanted_book",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000C4",
+      "x": -16,
+      "y": 40,
+      "icon": {
+        "id": "minecraft:iron_pickaxe",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000C4",
+          "type": "advancement",
+          "advancement": "absmod:progression/ore_charms/trace",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:iron_pickaxe",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000C5",
+      "x": -14,
+      "y": 40,
+      "icon": {
+        "id": "minecraft:iron_chestplate",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000C5",
+          "type": "advancement",
+          "advancement": "absmod:progression/ore_charms/gather",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:iron_chestplate",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000C6",
+      "x": -12,
+      "y": 40,
+      "icon": {
+        "id": "absmod:rose_gold_pickaxe",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000C6",
+          "type": "advancement",
+          "advancement": "absmod:progression/ore_charms/silk",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:rose_gold_pickaxe",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000C7",
+      "x": -10,
+      "y": 40,
+      "icon": {
+        "id": "absmod:dawn_opal",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000C7",
+          "type": "advancement",
+          "advancement": "absmod:progression/ore_charms/duet",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:dawn_opal",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000C8",
+      "x": -8,
+      "y": 40,
+      "icon": {
+        "id": "absmod:rose_chestplate",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000C8",
+          "type": "advancement",
+          "advancement": "absmod:progression/ore_charms/bloom",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:rose_chestplate",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
     }
   ]
 }

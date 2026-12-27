@@ -31,6 +31,7 @@ GROUPS = (
     "treasure riddle trace attune clear volumes all", "ranged middle close_in all_ranges left right reverse",
     "gun_practice tempo switch loop reload follow reserve", "geology first echo layers span methods worlds",
     "reserve fit trigger refill dawn ember tide",
+    "ore_charms bind trace gather silk duet bloom",
 )
 ROUTES = (
     "guide:1 materials:2 crystal:77 orders:113 estimate:117 list:159 "

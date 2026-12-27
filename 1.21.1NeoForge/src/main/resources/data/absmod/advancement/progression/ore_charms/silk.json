@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/root",
+  "display": {
+    "icon": {
+      "id": "absmod:rose_gold_pickaxe"
+    },
+    "title": {
+      "translate": "advancement.absmod.ore_charms.silk.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.ore_charms.silk.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

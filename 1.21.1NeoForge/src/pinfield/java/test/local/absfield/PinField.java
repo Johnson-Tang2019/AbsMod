@@ -78,7 +78,7 @@ public final class PinField {
             PinUi.preview(mc, true);
         });
         click(244, 12);
-        for (int i = 0; i < 19; ++i) {
+        for (int i = 0; i < 20; ++i) {
             int page = i;
             act("chapter " + i, 2, mc -> ui.recordActions(mc, page));
         }

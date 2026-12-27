@@ -30,7 +30,7 @@ final class NineLog {
         var file = ServerQuestFile.INSTANCE;
         var quest = file.getQuest(0x56D0715C11000000L + suffix);
         check(quest != null && quest.getRewards().isEmpty() && quest.getTasks().size() == 1
-                && quest.getTasks().iterator().next().getId() == 0x56D0715C22000000L + suffix
+                && quest.getTasks().iterator().next().getId() == 0x56D0715C22600000L + suffix
                 && file.getTeamData(p).orElseThrow().isCompleted(quest) == expected, "wrong task " + path);
     }
 
@@ -38,7 +38,7 @@ final class NineLog {
         check(audit.problem == null, audit.problem);
         check(p.isAlive() && !p.getAbilities().invulnerable && p.gameMode.getGameModeForPlayer() == GameType.SURVIVAL
                 && audit.rank == (reopen ? 0 : count) && audit.rank == audit.wins, "wrong session or rank");
-        check(ServerQuestFile.INSTANCE.getChapter(CHAPTER).getQuests().size() == 313, "wrong quest chapter");
+        check(ServerQuestFile.INSTANCE.getChapter(CHAPTER).getQuests().size() == 319, "wrong quest chapter");
         var bag = p.getInventory();
         check(bag.countItem(item("cherry_crystal")) == 10 - count && bag.countItem(Items.GOLDEN_APPLE) == 9 - count
                 && bag.countItem(item("field_guide")) == 1 && bag.countItem(Items.GLASS_BOTTLE) == (count == 9 ? 1 : 0)

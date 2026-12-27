@@ -1,5 +1,9 @@
 # 个人足迹达成通知
 
+## 0.42 · 矿脉附魔
+
+第 20 签，手册 221–226 页，[附魔](ORE_CHARMS.md)对应 `ore_charms/{bind,trace,gather,silk,duet,bloom}`。取成书只发初次制作。循脉和拾辉在本次天然掉落实体实际生成后结算，放回的矿物不记。
+
 ## 0.40 · 备技
 
 第 19 签，215–220 页。`reserve/{fit,trigger,refill,dawn,ember,tide}` 来自本人镶嵌、实际生效和续充。主技命中或打开界面不计。

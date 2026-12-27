@@ -85,6 +85,8 @@ public final class JourneyHints {
                     "geology.span", "geology.methods", "geology.worlds" -> GeologyHints.hint(player, entry.key());
             case "reserve.fit", "reserve.trigger", "reserve.refill",
                     "reserve.dawn", "reserve.ember", "reserve.tide" -> ReserveHints.hint(player, entry.key());
+            case "ore_charms.bind", "ore_charms.trace", "ore_charms.gather",
+                    "ore_charms.silk", "ore_charms.duet", "ore_charms.bloom" -> OreCharmHints.hint(player, entry.key());
             case "listening_guard.ready", "listening_guard.deflect", "listening_guard.answer",
                     "listening_guard.night", "listening_guard.sidestep", "listening_guard.steadfast" ->
                     GuardHints.hint(player, entry.key());

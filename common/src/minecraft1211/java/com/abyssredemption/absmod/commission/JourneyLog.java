@@ -138,7 +138,13 @@ public final class JourneyLog {
                     row("reserve/refill", "absmod:resonance_heart", 217),
                     row("reserve/dawn", "absmod:dawn_opal", 218),
                     row("reserve/ember", "absmod:ember_silver_ingot", 219),
-                    row("reserve/tide", "absmod:star_tide_crystal", 220)));
+                    row("reserve/tide", "absmod:star_tide_crystal", 220)),
+            List.of(row("ore_charms/bind", "minecraft:enchanted_book", 221),
+                    row("ore_charms/trace", "minecraft:iron_pickaxe", 222),
+                    row("ore_charms/gather", "minecraft:iron_chestplate", 223),
+                    row("ore_charms/silk", "absmod:rose_gold_pickaxe", 224),
+                    row("ore_charms/duet", "absmod:dawn_opal", 225),
+                    row("ore_charms/bloom", "absmod:rose_chestplate", 226)));
 
     /** Personal entries occupy the back of the guide, including any newly appended chapter. */
     public static final int LAST_GUIDE_PAGE = PAGES.stream()

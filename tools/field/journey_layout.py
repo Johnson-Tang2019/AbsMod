@@ -7,10 +7,10 @@ from zipfile import ZipFile
 from verify import check
 
 
-LAST_PAGE, TAB_COUNT = 220, 19
+LAST_PAGE, TAB_COUNT = 226, 20
 CHAPTERS = {
-    "zh_cn": "委托 六境 武艺 纪念 寻矿 归途 行记 独战 巡夜 复试 校刀 步法 听锋 野餐 藏卷 弓杖 枪手 矿记 备技".split(),
-    "en_us": "Jobs Echo Trials Album Ores Tides Field Solo Watch Runs Wild Steps Guard Picnic Hunt Range Gun Rock Spare".split(),
+    "zh_cn": "委托 六境 武艺 纪念 寻矿 归途 行记 独战 巡夜 复试 校刀 步法 听锋 野餐 藏卷 弓杖 枪手 矿记 备技 附魔".split(),
+    "en_us": "Jobs Echo Trials Album Ores Tides Field Solo Watch Runs Wild Steps Guard Picnic Hunt Range Gun Rock Spare Books".split(),
 }
 REVIEWS = "clear again clean overworld nether end".split()
 PATROLS = "overworld nether end focus relay complete".split()
@@ -25,7 +25,8 @@ def pack_size(tabs):
             16: (295, 691),
             17: (301, 703),
             18: (307, 715),
-            19: (313, 727)}[tabs]
+            19: (313, 727),
+            20: (319, 739)}[tabs]
 
 
 def viewport(log, *, locale=None, compact=False):
@@ -77,6 +78,8 @@ def layout(jar, *, archived=False):
         pages, tabs = 208, 17
     elif archived and jar.name.startswith(("absmod-neoforge-0.38.", "absmod-neoforge-0.39.")):
         pages, tabs = 214, 18
+    elif archived and jar.name.startswith(("absmod-neoforge-0.40.", "absmod-neoforge-0.41.")):
+        pages, tabs = 220, 19
     with ZipFile(jar) as archive:
         for locale in ("zh_cn", "en_us"):
             text = json.loads(archive.read(f"assets/absmod/lang/{locale}.json"))
@@ -117,6 +120,8 @@ def layout(jar, *, archived=False):
                     routes["geology"] = "first echo layers span methods worlds".split()
                 if tabs >= 19:
                     routes["reserve"] = "fit trigger refill dawn ember tide".split()
+                if tabs >= 20:
+                    routes["ore_charms"] = "bind trace gather silk duet bloom".split()
                 for group, goals in routes.items():
                     for goal in goals:
                         for label in ("name", "action"):
