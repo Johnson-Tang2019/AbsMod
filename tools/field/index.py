@@ -29,6 +29,10 @@ def verify(base, supplied, *, archived=False, compact=False):
           == ["09-compass", "10-map", "11-crystal", "12-vanilla"], "Missing book navigation")
     pictures = sorted((base / "screenshots").glob("*.png"))
     expected_pictures = 18 if last >= 152 else 14 if last == 146 else 13
+    if not archived or not re.match(r"absmod-neoforge-0\.(?:[0-9]|[12][0-9]|3[0-8])\.", jar.name):
+        check(("INDEX_TITLES_PASS 203 209" + (" 220" if last >= 220 else "")) in log, "Missing title search")
+        check((base / "screenshots/19-alias.png").is_file(), "Missing alias search")
+        expected_pictures += 1
     check(len(pictures) == expected_pictures and all(p.stat().st_size for p in pictures),
           "Missing handbook photographs")
     if last >= 146:

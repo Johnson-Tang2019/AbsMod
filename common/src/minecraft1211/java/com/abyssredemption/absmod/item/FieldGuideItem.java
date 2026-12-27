@@ -96,6 +96,8 @@ public final class FieldGuideItem extends WrittenBookItem {
         // Synchronize generated pages before the client receives the open-book packet.
         if(player instanceof ServerPlayer serverPlayer) {
             serverPlayer.containerMenu.broadcastChanges();
+            if (!expeditions && !landmarks && !guardians && hand == InteractionHand.MAIN_HAND)
+                com.abyssredemption.absmod.commission.GuideCompanion.send(serverPlayer);
             // 1.21.1 ServerPlayer.openItemGui only accepts the vanilla written-book item ID.
             serverPlayer.connection.send(new net.minecraft.network.protocol.game.ClientboundOpenBookPacket(hand));
         }

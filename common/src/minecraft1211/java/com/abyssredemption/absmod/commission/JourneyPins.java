@@ -12,7 +12,7 @@ import net.minecraft.world.entity.player.Player;
 /** One stable advancement ID per owner. Never serialize GUI ordinals, translated text or a party ID. */
 public final class JourneyPins {
     private static final String KEY = "absmod:journey_pin";
-    private static final int SET = 128, CLEAR = 256, ROWS = 6;
+    private static final int ROWS = 6;
     private static final List<JourneyLog.Entry> ENTRIES = JourneyLog.PAGES.stream().flatMap(List::stream).toList();
     private static final Map<String, Integer> INDICES = IntStream.range(0, ENTRIES.size()).boxed()
             .collect(Collectors.toUnmodifiableMap(i -> ENTRIES.get(i).advancement().toString(), i -> i));
@@ -21,15 +21,15 @@ public final class JourneyPins {
 
     static int action(int page, int row, boolean clear) {
         if (page < 0 || page >= JourneyLog.PAGES.size() || row < 0 || row >= JourneyLog.PAGES.get(page).size()) return -1;
-        return (clear ? CLEAR : SET) + page * ROWS + row;
+        return JourneyPinAction.encode(page * ROWS + row, clear);
     }
 
     static boolean change(ServerPlayer player, int button) {
-        boolean clear = button >= CLEAR;
-        int ordinal = button - (clear ? CLEAR : SET);
-        if (ordinal < 0 || ordinal >= ENTRIES.size()) return false;
+        var action = JourneyPinAction.decode(button, ENTRIES.size());
+        if (action == null) return false;
+        int ordinal = action.index();
         var entry = ENTRIES.get(ordinal);
-        if (clear) {
+        if (action.clear()) {
             if (index(player) != ordinal) return false;
             forget(player);
             return true;

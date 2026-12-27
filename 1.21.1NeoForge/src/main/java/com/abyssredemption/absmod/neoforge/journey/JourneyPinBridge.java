@@ -3,6 +3,7 @@ package com.abyssredemption.absmod.neoforge.journey;
 import com.abyssredemption.absmod.commission.JourneyPins;
 import com.abyssredemption.absmod.growth.SupplyPlan;
 import com.abyssredemption.absmod.network.ClientPayloadBridge;
+import com.abyssredemption.absmod.network.GuideCompanionPayload;
 import com.abyssredemption.absmod.network.JourneyPinPayload;
 import com.abyssredemption.absmod.network.PatrolJournalPayload;
 import com.abyssredemption.absmod.network.TechniqueJournalPayload;
@@ -29,6 +30,7 @@ public final class JourneyPinBridge {
     private final Map<ServerPlayer, Last> sent = new WeakHashMap<>();
 
     public JourneyPinBridge(IEventBus modBus) {
+        com.abyssredemption.absmod.commission.GuideCompanion.bind(PacketDistributor::sendToPlayer);
         PatrolJournal.bind(PacketDistributor::sendToPlayer);
         TechniqueJournal.bind(PacketDistributor::sendToPlayer);
         modBus.addListener(this::payloads);
@@ -39,6 +41,8 @@ public final class JourneyPinBridge {
     }
 
     private void payloads(RegisterPayloadHandlersEvent event) {
+        event.registrar("1").playToClient(GuideCompanionPayload.TYPE, GuideCompanionPayload.CODEC,
+                (payload, context) -> ClientPayloadBridge.guideCompanion.accept(payload, context.connection()));
         event.registrar("1").playToClient(JourneyPinPayload.TYPE, JourneyPinPayload.CODEC,
                 (payload, context) -> ClientPayloadBridge.pin.accept(payload));
         event.registrar("1").playToClient(PatrolJournalPayload.TYPE, PatrolJournalPayload.CODEC,

@@ -234,8 +234,30 @@ public final class IndexField {
                 mc.screen.keyPressed(GLFW.GLFW_KEY_ENTER, 0, 0);
                 check(mc.screen instanceof GuideIndexScreen, "overflow jump");
             }
-            case 85 -> {
+            case 80 -> {
                 capture(mc, "06-no-match");
+                press(mc, "clear");
+                type(mc, chinese ? "双点听拍" : "Two Taps");
+                mc.screen.keyPressed(GLFW.GLFW_KEY_ENTER, 0, 0);
+                check(page(mc) == 203, "shooting stamp");
+                press(mc, "open");
+                press(mc, "clear");
+                type(mc, chinese ? "岩页初开" : "First Sample");
+                result(mc, 209);
+            }
+            case 85 -> {
+                capture(mc, "19-alias");
+                mc.screen.keyPressed(GLFW.GLFW_KEY_ENTER, 0, 0);
+                check(page(mc) == 209, "geology stamp");
+                press(mc, "open");
+                if (LAST >= 220) {
+                    press(mc, "clear");
+                    type(mc, chinese ? "星潮逐风" : "Tidal wind");
+                    mc.screen.keyPressed(GLFW.GLFW_KEY_ENTER, 0, 0);
+                    check(page(mc) == 220, "reserve stamp");
+                    press(mc, "open");
+                }
+                System.out.println("INDEX_TITLES_PASS 203 209" + (LAST >= 220 ? " 220" : ""));
                 press(mc, "clear");
                 type(mc, "#140");
                 click(mc, result(mc, 140));

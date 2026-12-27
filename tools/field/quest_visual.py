@@ -19,7 +19,8 @@ PICNIC = ["16"] + ALBUM
 TREASURE = PICNIC + "A5 A6 A7 A8 A9 AA".split()
 RANGED = TREASURE + "AB AC AD AE AF B0".split()
 GUN_PRACTICE = RANGED + "B1 B2 B3 B4 B5 B6".split()
-IDS = GUN_PRACTICE + "B7 B8 B9 BA BB BC".split()
+ORIGINAL_GEOLOGY = GUN_PRACTICE + "B7 B8 B9 BA BB BC".split()
+IDS = ["01"] + ORIGINAL_GEOLOGY
 BASE = run.ROOT / "build/field/quest-visual"
 QUESTS = run.ROOT / "quest-packs/ftb-1.21.1/config/ftbquests/quests"
 
@@ -73,7 +74,7 @@ def verify_text(log, lang, locale, ids):
                          r"body=(\d+)x(\d+) content=(\d+) name=(.*)$", log)
     check([row[0] for row in details] == ids, "Incomplete or duplicate FTB panel measurements")
     for tag, *sizes, title in details:
-        key = "quest.56D0715C110000" + tag
+        key = "quest.2EE6DAB584A476BC" if tag == "01" else "quest.56D0715C110000" + tag
         check(title == lang[key + ".title"], "Different title for " + tag)
         lines = re.findall(r"(?m)^QUEST_LINE " + tag + " (.*)$", log)
         check(lines and lines == lang[key + ".quest_desc"], "Different description for " + tag)
@@ -121,6 +122,8 @@ def verify(root, jar, original, *, reviewing):
         ids = RANGED
     if reviewing and installed.name.startswith("absmod-neoforge-0.37."):
         ids = GUN_PRACTICE
+    if reviewing and installed.name.startswith("absmod-neoforge-0.38."):
+        ids = ORIGINAL_GEOLOGY
     locale, = re.findall(r"(?m)^lang:(en_us|zh_cn)$", run.read(root / "options.txt"))
     lang, sha = verify_pack(root, original, locale)
     verify_text(run.read(root / "qa.log"), lang, locale, ids)

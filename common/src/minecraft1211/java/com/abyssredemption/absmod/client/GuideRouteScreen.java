@@ -23,7 +23,7 @@ public final class GuideRouteScreen extends Screen {
     private final boolean fromIndex;
     private final List<GuideRoutes.Route> routes;
     private final int pageCount, current;
-    private int left, top, span, bottom, columns, capacity, count, offset;
+    private int left, top, span, bottom, columns, capacity, count, offset, returnX;
     private Tile[] tiles;
     private Button[] recipes;
     private boolean hasCards;
@@ -107,7 +107,12 @@ public final class GuideRouteScreen extends Screen {
         }
         if (position.detail)
             addRenderableWidget(TemperingScreen.button(left + 10, bottom, 78, 19, text("themes"), b -> back()));
-        addRenderableWidget(TemperingScreen.button(left + span - 100, bottom, 90, 19,
+        else
+            addRenderableWidget(TemperingScreen.button(left + 10, bottom, 78, 19, GuideCompanionScreen.text("open"),
+                    b -> session.suggestions(book, this::reopen)));
+        boolean compact = GuideFooter.compact(width, height, left + span - 10, bottom);
+        returnX = compact ? 169 : span - 100;
+        addRenderableWidget(TemperingScreen.button(left + returnX, bottom, compact ? 67 : 90, 19,
                 Component.translatable("guide.absmod.index.read"), b -> minecraft.setScreen(book)));
         if (tiles.length > 0 && tiles[index - offset].active) setInitialFocus(tiles[index - offset]);
     }
@@ -264,10 +269,10 @@ public final class GuideRouteScreen extends Screen {
         var prompt = trial != null ? text("trial_prompt")
                 : hasCards ? GuideRecipeScreen.text("prompt") : text(position.detail ? "choose_step" : "choose_topic");
         draw(g, prompt, left + 11, top + 32, span - 22, PLUM);
-        int start = position.detail ? 94 : 11;
+        int start = 94;
         var caption = count > capacity ? text("range", offset + 1, offset + tiles.length, count)
                 : text(position.detail ? "keys_step" : "keys_topic", tiles.length);
-        draw(g, caption, left + start, bottom + 5, span - start - 105, PLUM);
+        draw(g, caption, left + start, bottom + 5, returnX - start - 4, PLUM);
     }
 
     private final class Tile extends Button {

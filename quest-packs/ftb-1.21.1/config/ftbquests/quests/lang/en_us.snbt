@@ -870,10 +870,9 @@
   ],
   "quest.2EE6DAB584A476BC.title": "Field Guide",
   "quest.2EE6DAB584A476BC.quest_desc": [
-    "Craft Ab's Field Guide with a book and raw cod. Right-click the air to read it or right-click a cat to observe it.",
-    "See Ab's Field Guide (book + raw cod) for controls and recipes.",
-    "Stand and use the guide in air with your offhand empty. Click Routes or press Ctrl+R to choose a theme and jump to a step. Ctrl+F searches the text and page numbers.",
-    "Get a book or raw cod. Check the crafting table recipe book for a guide. Turn off Craftable Only to see missing items. In guide routes (Ctrl+R), click Recipe or select the row and press C. Green slots are covered, red ones still need one item each."
+    "Craft the guide with a book and raw cod. Use on cats. To read, stand and use in air with an empty offhand.",
+    "Ctrl+R → What next? Check supplies. Read Offhand guide, then close and equip the item. Reopen for new tips.",
+    "Ctrl+F finds text, stamp names or pages. Ctrl+J opens notes. Press C on a recipe row. Red slots need supplies."
   ],
   "quest.4A47756BA2B0D3F5.title": "A Little Grooming",
   "quest.4A47756BA2B0D3F5.quest_desc": [

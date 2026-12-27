@@ -24,7 +24,7 @@ public final class GuideRecipeScreen extends Screen {
     private final ClientLevel level;
     private final Runnable back;
     private final List<ResourceLocation> ids;
-    private int left, top, index, hover = -1, choice;
+    private int left, top, index, hover = -1, choice, returnX;
     private Button previous, next;
     private RecipeHolder<?> holder;
     private GuideRecipeCards.Card card;
@@ -46,7 +46,10 @@ public final class GuideRecipeScreen extends Screen {
     @Override protected void init() {
         left = (width - 308) / 2;
         top = (height - 224) / 2;
-        addRenderableWidget(TemperingScreen.button(left + 209, top + 195, 89, 19, text("back"), b -> onClose()));
+        boolean compact = GuideFooter.compact(width, height, left + 298, top + 195);
+        returnX = compact ? 165 : 209;
+        addRenderableWidget(TemperingScreen.button(left + returnX, top + 195, compact ? 71 : 89,
+                19, text("back"), b -> onClose()));
         if (ids.size() > 1) {
             previous = addRenderableWidget(TemperingScreen.button(left + 10, top + 195, 46, 19,
                     text("previous"), b -> select(index - 1)));
@@ -136,7 +139,7 @@ public final class GuideRecipeScreen extends Screen {
         g.fill(left + 1, top + 1, left + 307, top + 26, TINT);
         label(g, title, 11, 10, 286, INK, false);
         if (ids.size() > 1) label(g, Component.literal((index + 1) + " / " + ids.size()), 57, 200, 56, PLUM, true);
-        else label(g, text("return_key"), 12, 200, 185, PLUM, false);
+        else label(g, text("return_key"), 12, 200, returnX - 16, PLUM, false);
     }
 
     @Override public void render(GuiGraphics g, int mx, int my, float partial) {

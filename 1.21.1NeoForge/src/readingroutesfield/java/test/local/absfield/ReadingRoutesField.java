@@ -363,7 +363,7 @@ public final class ReadingRoutesField extends RouteProbe {
             landed(mc, 117);
             openRoutes(mc);
             rows(mc, 0);
-            panel(mc, 253, 205);
+            panel(mc, 221, 205);
             landed(mc, 117);
             book.onClose();
         });

@@ -28,12 +28,16 @@ import net.neoforged.neoforge.common.NeoForge;
 public final class QuestVisualField {
     private static final long CHAPTER = 0x1C4E810187B7DDC2L;
     private static final long GROUP = 0x56D0715C11000000L;
-    private static final int[] IDS = {0x16, 0x4A, 0x8D, 0x8E, 0x8F, 0x90, 0x91, 0x92, 0x93, 0x94, 0x95, 0x96, 0x97, 0x98, 0x99, 0x9A, 0x9B, 0x9C, 0x9D, 0x9E,
+    private static final int[] IDS = {0x01, 0x16, 0x4A, 0x8D, 0x8E, 0x8F, 0x90, 0x91, 0x92, 0x93, 0x94, 0x95, 0x96, 0x97, 0x98, 0x99, 0x9A, 0x9B, 0x9C, 0x9D, 0x9E,
             0x9F, 0xA0, 0xA1, 0xA2, 0xA3, 0xA4,
             0xA5, 0xA6, 0xA7, 0xA8, 0xA9, 0xAA,
             0xAB, 0xAC, 0xAD, 0xAE, 0xAF, 0xB0,
             0xB1, 0xB2, 0xB3, 0xB4, 0xB5, 0xB6,
             0xB7, 0xB8, 0xB9, 0xBA, 0xBB, 0xBC};
+    private static long questId(int index) {
+        return IDS[index] == 1 ? 0x2EE6DAB584A476BCL : GROUP + IDS[index];
+    }
+
     private final String world = System.getProperty("absmod.questVisual", "");
     private final boolean wide = Boolean.getBoolean("absmod.questWide");
     private boolean opened, done;
@@ -115,7 +119,7 @@ public final class QuestVisualField {
                 }
                 return;
             }
-            long id = GROUP + IDS[index];
+            long id = questId(index);
             var quest = ClientQuestFile.getInstance().getQuest(id);
             check(quest != null && quest.id == id && mc.screen != null, "Missing quest " + id);
             if (moment == 1) screen.questPanel.scrollTo(quest.getX(), quest.getY());
@@ -145,7 +149,7 @@ public final class QuestVisualField {
         var mc = Minecraft.getInstance();
         if (done || pending == null || mc.getOverlay() != null || ++frames < 6) return;
         if (mc.screen == null || !screen.isViewingQuest()
-                || screen.getViewedQuest().id != GROUP + IDS[captured]) return;
+                || screen.getViewedQuest().id != questId(captured)) return;
         Screenshot.grab(mc.gameDirectory, pending + ".png", mc.getMainRenderTarget(), ignored -> {});
         System.out.println("QUEST_PHOTO " + pending);
         pending = null;

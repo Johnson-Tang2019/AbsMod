@@ -23,5 +23,7 @@ public final class ClientPayloadBridge {
     public static java.util.function.Consumer<BladeWindupPayload> windup = payload -> {};
     public static java.util.function.BiConsumer<RangedPracticePayload, net.minecraft.network.Connection> rangedPractice =
             (payload, connection) -> {};
+    public static java.util.function.BiConsumer<GuideCompanionPayload, net.minecraft.network.Connection> guideCompanion =
+            (payload, connection) -> {};
     private ClientPayloadBridge() {}
 }

@@ -1,7 +1,9 @@
 package com.abyssredemption.absmod.client;
 
+import com.abyssredemption.absmod.commission.JourneyLog;
 import com.abyssredemption.absmod.item.FieldGuideItem;
 import com.abyssredemption.absmod.mixin.client.GuideBookAccessor;
+import com.abyssredemption.absmod.network.GuideCompanionPayload;
 import java.util.List;
 import java.util.function.Consumer;
 import net.minecraft.client.Minecraft;
@@ -11,6 +13,7 @@ import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.BookViewScreen;
+import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.world.item.ItemStack;
@@ -23,11 +26,12 @@ public final class GuideIndexScreen extends Screen {
     private static final int ROW = 23;
     private final BookViewScreen book;
     private final Session session;
-    private int left, top, span, rows, bottom;
+    private int left, top, span, rows, bottom, returnX;
     private Button previous, next, favorites;
     private EditBox search;
     private Result[] results;
     private List<String> pages;
+    private GuideSearch.Titles titles;
     private List<GuideSearch.Match> matches = List.of();
 
     private GuideIndexScreen(BookViewScreen book, Session session) {
@@ -48,7 +52,7 @@ public final class GuideIndexScreen extends Screen {
         return stack.getItem() instanceof FieldGuideItem && access.equals(BookViewScreen.BookAccess.fromItem(stack));
     }
 
-    public static Session forHandbook(BookViewScreen book) {
+    public static Session forHandbook(BookViewScreen book, GuideCompanionPayload payload) {
         var mc = Minecraft.getInstance();
         var access = ((GuideBookAccessor) book).absmod$getBook();
         if (mc.player == null || access == null || access.pages().isEmpty()) return null;
@@ -57,7 +61,8 @@ public final class GuideIndexScreen extends Screen {
             if (!(access.pages().get(i).getContents() instanceof TranslatableContents entry)
                     || !entry.getKey().equals("guide.absmod.page." + (i + 1))) return null;
         }
-        return new Session(new GuideNotes(mc.gameDirectory.toPath()));
+        return new Session(new GuideNotes(mc.gameDirectory.toPath()),
+                matches(mc.player.getMainHandItem(), access) ? payload : GuideCompanionPayload.EMPTY);
     }
 
     /** An open book keeps its query while visiting pages. It never becomes a global search history. */
@@ -69,7 +74,16 @@ public final class GuideIndexScreen extends Screen {
         private int offset = -1;
         private boolean savedOnly, opening;
 
-        private Session(GuideNotes notes) { this.notes = notes; }
+        private final GuideCompanionPayload snapshot;
+
+        private Session(GuideNotes notes, GuideCompanionPayload snapshot) {
+            this.notes = notes;
+            this.snapshot = snapshot;
+        }
+
+        void suggestions(BookViewScreen book, Runnable back) {
+            show(new GuideCompanionScreen(book, this, snapshot, back));
+        }
 
         public void attach(BookViewScreen book, Consumer<Button> add) {
             // Vanilla book: 192 pixels across, Done at y=196..216. Keep controls outside both.
@@ -131,9 +145,9 @@ public final class GuideIndexScreen extends Screen {
             var mc = Minecraft.getInstance();
             var previous = mc.screen;
             if (previous != book && !(previous instanceof GuideIndexScreen index && index.book == book)
-                    && !(previous instanceof GuideRouteScreen)) return false;
-            Runnable back = previous instanceof GuideRouteScreen route
-                    ? route.resumeAfterJournal() : () -> mc.setScreen(previous);
+                    && !(previous instanceof GuideRouteScreen) && !(previous instanceof GuideCompanionScreen)) return false;
+            Runnable back = previous instanceof GuideRouteScreen route ? route.resumeAfterJournal()
+                    : previous instanceof GuideCompanionScreen companion ? companion.resume() : () -> mc.setScreen(previous);
             show(new GuideJournalScreen(book, journal, back));
             return true;
         }
@@ -158,6 +172,10 @@ public final class GuideIndexScreen extends Screen {
 
     @Override protected void init() {
         pages = ((GuideBookAccessor) book).absmod$getBook().pages().stream().map(Component::getString).toList();
+        titles = GuideSearch.titles(JourneyLog.PAGES, JourneyLog.Entry::page, JourneyLog.Entry::key, I18n::get);
+        for (var route : GuideRoutes.all()) {
+            for (var step : route.steps()) titles.add(step.page(), step.name().getString(), route.name().getString());
+        }
         span = Math.min(332, width - 12);
         rows = Math.clamp((height - 98) / ROW, 1, 8);
         left = (width - span) / 2;
@@ -185,12 +203,15 @@ public final class GuideIndexScreen extends Screen {
         search.setHint(text("hint").copy().withColor(0x985876));
         search.setValue(session.query);
         search.setResponder(value -> {
+            if (value.equals(session.query)) return;
             session.query = value;
             session.offset = 0;
             filter();
         });
         button(right - 60, top + 29, 52, text("clear"), b -> {
+            session.offset = 0;
             search.setValue("");
+            filter();
             setFocused(search);
         });
         results = new Result[rows];
@@ -201,7 +222,8 @@ public final class GuideIndexScreen extends Screen {
         }
         previous = button(left + 9, bottom, 24, Component.literal("<"), b -> move(-1));
         next = button(left + 108, bottom, 24, Component.literal(">"), b -> move(1));
-        button(right - 84, bottom, 75, text("read"), b -> onClose());
+        returnX = GuideFooter.compact(width, height, right - 9, bottom) ? left + 170 : right - 78;
+        button(returnX, bottom, 69, text("read"), b -> onClose());
         filter();
     }
 
@@ -212,7 +234,7 @@ public final class GuideIndexScreen extends Screen {
     }
 
     private void filter() {
-        matches = GuideSearch.select(pages, session.query, page -> !session.savedOnly || session.notes.saved(page));
+        matches = GuideSearch.select(pages, session.query, page -> !session.savedOnly || session.notes.saved(page), titles);
         showRows();
     }
 
@@ -285,13 +307,13 @@ public final class GuideIndexScreen extends Screen {
         panel(g, left + 9, top + 29, span - 73, 19, search.isFocused() ? ROSE : RIM, 0xFFFFFFFF);
         int end = Math.min(session.offset + rows, matches.size());
         String label = matches.isEmpty() ? "0 / 0" : (session.offset + 1) + "–" + end + " / " + matches.size();
-        g.drawString(font, label, left + 70 - font.width(label) / 2, bottom + 5, PLUM, false);
+        TemperingScreen.fit(g, font, Component.literal(label), left + 35, bottom + 5, 71, PLUM, true);
         if (matches.isEmpty()) {
             var empty = text(session.savedOnly ? "none_saved" : "empty");
             g.drawString(font, empty, width / 2 - font.width(empty) / 2, top + 49 + rows * ROW / 2, PLUM, false);
         }
         if (session.notes.temporary() && span >= 300)
-            g.drawString(font, text("temporary"), left + 139, bottom + 5, ROSE, false);
+            TemperingScreen.fit(g, font, text("temporary"), left + 135, bottom + 5, returnX - left - 138, ROSE, true);
     }
 
     private String shorten(String line, int size) {

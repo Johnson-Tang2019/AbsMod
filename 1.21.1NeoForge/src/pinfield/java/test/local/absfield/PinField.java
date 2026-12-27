@@ -224,7 +224,7 @@ public final class PinField {
 
     private void closed(int index) {
         act("closed " + index, 6, mc -> PinUi.closed(mc, index));
-        replay(128 + index);
+        replay(PinUi.wire(index, false));
     }
 
     private void replay(int action) {

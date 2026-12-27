@@ -1,5 +1,7 @@
 # Ab's Mod 文档入口
 
+[手册建议与副手速查](GUIDE_COMPANION.md) · [混合检索](GUIDE_JOURNAL.md) · [客户端复查](GUIDE_COMPANION_FIELD.md)
+
 [矿脉手记](GEOLOGY.md) · [三界旧档采矿](GEOLOGY_FIELD.md) · [双语截图](../art/validation/0.38/README.md)
 
 [织霞节拍](GUN_PRACTICE.md) · [实弹与装填复核](GUN_PRACTICE_FIELD.md) · [游戏画面](../art/validation/0.37/README.md)

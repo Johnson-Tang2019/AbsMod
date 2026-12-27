@@ -142,7 +142,7 @@ public final class GuideRecipeField extends RouteProbe {
         act("return and exit", 7, mc -> {
             key(mc, GLFW.GLFW_KEY_ESCAPE);
             row(mc, topic, step);
-            panel(mc, 253, 205);
+            panel(mc, 221, 205);
             check(mc.screen == book && page(mc) == 1, "Changed the open text");
             book.onClose();
         });
@@ -188,7 +188,7 @@ public final class GuideRecipeField extends RouteProbe {
             }
             act("back " + label, 1, mc -> {
                 if (step % 2 == 0) key(mc, GLFW.GLFW_KEY_BACKSPACE);
-                else panel(mc, 253, 204);
+                else panel(mc, 221, 204);
                 row(mc, i, step);
             });
         }

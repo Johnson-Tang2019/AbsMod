@@ -86,6 +86,10 @@ final class PinUi {
         return text;
     }
 
+    static int wire(int index, boolean clear) {
+        return index < 128 ? (clear ? 256 : 128) + index : 128 + index * 2 + (clear ? 1 : 0);
+    }
+
     private static Button button(CommissionScreen screen, int x, int y) {
         int xx = screen.getGuiLeft() + x, yy = screen.getGuiTop() + y;
         check(xx >= 0 && yy >= 0 && xx < screen.width && yy < screen.height, "Off-screen button");
@@ -150,7 +154,7 @@ final class PinUi {
         var menu = board(mc).getMenu();
         for (int row = 0; row < 6; ++row) {
             int action = menu.pinAction(page, row);
-            check(action == 128 + page * 6 + row && actions.add(action), "Unexpected pin action " + action);
+            check(action == wire(page * 6 + row, false) && actions.add(action), "Unexpected pin action " + action);
         }
         System.out.println("PIN_CHAPTER page=" + (page + 1) + " rows=6 unique=" + actions.size());
     }
@@ -158,7 +162,7 @@ final class PinUi {
     static void select(Minecraft mc, int index, boolean remove) {
         var menu = board(mc).getMenu();
         int action = menu.pinAction(index / 6, index % 6);
-        check(action == (remove ? 256 : 128) + index, "Unexpected action for " + pin(index));
+        check(action == wire(index, remove), "Unexpected action for " + pin(index));
         click(mc, 274, 63 + (index % 6) * 23);
         System.out.println("PIN_CLICK " + action + " " + pin(index));
     }

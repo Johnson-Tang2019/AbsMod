@@ -625,3 +625,11 @@ python -B -X utf8 tools/check_handoff.py --instance "D:/Program Files/PCL2/.mine
 - **改动**　天然矿采样、个人回声和读档约束，矿脉手记面板、网络与采掘入口。足迹第 18 签，FTB B7–BC，手册 209–214 页。备份 `build/season31/workshop-base-38`。新增 [GEOLOGY](GEOLOGY.md) 和[现场记录](GEOLOGY_FIELD.md)。
 - **实战**　`tools/field/geology.py` 在 `1798358474185` 的两个隔离副本分别启动中文、英文再重开。中文 `1798390912545`、英文 `1798391114634`。把矿放回及错误工具均未记入。测试特意区分球面 25 与 26、高差 23 与 24、末耐久、换维和重登。七个样本和六个新目标均保存。源档摘要不变。
 - **复核**　`0b7f2d0e8c152752fff3a990f52faa472f87ea54afdd389ec3edc423b275991d`，307 项主章。`geology_checks.py`、工作坊、独立服务端、双语排版、字节复建与交接通过。保留真实玩家目录至整体验证。
+
+### GUIDE-39 / INDEX-39 · 找下一步与主动检索
+
+- **改动**　`GuideCompanion` 与 `GuideCompanionPayload` 按普通开书发送本人建议。`GuideCompanionScreen` 显示缺料和 13 个副手用法。`GuideSearch`、`JournalLexicon` 和 `JournalSearch` 补标题与双语索引。`JourneyPinAction` 保留旧按钮号。更新手册首页与原 FTB 任务 `2EE6DAB584A476BC`。开发环境备份 `build/season31/workshop-base-39`。
+- **实机与修正**　首轮 0.39-a 输入光标触发了重排。b 的 `GuideFooter` 给原版保存行让位，搜索框只在文本改变时归零。修正夹具对 119 页只列三处的错误预期。见[现场记录](GUIDE_COMPANION_FIELD.md)与[双语原图](../art/validation/0.39/README.md)。真实打开 18 签、选末组、按页、重开、独立保留 117 页收藏。
+- **检查**　0.39-b `2d219c54ab4150963b10330d65ab832f3865fb239570a05860e90f9d088fee94`。307 项主章。`guide_links.py`、`compass.py`、`companion.py`、`guide_fit.py`、`reading_routes.py`、`guide_recipe.py`、工作坊和独服通过。隔离副本 23 种更新与回退检查，仍待集中部署。
+
+**GUIDE-39 · 随行回归**　`1798392494391` 实际关服重开后确认一次寻脉、零次付款。第 129 页可读，108 行按钮映射稳定。

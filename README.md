@@ -4,6 +4,14 @@ English | [简体中文](README.zh-CN.md)
 
 **Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 214 pages plus five journals for guardians (33 pages), landmarks (15), expeditions (22), patrols (6) and trial scores (8). The optional FTB pack contains 307 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
 
+## 0.39.0 · What next?
+
+Read the guide with your offhand empty. Press **Ctrl+R** and choose **What next?** to see up to four suggestions. See which ingredient to fetch first, check a learned recipe or look up all 13 offhand actions. Reopen the book after changing gear or supplies.
+
+**Ctrl+F** finds a page by text, stamp name or number. Open the journal with **Ctrl+J** and use **Ctrl+F** there for English and Chinese terms together. Try `spyglass 地标谜题`, `#119` or `p.2`.
+
+[Controls](docs/GUIDE_COMPANION.md) · [In-game examples](art/validation/0.39/README.md)
+
 ## 0.38.0 · Field notebook
 
 Stand with the handbook in your main hand and flint in your offhand. Use it in the air to see your samples, the local biome, mining methods and elevation range. Scan with the Vein Lens, then mine a matching natural block within five blocks of its echo. Try comparing stone and deepslate opal.
