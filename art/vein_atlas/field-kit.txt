@@ -1,0 +1,14 @@
+Design a polished original videogame inventory sprite atlas, nine pixel art icons on a transparent canvas. Format is an exact 3 by 3 square grid. No visible lines, no borders, no boxes. Nine objects ONLY, one object centered with equal padding in each cell. Transparent gap at least 14% of a cell between objects. Each fits within 75-80 percent of its own imaginary square. All nine about the SAME visual size. Front-facing, very clear bold silhouettes, stepped pixels, hand placed pixel clusters, dark muted plum pixel keyline, near-white specular blocks. Think carefully crafted 32x32 pixel art for a romantic cherry-blossom fantasy mining mod, inspired by Japanese RPG icons. No gradients, no blur, no drop shadow, no props, no text or numbers, no extra effects outside the silhouettes.
+ROW 1, left to right:
+1. DAWN OPAL. One wide oval cabochon gem, rosy pink and peach with iridescent mint and pale honey highlights. Large and lovely.
+2. RAW EMBER SILVER. A single rough irregular lump of raw, angular silver metal with hot copper orange flecks in its seams and maroon basalt crust.
+3. REFINED EMBER SILVER INGOT. A single classic silver ingot with pearly top and a narrow fiery copper-orange stripe in the bevel and a tiny golden diamond stamped in top face.
+ROW 2 left to right:
+4. STAR TIDE CRYSTAL. One large pointy elongated prismatic crystal rising diagonally from bottom left. Rich purple indigo base transitions to bright lavender and clear aqua tip, luminous white star inclusion.
+5. VEIN LENS. A rose brass miner's magnifying glass with a pink heart-shaped fastener, dark cherry wood handle to the lower left, large round translucent luminous turquoise lens, copper rim.
+6. ROSE WAYFINDER. An upright round orienteering compass with a pearl-pink dial, long deep red needle, opal cabochon and gold rim with a small ring on top, a modest pink hanging tassel below.
+ROW 3 left to right:
+7. EMBER HONING FILE. A neat metal hand file tool at 45 degrees, short dark maroon grip and rose-gold ferrule at lower left, an elongated silver rasp with orange-gold serrated file surface to upper right, squared tip. Not a sword.
+8. STAR TIDE SHUTTLE. An enchanted bobbin of luminous mint silk cord with a large faceted violet crystal built into the top. Silvery caps on a cylinder of turquoise light threads. A small free curl of sparkling thread.
+9. AURORA GEODE. One rounded hollow dark geode stone split open facing the viewer, rim of rough deep purple rock and rose gold veins around a tiny cavern lined with peach, pink, lilac and aqua jewel clusters, sparkling pale star-shaped negative space in its centre.
+Keep it elegant and charming, clean well-separated objects. True transparent background. No checkerboard. Remember exact equal square 3x3 alignment.

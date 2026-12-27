@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/survey/smelt",
+  "display": {
+    "icon": {
+      "id": "absmod:ember_honing_file"
+    },
+    "title": {
+      "translate": "advancement.absmod.survey.hone.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.survey.hone.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

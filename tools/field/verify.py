@@ -236,7 +236,7 @@ def tempering(stamp, jar):
     lines = log.splitlines()
     check(locale in ("zh_cn", "en_us"), f"Unsupported locale {locale}")
     keys = len(read_table(base / f"config/ftbquests/quests/lang/{locale}.snbt"))
-    check(keys in (499, 529, 547) and f"received translation table {locale} (with {keys} entries)" in log,
+    check(keys in (499, 529, 547, 571) and f"received translation table {locale} (with {keys} entries)" in log,
           f"Missing locale {locale}")
     check("FIELD_PASS tempering" in log and not records(lines, "FIELD_FAIL"), f"Unfinished GUI test {stamp}")
     # Earlier test worlds predate the explicit graphics profile.

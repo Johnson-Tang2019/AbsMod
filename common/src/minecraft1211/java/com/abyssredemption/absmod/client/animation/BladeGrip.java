@@ -1,50 +1,50 @@
 package com.abyssredemption.absmod.client.animation;
 
+import com.abyssredemption.absmod.item.BladeStage;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.world.entity.HumanoidArm;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
-/** Calibration for the existing diagonal 2D Meow Blade sprites, without a sheath asset. */
+/** Position the actual sprite's handle at a camera-space hardpoint. The blade is rendered once. */
 public final class BladeGrip {
     private BladeGrip() {}
-    public static void firstPerson(PoseStack stack,BladeMotionPreset.Pose pose,HumanoidArm arm) {
-        float mirror=arm==HumanoidArm.RIGHT?1:-1;
-        var position=new Vector3f(.62F*mirror,-.68F,-1.35F);
-        // Keep the resting blade outside the aiming area, with a slight perspective turn.
-        var rotation=Axis.YP.rotationDegrees(-18*mirror).mul(Axis.ZP.rotationDegrees(58*mirror));
-        float size=.78F;
-        if(pose!=null) {
-            size+=.07F*pose.weight();
-            var grip = pose.bone("grip");
-            if (grip != null) {
-                var p = grip.position();
-                var q = grip.rotation();
-                position.lerp(new Vector3f(p.x * mirror, p.y, p.z), pose.weight());
-                rotation.slerp(new Quaternionf(q.x, q.y * mirror, q.z * mirror, q.w), pose.weight());
-                // Bring the grip back to the lower quarter during the return, then release it to idle.
-                position.y += Math.max(0, .34F * position.z - position.y) * pose.weight();
-                // During steep cuts, extend the wrist away from the camera before the tip hits the
-                // lower edge of the default 70-degree hand projection. Keep the resting grip untouched.
-                var tip = rotation.transformPositiveX(new Vector3f()).mul(mirror * size * 1.075F).add(position);
-                float overshoot = Math.max(0, .47F * tip.z - tip.y);
-                position.add(0, overshoot * .53F, -overshoot);
-            } else {
-                // Arena finishers still supply their own authored blade-space transform.
-                var transform = pose.bone("blade");
-                var p = transform.position();
-                var q = transform.rotation();
-                position.lerp(new Vector3f(-p.x * .035F * mirror, p.y * .035F - .65F, -1.15F - p.z * .02F), pose.weight());
-                rotation.slerp(new Quaternionf(-q.x, q.y * mirror, -q.z * mirror, q.w), pose.weight());
-            }
+
+    public static void firstPerson(PoseStack stack, BladeMotionPreset.Pose pose, HumanoidArm arm,
+                                   BladeStage stage, float aspect) {
+        float mirror = arm == HumanoidArm.RIGHT ? 1 : -1;
+        boolean animated = pose != null && pose.bone("grip") != null;
+        var frame = animated ? BladeView.blend(pose) : BladeView.carry();
+        if (pose != null && !animated) {
+            // Arena finishers supply their own authored transform and can carry a non-blade item.
+            var transform = pose.bone("blade");
+            var p = transform.position();
+            var q = transform.rotation();
+            frame = frame.blend(new BladeMotionPreset.Transform(
+                    new Vector3f(-p.x * .035F, p.y * .035F - .65F, -1.15F - p.z * .02F),
+                    new Quaternionf(-q.x, q.y, -q.z, q.w)), pose.weight());
         }
-        stack.translate(position.x,position.y,position.z);
-        stack.mulPose(rotation);
-        stack.mulPose(Axis.ZP.rotationDegrees(-45*mirror));
-        // Reflect depth together with X. An X-only reflection reverses winding on the culled item
-        // sheet, exposing the inside faces of every extruded pixel along a left-handed blade.
-        stack.scale(size * mirror, size, .12F * mirror);
-        stack.translate(.28F,.28F,0);
+
+        var position = frame.position();
+        var rotation = frame.rotation();
+        float length = .99F;
+        // Minecraft's hand pass uses its own projection. Compensate for portrait and 4:3 windows
+        // with depth instead of changing the weapon on screen or hiding the other hand.
+        float width = .64F * Math.clamp(aspect, .55F, 2.2F);
+        float push = 0;
+        var axis = rotation.transformPositiveX(new Vector3f()).mul(length);
+        for (int i = 0; i < 2; i++) {
+            var point = new Vector3f(position).fma(i == 0 ? -.30F : 1.075F, axis);
+            float projected = Math.max(Math.abs(point.x) / width, Math.max(-point.y / .46F, point.y / .59F));
+            push = Math.max(push, point.z + projected);
+        }
+        stack.translate(position.x * mirror, position.y, position.z - push);
+        stack.mulPose(new Quaternionf(rotation.x, rotation.y * mirror, rotation.z * mirror, rotation.w));
+        // Mirroring depth with X preserves front-face winding for left-handed players.
+        stack.scale(length * mirror, .77F, .14F * mirror);
+        stack.mulPose(Axis.ZP.rotationDegrees(-45));
+        float offset = stage == null ? 0 : BladeThirdPerson.gripOffset(stage);
+        stack.translate(.28F - offset, .28F + offset, 0);
     }
 }

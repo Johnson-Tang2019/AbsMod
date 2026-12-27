@@ -17,6 +17,7 @@ final class JourneyPages {
     private final CommissionMenu menu;
     private final Font font;
     private final Button[] chapters = new Button[JourneyLog.PAGES.size()];
+    private final int tabStep = 280 / chapters.length;
     private final Line[] entries = new Line[6];
     private final Button toggle, back;
     private final Runnable change;
@@ -35,7 +36,7 @@ final class JourneyPages {
         add.accept(toggle);
         for (int i = 0; i < chapters.length; i++) {
             int index = i;
-            chapters[i] = TemperingScreen.button(x + 10 + i * 70, y + 28, 66, 18,
+            chapters[i] = TemperingScreen.button(x + 10 + i * tabStep, y + 28, tabStep - 4, 18,
                     text("chapter." + i), button -> {
                         page = index;
                         detail = -1;
@@ -78,8 +79,8 @@ final class JourneyPages {
     }
 
     void labels(GuiGraphics g) {
-        int start = 10 + page * 70;
-        g.fill(start + 4, 46, start + 62, 48, PLUM);
+        int start = 10 + page * tabStep;
+        g.fill(start + 4, 46, start + tabStep - 8, 48, PLUM);
         int earned = 0, available = 0;
         for (int i = 0; i < chapters.length; i++) {
             for (int j = 0; j < entries.length; j++) {

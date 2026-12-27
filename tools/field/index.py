@@ -38,9 +38,9 @@ def main():
         print(log[-1600:])
         raise SystemExit(f"Handbook checks failed. Inspect {base / 'qa.log'} and {len(pictures)} screenshots.")
     notes = json.loads(field.read(base / "config/absmod-guide.json"))
-    if notes != {"last": 128, "stars": [117]}:
+    if notes != {"last": 140, "stars": [117]}:
         raise SystemExit(f"Unexpected page notes. Inspect {base / 'config/absmod-guide.json'}")
-    print("INDEX_NOTES_PASS last=128 stars=117", flush=True)
+    print("INDEX_NOTES_PASS last=140 stars=117", flush=True)
 
 
 if __name__ == "__main__":

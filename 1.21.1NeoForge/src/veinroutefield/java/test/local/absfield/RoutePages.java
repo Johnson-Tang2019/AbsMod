@@ -1,0 +1,122 @@
+package test.local.absfield;
+
+import com.abyssredemption.absmod.client.CommissionScreen;
+import com.abyssredemption.absmod.commission.CommissionMenu;
+import com.abyssredemption.absmod.commission.JourneyLog;
+import com.abyssredemption.absmod.mixin.client.GuideBookAccessor;
+import com.google.gson.Gson;
+import com.google.gson.JsonObject;
+import dev.ftb.mods.ftblibrary.ui.IScreenWrapper;
+import dev.ftb.mods.ftbquests.client.ClientQuestFile;
+import dev.ftb.mods.ftbquests.client.gui.quests.QuestScreen;
+import java.io.IOException;
+import java.nio.file.Files;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.Screenshot;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.screens.inventory.BookViewScreen;
+import net.minecraft.network.chat.Component;
+
+import static test.local.absfield.RouteRun.*;
+import static test.local.absfield.RouteWorkshop.*;
+
+final class RoutePages {
+    private final JsonObject pages = new JsonObject();
+    private final JsonObject quests = new JsonObject();
+    private final String locale = System.getProperty("absmod.testLocale");
+    private QuestScreen screen;
+
+    void photo(Minecraft mc, String name) {
+        Screenshot.grab(mc.gameDirectory, "route-" + locale + "-" + name + ".png", mc.getMainRenderTarget(), message -> {});
+    }
+
+    private static String label(String key) {
+        String name = "journey.absmod." + key;
+        String value = Component.translatable(name).getString();
+        check(!value.equals(name), "untranslated " + name);
+        return value;
+    }
+
+    private static Button find(Minecraft mc, String message) {
+        return mc.screen.children().stream().filter(Button.class::isInstance).map(Button.class::cast)
+                .filter(b -> b.visible && b.active && b.getMessage().getString().equals(message))
+                .findFirst().orElseThrow(() -> new AssertionError("missing control " + message));
+    }
+
+    static void click(Minecraft mc, String key) {
+        var button = find(mc, label(key));
+        check(button.getX() >= 0 && button.getX() + button.getWidth() <= mc.screen.width
+                && button.getY() >= 0 && button.getY() + button.getHeight() <= mc.screen.height
+                && mc.screen.mouseClicked(button.getX() + button.getWidth() / 2, button.getY() + button.getHeight() / 2, 0),
+                "failed to click " + key);
+    }
+
+    void stamps(Minecraft mc, int tab) {
+        check(mc.screen instanceof CommissionScreen && mc.player.containerMenu instanceof CommissionMenu, "board closed");
+        var menu = (CommissionMenu) mc.player.containerMenu;
+        for (int i = 0; i < 6; i++) {
+            int index = (tab - 4) * 6 + i;
+            var row = JourneyLog.PAGES.get(tab).get(i);
+            check(row.advancement().equals(key("progression/survey/" + MARKS.get(index)))
+                    && row.page() == 129 + index && menu.stamp(tab, i) == JourneyLog.Status.EARNED, "personal row " + row);
+            find(mc, label(row.key() + ".name") + " " + label(row.key() + ".action") + " " + label("done"));
+        }
+        photo(mc, "marks-" + (tab + 1));
+        System.out.println("ROUTE_STAMPS group=" + (tab + 1) + " earned=6");
+    }
+
+    void book(Minecraft mc) {
+        var book = (BookViewScreen) mc.screen;
+        var access = ((GuideBookAccessor) book).absmod$getBook();
+        check(access.pages().size() >= 140, "handbook pages " + access.pages().size());
+        for (int number = 129; number <= 140; number++) {
+            var page = access.pages().get(number - 1);
+            var key = "guide.absmod.page." + number;
+            check(!page.getString().isBlank() && !page.getString().contains("guide.absmod."), "handbook " + key);
+            int lines = mc.font.split(page, 114).size(), extract = mc.font.split(page, 254).size();
+            System.out.println("ROUTE_PAGE number=" + number + " lines=" + lines + " extract=" + extract);
+            check(lines <= 14 && extract <= 9, "handbook overflow " + number);
+            pages.addProperty(key, page.getString());
+        }
+        check(book.setPage(128), "page 129");
+    }
+
+    void page(Minecraft mc, int number) {
+        check(((GuideBookAccessor) mc.screen).absmod$getPage() == number - 1, "wrong page " + number);
+        photo(mc, "guide-" + number);
+    }
+
+    void openQuests() {
+        screen = ClientQuestFile.openGui();
+    }
+
+    void selectChapter() {
+        screen.selectChapter(ClientQuestFile.getInstance().getChapter(0x1C4E810187B7DDC2L));
+    }
+
+    void details() {
+        var file = ClientQuestFile.getInstance();
+        for (int index = 0; index < MARKS.size(); index++) {
+            var quest = file.getQuest(QUEST + index);
+            var key = "quest." + quest.getCodeString();
+            check(quest.isOptional() && quest.getRewards().isEmpty() && quest.getTasks().size() == 1
+                    && quest.streamDependencies().findAny().isEmpty(), "unexpected conditions " + key);
+            var task = quest.getTasks().iterator().next();
+            check(task.getCodeString().equals("%016X".formatted(TASK + index)), "wrong task " + key);
+            quests.addProperty(key + ".title", quest.getTitle().getString());
+            quests.add(key + ".quest_desc", new Gson().toJsonTree(quest.getDescription().stream().map(Component::getString).toList()));
+        }
+        screen.viewQuest(file.getQuest(QUEST + 11));
+    }
+
+    void record(Minecraft mc) throws IOException {
+        check(mc.screen instanceof IScreenWrapper wrapper && wrapper.getGui() == screen, "FTB screen closed");
+        check(quests.size() == 24 && pages.size() == 12, "incomplete texts");
+        var rendered = new JsonObject();
+        rendered.add("ftb", quests);
+        rendered.add("pages", pages);
+        Files.writeString(mc.gameDirectory.toPath().resolve("route-" + locale + ".json"), rendered.toString());
+        photo(mc, "ftb");
+        System.out.println("ROUTE_FTB locale=" + locale + " quests=12 fields=24 rewards=0");
+    }
+}

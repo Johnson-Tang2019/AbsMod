@@ -1,5 +1,17 @@
 # Ab's Mod quest export / 任务导出
 
+## 0.20.0 · 235 + 31
+
+Back up the world, existing chapter and language tables. Keep all task IDs, team data and any custom entries. Update the main chapter with both language files, using the [merge tool](../../docs/FTB_1211.md) for older installations. Quests 224–235 cover optional surveys. Open the guide with an empty off hand and search for **Vein Lens** or page 129. First combine one amethyst shard, glass pane, copper ingot and pink petals. Scan in fresh chunks. Stand still for three seconds with a shuttle to return to a loaded mark. The guide with paper offhand shows your personal stamps.
+
+升级先备份世界、主章与中英两份语言表，保留原编号、队伍进度和自定义内容。按[迁移说明](../../docs/FTB_1211.md)合并。新增 224–235 选做，搜「矿脉一」或手册 129 页。从紫水晶碎片、玻璃板、铜锭与粉红色花簇做寻脉镜，在新生成区块调查。星潮梭需站定 3 秒，只能返回已加载的标记。主手拿手册、副手拿纸，右键可查个人足迹。[矿层和用料](../../docs/ORE_SURVEY.md)
+
+## 0.19.0 · 223 + 31
+
+Quests 200–223 introduce solo commissions, landmark activations, keepsakes and role trials. Search the guide with Ctrl + F. Hold paper offhand and use the guide to open the board. The personal journal reads each player's own progress. The TaCZ trial is optional.
+
+新增 200–223 为委托、六境回响、远足与茶笺、花径四试。观察手册按 Ctrl + F 搜索，副手拿纸使用手册进入委托所。个人足迹只读自己的进度，TaCZ 枪手单项可跳过。[具体玩法](../../docs/PLAYER_GUIDE.md)
+
 ## 0.18.0 · 199 + 31
 
 **Upgrading from 0.17.0 requires the main chapter and both language tables.** Back up your worlds, mods and FTB configuration. Keep your existing quest IDs and progress. The eight optional steps after the original 191 use vanilla advancements. Search **Tempering**. Sneak-use a Resonance Heart to check a weapon. Earn four spirit, choose an art and confirm the cost. See pages 107–112 and the [migration guide](../../docs/FTB_1211.md). Keep the existing three DaoMod chapters.

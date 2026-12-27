@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/survey/silver",
+  "display": {
+    "icon": {
+      "id": "absmod:ember_silver_ingot"
+    },
+    "title": {
+      "translate": "advancement.absmod.survey.smelt.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.survey.smelt.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

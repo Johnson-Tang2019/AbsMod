@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "blocks",
+  "ingredient": {
+    "item": "absmod:dawn_opal_ore"
+  },
+  "result": {
+    "id": "absmod:dawn_opal"
+  },
+  "experience": 1.0,
+  "cookingtime": 200
+}

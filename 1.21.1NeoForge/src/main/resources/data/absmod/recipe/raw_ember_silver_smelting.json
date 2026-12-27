@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "blocks",
+  "ingredient": {
+    "item": "absmod:raw_ember_silver"
+  },
+  "result": {
+    "id": "absmod:ember_silver_ingot"
+  },
+  "experience": 0.7,
+  "cookingtime": 200
+}

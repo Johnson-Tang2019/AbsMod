@@ -169,9 +169,11 @@ def validate_hud(client, plan, frames, dimensions):
 
 def check_release(server, viewer, frames):
     """Correlate the post-combat inspect command with actual damage and player input transitions."""
-    visible = re.findall(r"(?m)^BLADE_OBSERVER (\w+) tick=(\d+) gui=true private=0$", viewer)
-    require(visible and [(s, int(t)) for s, t in visible] ==
-            [(s, int(Path(f).stem.rsplit("-", 1)[1])) for s, f, *_ in frames], "Unexpected observer GUI state")
+    visible = []
+    if viewer is not None:
+        visible = re.findall(r"(?m)^BLADE_OBSERVER (\w+) tick=(\d+) gui=true private=0$", viewer)
+        require(visible and [(s, int(t)) for s, t in visible] ==
+                [(s, int(Path(f).stem.rsplit("-", 1)[1])) for s, f, *_ in frames], "Unexpected observer GUI state")
     for scene in ("START", "FLOW"):
         rows = re.findall(fr"(?m)^BLADE_INPUT {scene} tick=(\d+) tracing=true, held=(true|false), "
                           r"epoch=(\d+), sequence=(\d+), .*?authorized=(\d+), lastAttackId=(\S+), "
@@ -509,7 +511,10 @@ def validate(base, plan):
         if plan.get("windupCheck"):
             report_sequence(name, frames, "INTERRUPT", 5, 37)
     if plan.get("releaseCheck"):
-        check_release(server, log(base, VIEWER), summary["clients"][VIEWER]["frames"])
+        if VIEWER in plan["profiles"]:
+            check_release(server, log(base, VIEWER), summary["clients"][VIEWER]["frames"])
+        else:
+            check_release(server, None, ())
     return summary
 
 
@@ -606,7 +611,7 @@ def main():
     cli.add_argument("--heavy-first", action="store_true", help="Show the heavy strike in first person with the HUD")
     cli.add_argument("--hud-check", action="store_true", help="Show combat state on combo and first-person charge captures")
     cli.add_argument("--release-check", action="store_true",
-                     help="Inspect every server hold tick, enable the viewer GUI and check for private status data")
+                     help="Inspect every server hold tick. With --viewer also verify that private HUD data stays hidden.")
     cli.add_argument("--compact", action="store_true", help="Use a 320 by 240 logical viewport")
     cli.add_argument("--lang", choices=["zh_cn", "en_us"], help="Game language for both clients (default zh_cn)")
     cli.add_argument("--windup-edge", action="store_true", help="Enter during a charge and leave before cancellation")
@@ -661,8 +666,8 @@ def main():
     if not opts.lang:
         opts.lang = "zh_cn"
     if opts.release_check:
-        if not opts.viewer or opts.windup_edge:
-            cli.error("--release-check requires a viewer on the standard test range")
+        if opts.windup_edge or opts.replacement:
+            cli.error("--release-check requires the standard test range")
         opts.hud_check = True
     if opts.hud_check:
         if opts.replacement:

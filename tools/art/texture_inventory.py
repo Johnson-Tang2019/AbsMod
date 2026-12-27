@@ -43,6 +43,13 @@ ORCHARD = {
     "blossom_dumplings", "blossom_tea", "dew_cherries", "dew_cherry_cordial",
     "cherry_tart", "fragrant_cherry_blossom", "ripe_cherry_skin",
 }
+VEIN_FACES = {
+    "dawn_opal_ore", "deepslate_dawn_opal_ore", "ember_silver_ore", "star_tide_ore",
+}
+VEIN_KIT = {
+    "dawn_opal", "raw_ember_silver", "ember_silver_ingot", "star_tide_crystal", "vein_lens",
+    "rose_wayfinder", "ember_honing_file", "star_tide_shuttle", "aurora_geode",
+}
 SPIRITS = {
     "nurse_wine_fox": ("外部原图 · 默认", "nurse_wine_fox.geo"),
     "placeholder": ("内置回退 · 画法待核", None),
@@ -59,6 +66,8 @@ def classify(name):
         return "cookery", "外部改色 · 森罗"
     key = name.removeprefix(TEXTURES).removesuffix(".png")
     folder, _, stem = key.rpartition("/")
+    if (folder == "block" and stem in VEIN_FACES) or (folder == "item" and stem in VEIN_KIT):
+        return "survey", "原创图集 · 分格取样"
     if folder == "entity/cat/coat":
         return "cats-" + stem.partition("_")[0], "图源＋烘焙"
     if folder == "entity/cat":
@@ -238,6 +247,14 @@ BOSS = COMMON + "client/boss/"
 REGISTRY = NEO + "neoforge/AbsModNeoForge.java"
 PETAL = NEO + "neoforge/arsenal/"
 GUIDES = {
+    "survey": (
+        "三维度矿脉 · 原矿、产物与随身器具",
+        "矿面使用 2×2 不透明方格，岩层从左上起依次为石、深板岩、下界岩、末地石。"
+        "物品用透明 3×3 方格，保留欧泊的暖粉、焰银的银铜反光和星潮的紫青渐变。"
+        "原稿和绘制要求见下。Java 按格心最近邻取样为 64 像素矿面与 128 像素图标。"
+        "请求使用 GPT Image 2，图像服务未返回能核验的具体版本号。",
+        ["art/vein_atlas/README.md", "art/vein_atlas/ore-faces.txt", "art/vein_atlas/field-kit.txt",
+         "tools/art/PackVeinAtlas.java", "docs/ORE_SURVEY.md"]),
     "blades": (
         "喵刀 · 普通、暗黑与旧图",
         "普通九阶保留用户原图，首阶没有 `_stage_1` 后缀。默认开发不覆盖原画，试色先使用独立资源包。"
@@ -400,7 +417,10 @@ def related(group, row, refs):
         mode = "插值" if anim.get("interpolate") else "逐帧"
         links.append(resource(meta, f"动画 {frame}t {mode}"))
     model = None
-    if group == "landmarks":
+    if group == "survey":
+        sheet = "ore-faces" if stem in VEIN_FACES else "field-kit"
+        links.append(link("art/vein_atlas/" + sheet + ".png", "图集原稿"))
+    elif group == "landmarks":
         links.append(link("art/landmarks/keepsakes.png", "图集原稿"))
     elif group == "trophies":
         links.append(link("art/moonveil_hart/moonveil_heart.png" if stem == "moonveil_heart"

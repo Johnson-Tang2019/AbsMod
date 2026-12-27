@@ -22,5 +22,20 @@ public final class BladeKeys {
             com.mojang.blaze3d.platform.InputConstants.Type.KEYSYM, org.lwjgl.glfw.GLFW.GLFW_KEY_G, "key.categories.gameplay");
     public static final KeyMapping COMBAT_HUD = new KeyMapping("key.absmod.combat_hud",
             org.lwjgl.glfw.GLFW.GLFW_KEY_UNKNOWN, "key.categories.gameplay");
+
+    /** Curios 9.6.0 also binds G. Consume that queued menu click only for an accepted dark-blade press. */
+    static void resolveSharedDefault(net.minecraft.client.Minecraft client) {
+        if (!HEAVY.isDefault()) return;
+        for (var binding : client.options.keyMappings) {
+            if ("key.curios.open.desc".equals(binding.getName()) && binding.isDefault()
+                    && binding.getKey().equals(HEAVY.getKey())) {
+                while (binding.consumeClick()) {
+                    // Match the coalesced heavy-key presses without remapping any controls.
+                }
+                return;
+            }
+        }
+    }
+
     private BladeKeys(){}
 }

@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/survey/smelt",
+  "display": {
+    "icon": {
+      "id": "absmod:ember_silver_ore"
+    },
+    "title": {
+      "translate": "advancement.absmod.survey.ember.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.survey.ember.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

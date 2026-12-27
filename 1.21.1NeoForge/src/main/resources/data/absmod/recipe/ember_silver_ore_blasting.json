@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:blasting",
+  "category": "blocks",
+  "ingredient": {
+    "item": "absmod:ember_silver_ore"
+  },
+  "result": {
+    "id": "absmod:ember_silver_ingot"
+  },
+  "experience": 0.7,
+  "cookingtime": 100
+}

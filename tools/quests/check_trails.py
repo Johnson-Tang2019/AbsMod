@@ -85,14 +85,14 @@ def verify(jar, baseline=None, previous=None):
                                      for old, new in ALIASES.items()), "Unexpected legacy ID mapping")
     chapter = read(QUESTS / "chapters/absmod_progression.snbt")
     entries = chapter["quests"]
-    check(len(entries) == 223, "Unexpected chapter size")
+    check(len(entries) == 235, "Unexpected chapter size")
     if previous:
         old = remap(read_table(previous), ALIASES)
         check(old["id"] == chapter["id"], "Unexpected chapter ID")
         if len(old["quests"]) == len(entries):
             check(comparable(old) == comparable(chapter), "Existing quest structure changed")
         else:
-            check(len(old["quests"]) in (175, 191, 199), "Unknown previous chapter size")
+            check(len(old["quests"]) in (175, 191, 199, 223), "Unknown previous chapter size")
             # FTB omits empty rewards, dependencies and count=1 when serializing an existing world.
             if len(old["quests"]) >= 191:
                 prefix = {**chapter, "quests": entries[:len(old["quests"])]}
@@ -129,7 +129,7 @@ def verify(jar, baseline=None, previous=None):
             check(re.fullmatch("[0-7][0-9A-F]{15}", key) and int(key, 16) > 1, "Invalid FTB ID: " + key)
             check(key not in all_ids, "Colliding quest object " + key)
             all_ids.add(key)
-    check(len(graph) == 254 and len(list(TopologicalSorter(graph).static_order())) == len(graph),
+    check(len(graph) == 266 and len(list(TopologicalSorter(graph).static_order())) == len(graph),
           "Missing FTB prerequisite or unexpected quest count")
     check(sum(len(row.get("dependencies", [])) for row in entries) == 178, "Changed main quest links")
     check(set(ALIASES.values()) <= all_ids, "Missing stable replacement ID")
@@ -138,14 +138,22 @@ def verify(jar, baseline=None, previous=None):
         files = set(archive.namelist())
         if baseline:
             with ZipFile(baseline) as before:
-                check(image_map(before) == image_map(archive), "Unexpected image addition or change")
+                baseline_images, packaged = image_map(before), image_map(archive)
+                faces = {"dawn_opal_ore", "deepslate_dawn_opal_ore", "ember_silver_ore", "star_tide_ore"}
+                kit = {"dawn_opal", "raw_ember_silver", "ember_silver_ingot", "star_tide_crystal",
+                       "vein_lens", "rose_wayfinder", "ember_honing_file", "star_tide_shuttle", "aurora_geode"}
+                intended = {f"assets/absmod/textures/{kind}/{name}.png"
+                            for kind, names in (("item", kit), ("block", faces)) for name in names}
+                check(packaged.keys() == baseline_images.keys() | intended, "Unexpected image addition or removal")
+                check(all(packaged.get(key) == value for key, value in baseline_images.items()),
+                      "Changed a pre-existing image")
                 check(not {p for p in before.namelist() if p.startswith(("assets/absmod/", "data/absmod/"))
                            and not p.endswith("/") and p not in files}, "Removed a legacy resource")
         for lang in LOCALES:
             table = json.loads(archive.read("assets/absmod/lang/" + lang + ".json"))
             for key, value in overlay[lang].items():
                 check(table.get(key) == value and value.strip(), (lang, key))
-            for i in range(1, 129):
+            for i in range(1, 141):
                 check(table.get(f"guide.absmod.page.{i}"), (lang, i))
         for key in overlay["zh_cn"]:
             def parameters(lang):
@@ -214,6 +222,9 @@ def verify(jar, baseline=None, previous=None):
             0x64: ("technique/blade", ()), 0x65: ("technique/bow", ()),
             0x66: ("technique/staff", ()), 0x67: ("technique/gun", ()), 0x68: ("technique/complete", ())
         }
+        surveys = ("signal", "opal", "mark", "silver", "smelt", "hone",
+                   "tide", "return", "dawn", "ember", "star", "aurora")
+        additions.update({suffix: ("survey/" + name, ()) for suffix, name in enumerate(surveys, 0x69)})
         for entry, (suffix, (name, parents)) in zip(entries[199:], additions.items(), strict=True):
             key = "absmod:progression/" + name
             check(entry["id"] == f"56D0715C110000{suffix:02X}" and entry.get("optional")
@@ -236,13 +247,13 @@ def verify(jar, baseline=None, previous=None):
             if "display" in obj:
                 for field in ("title", "description"):
                     check(all(obj["display"][field]["translate"] in table for table in overlay.values()), key)
-        check(len(required) == 48 and len(group) == 10, "Missing trails or expeditions")
+        check(len(required) == 60 and len(group) == 10, "Missing trails or expeditions")
         check(len([k for k in files if k.startswith("data/absmod/enchantment/") and k.endswith(".json")]) >= 2,
               "Missing enchantments")
         verify_release_classes(files)
         print(f"TRAILS_PACK_PASS quests={len(entries)} since_015={len(required)} expeditions={len(group)} tempering={len(expected)} "
-              f"journal=128 overlay={len(overlay['zh_cn'])} ftb_keys={len(translations['zh_cn'])} "
-              f"unchanged_images={len(image_map(archive)) if baseline else 'not compared'}")
+              f"journal=140 overlay={len(overlay['zh_cn'])} ftb_keys={len(translations['zh_cn'])} "
+              f"unchanged_images={len(baseline_images) if baseline else 'not compared'}")
 
 
 if __name__ == "__main__":

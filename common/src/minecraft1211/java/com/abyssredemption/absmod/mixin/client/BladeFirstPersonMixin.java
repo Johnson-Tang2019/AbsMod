@@ -1,6 +1,7 @@
 package com.abyssredemption.absmod.mixin.client;
 
 import com.abyssredemption.absmod.client.animation.*;
+import com.abyssredemption.absmod.item.MeowBladeItem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.ItemInHandRenderer;
@@ -23,7 +24,7 @@ public abstract class BladeFirstPersonMixin {
     @Inject(method="renderArmWithItem",at=@At("HEAD"),cancellable=true)
     private void bladeMotion(AbstractClientPlayer player,float partial,float pitch,InteractionHand hand,float attack,
             ItemStack item,float equip,PoseStack stack,MultiBufferSource collector,int light,CallbackInfo ci) {
-        if(!BladeMotionPlayer.isReady() || hand!=InteractionHand.MAIN_HAND || (!(item.getItem() instanceof com.abyssredemption.absmod.item.MeowBladeItem)
+        if(!BladeMotionPlayer.isReady() || hand!=InteractionHand.MAIN_HAND || (!(item.getItem() instanceof MeowBladeItem)
                 && (!FinisherMotion.playing(player) || item.isEmpty()))) { return; }
         // During an equip transition vanilla may still submit the previous item for a frame.
         if(!player.getMainHandItem().is(item.getItem())) { return; }
@@ -37,7 +38,10 @@ public abstract class BladeFirstPersonMixin {
         try {
             float lowering = pose == null ? equip : equip * (1 - pose.weight());
             stack.translate(0,-.6F*lowering,0);
-            BladeGrip.firstPerson(stack,pose,player.getMainArm());
+            var window = client.getWindow();
+            float aspect = (float) window.getWidth() / Math.max(1, window.getHeight());
+            BladeGrip.firstPerson(stack, pose, player.getMainArm(),
+                    item.getItem() instanceof MeowBladeItem blade ? blade.stage() : null, aspect);
             renderItem(player,item,ItemDisplayContext.NONE,false,stack,collector,light);
         } finally {
             stack.popPose();

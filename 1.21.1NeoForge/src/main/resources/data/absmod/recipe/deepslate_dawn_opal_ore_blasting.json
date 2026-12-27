@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:blasting",
+  "category": "blocks",
+  "ingredient": {
+    "item": "absmod:deepslate_dawn_opal_ore"
+  },
+  "result": {
+    "id": "absmod:dawn_opal"
+  },
+  "experience": 1.0,
+  "cookingtime": 100
+}

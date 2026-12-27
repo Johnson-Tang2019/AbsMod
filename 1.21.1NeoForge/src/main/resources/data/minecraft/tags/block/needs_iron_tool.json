@@ -2,6 +2,9 @@
   "replace": false,
   "values": [
     "absmod:rose_gold_block",
-    "absmod:rose_gold_ore"
+    "absmod:rose_gold_ore",
+    "absmod:dawn_opal_ore",
+    "absmod:deepslate_dawn_opal_ore",
+    "absmod:ember_silver_ore"
   ]
 }

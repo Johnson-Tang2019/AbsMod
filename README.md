@@ -1,6 +1,13 @@
 # Ab's Mod
 
-**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 128 pages plus three journals for guardians (13 pages), landmarks (15) and expeditions (11). The optional FTB pack contains 223 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
+**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 140 pages plus three journals for guardians (13 pages), landmarks (15) and expeditions (11). The optional FTB pack contains 235 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
+
+**0.20.0 · Three-realm survey and blade stances**
+
+- Explore fresh chunks. Mine Dawn Opal around Y 8 in the Overworld and Ember Silver around Y 48 in netherrack with iron or better. Bring a diamond pick to End highlands or midlands at Y 28–70 for Star Tide Crystal. Existing chunks stay intact.
+- Combine one amethyst shard, glass pane, copper ingot and pink petals for a Vein Lens. Use it in air and sneak-use to filter. See guide pages 129–140 for a personal wayfinder, field repairs, the return shuttle and three geode attunements. All twelve new stamps work solo. [Survey](docs/ORE_SURVEY.md) · [Read-only event for future party play](docs/JOURNEY_EVENTS.md)
+- Draw from a low guard, cut and return to your hip. First and third person use the existing blade art and the same authorized swings. [Motion and checks](docs/BLADE_STANCE.md) · [Gameplay captures](art/validation/0.20/README.md) With both G bindings at their defaults, G charges a heavy strike when holding an eligible dark Meow Blade. With a normal blade it opens Curios. Release and press again after a resource reload.
+- Merge the FTB main chapter and both language files to add optional quests 224–235. Keep existing IDs and team data. Switch compatible clients and servers together.
 
 **0.19.0 · Blossom commissions and field trips**
 

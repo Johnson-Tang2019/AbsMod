@@ -5,6 +5,8 @@ import com.abyssredemption.absmod.item.MeowBladeItem;
 import com.abyssredemption.absmod.item.SpectralBladeItem;
 import com.abyssredemption.absmod.spirit.BladeSoulComponents;
 import com.abyssredemption.absmod.network.AttackIntentPayload;
+import com.abyssredemption.absmod.network.HeavyIntentPayload;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import com.abyssredemption.absmod.network.BladeCombatStatusPayload;
 import java.util.function.Consumer;
 import net.minecraft.client.Minecraft;
@@ -56,7 +58,12 @@ public final class BladeCombatClient {
                 || stack.getItem() instanceof SpectralBladeItem;
     }
 
-    public BladeCombatClient() { instance = this; }
+    private final Consumer<CustomPacketPayload> sender;
+
+    public BladeCombatClient(Consumer<CustomPacketPayload> sender) {
+        this.sender = sender;
+        instance = this;
+    }
 
     // A slot update creates a new client stack after an ordinary hit. The server still verifies
     // object identity, soul and slot on every tick. Never grant a fresh attack epoch for this packet.
@@ -109,8 +116,28 @@ public final class BladeCombatClient {
 
     private long heavySequence;
     private boolean heavyRequested;
-    public void tick(Minecraft minecraft, Consumer<AttackIntentPayload> send,
-            Consumer<com.abyssredemption.absmod.network.HeavyIntentPayload> sendHeavy) {
+    /** Stop before opening resource packs. Reload can block the render thread past a full attack interval. */
+    public static void beforeReload(Minecraft minecraft) {
+        var combat = instance;
+        if (combat == null || !minecraft.isSameThread() || combat.connection == null
+                || combat.connection != minecraft.getConnection()) return;
+        combat.pendingClick = false;
+        var intent = combat.tracker.suspend();
+        if (intent != null && combat.dimension != null) {
+            combat.sender.accept(new AttackIntentPayload(intent.epoch(), intent.sequence(), false,
+                    intent.slot(), combat.dimension));
+        }
+        if (combat.heavyRequested && minecraft.player != null && combat.dimension != null) {
+            combat.cancelHeavy(minecraft.player.getInventory().selected);
+        }
+    }
+
+    private void cancelHeavy(int slot) {
+        sender.accept(new HeavyIntentPayload(++heavySequence, false, slot, dimension));
+        heavyRequested = false;
+    }
+
+    public void tick(Minecraft minecraft) {
         if (connection != minecraft.getConnection()) {
             connection = minecraft.getConnection();
             enabled = false;
@@ -138,12 +165,12 @@ public final class BladeCombatClient {
         while(BladeKeys.HEAVY.consumeClick())heavyClick=true;
         if(player!=null && dimension!=null) {
             if(!eligible && heavyRequested) {
-                sendHeavy.accept(new com.abyssredemption.absmod.network.HeavyIntentPayload(++heavySequence,false,player.getInventory().selected,dimension));
-                heavyRequested=false;
+                cancelHeavy(player.getInventory().selected);
             }
             if(eligible && heavyClick && player.getMainHandItem().getItem() instanceof MeowBladeItem blade
                 && blade.stage().route()==com.abyssredemption.absmod.item.BladeRoute.DARK) {
-                sendHeavy.accept(new com.abyssredemption.absmod.network.HeavyIntentPayload(++heavySequence,true,player.getInventory().selected,dimension));
+                BladeKeys.resolveSharedDefault(minecraft);
+                sender.accept(new HeavyIntentPayload(++heavySequence,true,player.getInventory().selected,dimension));
                 heavyRequested=true;
             }
         }
@@ -162,7 +189,7 @@ public final class BladeCombatClient {
                 : tracker.suspend();
         pendingClick = false;
         if (intent != null && dimension != null) {
-            send.accept(new AttackIntentPayload(intent.epoch(), intent.sequence(), intent.held(), intent.slot(), dimension));
+            sender.accept(new AttackIntentPayload(intent.epoch(), intent.sequence(), intent.held(), intent.slot(), dimension));
         }
     }
 }

@@ -22,7 +22,7 @@ import org.joml.Vector3f;
 public final class AbsModNeoForgeClient {
     private final Set<GuardianEncounter> guardians = Collections.newSetFromMap(new IdentityHashMap<>());
     private final MeowSlashEffects effects=new MeowSlashEffects();
-    private final BladeCombatClient combat=new BladeCombatClient();
+    private final BladeCombatClient combat = new BladeCombatClient(PacketDistributor::sendToServer);
     public AbsModNeoForgeClient(IEventBus bus) {
         if (net.neoforged.fml.ModList.get().isLoaded("tacz")) {
             com.abyssredemption.absmod.neoforge.arsenal.PetalBenchScreen.register();
@@ -95,6 +95,9 @@ public final class AbsModNeoForgeClient {
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.ItemTooltipEvent event) ->
                 MasteryVisuals.tooltip(event.getItemStack(), event.getToolTip()));
         NeoForge.EVENT_BUS.addListener(LandmarkTrailClient::onPress);
+        // Resolve the default heavy key before Curios polls its inventory binding in the same phase.
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGHEST,
+                (ClientTickEvent.Post event) -> combat.tick(Minecraft.getInstance()));
         NeoForge.EVENT_BUS.addListener(this::tick);
         // Only track guardians the client actually received. Do not search chunk sections each frame.
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, (EntityJoinLevelEvent event) -> {
@@ -109,7 +112,7 @@ public final class AbsModNeoForgeClient {
         NeoForge.EVENT_BUS.addListener(this::render);
     }
     private void tick(ClientTickEvent.Post event) {
-        var mc=Minecraft.getInstance();combat.tick(mc,p->PacketDistributor.sendToServer(p),p->PacketDistributor.sendToServer(p));effects.tick(mc);
+        effects.tick(Minecraft.getInstance());
     }
     private void render(RenderLevelStageEvent event) {
         if(event.getStage()!=RenderLevelStageEvent.Stage.AFTER_PARTICLES)return;

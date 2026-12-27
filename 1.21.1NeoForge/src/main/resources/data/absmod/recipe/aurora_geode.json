@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "minecraft:amethyst_block"
+    },
+    {
+      "item": "absmod:cherry_crystal"
+    },
+    {
+      "item": "absmod:rose_gold_ingot"
+    },
+    {
+      "item": "absmod:dawn_opal"
+    },
+    {
+      "item": "absmod:ember_silver_ingot"
+    },
+    {
+      "item": "absmod:star_tide_crystal"
+    }
+  ],
+  "result": {
+    "id": "absmod:aurora_geode",
+    "count": 1
+  }
+}

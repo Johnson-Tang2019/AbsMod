@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "absmod:star_tide_crystal"
+    },
+    {
+      "item": "minecraft:string"
+    },
+    {
+      "item": "minecraft:string"
+    },
+    {
+      "item": "minecraft:ender_pearl"
+    },
+    {
+      "item": "absmod:ember_silver_ingot"
+    }
+  ],
+  "result": {
+    "id": "absmod:star_tide_shuttle",
+    "count": 1
+  }
+}

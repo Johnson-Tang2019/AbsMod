@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "absmod:block/deepslate_dawn_opal_ore"
+  }
+}

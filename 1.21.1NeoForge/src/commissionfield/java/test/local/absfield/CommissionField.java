@@ -293,7 +293,7 @@ public final class CommissionField {
     private void run(Minecraft mc, int tick) {
         switch (tick) {
             case 1 -> {
-                for (int i = 1; i <= 128; ++i) {
+                for (int i = 1; i <= 140; ++i) {
                     if (i != 1 && i <= 112) continue;
                     var value = Component.translatable("guide.absmod.page." + i);
                     int count = mc.font.split(value, 114).size();
@@ -419,7 +419,7 @@ public final class CommissionField {
             case 328 -> {
                 check(mc.screen instanceof CommissionScreen, "journal left the board");
                 int completed = 0;
-                for (int page = 0; page < 4; ++page) {
+                for (int page = 0; page < JourneyLog.PAGES.size(); ++page) {
                     for (int row = 0; row < 6; ++row) {
                         var state = menu(mc).stamp(page, row);
                         check(state != JourneyLog.Status.UNAVAILABLE, "missing entry " + page + "," + row);
@@ -432,11 +432,11 @@ public final class CommissionField {
                 }
                 check(completed == 6, "wrong stamp count " + completed);
                 capture(mc, "13-personal");
-                click(mc, 100, 38);
+                click(mc, 77, 38);
             }
             case 337 -> {
                 capture(mc, "14-echoes");
-                click(mc, 186, 36);
+                click(mc, 123, 36);
             }
             case 346 -> {
                 capture(mc, "15-trials");
@@ -446,7 +446,7 @@ public final class CommissionField {
                 capture(mc, "16-extract");
                 click(mc, 239, 201);
             }
-            case 365 -> click(mc, 249, 37);
+            case 365 -> click(mc, 169, 37);
             case 375 -> {
                 capture(mc, "17-moments");
                 click(mc, 110, 63);

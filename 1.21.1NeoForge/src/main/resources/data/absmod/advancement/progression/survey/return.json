@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/survey/tide",
+  "display": {
+    "icon": {
+      "id": "absmod:star_tide_shuttle"
+    },
+    "title": {
+      "translate": "advancement.absmod.survey.return.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.survey.return.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1639,5 +1639,77 @@
     "Outside the arena, pass any three of the blade, bow, staff and rifle trials. Try three cuts, a distant full draw and a lateral spell combo.",
     "Real hits count without a killing blow. Allies, targets marked for training and foes without AI do not qualify. Play across several encounters.",
     "A team can share FTB tasks, but one player must complete three trials. The rifle is optional. These challenges never gate upgrades."
+  ],
+  "quest.56D0715C11000069.title": "Survey I · The first signal",
+  "quest.56D0715C11000069.quest_desc": [
+    "Combine an amethyst shard, a glass pane, a copper ingot and pink petals in any order to make the Vein Lens.",
+    "In survival or adventure, hold it in your main hand and right-click air to scan 16 blocks. Sneak-use to filter. Follow the direction and elevation, then try again after 5 seconds. Get one signal.",
+    "Try fresh chunks. Placed survey ores are ignored. Legacy Cherry and Rose Gold ores have no origin marker. The other surveys work independently. Start at guide page 129."
+  ],
+  "quest.56D0715C1100006A.title": "Survey II · Daybreak in stone",
+  "quest.56D0715C1100006A.quest_desc": [
+    "Take an iron pickaxe or better into fresh Overworld chunks. Set the lens to Dawn Opal. Look around Y 8.",
+    "Veins start from Y -48 to 64. Cherry groves, meadows and lush caves get extra attempts. Check the actual underground biome.",
+    "Mine natural Dawn Opal Ore in stone or deepslate. Silk Touch counts. Mining a placed block gives no discovery. Save 4 gems for the wayfinder, file, geode and tuning."
+  ],
+  "quest.56D0715C1100006B.title": "Survey III · A light to follow",
+  "quest.56D0715C1100006B.quest_desc": [
+    "Craft a Rose Wayfinder from a compass, a Dawn Opal and pink petals, in any order.",
+    "Leave combat for at least 15 seconds. Find safe, dry, solid ground with two clear blocks. Hold the wayfinder in your main hand, sneak and right-click air.",
+    "Stand and use it to check bearing, distance and height. The pink trail points straight home. Each dimension keeps your last mark. This leaves your spawn unchanged. Disabled in the duel arena."
+  ],
+  "quest.56D0715C1100006C.title": "Survey IV · Silver in the ashes",
+  "quest.56D0715C1100006C.quest_desc": [
+    "Enter fresh Nether chunks. Set the lens to Ember Silver. Use an iron pickaxe or better to mine one natural vein.",
+    "Starts range from Y 12 to 84. Try netherrack around 48. Basalt and blackstone are skipped. Watch for lava and avoid digging straight down.",
+    "A normal pick yields raw metal. Fortune can add more. Silk Touch gives ore. Set aside 6 pieces for the file, one repair, the shuttle, the geode and tuning."
+  ],
+  "quest.56D0715C1100006D.title": "Survey V · The first ingot",
+  "quest.56D0715C1100006D.quest_desc": [
+    "Put Raw Ember Silver or intact Ember Silver Ore above fuel. Each unit yields one ingot. Allow 10 seconds in a furnace or 5 in a blast furnace.",
+    "Take the ingot directly from the output. Hopper collection and item pickup do not count. Reserve two ingots for the file and one more for the first repair."
+  ],
+  "quest.56D0715C1100006E.title": "Survey VI · Field repairs",
+  "quest.56D0715C1100006E.quest_desc": [
+    "Craft an Ember Honing File with 2 Ember Silver Ingots, a stick and a Dawn Opal. Keep another plain ingot in your hotbar or backpack.",
+    "Hold the file in your main hand and a worn tool, player armor piece, real blade, blossom bow or staff offhand. Right-click air for a preview. Release, then sneak-use to pay.",
+    "One ingot restores up to a quarter of maximum durability, even if you only need 1 point. Recall the spirit and collect table inputs first. Spectral blades, guns and elytra are excluded."
+  ],
+  "quest.56D0715C1100006F.title": "Survey VII · Over the void",
+  "quest.56D0715C1100006F.quest_desc": [
+    "Take a diamond pickaxe or better through an End gateway to the outer islands. Filter for Star Tide. Skip the central island.",
+    "Find natural Star Tide Ore in end stone in the End highlands or midlands. Starts range from Y 28 to 70. Mine a block yourself.",
+    "Save 3 crystals for the shuttle, the geode and tuning. Watch your footing. The shuttle cannot catch you in midair."
+  ],
+  "quest.56D0715C11000070.title": "Survey VIII · A thread home",
+  "quest.56D0715C11000070.quest_desc": [
+    "Craft a Star Tide Shuttle with 1 Star Tide Crystal, 2 string, an ender pearl and an Ember Silver Ingot. Bring a second plain ender pearl.",
+    "Make a mark with the wayfinder. Leave combat for at least 15 seconds. Stay in that dimension, over 1 and at most 80 blocks away. Stand still and hold right-click with the shuttle for 3 seconds. Moving, releasing or taking damage interrupts.",
+    "The mark must be loaded and safe. Use the wayfinder to walk closer if needed. Success costs 1 pearl and starts a 60-second cooldown. Disabled in the arena."
+  ],
+  "quest.56D0715C11000071.title": "Aurora I · Dawn below",
+  "quest.56D0715C11000071.quest_desc": [
+    "Craft an Aurora Geode with an amethyst block, Cherry Crystal, Rose Gold Ingot, Dawn Opal, Ember Silver Ingot and Star Tide Crystal. Use the existing recipes or mines for cherry and rose gold.",
+    "Outside the arena, hold the geode in your main hand and one extra Dawn Opal offhand. Sneak-use in air for 180 seconds of Night Vision and Haste I. Normal use only checks progress.",
+    "Use survival or adventure. An existing effect in the pair protects the material. Wait until both expire before reuse. Colors share a 5-second cooldown."
+  ],
+  "quest.56D0715C11000072.title": "Aurora II · Embers and tides",
+  "quest.56D0715C11000072.quest_desc": [
+    "Craft an Aurora Geode as shown on guide page 137. Hold 1 Ember Silver Ingot offhand. Smelt raw metal first.",
+    "Hold the geode in your main hand and sneak-use in air outside the arena for 180 seconds of Fire Resistance and Water Breathing. Try a lava shore or flooded cavern.",
+    "Wait out the shared 5-second cooldown. If either effect is already present, both your effects and the ingot are kept."
+  ],
+  "quest.56D0715C11000073.title": "Aurora III · A step on starlight",
+  "quest.56D0715C11000073.quest_desc": [
+    "Use the geode recipe on guide page 137. Hold it in your main hand with an extra Star Tide Crystal offhand.",
+    "Sneak-use in air outside the arena for 180 seconds of Slow Falling and Jump Boost I. Wait for existing effects to expire. Colors share a 5-second cooldown.",
+    "Useful for gullies and cliffs. Slow Falling cannot save you from the void. You can tune outside the End."
+  ],
+  "quest.56D0715C11000074.title": "Aurora finale · Three colors",
+  "quest.56D0715C11000074.quest_desc": [
+    "Right-click with the geode to check missing colors. In survival or adventure, place a Dawn Opal, Ember Silver Ingot and Star Tide Crystal offhand in turn. Sneak-use for each color. Each success consumes 1 material.",
+    "Complete all three personally in any order. Wait 5 seconds between colors. You can switch geodes, days and dimensions. Effects need not overlap. No other boss mod, gun or teammate required.",
+    "Use the guide with paper offhand. Open My journal and check Ores and Tides. FTB team checks and your own stamps are tracked separately. No duplicate payouts.",
+    "For all five tools and one use of each plan for 4 opals, 6 silver ingots, 3 star crystals and 2 pearls. Add 2 pink petals, 2 string and one each of amethyst shard, glass pane, copper ingot, compass, stick, amethyst block, Cherry Crystal and Rose Gold Ingot."
   ]
 }

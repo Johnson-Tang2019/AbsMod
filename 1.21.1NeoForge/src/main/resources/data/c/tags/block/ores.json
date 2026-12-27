@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "#c:ores/dawn_opal",
+    "#c:ores/ember_silver",
+    "#c:ores/star_tide"
+  ]
+}

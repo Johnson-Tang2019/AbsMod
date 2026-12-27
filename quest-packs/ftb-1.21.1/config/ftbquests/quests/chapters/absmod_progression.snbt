@@ -4036,6 +4036,282 @@
       ],
       "rewards": [],
       "optional": true
+    },
+    {
+      "id": "56D0715C11000069",
+      "x": -18,
+      "y": 10,
+      "icon": {
+        "id": "absmod:vein_lens",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C22000069",
+          "type": "advancement",
+          "advancement": "absmod:progression/survey/signal",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:vein_lens",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C1100006A",
+      "x": -16,
+      "y": 10,
+      "icon": {
+        "id": "absmod:dawn_opal",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C2200006A",
+          "type": "advancement",
+          "advancement": "absmod:progression/survey/opal",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:dawn_opal",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C1100006B",
+      "x": -14,
+      "y": 10,
+      "icon": {
+        "id": "absmod:rose_wayfinder",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C2200006B",
+          "type": "advancement",
+          "advancement": "absmod:progression/survey/mark",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:rose_wayfinder",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C1100006C",
+      "x": -12,
+      "y": 10,
+      "icon": {
+        "id": "absmod:raw_ember_silver",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C2200006C",
+          "type": "advancement",
+          "advancement": "absmod:progression/survey/silver",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:raw_ember_silver",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C1100006D",
+      "x": -10,
+      "y": 10,
+      "icon": {
+        "id": "absmod:ember_silver_ingot",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C2200006D",
+          "type": "advancement",
+          "advancement": "absmod:progression/survey/smelt",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:ember_silver_ingot",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C1100006E",
+      "x": -8,
+      "y": 10,
+      "icon": {
+        "id": "absmod:ember_honing_file",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C2200006E",
+          "type": "advancement",
+          "advancement": "absmod:progression/survey/hone",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:ember_honing_file",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C1100006F",
+      "x": -18,
+      "y": 12,
+      "icon": {
+        "id": "absmod:star_tide_crystal",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C2200006F",
+          "type": "advancement",
+          "advancement": "absmod:progression/survey/tide",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:star_tide_crystal",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C11000070",
+      "x": -16,
+      "y": 12,
+      "icon": {
+        "id": "absmod:star_tide_shuttle",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C22000070",
+          "type": "advancement",
+          "advancement": "absmod:progression/survey/return",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:star_tide_shuttle",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C11000071",
+      "x": -14,
+      "y": 12,
+      "icon": {
+        "id": "absmod:dawn_opal_ore",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C22000071",
+          "type": "advancement",
+          "advancement": "absmod:progression/survey/dawn",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:dawn_opal_ore",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C11000072",
+      "x": -12,
+      "y": 12,
+      "icon": {
+        "id": "absmod:ember_silver_ore",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C22000072",
+          "type": "advancement",
+          "advancement": "absmod:progression/survey/ember",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:ember_silver_ore",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C11000073",
+      "x": -10,
+      "y": 12,
+      "icon": {
+        "id": "absmod:star_tide_ore",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C22000073",
+          "type": "advancement",
+          "advancement": "absmod:progression/survey/star",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:star_tide_ore",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C11000074",
+      "x": -8,
+      "y": 12,
+      "icon": {
+        "id": "absmod:aurora_geode",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C22000074",
+          "type": "advancement",
+          "advancement": "absmod:progression/survey/aurora",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:aurora_geode",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
     }
   ]
 }

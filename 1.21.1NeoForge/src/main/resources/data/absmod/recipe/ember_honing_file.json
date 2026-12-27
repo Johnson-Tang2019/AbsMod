@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "absmod:ember_silver_ingot"
+    },
+    {
+      "item": "absmod:ember_silver_ingot"
+    },
+    {
+      "item": "minecraft:stick"
+    },
+    {
+      "item": "absmod:dawn_opal"
+    }
+  ],
+  "result": {
+    "id": "absmod:ember_honing_file",
+    "count": 1
+  }
+}

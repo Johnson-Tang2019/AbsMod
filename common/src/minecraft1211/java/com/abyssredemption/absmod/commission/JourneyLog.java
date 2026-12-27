@@ -48,7 +48,19 @@ public final class JourneyLog {
                     row("outings/first", "absmod:gentle_brush", 123),
                     row("outings/album", "absmod:cat_nest", 124),
                     row("echoes/complete", "echo_shard", 120),
-                    row("technique/complete", "pink_petals", 125)));
+                    row("technique/complete", "pink_petals", 125)),
+            List.of(row("survey/signal", "absmod:vein_lens", 129),
+                    row("survey/opal", "absmod:dawn_opal", 130),
+                    row("survey/mark", "absmod:rose_wayfinder", 131),
+                    row("survey/silver", "absmod:raw_ember_silver", 132),
+                    row("survey/smelt", "absmod:ember_silver_ingot", 133),
+                    row("survey/hone", "absmod:ember_honing_file", 134)),
+            List.of(row("survey/tide", "absmod:star_tide_crystal", 135),
+                    row("survey/return", "absmod:star_tide_shuttle", 136),
+                    row("survey/dawn", "absmod:dawn_opal_ore", 137),
+                    row("survey/ember", "absmod:ember_silver_ore", 138),
+                    row("survey/star", "absmod:star_tide_ore", 139),
+                    row("survey/aurora", "absmod:aurora_geode", 140)));
 
     // Six two-bit states fit in a signed menu short. Never fabricate a missing advancement as unearned.
     static int snapshot(ServerPlayer player, int page) {

@@ -1,5 +1,7 @@
 # Ab's Mod 文档入口
 
+[0.20.0 矿石与持刀](../art/validation/0.20/README.md) · [三界矿脉与合成](ORE_SURVEY.md) · [寻脉镜](VEIN_LENS.md) · [归针和星潮梭](WAYPOINTS.md) · [砺锉](EMBER_HONING_FILE.md) · [晶洞](AURORA_GEODE.md) · [个人足迹通知](JOURNEY_EVENTS.md) · [持刀姿势](BLADE_STANCE.md) · [动作回放](BLADE_REPLAY.md)
+
 [0.19.0 玩法和实拍](../art/validation/0.19/README.md) · [手册检索与收藏](GUIDE_INDEX.md) · [委托和个人足迹](COMMISSIONS.md) · [多阶备料](UPGRADE_PLANNER.md) · [战意和接手](COMBAT_FEEDBACK.md) · [花径四试](TECHNIQUE_TRIALS.md) · [六境回响](LANDMARK_ECHOES.md) · [远足](CAT_OUTINGS.md) · [茶后手谈](TEA_KEEPSAKES.md)
 
 [0.18.3 · 跨维度换刀](BLADE_FIELD.md#0183-跨维度换刀) · [0.18.2 · 第一次研磨与光影实拍](../art/validation/0.18/tempering-182.mp4) · [两行提示和重击读条](BLADE_FIELD.md#0182-战斗状态条) · [更新任务包](FTB_1211.md) · [构建复核](PORT_1211.md)

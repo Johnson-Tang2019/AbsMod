@@ -4,10 +4,12 @@ import com.abyssredemption.absmod.client.animation.BladeMotionPlayer;
 import com.abyssredemption.absmod.client.animation.BladeMotionPreset;
 import com.abyssredemption.absmod.client.animation.BladePoseState;
 import com.abyssredemption.absmod.client.animation.BladeThirdPerson;
+import java.util.UUID;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -18,12 +20,16 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class BladePlayerPoseMixin implements BladePoseState {
     @Unique private BladeMotionPreset.Pose absmod$pose;
     @Unique private int absmod$owner;
+    @Unique private UUID absmod$identity;
+    @Unique private HumanoidArm absmod$hand;
+    @Unique private Item absmod$item;
     @Unique private long absmod$generation;
 
     @Override
     public BladeMotionPreset.Pose absmod$bladePose(Player player) {
-        return absmod$owner == player.getId() && absmod$generation == BladeMotionPlayer.generation()
-                ? absmod$pose : null;
+        return absmod$pose != null && absmod$owner == player.getId() && player.getUUID().equals(absmod$identity)
+                && absmod$hand == player.getMainArm() && player.getMainHandItem().is(absmod$item)
+                && absmod$generation == BladeMotionPlayer.generation() ? absmod$pose : null;
     }
 
     @Inject(method = "setupAnim", at = @At("TAIL"))
@@ -31,13 +37,16 @@ public abstract class BladePlayerPoseMixin implements BladePoseState {
                                 CallbackInfo ci) {
         absmod$pose = null;
         if (!(entity instanceof Player player)) return;
-        var pose = BladeMotionPlayer.pose(player, age - player.tickCount);
+        var pose = BladeThirdPerson.resolve(player, age);
         if (pose == null) return;
         absmod$owner = player.getId();
+        absmod$identity = player.getUUID();
+        absmod$hand = player.getMainArm();
+        absmod$item = player.getMainHandItem().getItem();
         absmod$generation = BladeMotionPlayer.generation();
         absmod$pose = pose;
         var model = (PlayerModel<?>)(Object)this;
-        BladeThirdPerson.apply(model, pose, player.getMainArm() == HumanoidArm.LEFT);
+        BladeThirdPerson.apply(model, pose, absmod$hand == HumanoidArm.LEFT, player.getOffhandItem().isEmpty());
         model.leftSleeve.copyFrom(model.leftArm);
         model.rightSleeve.copyFrom(model.rightArm);
         model.jacket.copyFrom(model.body);

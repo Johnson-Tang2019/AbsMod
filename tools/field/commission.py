@@ -32,7 +32,7 @@ def verify(base: Path, jar: Path | None):
         check(team["task_progress"].get(task) == 1, name)
         for key in (task, quest):
             check(0 < team["started"].get(key, 0) <= team["completed"].get(key, 0), key)
-    print("BOARD_SAVED", base.name, "orders=18 ftb=6 stamps=6/24 views=20")
+    print("BOARD_SAVED", base.name, "orders=18 ftb=6 stamps=6/36 views=20")
 
 
 def main():

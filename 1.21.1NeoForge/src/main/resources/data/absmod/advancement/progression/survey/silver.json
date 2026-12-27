@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/survey/opal",
+  "display": {
+    "icon": {
+      "id": "absmod:raw_ember_silver"
+    },
+    "title": {
+      "translate": "advancement.absmod.survey.silver.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.survey.silver.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

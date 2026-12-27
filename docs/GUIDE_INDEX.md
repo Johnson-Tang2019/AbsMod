@@ -36,4 +36,4 @@ python -B -X utf8 tools/field/index.py --jar "<候选 JAR 路径>" --lang zh_cn 
 python -B -X utf8 tools/field/index.py --jar "<候选 JAR 路径>" --lang en_us
 ```
 
-夹具位于 `1.21.1NeoForge/src/indexfield`。在 `build/season19/index/<编号>` 内检查 `qa.log` 及 `screenshots`。测试应从 128 页正文开始，对照新增页的行数、标题与正文检索、越界输入、手动恢复、收藏、原版翻页、四本书的点击跳转及纸张委托入口。客户端退出后还要核对 `config/absmod-guide.json` 只记录第 128 页及收藏的第 117 页。实际运行情况见[开发状态](STATUS.md)。
+夹具位于 `1.21.1NeoForge/src/indexfield`。在 `build/season19/index/<编号>` 内检查 `qa.log` 及 `screenshots`。0.20 测试应从 140 页正文开始，对照新增页的行数、标题与正文检索、越界输入、手动恢复、收藏、原版翻页、四本书的点击跳转及纸张委托入口。客户端退出后还要核对 `config/absmod-guide.json` 只记录第 140 页及收藏的第 117 页。实际运行情况见[开发状态](STATUS.md)。
