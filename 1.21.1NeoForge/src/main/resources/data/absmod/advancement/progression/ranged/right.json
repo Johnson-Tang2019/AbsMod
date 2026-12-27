@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/ranged/left",
+  "display": {
+    "icon": {
+      "id": "minecraft:amethyst_shard"
+    },
+    "title": {
+      "translate": "advancement.absmod.ranged.right.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.ranged.right.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

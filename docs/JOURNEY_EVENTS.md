@@ -1,5 +1,9 @@
 # 个人足迹达成通知
 
+## 0.36 · 弓杖
+
+第 16 签、第 197–202 页，`ranged/{middle,close_in,all_ranges,left,right,reverse}`。与[原四试](TECHNIQUE_TRIALS.md)共用真实命中入口。会话结束只保留个人进度和原成绩，临时横移方向不写存档。[观风与折枝](RANGED_PRACTICE.md)
+
 ## 0.35 · 以六境藏卷串联地标和独战
 
 第 15 签新增 `treasure/{riddle,trace,attune,clear,volumes,all}`，191–196 页。原址按模板旋转核对，不触碰共用战利品。最后一击等待九守独战结果和原武器的战意都已确认。[判定与记录](TREASURE_HUNT.md)

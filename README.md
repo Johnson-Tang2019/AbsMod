@@ -2,7 +2,15 @@
 
 English | [简体中文](README.zh-CN.md)
 
-**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 196 pages plus five journals for guardians (33 pages), landmarks (15), expeditions (22), patrols (6) and trial scores (8). The optional FTB pack contains 289 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
+**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 202 pages plus five journals for guardians (33 pages), landmarks (15), expeditions (22), patrols (6) and trial scores (8). The optional FTB pack contains 295 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
+
+## 0.36.0 · Read the wind and reverse your sidestep
+
+On a full bow draw, hit a hostile mob at each of three ranges within 30 seconds. Near is under 12 blocks, middle starts at 12 and far starts at 24. Try a far shot followed by a near shot within 12 seconds.
+
+With a staff, hit directly, step three blocks to one side, and land a second direct hit within four seconds. Repeat to the other side with **two new casts**. The on-screen marks use only your confirmed hits. A tier I bow and staff are enough.
+
+[Practice rules](docs/RANGED_PRACTICE.md) · [Gameplay](art/validation/0.36/README.md) · Handbook pages 197–202
 
 ## 0.35.0 · Six Lost Leaves
 

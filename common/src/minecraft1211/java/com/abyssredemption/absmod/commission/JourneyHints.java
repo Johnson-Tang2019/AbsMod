@@ -77,6 +77,8 @@ public final class JourneyHints {
                     "picnic.album" -> PicnicHints.hint(player, entry.key());
             case "treasure.riddle", "treasure.trace", "treasure.attune", "treasure.clear",
                     "treasure.volumes", "treasure.all" -> TreasureHints.hint(player, entry.key());
+            case "ranged.middle", "ranged.close_in", "ranged.all_ranges", "ranged.left",
+                    "ranged.right", "ranged.reverse" -> RangedHints.hint(player, entry.key());
             case "listening_guard.ready", "listening_guard.deflect", "listening_guard.answer",
                     "listening_guard.night", "listening_guard.sidestep", "listening_guard.steadfast" ->
                     GuardHints.hint(player, entry.key());

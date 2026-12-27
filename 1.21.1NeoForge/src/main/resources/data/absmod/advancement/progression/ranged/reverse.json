@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/ranged/left",
+  "display": {
+    "icon": {
+      "id": "minecraft:pink_petals"
+    },
+    "title": {
+      "translate": "advancement.absmod.ranged.reverse.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.ranged.reverse.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -16,7 +16,8 @@ STEPS = ORIGINAL + "93 94 95 96 97 98".split()
 LISTENING_GUARD = STEPS + "99 9A 9B 9C 9D 9E".split()
 ALBUM = LISTENING_GUARD + "9F A0 A1 A2 A3 A4".split()
 PICNIC = ["16"] + ALBUM
-IDS = PICNIC + "A5 A6 A7 A8 A9 AA".split()
+TREASURE = PICNIC + "A5 A6 A7 A8 A9 AA".split()
+IDS = TREASURE + "AB AC AD AE AF B0".split()
 BASE = run.ROOT / "build/field/quest-visual"
 QUESTS = run.ROOT / "quest-packs/ftb-1.21.1/config/ftbquests/quests"
 
@@ -86,7 +87,8 @@ def verify_progress(root):
     check(not any(key.startswith(("absmod:progression/field_temper/", "absmod:progression/tempering/",
                                    "absmod:progression/mineral_step/", "absmod:progression/listening_guard/",
                                    "absmod:progression/picnic/",
-                                   "absmod:progression/treasure/"))
+                                   "absmod:progression/treasure/",
+                                   "absmod:progression/ranged/"))
                   for key in read_table(flags)), "Triggered gameplay advancement")
     team, = (world / "ftbquests").glob("*.snbt")
     data = read_table(team)
@@ -109,6 +111,8 @@ def verify(root, jar, original, *, reviewing):
         ids = ALBUM
     if reviewing and installed.name.startswith("absmod-neoforge-0.34."):
         ids = PICNIC
+    if reviewing and installed.name.startswith("absmod-neoforge-0.35."):
+        ids = TREASURE
     locale, = re.findall(r"(?m)^lang:(en_us|zh_cn)$", run.read(root / "options.txt"))
     lang, sha = verify_pack(root, original, locale)
     verify_text(run.read(root / "qa.log"), lang, locale, ids)

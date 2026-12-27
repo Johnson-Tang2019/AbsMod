@@ -21,5 +21,7 @@ public final class ClientPayloadBridge {
     public static java.util.function.Consumer<FinisherPayload> finish = payload -> {};
     public static java.util.function.Consumer<BladeReleasePayload> release = payload -> {};
     public static java.util.function.Consumer<BladeWindupPayload> windup = payload -> {};
+    public static java.util.function.BiConsumer<RangedPracticePayload, net.minecraft.network.Connection> rangedPractice =
+            (payload, connection) -> {};
     private ClientPayloadBridge() {}
 }

@@ -23,13 +23,13 @@ final class PinUi {
     private final Set<Integer> actions = new HashSet<>();
 
     static void checkLayout() {
-        check(JourneyLog.PAGES.size() == 15 && JourneyLog.PAGES.stream().allMatch(tab -> tab.size() == 6)
+        check(JourneyLog.PAGES.size() == 16 && JourneyLog.PAGES.stream().allMatch(tab -> tab.size() == 6)
                 && entry(SIGNAL).page() == 129 && entry(DRAW).page() == 141
                 && pin(SIGNAL).equals("absmod:progression/survey/signal")
                 && pin(OPAL).equals("absmod:progression/survey/opal")
                 && pin(DRAW).equals("absmod:progression/practice/draw"), "Missing journal targets");
-        for (int i = 1; i <= 196; ++i) label("guide.absmod.page." + i);
-        System.out.println("PIN_LAYOUT pages=196 stamps=90");
+        for (int i = 1; i <= 202; ++i) label("guide.absmod.page." + i);
+        System.out.println("PIN_LAYOUT pages=202 stamps=96");
     }
 
     private static Object field(Object object, String name) {
@@ -70,7 +70,7 @@ final class PinUi {
         }
         if (mc.screen instanceof CommissionScreen screen) {
             var menu = screen.getMenu();
-            for (int i = 0; i < 90; ++i)
+            for (int i = 0; i < 96; ++i)
                 check(menu.pinned(i / 6, i % 6) == (i == expected), "Wrong client pin " + i);
         }
     }

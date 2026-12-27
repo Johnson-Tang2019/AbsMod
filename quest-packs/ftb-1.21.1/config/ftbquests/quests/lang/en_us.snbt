@@ -2133,5 +2133,41 @@
     "Finish the second page of every book. Even if two pages share a guardian, each needs a new seal and solo win. Bring a Cherry Crystal and the offering for each ritual.",
     "No rare collectible is required. Chests never refill. Revisit old stories and notes without switching the active puzzle.",
     "Your record is personal. Read Epilogue after all six pages. See p. 196."
+  ],
+  "quest.56D0715C110000AB.title": "Wind · A Steady Draw",
+  "quest.56D0715C110000AB.quest_desc": [
+    "Use Survival or Adventure outside the arena. Craft a Blossom Bow with a bow, cherry planks, pink petals and an amethyst shard. Bring arrows.",
+    "Aim at a hostile mob about 16 blocks away. Release at the full-draw marks.",
+    "Hit at 12 to under 24 horizontal blocks. Range uses your launch point and the foe at impact. No kill or temper required. See p. 197."
+  ],
+  "quest.56D0715C110000AC.title": "Wind · Closing In",
+  "quest.56D0715C110000AC.quest_desc": [
+    "Bring a Blossom Bow and at least two arrows. Find a far and a near foe.",
+    "Hit at 24+ horizontal blocks. Within 12s of that hit, land a new hit under 12 blocks. Fully draw both shots. Switch targets if helpful.",
+    "Move before releasing. A piercing arrow counts only once. Teleports, containers and dimension changes interrupt the run. See p. 198."
+  ],
+  "quest.56D0715C110000AD.title": "Wind · All Three Ranges",
+  "quest.56D0715C110000AD.quest_desc": [
+    "Bring a Blossom Bow and arrows. Find open ground. The first full-draw hit starts 30s.",
+    "Hit foes in all three horizontal bands, in any order. Near is under 12, middle is 12 to under 24, far is 24+. Switch targets as needed.",
+    "Repeats add no time. The next hit after expiry starts over. Target blocks do not count. See p. 199."
+  ],
+  "quest.56D0715C110000AE.title": "Fold · Leftward Fold",
+  "quest.56D0715C110000AE.quest_desc": [
+    "Craft a Blossom Staff with a stick, cherry planks, pink petals and an amethyst shard. Play Survival or Adventure outside the arena.",
+    "Directly hit a hostile mob. Move at least 3 blocks left relative to that first cast. Land a second direct hit within 4s.",
+    "You can change targets. Turning in place and splash do not count. See p. 200."
+  ],
+  "quest.56D0715C110000AF.title": "Fold · Rightward Fold",
+  "quest.56D0715C110000AF.quest_desc": [
+    "Hold a Blossom Staff. Leave four clear blocks on your right. Land a direct hit.",
+    "Move at least 3 blocks right relative to your first cast. Hit directly again within 4s. Walking forward or turning in place will not do it.",
+    "An early hit resets the starting point. Avoid walls. No kill required. See p. 201."
+  ],
+  "quest.56D0715C110000B0.title": "Fold · There and Back",
+  "quest.56D0715C110000B0.quest_desc": [
+    "Use a Blossom Staff. Complete either fold. Start the next pair with a fresh direct hit.",
+    "Move at least 3 blocks toward the opposite side of the new facing. Finish each pair within 4s, and the second within 10s of the first finish.",
+    "Four direct hits are needed. Repeating one side sets it as the new starting side. See p. 202."
   ]
 }

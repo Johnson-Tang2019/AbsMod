@@ -102,6 +102,14 @@ final class TreasureRoute {
     }
 
     private void page(String name, String title, String status) {
+        // Rendering can outpace the integrated server. Wait for its page, never send another click.
+        run.until("receive " + name, mc -> {
+            var rows = panel(mc).getTitle().getSiblings();
+            return rows.size() >= 3 && rows.get(1).getContents() instanceof TranslatableContents text
+                    && text.getKey().equals("treasure.absmod." + status)
+                    && (title == null || rows.get(0).getContents() instanceof TranslatableContents head
+                            && head.getKey().equals("treasure.absmod." + title));
+        });
         run.act("read " + name, 1, mc -> {
             var data = panel(mc).getTitle();
             var parts = data.getSiblings();

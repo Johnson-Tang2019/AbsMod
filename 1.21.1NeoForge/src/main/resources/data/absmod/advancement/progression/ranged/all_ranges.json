@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/ranged/middle",
+  "display": {
+    "icon": {
+      "id": "minecraft:target"
+    },
+    "title": {
+      "translate": "advancement.absmod.ranged.all_ranges.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.ranged.all_ranges.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

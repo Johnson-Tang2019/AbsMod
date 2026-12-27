@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/root",
+  "display": {
+    "icon": {
+      "id": "absmod:blossom_staff"
+    },
+    "title": {
+      "translate": "advancement.absmod.ranged.left.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.ranged.left.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

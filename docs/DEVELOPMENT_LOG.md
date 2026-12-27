@@ -607,3 +607,9 @@ python -B -X utf8 tools/check_handoff.py --instance "D:/Program Files/PCL2/.mine
 - **改动**　`FieldGuideItem`、`TreasureJournal`、`JournalPanel`、`TreasureJournalPanel`、`TreasureHints`、`JourneyLog`、`TreasureHunt`、`TreasureRules`、`TreasureLedger`、`TreasureLeaf` 和原 `LandmarkPiece`、`GuardianEncounter`、`MasteryCombat` 的单次结算。手册 191–196、双语、六枚个人进度与 FTB A5–AA。开发章节备份 `build/season31/workshop-base-35`。
 - **验收**　`tools/field/treasure.py`、`treasurefield`、`treasureseedfield` 的旧母本 0.33.0 `1798386574427`，中文 `1798387832537`、英文 `1798388114392`。均启动两次并复查。个人总计 6 场、6 胜、30 战意，后记重读无新增。英文只实战第一站。这是受控测量。[全表及复查方法](TREASURE_FIELD.md)。
 - **复测**　`793e61a85e045cabf819439997dc70fbfd3f68a096d4e37b439fda2c0f571698`。720 种顺序与 48 种三站顺序通过规则检查。主章 289 项，4,933 张图未变。任务更新、双语、工作坊、独服和发行复建通过。未替换正式实例。英文短句拟明确手册配樱晶查祭坛，实际召唤仍是主手樱晶，副手祭品。
+
+### RANGE-36 / RECOVER-36 · 三段满弦与折步
+
+- **改动**　`TechniqueTrials`、`RangedPractice`、`RangedRules`、`RangedTeleportAccessor`、`RangedPracticePayload`、`RangedPracticeHud`、`RangedPracticeEvents`、`JourneyLog`、`JourneyHints`、`RangedHints` 和两端入口。手册 197–202，六枚个人进度与 FTB AB–B0，双语共鸣与旅程指引。开发章节备份 `build/season31/workshop-base-36`。
+- **问题与处置**　`rangedfield` 双语实测发现聊天栏遮挡、反向反馈和英文距离被截，分两轮修正。英文藏卷夹具等待服务端页面。`commissionresumefield` 复制首次齐三类时 FTB 尚差一项的原档 `1798388704820`，重开 `1798389345203` 从四补到五，报酬不增。`commission.py` 依据服务端推进时间复核。
+- **复测**　`tools/field/ranged.py` 候选 c 已启动游戏，`1798389719220` 与 `1798389719173` 各首轮、冷启和独立复验。[分次结果与脚本](RANGED_FIELD.md)。`0d7d6e56bc1782787e8cb64ff9b59898a438aeb02fe073273bd8f6a606a29943`。游戏内核对工作坊，独服、根构建、复建和交接检查通过。未替换玩家存档与正式实例。

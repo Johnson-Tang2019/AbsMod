@@ -35,14 +35,14 @@ import net.minecraft.world.phys.Vec3;
 /** Four optional personal challenges. Only the original accepted hits feed these short-lived attempts. */
 public final class TechniqueTrials {
     private static final int CUT_WINDOW = 60;
-    private static final int RANGE = 24;
-    private static final int STEP_WINDOW = 80;
-    private static final int STEP = 3;
+    private static final int RANGE = RangedRules.FAR;
+    private static final int STEP_WINDOW = RangedRules.FOLD_WINDOW;
+    private static final int STEP = RangedRules.STEP;
     private static final int BURST_WINDOW = 20;
     private static final int BULLETS = 4;
     private static final int MAX_SHOTS = 256;
     // The longest diagonal between two valid horizontal world positions is below 85 million blocks.
-    private static final int MAX_DISTANCE = 85_000_000;
+    private static final int MAX_DISTANCE = RangedRules.MAX_DISTANCE;
     private static final Map<Role, ResourceLocation> TRIALS = new EnumMap<>(Role.class);
     private static final Map<ServerPlayer, Attempt> ATTEMPTS = new WeakHashMap<>();
 
@@ -81,12 +81,19 @@ public final class TechniqueTrials {
         return attempt;
     }
 
-    private record Shot(WeakReference<Projectile> projectile, Role role, UUID weapon, Vec3 launch) {}
-    private record Step(long tick, Vec3 start, Vec3 forward) {}
+    private record Shot(WeakReference<Projectile> projectile, Role role, UUID weapon, Vec3 launch,
+                        RangedPractice.Release practice) {}
+    record Step(long tick, Vec3 start, Vec3 forward) {
+        double side(Vec3 position) {
+            var move = position.subtract(start);
+            return RangedRules.side(move.x, move.z, forward.x, forward.z);
+        }
+    }
 
     public static void clear(ServerPlayer player) {
         ATTEMPTS.remove(player);
         TechniqueRecords.clear(player);
+        RangedPractice.forget(player);
     }
 
     static boolean participant(ServerPlayer player) {
@@ -179,17 +186,19 @@ public final class TechniqueTrials {
         var prior = attempt.step;
         long now = player.level().getGameTime();
         if (prior != null && now > prior.tick && now - prior.tick <= STEP_WINDOW) {
-            var move = player.position().subtract(prior.start);
-            double side = Math.abs(move.x * prior.forward.z - move.z * prior.forward.x);
+            double signed = prior.side(player.position());
+            double side = Math.abs(signed);
             if (side >= STEP) {
                 attempt.step = null;
                 finish(player, Role.STAFF, (int) side);
+                RangedPractice.folded(player, prior, signed);
                 return;
             }
         }
         // Project displacement onto the first cast's horizontal right axis. Turning in place cannot supply a step.
         var look = player.getLookAngle();
         attempt.step = new Step(now, player.position(), new Vec3(look.x, 0, look.z).normalize());
+        RangedPractice.anchor(player, attempt.step);
     }
 
     /** Reuse the server's verified shooter and weapon identity. Nothing is written to the weapon or world. */
@@ -207,7 +216,8 @@ public final class TechniqueTrials {
             attempt.gun = weapon;
         }
         if (attempt.shots.size() >= MAX_SHOTS) attempt.shots.pollFirstEntry();
-        attempt.shots.put(id, new Shot(new WeakReference<>(projectile), role, weapon, player.position()));
+        attempt.shots.put(id, new Shot(new WeakReference<>(projectile), role, weapon, player.position(),
+                role == Role.BOW ? RangedPractice.released(player) : null));
     }
 
     public static void impact(ServerPlayer player, Projectile projectile, LivingEntity enemy, Role role) {
@@ -221,6 +231,7 @@ public final class TechniqueTrials {
         if (role == Role.BOW) {
             double range = enemy.position().subtract(shot.launch).horizontalDistance();
             if (range >= RANGE) finish(player, role, (int) range);
+            RangedPractice.hit(player, shot.practice(), range);
             return;
         }
         if (role != Role.GUN || !shot.weapon.equals(attempt.gun)) return;

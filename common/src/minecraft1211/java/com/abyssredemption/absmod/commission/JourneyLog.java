@@ -114,7 +114,13 @@ public final class JourneyLog {
                     row("treasure/attune", "absmod:dawn_opal", 193),
                     row("treasure/clear", "absmod:meow_blade", 194),
                     row("treasure/volumes", "minecraft:book", 195),
-                    row("treasure/all", "minecraft:writable_book", 196)));
+                    row("treasure/all", "minecraft:writable_book", 196)),
+            List.of(row("ranged/middle", "absmod:blossom_bow", 197),
+                    row("ranged/close_in", "minecraft:arrow", 198),
+                    row("ranged/all_ranges", "minecraft:target", 199),
+                    row("ranged/left", "absmod:blossom_staff", 200),
+                    row("ranged/right", "minecraft:amethyst_shard", 201),
+                    row("ranged/reverse", "minecraft:pink_petals", 202)));
 
     /** Personal entries occupy the back of the guide, including any newly appended chapter. */
     public static final int LAST_GUIDE_PAGE = PAGES.stream()

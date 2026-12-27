@@ -5563,6 +5563,144 @@
       ],
       "rewards": [],
       "optional": true
+    },
+    {
+      "id": "56D0715C110000AB",
+      "x": -18,
+      "y": 32,
+      "icon": {
+        "id": "absmod:blossom_bow",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000AB",
+          "type": "advancement",
+          "advancement": "absmod:progression/ranged/middle",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:blossom_bow",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000AC",
+      "x": -16,
+      "y": 32,
+      "icon": {
+        "id": "minecraft:arrow",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000AC",
+          "type": "advancement",
+          "advancement": "absmod:progression/ranged/close_in",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:arrow",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000AD",
+      "x": -14,
+      "y": 32,
+      "icon": {
+        "id": "minecraft:target",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000AD",
+          "type": "advancement",
+          "advancement": "absmod:progression/ranged/all_ranges",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:target",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000AE",
+      "x": -12,
+      "y": 32,
+      "icon": {
+        "id": "absmod:blossom_staff",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000AE",
+          "type": "advancement",
+          "advancement": "absmod:progression/ranged/left",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:blossom_staff",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000AF",
+      "x": -10,
+      "y": 32,
+      "icon": {
+        "id": "minecraft:amethyst_shard",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000AF",
+          "type": "advancement",
+          "advancement": "absmod:progression/ranged/right",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:amethyst_shard",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000B0",
+      "x": -8,
+      "y": 32,
+      "icon": {
+        "id": "minecraft:pink_petals",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000B0",
+          "type": "advancement",
+          "advancement": "absmod:progression/ranged/reverse",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:pink_petals",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
     }
   ]
 }

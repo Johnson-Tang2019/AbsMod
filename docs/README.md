@@ -1,5 +1,7 @@
 # Ab's Mod 文档入口
 
+[观风与折枝](RANGED_PRACTICE.md) · [直击、穿透与反向测试](RANGED_FIELD.md) · [游戏原图](../art/validation/0.36/README.md)
+
 [六境藏卷](TREASURE_HUNT.md) · [旧档与六场独战](TREASURE_FIELD.md) · [实拍](../art/validation/0.35/README.md)
 
 [持刀校准](BLADE_CALIBRATION.md) · [校准与光影测试](BLADE_CALIBRATION_FIELD.md) · [第一人称实录](../art/validation/0.34/README.md)
