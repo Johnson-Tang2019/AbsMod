@@ -1,5 +1,7 @@
 # Ab's Mod 文档入口
 
+[0.23.0 随行目标](JOURNEY_HINTS.md) · [双语实测](JOURNEY_PIN_FIELD.md)
+
 [0.22.0 行前核对](BOSS_PREFLIGHT.md) · [独战复盘](SOLO_REVIEW.md) · [九守单人全程](NINE_REVIEW_FIELD.md) · [图鉴实测](PREFLIGHT_FIELD.md)
 
 [0.21.0 演武三课](BLADE_PRACTICE.md) · [三界采样](SURVEY_TREKS.md) · [边界测试](TREK_FIELD.md) · [自然矿道](TREK_NATURAL.md) · [提灯光影](ORE_LANTERN_FIELD.md)

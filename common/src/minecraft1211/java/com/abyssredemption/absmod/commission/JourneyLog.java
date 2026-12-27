@@ -74,14 +74,22 @@ public final class JourneyLog {
                     row("review/nether", "absmod:ember_phoenix_crest", 151),
                     row("review/end", "absmod:eclipse_drake_crest", 152)));
 
+    static Status status(ServerPlayer player, ResourceLocation id) {
+        var holder = player.server.getAdvancements().get(id);
+        if (holder == null) return Status.UNAVAILABLE;
+        return player.getAdvancements().getOrStartProgress(holder).isDone() ? Status.EARNED : Status.OPEN;
+    }
+
+    static boolean earned(ServerPlayer player, String path) {
+        return status(player, ResourceLocation.fromNamespaceAndPath("absmod", "progression/" + path)) == Status.EARNED;
+    }
+
     // Six two-bit states fit in a signed menu short. Never fabricate a missing advancement as unearned.
     static int snapshot(ServerPlayer player, int page) {
         int result = 0;
         var rows = PAGES.get(page);
         for (int i = 0; i < rows.size(); i++) {
-            var holder = player.server.getAdvancements().get(rows.get(i).advancement());
-            var state = holder == null ? Status.UNAVAILABLE
-                    : player.getAdvancements().getOrStartProgress(holder).isDone() ? Status.EARNED : Status.OPEN;
+            var state = status(player, rows.get(i).advancement());
             result |= state.ordinal() << (i * 2);
         }
         return result;

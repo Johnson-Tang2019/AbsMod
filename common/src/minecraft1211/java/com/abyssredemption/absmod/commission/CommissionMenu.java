@@ -29,7 +29,8 @@ public final class CommissionMenu extends AbstractContainerMenu {
     private static final int RECEIPT = ELIGIBLE + 1;
     private static final int STATUS = RECEIPT + 1;
     private static final int JOURNAL = STATUS + 1;
-    private final SimpleContainerData data = new SimpleContainerData(JOURNAL + JourneyLog.PAGES.size());
+    private static final int PIN = JOURNAL + JourneyLog.PAGES.size();
+    private final SimpleContainerData data = new SimpleContainerData(PIN + 1);
     private int snapshotTick;
     private final Inventory inventory;
 
@@ -72,6 +73,15 @@ public final class CommissionMenu extends AbstractContainerMenu {
         return JourneyLog.status(data.get(JOURNAL + page), row);
     }
 
+    public boolean pinned(int page, int row) {
+        return page >= 0 && page < JourneyLog.PAGES.size() && row >= 0 && row < JourneyLog.PAGES.get(page).size()
+                && data.get(PIN) == page * 6 + row + 1;
+    }
+
+    public int pinAction(int page, int row) {
+        return JourneyPins.action(page, row, pinned(page, row));
+    }
+
     private void readJournal(ServerPlayer player) {
         for (int page = 0; page < JourneyLog.PAGES.size(); page++)
             data.set(JOURNAL + page, JourneyLog.snapshot(player, page));
@@ -107,6 +117,7 @@ public final class CommissionMenu extends AbstractContainerMenu {
         }
         data.set(PROGRESS, Math.min(9999, CommissionLedger.progress(player)));
         data.set(ELIGIBLE, Expedition.eligible(player) ? 1 : 0);
+        data.set(PIN, JourneyPins.index(player) + 1);
         if (player.tickCount - snapshotTick >= 20) readJournal(player);
     }
 
@@ -117,8 +128,13 @@ public final class CommissionMenu extends AbstractContainerMenu {
 
     @Override public boolean clickMenuButton(Player user, int button) {
         if (!(user instanceof ServerPlayer player) || player.containerMenu != this
-                || !stillValid(player) || !getCarried().isEmpty() || button < 0 || button >= ROUTES.length * 16)
-            return false;
+                || !stillValid(player) || !getCarried().isEmpty() || button < 0) return false;
+        if (button >= ROUTES.length * 16) {
+            if (!JourneyPins.change(player, button)) return false;
+            readJournal(player);
+            broadcastChanges();
+            return true;
+        }
         var route = ROUTES[button / 16];
         if (button / 2 % 8 != index(route)) return false;
         var result = CommissionLedger.exchange(player, route, index(route), (button & 1) != 0);

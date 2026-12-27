@@ -100,6 +100,19 @@ final class SurveyTrek {
         return trip != null && trip.home.equals(WaypointLedger.marked(player)) ? trip : null;
     }
 
+    enum Phase { MARK, SCAN, DIG, PICK_UP, RETURN, REPORT }
+
+    /** No coordinates, block reads, messages or writes in the optional personal HUD. */
+    static Phase phase(ServerPlayer player) {
+        var district = District.of(player);
+        var trip = district == null ? null : active(player, district);
+        if (trip == null) return Phase.MARK;
+        if (trip.echo == null) return Phase.SCAN;
+        if (trip.sample == null) return Phase.DIG;
+        if (!district.carries(player)) return Phase.PICK_UP;
+        return player.blockPosition().distSqr(trip.home) > CAMP * CAMP ? Phase.RETURN : Phase.REPORT;
+    }
+
     private static boolean save(ServerPlayer player, District district, @Nullable Trip trip) {
         var root = player.getPersistentData();
         if (invalid(root, Player.PERSISTED_NBT_TAG)) return false;

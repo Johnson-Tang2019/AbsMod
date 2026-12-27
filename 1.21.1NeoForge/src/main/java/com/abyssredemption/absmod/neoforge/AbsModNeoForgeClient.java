@@ -86,6 +86,8 @@ public final class AbsModNeoForgeClient {
         ClientPayloadBridge.finish=com.abyssredemption.absmod.client.animation.FinisherMotion::begin;
         ClientPayloadBridge.practice = p -> practice.accept(Minecraft.getInstance(), p);
         ClientPayloadBridge.practiceClick = practice::click;
+        ClientPayloadBridge.pin = payload -> com.abyssredemption.absmod.client.JourneyPinHud.accept(
+                Minecraft.getInstance(), payload);
         // A physical edge can fall between two tick samples. Ignore auto-repeat on a rebound attack key.
         NeoForge.EVENT_BUS.addListener((InputEvent.MouseButton.Post event) -> {
             if (Minecraft.getInstance().options.keyAttack.matchesMouse(event.getButton())) practice.clearAttackHold();

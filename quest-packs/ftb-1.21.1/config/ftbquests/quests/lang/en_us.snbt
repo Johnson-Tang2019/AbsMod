@@ -1577,7 +1577,8 @@
   "quest.56D0715C11000058.quest_desc": [
     "Craft a guide with a book and raw cod. Stand, hold the guide with paper in your off hand, and use it in the air. You keep the paper stack. Creative can preview orders.",
     "In Survival or Adventure, opening the board starts Tea, Supply and Hunt together. Check each tab. Orders never expire.",
-    "Click one of the two rewards, then Confirm. That route reopens after ten minutes of server time. The other routes keep running."
+    "Click one of the two rewards, then Confirm. That route reopens after ten minutes of server time. The other routes keep running.",
+    "Open My journal and click Pin on an unfinished row. Close the menu for your next step at top left. Click the row itself for its guide page. Only one goal stays pinned. Click Off, or finish it to clear."
   ],
   "quest.56D0715C11000059.title": "Tea · Picnic for two",
   "quest.56D0715C11000059.quest_desc": [
@@ -1606,7 +1607,8 @@
   "quest.56D0715C1100005D.quest_desc": [
     "Complete at least one order of each kind and 12 in total. Try four on each tab, or specialize after the first round.",
     "Six orders rotate per route. Each claim starts a separate ten-minute wait. Sleep never skips it. Hunt for echoes between orders.",
-    "Your personal total is in the header. Open My journal at the top right, then click a stamp to read its guide page. All orders keep rotating after this milestone."
+    "Your personal total is in the header. Open My journal at the top right, then click a stamp to read its guide page. All orders keep rotating after this milestone.",
+    "Pins follow personal stamps, even with shared quests. Picking another replaces the first. Rejoining keeps it. Close menus and restore the HUD with F1. Crowded screens temporarily hide the reminder."
   ],
   "quest.56D0715C11000060.title": "Tea notes · Four flavors",
   "quest.56D0715C11000060.quest_desc": [
@@ -1730,14 +1732,16 @@
     "Right-click with the geode to check missing colors. In survival or adventure, place a Dawn Opal, Ember Silver Ingot and Star Tide Crystal offhand in turn. Sneak-use for each color. Each success consumes 1 material.",
     "Complete all three personally in any order. Wait 5 seconds between colors. You can switch geodes, days and dimensions. Effects need not overlap. No other boss mod, gun or teammate required.",
     "Use the guide with paper offhand. Open My journal and check Ores and Tides. FTB team checks and your own stamps are tracked separately. No duplicate payouts.",
-    "For all five tools and one use of each plan for 4 opals, 6 silver ingots, 3 star crystals and 2 pearls. Add 2 pink petals, 2 string and one each of amethyst shard, glass pane, copper ingot, compass, stick, amethyst block, Cherry Crystal and Rose Gold Ingot."
+    "For all five tools and one use of each plan for 4 opals, 6 silver ingots, 3 star crystals and 2 pearls. Add 2 pink petals, 2 string and one each of amethyst shard, glass pane, copper ingot, compass, stick, amethyst block, Cherry Crystal and Rose Gold Ingot.",
+    "Optional help. Stand and use the guide in air with paper offhand. In My journal, open the Tides tab. Pin an unfinished goal, then close the book to see the next step."
   ],
   "quest.56D0715C11000075.title": "Blade Drill · Draw",
   "quest.56D0715C11000075.quest_desc": [
     "In Survival or Adventure, find a safe clearing in the Overworld. Craft a target with a hay bale in the center and redstone dust above, below, left and right. Set it on cherry planks flush with the ground. Leave two blocks clear on each side and five behind.",
     "Face the target from about two blocks away. Hold a normal Meow Blade with durability left in your main hand. A fresh tier I blade works. If it has an owner, use your own. Stand upright, right-click the target and release the button. Sneak-use still calls your spirit.",
     "Aim between the lights half a block above the top. Tap attack once, release and let the blade return to your hip. If the line is blocked, release attack, clear the obstruction and try again.",
-    "Try the rear third-person view to watch your stance. Practice awards no weapon progress, affection or combat hits. You can still take damage, which ends the drill."
+    "Try the rear third-person view to watch your stance. Practice awards no weapon progress, affection or combat hits. You can still take damage, which ends the drill.",
+    "Optional help. Stand and use the guide in air with paper offhand. In My journal, open the Field tab. Pin an unfinished goal, then close the book to see the next step."
   ],
   "quest.56D0715C11000076.title": "Blade Drill · Five Cuts",
   "quest.56D0715C11000076.quest_desc": [
@@ -1758,7 +1762,8 @@
     "Stay out of combat for 15 seconds. Stand on a safe, dry full block with two clear blocks above. Put the Rose Wayfinder in your main hand and the Vein Lens in your offhand. Sneak and right-click air to mark camp. Moving the mark replaces the old spot and ends any trip in that dimension.",
     "Switch the lens to your main hand. Sneak-use in air to select Dawn Opal Ore. Stand upright and right-click air. The lens searches 16 blocks around you. The ore must be 24–96 blocks from camp, including elevation. Wait 5 seconds between scans.",
     "Wait for an echo to be logged. Use an iron pickaxe or better to mine natural Dawn Opal Ore or its deepslate variant yourself. The block must be within 5 blocks of the last valid echo and still 24–96 blocks from camp. Placed ore does not count.",
-    "Keep a Dawn Opal or intact ore in your inventory or offhand. Use the wayfinder for directions. Within 3 blocks of camp, stand upright and right-click air with the wayfinder in your main hand. You keep the sample."
+    "Keep a Dawn Opal or intact ore in your inventory or offhand. Use the wayfinder for directions. Within 3 blocks of camp, stand upright and right-click air with the wayfinder in your main hand. You keep the sample.",
+    "Optional help. Stand and use the guide in air with paper offhand. In My journal, open the Field tab. Pin an unfinished goal, then close the book to see the next step."
   ],
   "quest.56D0715C11000079.title": "Survey · Ember Silver",
   "quest.56D0715C11000079.quest_desc": [
@@ -1782,7 +1787,8 @@
     "Use Survival on a non-Peaceful difficulty. In the Overworld set cherry planks flush in the center of a solid 3×3 floor. Clear four blocks above it, including mobs and fluids. Stand outside the square. Hold a crystal in your main hand and a carrot offhand. Sneak-use the top of the planks. A successful summon spends one of each.",
     "Switch to your weapon. Leave the landing circle and back off for the pulse. At half health wait for the second leap before closing in. All four classes can take part.",
     "Summon it yourself. Win within five minutes and stay within 32 blocks of the altar. Only your own attacks may take health from the guardian. Leaving, disconnecting or having someone else damage it invalidates this solo attempt.",
-    "Reopen the guardian journal for the review on page 24. Earlier wins and prizes stay intact. Solo records start with new wins and leave the usual rewards and weapon upgrades unchanged."
+    "Reopen the guardian journal for the review on page 24. Earlier wins and prizes stay intact. Solo records start with new wins and leave the usual rewards and weapon upgrades unchanged.",
+    "Optional help. Stand and use the guide in air with paper offhand. In My journal, open the Solo tab. Pin an unfinished goal, then close the book to see the next step."
   ],
   "quest.56D0715C1100007C.title": "Rematch",
   "quest.56D0715C1100007C.quest_desc": [

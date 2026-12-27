@@ -1,5 +1,11 @@
 # Ab's Mod quest export / 任务导出
 
+## 0.23.0 · 247 + 31
+
+个人随行只核对你自己的记录。合并两份任务语言表，保留原章、所有编号与队伍进度。入口见观察手册第 113 页。[操作方法](../../docs/FTB_1211.md)
+
+Merge both language tables. Chapter IDs and team progress stay intact. Pin an unfinished goal in My journal from the paper and field guide menu. Pinned hints follow personal progress.
+
 ## 0.22.0 · 247 + 31
 
 **九守独战**　手册第 147–152 页对应主章 242–247，先读[行前核对](../../docs/BOSS_PREFLIGHT.md)与[独战判定](../../docs/SOLO_REVIEW.md)。本章沿用旧任务，增加 6 项选做和 1 条依赖，保留领奖进度。更新主章和两份语言表，别覆盖其他模组的文本。

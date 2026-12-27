@@ -118,6 +118,7 @@ public final class AbsModNeoForge {
         com.abyssredemption.absmod.neoforge.arsenal.BlossomCombat.register();
         com.abyssredemption.absmod.neoforge.growth.TemperingEvents.register(modEventBus);
         new NeoForgeCombatProbe(modEventBus);
+        new com.abyssredemption.absmod.neoforge.journey.JourneyPinBridge(modEventBus);
         COMPONENTS.register(modEventBus);
         var structures = DeferredRegister.create(Registries.STRUCTURE_TYPE, AbsMod.MOD_ID);
         structures.register("landmark", () -> com.abyssredemption.absmod.landmark.LandmarkStructure.TYPE);

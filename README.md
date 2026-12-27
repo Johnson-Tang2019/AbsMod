@@ -1,5 +1,9 @@
 # Ab's Mod
 
+**0.23.0 · Personal goal reminders**
+
+Stand and use the field guide in air with paper offhand. In My journal, pin an open goal. Close the menu to see your next step at the top left. Replace it, choose Off or complete it to remove the reminder. Your selection survives rejoining. [Personal hints](docs/JOURNEY_HINTS.md)
+
 **0.22.0 · Solo records and boss checklists**
 
 - Stand and use the field guide in air. Hold a cherry crystal offhand for the guardian journal. Page 14 checks altars, supplies and pending rewards. An empty or filled vanilla map opens the expedition journal. Page 12 checks mod availability, progression and gear. Reopen to refresh. [Boss checklists](docs/BOSS_PREFLIGHT.md)

@@ -84,7 +84,7 @@ public final class EmberHoningFileItem extends Item {
         return InteractionResultHolder.consume(file);
     }
 
-    private static boolean supported(ItemStack stack) {
+    static boolean supported(ItemStack stack) {
         if (stack.getCount() != 1 || stack.getMaxStackSize() != 1 || !stack.isDamageableItem() || !stack.isRepairable())
             return false;
         var type = stack.getItem();
