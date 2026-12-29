@@ -2,7 +2,15 @@
 
 English | [简体中文](README.zh-CN.md)
 
-**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 226 pages plus five journals for guardians (42 pages), landmarks (15), expeditions (22), patrols (6) and trial scores (8). The optional FTB pack contains 319 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
+**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 232 pages plus five journals for guardians (42 pages), landmarks (15), expeditions (22), patrols (6) and trial scores (8). The optional FTB pack contains 325 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
+
+## 0.45.0 · Homecoming
+
+In Overworld Survival, put a Temper I or better weapon in your offhand and mine natural Dawn Opal with an iron or better pick. Keep that weapon, summon an Overworld guardian yourself and win solo with it. Invite your own blade spirit to a fresh picnic after the fight. Finish a snack to record the trip.
+
+Use the field guide with Dawn Opal in your offhand to check your weapon, next stop and best time. Remove the opal to read pages 227–232. [Play the route](docs/HOMECOMING.en.md) · [FTB objectives and upgrades](docs/FTB_1211.md)
+
+**Offline guide** · After building the release, run `python -B tools/quests/solo_guide.py` for the bilingual handbook or `python -B tools/quests/play_guide.py` for the full tour. Extract the ZIP in `build/` and open `Start-Here.html`. The Chinese tour links 26 illustrated stops to the bilingual index. Search 232 pages and 356 quests, filter the 60 new quests or just the six Homecoming objectives and bookmark a route. No save access is required. [Screenshots](art/validation/0.45/README.md)
 
 ## 0.44.0 · Full inventory rewards
 
@@ -17,8 +25,6 @@ In Survival, free a slot and wait about a second. A victory with an unreadable p
 Stand and use the Field Guide with a Cherry Crystal in your offhand. Open the solo log, choose a guardian on page 24 and select **Role report**. Try an opening shot with a bow and finish with a blade. Your report shows the boss HP that each weapon actually removed. Switching to the blade while an arrow is in flight keeps that arrow under Bow.
 
 Each guardian keeps its own last solo report. Older victories stay in the log. Their damage breakdown appears after your next solo victory. TaCZ is optional. [How the shares work](docs/GUARDIAN_ROLES.md)
-
-**Offline guide** · Run `python -B tools/quests/solo_guide.py` after building the recorded release. Open the resulting HTML in `build/`. Search in either language, enter `#173`, filter 54 new quests or save a bookmark. It shows 354 objectives, stack and kill counts, alternative prerequisites and XP levels. It reads no game saves.
 
 **Upgrading a custom pack** · [Preview a three-way quest update](docs/FTB_1211.md) with `tools/quests/merge_upgrade.py`. It stops if a translation was changed differently in both copies. Run `python -B tools/field/inspect_trophies.py "path/to/solo-backup" --lang en_us` to compare the host's pending guardian trophies and held trophy slots in both backup files. [Recovery notes](docs/GUARDIAN_RETRY.md)
 

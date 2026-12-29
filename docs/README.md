@@ -1,5 +1,7 @@
 # Ab's Mod 文档入口
 
+[0.45 归营纪行](HOMECOMING.md) · [English](HOMECOMING.en.md) · [FTB 六项印记和升级](FTB_1211.md) · [刀与冷启动](HOMECOMING_FIELD.md) · [弓杖铳实战](HOMECOMING_RANGED_FIELD.md) · [满包过门实测](TROPHY_PORTAL_FIELD.md)
+
 [0.43 单人生存路线](PLAY_043.md) · [English](PLAY_043.en.md) · [职业战报](GUARDIAN_ROLES.md) · [独战实测](GUARDIAN_ROLES_FIELD.md) · [旧档待领与恢复](GUARDIAN_RETRY.md)
 
 [循脉与拾辉](ORE_CHARMS.md) · [天然矿位与旧档核对](ORE_CHARMS_FIELD.md) · [游戏原图](../art/validation/0.42/README.md)

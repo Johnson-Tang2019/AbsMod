@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ab's Mod · 归营纪行 · 单人路线</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fcf6f5;color:#382533;font:16px/1.75 'Microsoft YaHei',sans-serif}
+main{max-width:1190px;margin:auto;padding:27px 4%}
+header,nav,section{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between}
+header strong{color:#992d58}
+a{text-decoration:none;color:inherit}
+h1{font-size:clamp(26px,4vw,46px);line-height:1.35;margin:32px 0 0}
+h2{font-size:22px;margin-top:36px}
+p{margin:8px 0;color:#644c56}
+header a,button{border-radius:30px;padding:6px 16px;font:inherit;cursor:pointer;border:1px solid #dbbdc9;color:#832f50;background:white}
+button:hover{background:#f9e6ec}
+header a,button[aria-pressed=true]{background:#8b2f55;color:white;border-color:#8b2f55}
+nav{margin:24px 0 14px}
+#list{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,302px),1fr))}
+article{background:white;border:1px solid #efd9dd;border-radius:18px;overflow:hidden}
+article:hover{border-color:#b45377}
+img{display:block;width:100%;height:auto}
+article div{padding:18px}
+small{color:#24605e;font-weight:bold}
+h3{margin:6px 0 2px;font-size:19px}
+section{align-items:start}
+figure{flex:1 1 330px;margin:0}
+video{width:100%;border-radius:14px;background:#20181d}
+figcaption{font-weight:bold}
+footer{margin:25px 0;padding:15px 0;border-top:1px solid #dbc3cc}
+button{padding:5px 13px}
+@media(max-width:500px){nav{gap:6px}
+button{font-size:14px;padding:5px 10px}}
+.feature{display:grid;grid-template-columns:1fr 1.07fr;gap:26px;align-items:center;margin:26px 0 0;background:#ffe9ed;border-radius:22px;overflow:hidden}
+.still img{aspect-ratio:4/3;object-fit:contain;background:#efd8de}
+.word{padding:18px 0 22px 30px}
+.word h1{margin:12px 0 15px;font-size:clamp(25px,3.1vw,42px);color:#68283f;letter-spacing:.015em}
+.go,.sub{display:inline-block;border-radius:28px;font-weight:bold;margin-top:10px;padding:7px 16px;color:#832f50}
+.go{background:#8b2f55;color:white}
+main article a{display:block;height:100%}
+main article img{background:#2c2025;aspect-ratio:4/3;object-fit:contain}
+nav{margin-top:15px}
+a:focus-visible,button:focus-visible{outline:3px solid #106555;outline-offset:-3px}
+@media(max-width:860px){.feature{grid-template-columns:1fr;gap:0}
+.word{padding:22px}
+.feature h1{font-size:clamp(26px,6vw,40px)}
+.still img{aspect-ratio:auto}
+.sub{padding-right:0}
+header strong{font-size:15px}}
+@media(min-width:675px){#list[data-count="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){#list[data-count="4"]{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+#list[data-count="4"] article div{padding:15px}}
+article dl{display:grid;grid-template-columns:max-content 1fr;gap:3px 12px;align-items:center;margin:10px 0 12px}
+article dt{font-size:14px;color:#24605e}
+article dd{margin:0;font-weight:bold;color:#68283f}
+article p{text-wrap:pretty}
+#arena{border-left:4px solid #b45377;background:#ffe9ed;padding:15px 20px;margin:0 0 20px;border-radius:0 15px 15px 0}
+#arena a{color:#8b2f55;text-decoration:underline}
+#results{font-size:15px;color:#7f4055;margin-bottom:15px}
+</style>
+</head>
+<body>
+<main><header><strong>Ab's Mod　/　@@VERSION@@　·　1.21.1 NeoForge</strong><a href="@@SOLO@@">查阅双语手册 ↗</a></header>
+<section class="feature"><div class="word"><small>本次更新　/　归营纪行</small>
+<h1>出门采一颗欧泊，<br>回家赴一场茶会。</h1>
+<p>刀、弓、杖或铳，选一件研磨过的武器去采矿，独自挑战守卫。回来请剑灵喝杯奶昔，她喝完后，你有 60 秒吃茶点。</p>
+<a class="go" href="@@SOLO@@#p227">开始归营　↗</a><a class="sub" href="@@SOLO@@#p107">先学研磨　↗</a></div>
+<a class="still" href="media/0.45/trip-zh-10-guest.png"><img src="media/0.45/trip-zh-10-guest.png" alt="实机茶会。茶桌两旁是樱花落地灯，剑灵站在桌前。"></a></section>
+<h2>挑选一段今天想走的路</h2>
+<p>点击实拍打开离线手册。在游戏里，副手留空，打开观察手册后按 Ctrl+F 搜索页码。</p>
+<nav aria-label="按主题筛选"><button aria-pressed="true">全部</button><button>归营</button><button>起步</button><button>矿脉</button><button>交锋</button><button>主世界四守</button><button>旅途</button></nav>
+<div id="results" aria-live="polite">全部 · 26 张路线卡</div>
+<aside id="arena" hidden>
+<strong>主世界四守共用的召唤步骤</strong>
+<p>在非和平的生存模式铺实心 3×3 平地，按下方卡片放好阵心，整个阵上方留空四格。站在阵外，主手拿樱晶，副手拿对应祭品，潜行右键中心方块顶面。</p>
+<p>想完成归营，先采样再亲自召唤。独自在 32 格内作战，五分钟内用原件收尾并获得战意。守卫半血觉醒期间免伤。灵鹿需等到夜间。<a href="@@SOLO@@#p150">查看四守速查页 ↗</a></p>
+</aside>
+<div id="list">
+<article data-tag="归营"><a href="@@SOLO@@#p227"><img loading="lazy" alt="矿下启程" src="media/0.45/quest-zh-sample.png"><div><small>归营 01　 / 　手册 227</small><h3>矿下启程 ↗</h3><p>副手放研磨Ⅰ以上的原件。生存模式在主世界用铁镐或更好的镐开采天然晨辉欧泊。试试 Y=8 附近。</p></div></a></article>
+<article data-tag="归营"><a href="@@SOLO@@#p228"><img loading="lazy" alt="用原件完成独胜" src="media/0.45/quest-zh-duel.png"><div><small>归营 02　 / 　手册 228</small><h3>用原件完成独胜 ↗</h3><p>带着原件，亲自召唤一名主世界守卫，在 32 格内独自击破。看到「归营纪行 · 已独胜」再收武器。</p></div></a></article>
+<article data-tag="归营"><a href="@@SOLO@@#p229"><img loading="lazy" alt="胜后邀她共进茶点" src="media/0.45/trip-zh-03-won.png"><div><small>归营 03　 / 　手册 229</small><h3>胜后邀她共进茶点 ↗</h3><p>胜后显现剑灵，站立用主手结缘铃点她，再点盘里的奶昔。查茶笺不会发出邀请。等她喝完，两人留在桌边四格内，60 秒内吃完茶点。</p></div></a></article>
+<article data-tag="归营"><a href="@@SOLO@@#p230"><img loading="lazy" alt="深岩启程" src="media/0.45/trip-zh-06-deep.png"><div><small>归营 04　 / 　手册 230</small><h3>深岩启程 ↗</h3><p>用天然深层晨辉欧泊开启新一轮。想换武器时，独胜前换另一件已研磨原件，潜行新采。换绑会重新计时。</p></div></a></article>
+<article data-tag="归营"><a href="@@SOLO@@#p231"><img loading="lazy" alt="记住她今天的心愿" src="media/0.45/trip-zh-08-wish.png"><div><small>归营 05　 / 　手册 231</small><h3>记住她今天的心愿 ↗</h3><p>邀请后看聊天中的两种选择，吃其中一种。饱食度满时也能喝饮品。奶昔是给她的。</p></div></a></article>
+<article data-tag="归营"><a href="@@SOLO@@#p232"><img loading="lazy" alt="再走一轮，看看最快用时" src="media/0.45/trip-zh-09-encore.png"><div><small>归营 06　 / 　手册 232</small><h3>再走一轮，看看最快用时 ↗</h3><p>精准采集的整矿先烧成欧泊。主手观察手册，副手放欧泊物品，站立右键空气。点「刷新记录」。第二轮可换职业，准备时间不限。</p></div></a></article>
+<article data-tag="起步"><a href="@@SOLO@@#p1"><img loading="lazy" alt="从一本观察手册开始" src="media/0.45/starter-00-field_guide.png"><div><small>起步　 / 　手册 1</small><h3>从一本观察手册开始 ↗</h3><p>书和生鳕鱼各一份，无序合成。主手拿手册，副手留空，站立右键空气。按 Ctrl+R，点「现在做什么」。</p></div></a></article>
+<article data-tag="起步"><a href="@@SOLO@@#p2"><img loading="lazy" alt="合成第一把喵刀" src="media/0.45/starter-00-meow_blade.png"><div><small>起步　 / 　手册 2</small><h3>合成第一把喵刀 ↗</h3><p>钻石剑放在中间，四枚紫水晶碎片各占一格，再加粉红色染料和生鳕鱼。点图查看手册第 2 页。</p></div></a></article>
+<article data-tag="起步"><a href="@@SOLO@@#p3"><img loading="lazy" alt="准备共鸣之心" src="media/0.45/starter-00-resonance_heart.png"><div><small>起步　 / 　手册 3</small><h3>准备共鸣之心 ↗</h3><p>合成用四枚紫水晶碎片、一枚金锭和一份粉红色染料。站立使用可升阶，潜行使用可研磨。做普通一阶刀、共鸣之心再研磨Ⅰ，总共备十二枚碎片、两份染料。</p></div></a></article>
+<article data-tag="起步"><a href="@@SOLO@@#p107"><img loading="lazy" alt="选一件武器练到研磨 I" src="media/0.44/first-wind.png"><div><small>起步　 / 　手册 107</small><h3>选一件武器练到研磨 I ↗</h3><p>用同一件武器击破 4 只敌怪。准备紫水晶碎片 4、粉红色花簇 2 和 1 级经验，主手共鸣之心，潜行右键空气。</p></div></a></article>
+<article data-tag="矿脉"><a href="@@SOLO@@#p167"><img loading="lazy" alt="带着原武器去校刀" src="media/0.31/02-overworld.png"><div><small>矿脉　 / 　手册 167</small><h3>带着原武器去校刀 ↗</h3><p>先查本人的野外校刀进度。校刀和个人步法看自己的记录，即使 FTB 同队已勾选也要亲自完成。</p></div></a></article>
+<article data-tag="矿脉"><a href="@@SOLO@@#p209"><img loading="lazy" alt="给三界的矿脉留一笔" src="media/0.38/full-route.png"><div><small>矿脉　 / 　手册 209</small><h3>给三界的矿脉留一笔 ↗</h3><p>翻开矿脉手记，看看还有哪一界的矿没挖到。旧存档可以带原武器出发，不必重新合成。</p></div></a></article>
+<article data-tag="矿脉"><a href="@@SOLO@@#p221"><img loading="lazy" alt="让矿脉回应镐声" src="media/0.44/echo-end.png"><div><small>矿脉　 / 　手册 221</small><h3>让矿脉回应镐声 ↗</h3><p>先在主世界寻找晨辉欧泊。循脉附在镐上，拾辉附在胸甲上。试着保留两块相邻的天然矿石。画面为末地英文复测。</p></div></a></article>
+<article data-tag="交锋"><a href="@@SOLO@@#p173"><img loading="lazy" alt="试试矿辉步法" src="media/0.31/steps.png"><div><small>交锋　 / 　手册 173</small><h3>试试矿辉步法 ↗</h3><p>先完成个人校刀。主手观察手册，副手焰银砺锉，站立右键空气，选一种已解锁的步法。</p></div></a></article>
+<article data-tag="交锋"><a href="@@SOLO@@#p179"><img loading="lazy" alt="听锋与反击" src="media/0.32/deflect.png"><div><small>交锋　 / 　手册 179</small><h3>听锋与反击 ↗</h3><p>从正面迎击开始，先练卸力再练反击。可以在手册里搜索 #180 直接查正面卸力。</p></div></a></article>
+<article data-tag="交锋"><a href="@@SOLO@@#p197"><img loading="lazy" alt="弓与权杖的距离课" src="media/0.36/06-far.png"><div><small>交锋　 / 　手册 197</small><h3>弓与权杖的距离课 ↗</h3><p>樱花弓先练满弦和距离，樱花权杖再练左右换位。直接命中和溅射分开记录。</p></div></a></article>
+<article data-tag="交锋"><a href="@@SOLO@@#p203"><img loading="lazy" alt="织霞铳的节拍" src="media/0.37/09-reload.png"><div><small>交锋　 / 　手册 203</small><h3>织霞铳的节拍 ↗</h3><p>需安装 TaCZ。先看手册第 90 页制作织霞铳，再按节拍练射击、换弹和续射。</p></div></a></article>
+<article data-tag="交锋"><a href="@@SOLO@@#p215"><img loading="lazy" alt="在原件上装备技" src="media/0.40/02-fit-offer.png"><div><small>交锋　 / 　手册 215</small><h3>在原件上装备技 ↗</h3><p>回到研磨工坊，先检查选中的是哪一件原武器。看清材料、剩余次数和触发条件后再确认。</p></div></a></article>
+<article data-tag="主世界四守"><a href="@@SOLO@@#q56D0715C1100001E"><img loading="lazy" alt="铃芽灵兔实机取景" src="media/0.45/guardian-bell-hare.png"><div><small>第 I 守　 / 　FTB 1E</small><h3>铃芽灵兔 ↗</h3><dl><dt>阵心</dt><dd>樱花木板</dd><dt>副手</dt><dd>胡萝卜</dd></dl><p>离开落点光圈。半血后还有第二跳，等它落地再还击。</p></div></a></article>
+<article data-tag="主世界四守"><a href="@@SOLO@@#q56D0715C1100001F"><img loading="lazy" alt="露羽鹤实机取景" src="media/0.45/guardian-dew-crane.png"><div><small>第 II 守　 / 　FTB 1F</small><h3>露羽鹤 ↗</h3><dl><dt>阵心</dt><dd>白桦原木</dd><dt>副手</dt><dd>羽毛</dd></dl><p>横移躲冲刺，再靠近双翼中线。半血后它会转身再扫一次。</p></div></a></article>
+<article data-tag="主世界四守"><a href="@@SOLO@@#q56D0715C11000020"><img loading="lazy" alt="琉泉狐实机取景" src="media/0.45/guardian-spring-fox.png"><div><small>第 III 守　 / 　FTB 20</small><h3>琉泉狐 ↗</h3><dl><dt>阵心</dt><dd>苔藓块</dd><dt>副手</dt><dd>荧光墨囊</dd></dl><p>从三道光路之间穿过。觉醒后避开新旧脚印，冲刺过后还要躲光路。</p></div></a></article>
+<article data-tag="主世界四守"><a href="@@SOLO@@#q56D0715C1100001C"><img loading="lazy" alt="月绮灵鹿实机取景" src="media/0.45/guardian-moonveil-hart.png"><div><small>第 IV 守　 / 　FTB 1C</small><h3>月绮灵鹿 ↗</h3><dl><dt>阵心</dt><dd>樱花原木</dd><dt>副手</dt><dd>香樱花</dd></dl><p>只在夜间召唤。低头时侧移，前蹄抬起时离开光环，等它喘息再反击。</p></div></a></article>
+<article data-tag="旅途"><a href="@@SOLO@@#p185"><img loading="lazy" alt="和剑灵一起野餐" src="media/0.33/06-table.png"><div><small>旅途　 / 　手册 185</small><h3>和剑灵一起野餐 ↗</h3><p>休息时试试花下野餐。先看本次需求，再备食物。主手喵刀潜行右键可以显现剑灵。</p></div></a></article>
+<article data-tag="旅途"><a href="@@SOLO@@#p191"><img loading="lazy" alt="把地标的故事带回来" src="media/0.35/47-riddle.png"><div><small>旅途　 / 　手册 191</small><h3>把地标的故事带回来 ↗</h3><p>翻阅六境藏卷，把旧地标里的线索与九守联系起来。卡住时用手册搜索地标名。</p></div></a></article>
+<article data-tag="旅途"><a href="@@SOLO@@#p147"><img loading="lazy" alt="九守独战的第一胜" src="media/0.43/staff-roles.png"><div><small>旅途　 / 　手册 147</small><h3>九守独战的第一胜 ↗</h3><p>从铃芽灵兔开始。主手观察手册，副手樱晶，站立右键，进入独战复盘。第 24 页选首领，再点「职业战报」看各职业的总伤害。</p></div></a></article>
+<article data-tag="旅途"><a href="@@SOLO@@#q56D0715C1100007B"><img loading="lazy" alt="背包满了也别急着重打" src="media/0.44/second-claim.png"><div><small>旅途　 / 　FTB 7B</small><h3>背包满了也别急着重打 ↗</h3><p>生存模式下腾出一格，等待约一秒。两次满包取胜需留两格。收到旧记录异常提醒时先保留世界备份。</p></div></a></article>
+</div>
+<h2>回看早期战斗录像</h2>
+<section><figure><video controls muted playsinline preload="metadata" poster="media/0.41/new-2.png" src="media/0.41/blade-motion.mp4"></video><figcaption>五式挥刀慢放　·　0.41 实机</figcaption></figure>
+<figure><video controls muted playsinline preload="metadata" poster="media/0.43/clear-right-1-000.png" src="media/0.43/blade-duo.mp4"></video><figcaption>同一场交锋的两个视角　·　0.43 本地双客户端</figcaption></figure></section>
+<footer>截图来自 0.31–0.45 的隔离测试世界。部分场景预置装备、材料并辅助站位，用时仅供核对计时。两段无声录像标有原实测版本。请保留文件间的相对位置，压缩包需先完整解压。</footer>
+</main>
+<script>
+const filters = Array.from(document.querySelectorAll("nav button"));
+const cards = Array.from(document.querySelectorAll("article"));
+function select(button) {
+  const category = button.textContent;
+  document.getElementById("arena").hidden = category !== "主世界四守";
+  for (const item of filters) item.setAttribute("aria-pressed", String(item === button));
+  for (const card of cards) card.hidden = button !== filters[0] && card.dataset.tag !== category;
+  const count = cards.filter(card => !card.hidden).length;
+  document.getElementById("list").dataset.count = count;
+  document.getElementById("results").textContent = category + " · " + count + " 张路线卡";
+}
+for (const button of filters) button.addEventListener("click", () => select(button));
+select(filters[0]);
+</script>
+</body>
+</html>
