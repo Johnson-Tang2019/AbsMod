@@ -14,6 +14,7 @@ else:
 
 
 LOCALES = ("zh_cn", "en_us")
+DAO_CHAPTERS = ("cultivation_basics.snbt", "realms.snbt", "sects.snbt")
 MISSING = object()
 
 
@@ -31,12 +32,33 @@ def objects(chapter):
     return [key.upper() for key in result]
 
 
-def owned(table, chapter):
-    """Only the localized title and description fields of this one chapter are distributed."""
-    required = {f"chapter.{chapter['id']}.title"}
+def dao_descriptions(installed, baseline):
+    """Opt in only when the same three unmodified Dao chapters are present on all sides."""
+    keys = set()
+    for name in DAO_CHAPTERS:
+        relative = Path("chapters") / name
+        chapter = read_table(QUESTS / relative)
+        expected = comparable(chapter)
+        for folder in (installed, baseline):
+            path = folder / relative
+            check(path.is_file(), f"Missing Dao chapter {path}")
+            check(comparable(read_table(path)) == expected,
+                  f"Dao chapter differs from the export. Review {path} manually")
+        keys.update(f"quest.{row['id']}.quest_desc" for row in chapter["quests"])
+    check(len(keys) == 31, "Expected exactly 31 Dao descriptions. Review the export manually")
+    return keys
+
+
+def owned(table, chapter, descriptions=()):
+    """Main chapter titles and descriptions, plus explicitly selected Dao descriptions only."""
+    required = {f"chapter.{chapter['id']}.title", *descriptions}
     for quest in chapter["quests"]:
         required.update(f"quest.{quest['id']}.{suffix}" for suffix in ("title", "quest_desc"))
     check(required <= table.keys(), f"Missing reference keys {sorted(required - table.keys())[:3]}")
+    for key in descriptions:
+        value = table[key]
+        check(isinstance(value, list) and any(isinstance(line, str) and line.strip() for line in value),
+              f"Empty or incompatible Dao description {key}")
     return {key: table[key] for key in table if key in required}
 
 
@@ -66,7 +88,7 @@ def merge_table(original, local, update):
     return merged, dict(counts), conflicts
 
 
-def prepare(installed, baseline, output):
+def prepare(installed, baseline, output, *, include_dao=False):
     installed, baseline, output = (Path(p).resolve() for p in (installed, baseline, output))
     check(installed != baseline, "A separate untouched baseline is required")
     for folder in (installed, baseline, QUESTS.resolve()):
@@ -87,19 +109,22 @@ def prepare(installed, baseline, output):
     duplicates = [key for key, amount in Counter(ids).items() if amount > 1]
     check(not duplicates, "FTB object ID collision " + ", ".join(duplicates[:5]))
     canonical = read_table(QUESTS / "chapters" / MAIN)
+    descriptions = dao_descriptions(installed, baseline) if include_dao else ()
     tables = {}
     report = {"before": len(current["quests"]), "after": len(chapter["quests"]),
               "local_ids": retained, "languages": {}}
+    if include_dao:
+        report["dao_descriptions"] = len(descriptions)
     conflicts = []
     for locale in LOCALES:
         relative = Path("lang") / (locale + ".snbt")
-        previous = owned(read_table(baseline / relative), original)
+        previous = owned(read_table(baseline / relative), original, descriptions)
         reference = localized(localized(previous, ALIASES), retained)
-        additions = localized(owned(read_table(QUESTS / relative), canonical), retained)
+        additions = localized(owned(read_table(QUESTS / relative), canonical, descriptions), retained)
         live = read_table(installed / relative)
         # Noncanonical, unloaded exports can still have old translation IDs.
         # Never leave an alias behind, shadow a translation, or reassign someone else's key.
-        fields = owned(live, current)
+        fields = owned(live, current, descriptions)
         check(fields.keys() == reference.keys(),
               f"{locale} contains legacy translations. Resolve the alias keys manually")
         for key, value in fields.items():
@@ -130,9 +155,11 @@ if __name__ == "__main__":
     cli.add_argument("installed", type=Path, help="Existing config/ftbquests/quests directory")
     cli.add_argument("baseline", type=Path, help="Untouched matching old export, including chapters/ and lang/")
     cli.add_argument("output", type=Path, help="New review directory outside all inputs")
+    cli.add_argument("--include-dao", action="store_true",
+                     help="Also merge the 31 quest descriptions for unchanged Dao chapters")
     args = cli.parse_args()
     try:
-        report = prepare(args.installed, args.baseline, args.output)
+        report = prepare(args.installed, args.baseline, args.output, include_dao=args.include_dao)
     except (OSError, KeyError, TypeError, ValueError, AttributeError) as error:
         cli.error(str(error))
     print(json.dumps(report, indent=2))

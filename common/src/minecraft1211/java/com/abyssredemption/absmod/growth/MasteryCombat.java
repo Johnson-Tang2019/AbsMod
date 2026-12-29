@@ -189,6 +189,7 @@ public final class MasteryCombat {
             if (guard != null) guard.commit(player, victim, weapon);
             if (victim instanceof GuardianEncounter guardian && MineralSteps.original(player, weapon)) {
                 com.abyssredemption.absmod.landmark.TreasureHunt.settle(player, guardian);
+                com.abyssredemption.absmod.survey.Homecoming.settle(player, guardian, weapon);
             }
             if (feedback instanceof WeaponMastery.ArtFeedback detailed)
                 detailed.acceptArt(player, victim, weapon, reward, activatedArt);

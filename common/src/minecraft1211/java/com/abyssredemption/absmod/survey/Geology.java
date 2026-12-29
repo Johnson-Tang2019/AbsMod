@@ -92,6 +92,7 @@ public final class Geology {
         var level = player.serverLevel();
         if (level.isOutsideBuildHeight(pos) || level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) == null)
             return;
+        Homecoming.mined(player, ore);
         var root = player.getPersistentData();
         var previous = GeologyLedger.read(root);
         if (previous == null) return;

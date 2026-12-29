@@ -17,7 +17,7 @@ from quests.prepare_update import MAIN, QUESTS, check, read_table
 
 
 LANGS = ("zh_cn", "en_us")
-STOPS = (1, 2, 63, 64, 89, 10, 107, 129, 167, 173, 179, 197, 203, 185, 191, 209, 215, 221, 147, 148)
+STOPS = (1, 2, 63, 64, 89, 10, 107, 129, 167, 173, 179, 197, 203, 185, 191, 209, 215, 221, 147, 148, 227)
 RELEASE = ROOT / "docs" / "RELEASE_1211.json"
 
 
@@ -104,7 +104,7 @@ def collect(jar):
         advancements = {"absmod:" + path[len(prefix):-5]: json.loads(archive.read(path))
                         for path in archive.namelist() if path.startswith(prefix) and path.endswith(".json")}
     pages = []
-    for page in range(1, 227):
+    for page in range(1, 233):
         titles, paragraphs = [], []
         for lang in languages:
             title, *body = lang[f"guide.absmod.page.{page}"].splitlines()
@@ -152,17 +152,20 @@ def collect(jar):
         for dep in record["deps"]:
             records[dep]["following"].append(record["id"])
     graph = {uid: row["deps"] for uid, row in records.items()}
-    check(len(list(TopologicalSorter(graph).static_order())) == len(records) == 350, "Unexpected quest count")
+    check(len(list(TopologicalSorter(graph).static_order())) == len(records) == 356, "Unexpected quest count")
     check(sum(len(links) for links in graph.values()) == 219, "Unexpected dependency count")
-    check(sum(len(page["links"]) for page in pages) == len(assignments) == 120, "Missing personal stamp")
+    check(sum(len(page["links"]) for page in pages) == len(assignments) == 126, "Missing personal stamp")
     check(sum(row["chapter"] == 0 for row in records.values()) == release["main_quests"], "Wrong main chapter")
-    check(sum(len(row["targets"]) for row in records.values()) == 354, "Missing objectives")
+    check(sum(len(row["targets"]) for row in records.values()) == 360, "Missing objectives")
     return dict(version=release["version"], hash=release["sha256"], chapters=chapters, pages=pages,
                 stops=["p" + str(n) for n in STOPS], quests=list(records.values())), emblem
 
 
 def render(jar):
-    data, emblem = collect(jar)
+    return render_collected(*collect(jar))
+
+
+def render_collected(data, emblem):
     template = Path(__file__).with_suffix(".html").read_text(encoding="utf-8")
     text = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     check(template.count("@@DATA@@") == template.count("@@EMBLEM@@") == 1, "Unexpected template")
@@ -184,7 +187,7 @@ def main():
         with target.open("xb") as stream:
             stream.write(expected)
     check(expected == target.read_bytes(), "Offline guide is out of date")
-    print("SOLO_GUIDE_OK", target, "languages=2 pages=226 quests=350 targets=354 edges=219 links=120",
+    print("SOLO_GUIDE_OK", target, "languages=2 pages=232 quests=356 targets=360 edges=219 links=126",
           sha256(expected).hexdigest())
 
 

@@ -9,6 +9,7 @@ import time
 
 import run
 from verify import check, read_table
+from quests.prepare_update import comparable
 
 
 ORIGINAL = "4A 8D 8E 8F 90 91 92".split()
@@ -23,7 +24,12 @@ ORIGINAL_GEOLOGY = GUN_PRACTICE + "B7 B8 B9 BA BB BC".split()
 GEOLOGY = ["01"] + ORIGINAL_GEOLOGY
 RESERVE = GEOLOGY + "BD BE BF C0 C1 C2".split()
 ORIGINAL_BOOKS = RESERVE + "C3 C4 C5 C6 C7 C8".split()
-IDS = ORIGINAL_BOOKS[:3] + ['7B', '7C'] + ORIGINAL_BOOKS[3:]
+REVIEW = ORIGINAL_BOOKS[:3] + ["7B", "7C"] + ORIGINAL_BOOKS[3:]
+IDS = ["00"] + REVIEW + "C9 CA CB CC CD CE D01 D02 D03".split()
+SPECIAL = {
+    "00": "5093C5A19DFEFCB0", "01": "2EE6DAB584A476BC",
+    "D01": "3CA0000000000000", "D02": "1600000000000001", "D03": "3E60000000000000",
+}
 BASE = run.ROOT / "build/field/quest-visual"
 QUESTS = run.ROOT / "quest-packs/ftb-1.21.1/config/ftbquests/quests"
 
@@ -32,23 +38,44 @@ def hashes(root):
     return {p.relative_to(root).as_posix(): run.digest(p) for p in sorted(root.rglob("*.snbt"))}
 
 
-def session(stamp):
+def session(stamp, workspace):
     """Also locate an earlier development capture without writing to it."""
     check(re.fullmatch(r"[0-9]{13}", stamp), "Expected a numeric field session")
-    path = BASE / stamp
+    path = workspace / stamp
     if path.is_dir():
         return path
+    check(workspace == BASE, f"Missing session {stamp} in {workspace}")
     matches = list((run.ROOT / "build").glob(f"*/quest-visual-stage/instances/{stamp}"))
     check(len(matches) == 1 and matches[0].is_dir(), f"Missing or ambiguous session {stamp}")
     return matches[0]
 
 
-def structure(chapter):
-    """Compare identifiers and criteria even when FTB has normalized default properties."""
-    def task(t):
-        return t["id"], t.get("type"), t.get("advancement"), t.get("criterion", "")
+def quest_id(tag):
+    return SPECIAL.get(tag, "56D0715C110000" + tag)
 
-    return chapter["id"], [(q["id"], [task(t) for t in q.get("tasks", [])]) for q in chapter["quests"]]
+
+def verify_targets(log, original, ids):
+    """Match live entity, item, advancement and prerequisite checks to the input pack."""
+    chapters = [read_table(p) for p in sorted((original / "chapters").glob("*.snbt"))]
+    quests = {q["id"]: (chapter["id"], q) for chapter in chapters for q in chapter["quests"]}
+    check(len(quests) == sum(len(c["quests"]) for c in chapters), "Duplicate quest ID")
+    expected = []
+    for label in ids:
+        chapter, quest = quests[quest_id(label)]
+        targets = []
+        for task in quest["tasks"]:
+            if task["type"] == "item":
+                targets.append(f"{task['item']['id']}*{task.get('count', 1)}")
+            elif task["type"] == "kill":
+                targets.append(f"{task['entity']}*{task['value']}")
+            else:
+                targets.append(f"{task['advancement']}/{task.get('criterion', '')}")
+        expected.append(f"QUEST_TARGET {label} {chapter} {quest['id']} {','.join(targets)} "
+                        f"deps={len(quest.get('dependencies', []))} mode={quest.get('dependency_requirement', '')}")
+    actual = [line for line in log.splitlines() if line.startswith("QUEST_TARGET ")]
+    check(len(actual) == len(ids), "Missing or duplicate synchronized targets")
+    for received, wanted in zip(actual, expected):
+        check(received == wanted, f"Different synchronized goals. Received {received}, expected {wanted}")
 
 
 def verify_pack(root, original, locale):
@@ -61,8 +88,8 @@ def verify_pack(root, original, locale):
           and set(snapshot) <= set(after), "Unexpected quest files after saving")
     for rel, digest in snapshot.items():
         if rel.startswith("chapters/"):
-            check(structure(read_table(original / rel)) == structure(read_table(files / rel)),
-                  "Changed chapter, task or criterion in " + rel)
+            check(comparable(read_table(original / rel)) == comparable(read_table(files / rel)),
+                  "Changed chapter, task, reward or prerequisite in " + rel)
         else:
             check(after[rel] == digest, "Changed quest file " + rel)
     return read_table(files / f"lang/{locale}.snbt"), snapshot[f"lang/{locale}.snbt"]
@@ -77,7 +104,7 @@ def verify_text(log, lang, locale, ids):
                          r"body=(\d+)x(\d+) content=(\d+) name=(.*)$", log)
     check([row[0] for row in details] == ids, "Incomplete or duplicate FTB panel measurements")
     for tag, *sizes, title in details:
-        key = "quest.2EE6DAB584A476BC" if tag == "01" else "quest.56D0715C110000" + tag
+        key = "quest." + quest_id(tag)
         check(title == lang[key + ".title"], "Different title for " + tag)
         lines = re.findall(r"(?m)^QUEST_LINE " + tag + " (.*)$", log)
         check(lines and lines == lang[key + ".quest_desc"], "Different description for " + tag)
@@ -90,15 +117,7 @@ def verify_text(log, lang, locale, ids):
 def verify_progress(root):
     world = root / "saves" / ("absmod-quest-visual-" + root.name)
     flags, = (world / "advancements").glob("*.json")
-    check(not any(key.startswith(("absmod:progression/field_temper/", "absmod:progression/tempering/",
-                                   "absmod:progression/mineral_step/", "absmod:progression/listening_guard/",
-                                   "absmod:progression/picnic/",
-                                   "absmod:progression/treasure/",
-                                   "absmod:progression/ranged/",
-                                   "absmod:progression/gun_practice/",
-                                   "absmod:progression/geology/",
-                                   "absmod:progression/reserve/",
-                                   "absmod:progression/ore_charms/"))
+    check(not any(key.startswith(("absmod:progression/", "abyssredemptiondaomod:join_sect"))
                   for key in read_table(flags)), "Triggered gameplay advancement")
     team, = (world / "ftbquests").glob("*.snbt")
     data = read_table(team)
@@ -135,9 +154,14 @@ def verify(root, jar, original, *, reviewing):
         ids = RESERVE
     if reviewing and installed.name.startswith("absmod-neoforge-0.42."):
         ids = ORIGINAL_BOOKS
+    if reviewing and installed.name.startswith(("absmod-neoforge-0.43.", "absmod-neoforge-0.44.")):
+        ids = REVIEW
     locale, = re.findall(r"(?m)^lang:(en_us|zh_cn)$", run.read(root / "options.txt"))
     lang, sha = verify_pack(root, original, locale)
-    verify_text(run.read(root / "qa.log"), lang, locale, ids)
+    log = run.read(root / "qa.log")
+    verify_text(log, lang, locale, ids)
+    if ids == IDS:
+        verify_targets(log, original, ids)
     verify_progress(root)
     photos = sorted((root / "screenshots").glob("*.png"))
     check([p.stem for p in photos] == ["quest-" + tag for tag in ids], "Missing FTB screenshots")
@@ -161,6 +185,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--jar", type=Path, help="Packaged candidate or expected JAR for a closed run")
     parser.add_argument("--quests", type=Path, help="Exported FTB quests directory to use or compare")
+    parser.add_argument("--workspace", type=Path, default=BASE.parent,
+                        help="Parent of the quest-visual directory under build/")
     parser.add_argument("--lang", choices=("zh_cn", "en_us"), default="zh_cn")
     parser.add_argument("--wide", action="store_true", help="Use 1650x1050 instead of 1320x816 at GUI scale 3")
     parser.add_argument("--timeout", type=int, default=340)
@@ -168,10 +194,13 @@ def main():
     mode.add_argument("--compile-only", action="store_true")
     mode.add_argument("--verify", metavar="SESSION", help="Check an existing capture without starting Minecraft")
     args = parser.parse_args()
+    workspace = (args.workspace / "quest-visual").resolve()
+    check((run.ROOT / "build").resolve() in workspace.parents and workspace.name == "quest-visual",
+          "Expected an isolated workspace under build/")
     if args.verify:
-        root = session(args.verify)
+        root = session(args.verify, workspace)
         source = args.quests or root / "original-quests"
-        if args.quests is None and not source.is_dir() and root.parent != BASE:
+        if args.quests is None and not source.is_dir() and root.parent != workspace:
             source = root.parents[1] / "original-quests"
         verify(root, args.jar, source, reviewing=True)
         return
@@ -179,8 +208,8 @@ def main():
     source = (args.quests or QUESTS).resolve()
     check((source / "lang/zh_cn.snbt").is_file() and (source / "chapters/absmod_progression.snbt").is_file(),
           "Missing FTB export")
-    base = BASE / str(time.time_ns() // 1_000_000)
-    run.TESTS = BASE
+    base = workspace / str(time.time_ns() // 1_000_000)
+    run.TESTS = workspace
     lib, classes, cfg = run.prepare("questvisual", base, args.jar, quests_from=source)
     if args.compile_only:
         return
@@ -193,6 +222,7 @@ def main():
     print("QUEST_VISUAL_PACK", snapshot[f"lang/{args.lang}.snbt"], flush=True)
     run.write(base / "options.txt", run.read(base / "options.txt").replace("lang:zh_cn", "lang:" + args.lang) + "guiScale:3\n")
     props = ["-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8",
+             run.quote("-Dabsmod.questRoot=" + str(workspace)),
              "-Dabsmod.questVisual=absmod-quest-visual-" + base.name, "-Dabsmod.questLanguage=" + args.lang]
     if args.wide:
         props.append("-Dabsmod.questWide=true")

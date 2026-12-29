@@ -144,13 +144,18 @@ function header(){
  $("query").placeholder=say("搜索全部 · 听锋、#173 或 Bow","Search all · Bow, #173 or 听锋");
  $("query").setAttribute("aria-label",$("query").placeholder);
  $("chapter").setAttribute("aria-label",say("按章节筛选","Filter by chapter"));
- const filters=[[say("全部章节","All chapters"),"all"],[say("新增 54 项","54 new quests"),"new"],
+ const recent=data.quests.filter(isRecent).length;
+ const filters=[[say("全部章节","All chapters"),"all"],[say("归营纪行","Homecoming"),"trip"],
+ [say("从 0.30 升级 · "+recent+" 项","Since 0.30 · "+recent+" quests"),"new"],
  ...data.chapters.map((t,i)=>[t[lang],String(i)])];
  $("chapter").replaceChildren(...filters.map(([t,v])=>new Option(t,v)));
  $("chapter").value=scope;
  $("privacy").textContent=canSave?say("离线查阅 · 收藏只保存在当前浏览器，不读取游戏进度。","Offline only. Bookmarks stay in this browser. Game progress is never read."):
  say("浏览器禁用了本地存储，收藏只在本次打开时保留。","Browser storage is unavailable. Bookmarks last for this visit.");
  $("digest").textContent="JAR  "+data.hash.slice(0,12);
+}
+function isRecent(q){
+ return q.chapter===0&&q.guide&&Number(q.guide.slice(1))>=173;
 }
 function selection(){
  const raw=plain($("query").value);
@@ -161,7 +166,11 @@ function selection(){
    .sort((a,b)=>Number(plain(b.title.join(" ")).includes(raw))-Number(plain(a.title.join(" ")).includes(raw)));
  }
  if(tab===0)return data.stops.map(id=>book.get(id));
- if(tab===1)return data.quests.filter(q=>scope==="all"||(scope==="new"?q.chapter===0&&q.guide&&Number(q.guide.slice(1))>=173:String(q.chapter)===scope));
+ if(tab===1)return data.quests.filter(q=>{
+  if(scope==="trip")return q.targets.some(([,key])=>key.startsWith("absmod:progression/homecoming/"));
+  if(scope==="new")return isRecent(q);
+  return scope==="all"||String(q.chapter)===scope;
+ });
  if(tab===2)return data.pages;
  return Array.from(bookmarks,id=>book.get(id));
 }
@@ -228,7 +237,11 @@ function render(first=false,reveal=false){
   if(row.levels)panel.append(element("p",say("领取经验等级 × ","Claim XP levels × ")+row.levels));
   panel.append(details);
  }
- for(const text of row.body[lang])$("copy").append(element("p",text));
+ // The in-game quest window wraps Chinese instructions much earlier than the browser.
+ const lines=row.body[lang];
+ const continuous=lang===0&&row.targets?.some(([,id])=>id.startsWith("absmod:progression/homecoming/"));
+ const paragraphs=continuous?lines.join("").split(/(?<=[。！？])/u).filter(Boolean):lines;
+ for(const text of paragraphs)$("copy").append(element("p",text));
  relations(row);
  if(position>0)$("actions").append(link(results[position-1].id,say("‹ 上一条","‹ Previous")));
  $("actions").append(element("span",(position+1)+" / "+results.length));

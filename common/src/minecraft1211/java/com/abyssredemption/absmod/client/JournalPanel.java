@@ -13,6 +13,8 @@ abstract class JournalPanel {
     static JournalPanel create(Component data, List<Component> rows, List<Component> controls) {
         var picnic = PicnicJournalPanel.from(data, rows, controls);
         if (picnic != null) return picnic;
+        var homecoming = HomecomingJournalPanel.create(data, rows, controls);
+        if (homecoming != null) return homecoming;
         var geology = GeologyJournalPanel.create(data, rows, controls);
         if (geology != null) return geology;
         return TreasureJournalPanel.create(data, rows, controls);

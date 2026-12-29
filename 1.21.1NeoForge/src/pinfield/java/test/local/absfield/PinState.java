@@ -108,9 +108,10 @@ final class PinState {
                 "Tracking changed commission state " + board);
         check(menu ? player.containerMenu instanceof CommissionMenu : player.containerMenu == player.inventoryMenu,
                 "Wrong server menu");
-        for (int i = 0; i < 120; ++i) {
+        for (int i = 0; i < JourneyLog.PAGES.size() * 6; ++i) {
             var goal = player.server.getAdvancements().get(entry(i).advancement());
-            boolean done = goal != null && player.getAdvancements().getOrStartProgress(goal).isDone();
+            check(goal != null, "Missing personal stamp " + entry(i));
+            boolean done = player.getAdvancements().getOrStartProgress(goal).isDone();
             check(done == (i == 0 && opened || i == SIGNAL && finished), "Unexpected personal stamp " + entry(i));
             if (menu) check(((CommissionMenu) player.containerMenu).pinned(i / 6, i % 6) == (i == expected),
                     "Wrong server menu pin at " + i);
@@ -120,6 +121,7 @@ final class PinState {
         task(player, 0x69, finished);
         task(player, 0x6A, false);
         task(player, 0x75, false);
+        for (int suffix = 0xC9; suffix <= 0xCE; ++suffix) task(player, suffix, false);
         var source = player.server.overworld().getBlockState(ORE);
         check(source.is(BuiltInRegistries.BLOCK.getOptional(id("dawn_opal_ore")).orElseThrow()), "Unexpected harvest");
         System.out.println("PIN_STATE " + name + " owner=" + player.getUUID() + " dimension="

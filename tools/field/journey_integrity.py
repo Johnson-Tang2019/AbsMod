@@ -1,4 +1,4 @@
-"""Check the 0.31–0.42 FTB additions against the guide, personal journal and pin dispatch.
+"""Check the 0.31–0.45 FTB additions against the guide, personal journal and pin dispatch.
 
 Run at the repository root. Add --jar PATH to check packaged resources and JourneyLog
 bytecode with the JDK's javap. All negative controls modify in-memory copies only.
@@ -16,7 +16,7 @@ import subprocess
 from zipfile import ZipFile
 
 
-# FTB_1211.md assigns 93-C8 to pages 173-226, six rows per tab starting at tab 12.
+# FTB_1211.md assigns 93-CE to pages 173-232, six rows per tab starting at tab 12.
 # Reviewed headings are independent of the Java page numbers. A swapped translation
 # still uses a valid key and a valid page, so key existence alone cannot catch it.
 TOPICS = [
@@ -38,6 +38,8 @@ TOPICS = [
      "Reserve arts|Primary first|Refill|Dawn Opal|Ember Silver|Star Tide Crystal"),
     ("OreCharmHints", "矿脉附魔 · 制书|循脉 · 露出矿面|拾辉 · 脚边取矿|拾辉 · 完整取回|一镐双响|樱纹生辉",
      "Ore charms|Vein Echo|Glimmer Gathering|Intact ore|Two signs|Rose glow"),
+    ("HomecomingHints", "归营纪行|原件独胜|花下归营|深岩启程|心愿归营|再度归营",
+     "Homecoming|Solo Win|Tea at Home|Deep Start|Best Picnic|Return Trip"),
 ]
 
 # Some quests point to prerequisites. Lists and ranges are deliberately distinct.
@@ -47,10 +49,14 @@ LINKS = {
     203: "90,203", 204: "91,204", 206: "95,206", 207: "206,207", 208: "207,208",
     210: "129,210", 215: "109,215", 216: "215,216", 221: "129,221", 222: "221,222",
     223: "221,223", 224: "223,46,224", 225: "221,225", 226: "38,226",
+    227: "2,63,64,89-90,107-109,227", 228: "69,77,228", 229: "185,229", 231: "69-72,231",
 }
 EN_LINKS = {**LINKS, 183: "173,183", 185: "55-56,71-72,185", 188: "131,185,188",
-            207: "206-207", 208: "208", 210: "210", 216: "216", 224: "223,46-47,224"}
-ACTION_HINT = {179: ("Ctrl+J", "Ctrl+J"), 180: ("45%", "45%"), 184: ("连续两次", "in a row")}
+            207: "206-207", 208: "208", 210: "210", 216: "216", 224: "223,46-47,224",
+            227: "2,63,64,89-90,107,227", 228: "228"}
+ACTION_HINT = {179: ("Ctrl+J", "Ctrl+J"), 180: ("45%", "45%"), 184: ("连续两次", "in a row"),
+               227: ("精准采集的矿先烧成欧泊", "Smelt Silk Touch ore"),
+               231: ("主手结缘铃点剑灵", "bell in your main hand on her")}
 
 
 def check(actual, expected, where):
@@ -62,6 +68,8 @@ def references(text, locale):
     if locale == "zh_cn":
         parts = re.findall(r"(\d+(?:[至、]\d+)*)页", text.replace("第九十页", "90页"))
         return ",".join(parts).replace("至", "-").replace("、", ",")
+    # The four class entry points share the first page prefix in the packing list.
+    text = re.sub(r", (bow|staff|gun) (?=\d)", r", \1 p. ", text)
     parts = re.findall(r"\bpp?\.\s*(\d+(?:(?:[-–]| and )\d+)*)", text, re.I)
     return ",".join(parts).replace("–", "-").replace(" and ", ",")
 
@@ -70,10 +78,10 @@ def documented_rows(root):
     text = (root / "docs/FTB_1211.md").read_text(encoding="utf8")
     rows = {}
     for suffix, page, objective in re.findall(r"^\|\s*([A-F0-9]{2})\s*\|\s*(\d+)\s*\|\s*([^|\n]+)\|", text, re.M):
-        if 0x93 <= int(suffix, 16) <= 0xC8:
+        if 0x93 <= int(suffix, 16) <= 0xCE:
             check(suffix in rows, False, "duplicate documented quest " + suffix)
             rows[suffix] = (int(page), objective.strip())
-    check(len(rows), 54, "FTB_1211.md quest rows 93-C8")
+    check(len(rows), 60, "FTB_1211.md quest rows 93-CE")
     return rows
 
 
@@ -82,7 +90,7 @@ def java_rows(base):
     source = re.sub(r"//[^\n]*|/\*.*?\*/", "", source, flags=re.S)
     tabs = re.findall(r"List\.of\(\s*(row\(.*?\))\s*\)", source, re.S)
     rows = [re.findall(r'row\("([^"]+)",\s*"([^"]+)",\s*(\d+)\)', tab) for tab in tabs]
-    check([len(tab) for tab in rows[:20]], [6] * 20, "JourneyLog tab sizes")
+    check([len(tab) for tab in rows[:21]], [6] * 21, "JourneyLog tab sizes")
     hints = (base / "JourneyHints.java").read_text(encoding="utf8")
     hints = re.sub(r"//[^\n]*|/\*.*?\*/", "", hints, flags=re.S)
     routes = {}
@@ -151,7 +159,7 @@ def verify(root, jar):
     if jar:
         packaged = packaged_rows(jar)
         check(len(packaged), len(rows), "packaged JourneyLog row count")
-        for index, row in enumerate(rows[66:120], 66):
+        for index, row in enumerate(rows[66:126], 66):
             check(packaged[index], row, f"packaged JourneyLog row {index}")
     totals = Counter()
     rejected = 0
@@ -164,7 +172,7 @@ def verify(root, jar):
                 for key, value in lang.items():
                     if key.startswith(("guide.absmod.page.", "journey.absmod.", "advancement.absmod.")):
                         check(released[key], value, locale + " packaged " + key)
-            for offset in range(54):
+            for offset in range(60):
                 uid = f"56D0715C110000{0x93 + offset:02X}"
                 matches = [q for q in chapter if q["id"] == uid]
                 check(len(matches), 1, uid + " chapter occurrences")
@@ -192,8 +200,8 @@ def verify(root, jar):
                 if uid.endswith("C4"):
                     rejected += negative_controls(record)
     check(rejected, 8, "negative controls")
-    check(totals["direct"], 108, "Expected every new description to include its target page")
-    print(f"JOURNEY_INTEGRITY_PASS quests=54 documented={len(documented)} locales=2 journal=173-226 pin_routes=54 "
+    check(totals["direct"], 120, "Expected every new description to include its target page")
+    print(f"JOURNEY_INTEGRITY_PASS quests=60 documented={len(documented)} locales=2 journal=173-232 pin_routes=60 "
           f"direct={totals['direct']} prerequisite={totals['prerequisite']} "
           f"unlinked={totals['unlinked']} rejected={rejected} jar={bool(jar)}")
 

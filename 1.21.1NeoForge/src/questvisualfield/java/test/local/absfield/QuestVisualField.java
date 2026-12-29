@@ -2,14 +2,21 @@ package test.local.absfield;
 
 import dev.ftb.mods.ftbquests.client.ClientQuestFile;
 import dev.ftb.mods.ftbquests.client.gui.quests.QuestScreen;
+import dev.ftb.mods.ftbquests.quest.Quest;
+import dev.ftb.mods.ftbquests.quest.task.ItemTask;
 import dev.ftb.mods.ftblibrary.ui.Panel;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Locale;
+import java.util.StringJoiner;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.tutorial.TutorialSteps;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
@@ -28,16 +35,27 @@ import net.neoforged.neoforge.common.NeoForge;
 public final class QuestVisualField {
     private static final long CHAPTER = 0x1C4E810187B7DDC2L;
     private static final long GROUP = 0x56D0715C11000000L;
-    private static final int[] IDS = {0x01, 0x16, 0x4A, 0x7B, 0x7C, 0x8D, 0x8E, 0x8F, 0x90, 0x91, 0x92, 0x93, 0x94, 0x95, 0x96, 0x97, 0x98, 0x99, 0x9A, 0x9B, 0x9C, 0x9D, 0x9E,
+    private static final int[] IDS = {0x00, 0x01, 0x16, 0x4A, 0x7B, 0x7C, 0x8D, 0x8E, 0x8F, 0x90, 0x91, 0x92,
+            0x93, 0x94, 0x95, 0x96, 0x97, 0x98, 0x99, 0x9A, 0x9B, 0x9C, 0x9D, 0x9E,
             0x9F, 0xA0, 0xA1, 0xA2, 0xA3, 0xA4,
             0xA5, 0xA6, 0xA7, 0xA8, 0xA9, 0xAA,
             0xAB, 0xAC, 0xAD, 0xAE, 0xAF, 0xB0,
             0xB1, 0xB2, 0xB3, 0xB4, 0xB5, 0xB6,
             0xB7, 0xB8, 0xB9, 0xBA, 0xBB, 0xBC,
             0xBD, 0xBE, 0xBF, 0xC0, 0xC1, 0xC2,
-            0xC3, 0xC4, 0xC5, 0xC6, 0xC7, 0xC8};
+            0xC3, 0xC4, 0xC5, 0xC6, 0xC7, 0xC8,
+            0xC9, 0xCA, 0xCB, 0xCC, 0xCD, 0xCE,
+            0xD01, 0xD02, 0xD03};
+
     private static long questId(int index) {
-        return IDS[index] == 1 ? 0x2EE6DAB584A476BCL : GROUP + IDS[index];
+        return switch (IDS[index]) {
+            case 0x00 -> 0x5093C5A19DFEFCB0L;
+            case 0x01 -> 0x2EE6DAB584A476BCL;
+            case 0xD01 -> 0x3CA0000000000000L;
+            case 0xD02 -> 0x1600000000000001L;
+            case 0xD03 -> 0x3E60000000000000L;
+            default -> GROUP + IDS[index];
+        };
     }
 
     private final String world = System.getProperty("absmod.questVisual", "");
@@ -59,7 +77,8 @@ public final class QuestVisualField {
 
     private void start(Minecraft mc) throws Exception {
         var dir = mc.gameDirectory.toPath().toRealPath();
-        check(dir.getParent().endsWith("build/field/quest-visual")
+        var root = Path.of(System.getProperty("absmod.questRoot")).toRealPath();
+        check(dir.getParent().equals(root) && root.endsWith("quest-visual")
                 && world.equals("absmod-quest-visual-" + dir.getFileName()) && Files.notExists(dir.resolve("saves").resolve(world))
                 && Files.isRegularFile(dir.resolve("profile.json")), "Not a new isolated profile");
         check(mc.getLanguageManager().getSelected().equals(System.getProperty("absmod.questLanguage", "zh_cn")), "Wrong locale");
@@ -73,6 +92,29 @@ public final class QuestVisualField {
                 false, Difficulty.PEACEFUL, false, rules, WorldDataConfiguration.DEFAULT),
                 new WorldOptions(301234L, false, false), lookup -> lookup.lookupOrThrow(Registries.WORLD_PRESET)
                         .getOrThrow(WorldPresets.FLAT).value().createWorldDimensions(), new TitleScreen());
+    }
+
+    /** Read the actual synced goals on the same tick as their visible panel. */
+    private static void targets(Minecraft mc, Quest quest, String label) {
+        var targets = new StringJoiner(",");
+        for (var task : quest.getTasksAsList()) {
+            if (task instanceof ItemTask item) {
+                targets.add(BuiltInRegistries.ITEM.getKey(item.getItemStack().getItem()) + "*" + task.getMaxProgress());
+            } else {
+                var tag = new CompoundTag();
+                task.writeData(tag, mc.level.registryAccess());
+                if (tag.contains("entity")) {
+                    targets.add(tag.getString("entity") + "*" + task.getMaxProgress());
+                } else {
+                    targets.add(tag.getString("advancement") + "/" + tag.getString("criterion"));
+                }
+            }
+        }
+        var data = new CompoundTag();
+        quest.writeData(data, mc.level.registryAccess());
+        System.out.printf(Locale.ROOT, "QUEST_TARGET %s %016X %016X %s deps=%d mode=%s%n", label,
+                quest.getChapter().id, quest.id, targets, data.getList("dependencies", Tag.TAG_STRING).size(),
+                data.getString("dependency_requirement"));
     }
 
     private String contentSize() {
@@ -124,12 +166,15 @@ public final class QuestVisualField {
             long id = questId(index);
             var quest = ClientQuestFile.getInstance().getQuest(id);
             check(quest != null && quest.id == id && mc.screen != null, "Missing quest " + id);
+            if (moment == 0 && !screen.isChapterSelected(quest.getChapter())) screen.selectChapter(quest.getChapter());
             if (moment == 1) screen.questPanel.scrollTo(quest.getX(), quest.getY());
             if (moment == 6) screen.viewQuest(quest);
             if (moment == 19) {
                 check(screen.isViewingQuest() && screen.getViewedQuest().id == id, "Different quest");
+                check(screen.isChapterSelected(quest.getChapter()), "Wrong chapter");
                 String label = String.format(Locale.ROOT, "%02X", IDS[index]);
                 String name = quest.getTitle().getString();
+                targets(mc, quest, label);
                 System.out.println("QUEST_VIEW " + label + " gui=" + mc.screen.width + "x" + mc.screen.height
                         + " box=" + screen.viewQuestPanel.getWidth() + "x" + screen.viewQuestPanel.getHeight()
                         + " body=" + contentSize() + " name=" + name);

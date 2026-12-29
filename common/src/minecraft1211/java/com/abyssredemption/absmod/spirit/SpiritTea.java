@@ -43,7 +43,10 @@ public final class SpiritTea {
 
     private static void tell(ServerPlayer player, String key) {
         com.mojang.logging.LogUtils.getLogger().debug("Spirit tea: {}", key);
-        if (player.connection != null) player.sendSystemMessage(Component.translatable("tea.absmod." + key), true);
+        if (player.connection == null) return;
+        // Keep successful service and the following wish in the same channel on narrow screens.
+        boolean overlay = !key.equals("selected") && !key.equals("invited") && !key.equals("served");
+        player.sendSystemMessage(Component.translatable("tea.absmod." + key), overlay);
     }
     public void select(ServerPlayer owner, BladeSpiritEntity spirit, ItemStack bell) {
         if (!owner.getUUID().equals(spirit.ownerId()) || !spirit.active()) { tell(owner, "owner"); return; }

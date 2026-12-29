@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/root",
+  "display": {
+    "icon": {
+      "id": "absmod:cherry_tea_table"
+    },
+    "title": {
+      "translate": "advancement.absmod.homecoming.picnic.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.homecoming.picnic.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

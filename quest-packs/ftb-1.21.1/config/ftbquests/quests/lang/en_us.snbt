@@ -959,8 +959,9 @@
   ],
   "quest.5093C5A19DFEFCB0.title": "A Blade and a Bond",
   "quest.5093C5A19DFEFCB0.quest_desc": [
-    "Find an amethyst shard or crying obsidian to begin your Meow Blade journey.",
-    "See Ab's Field Guide (book + raw cod) for controls and recipes."
+    "Craft Ab's Field Guide with 1 book and 1 raw cod in any order to begin.",
+    "An amethyst shard or a block of crying obsidian also counts. You only need one of the three.",
+    "Stand with the guide in your main hand and your offhand empty. Right-click the air, press Ctrl+R and select What next? at the bottom left for supplies and your next step."
   ],
   "quest.4C1B8CF84280F105.title": "A Look of Her Own",
   "quest.4C1B8CF84280F105.quest_desc": [
@@ -1378,101 +1379,143 @@
     "Aim and press Use to cast. The Blossom Staff hits the first target directly. A hit from the Dark Blossom Staff can also strike up to three nearby hostile mobs in sight."
   ],
   "quest.3C10000000000000.quest_desc": [
-    "The Cultivation Guide is your complete in-game manual. Read the sections on cultivation realms, Qi, Dan Poison and Karma before you begin."
+    "Obtain 1 Cultivation Guide. Reading it is optional.",
+    "Complete The fox mask in the arena. Leave 2 slots free and right-click the lantern bearer RMB for the book and mat. If you already have the book, use your copy.",
+    "Read about realms, Qi, Dan Poison and Karma before you start."
   ],
   "quest.3C20000000000000.quest_desc": [
+    "Carry 1 Straw Prayer Mat. The one from RMB counts.",
     "Place a Straw Prayer Mat and right-click it to sit down. Each round of meditation adds breakthrough progress based on the nearby aura."
   ],
   "quest.3C30000000000000.quest_desc": [
+    "Collect 1 Spirit Herb (lingzhi plant). Wait for the check mark before planting it.",
     "Spirit Herbs give off a gentle aura. Plant several different kinds around your prayer mat to create a steady source of aura for meditation."
   ],
   "quest.3C40000000000000.quest_desc": [
+    "Obtain 1 Spirit Ore block (lingshi ore). Finding a vein near your mat alone does not count.",
     "Spirit Ore gives off a stronger aura than Spirit Herbs. Leave some ore near your prayer mat when you mine."
   ],
   "quest.3C50000000000000.quest_desc": [
-    "You automatically break through at 100 progress. Any excess carries over. A minor breakthrough restores some health. Entering a new major realm fully restores your health and Qi.",
-    "Build up experience through cultivation, then set aside eight Bottles o' Enchanting for your travels."
+    "After the herb and ore quests, carry 8 Bottles o’ Enchanting. Keep them intact. Your realm does not affect this supply check.",
+    "You automatically break through at 100 progress. Any excess carries over. A minor breakthrough restores some health. Entering a new major realm fully restores your health and Qi."
   ],
   "quest.3C60000000000000.quest_desc": [
+    "Obtain 1 Wenling Dagger. Scanning is optional.",
     "Right-click while holding the Wenling Dagger to sense the nearest Spirit Herb or Spirit Ore within 10 blocks. The dagger shows its direction, distance and aura strength."
   ],
   "quest.3C70000000000000.quest_desc": [
-    "Pills can help you reach a breakthrough quickly, but taking them in succession builds up Dan Poison. During Dan Poison Recoil, neither pills nor meditation can advance your cultivation.",
-    "Obtain a pill to complete this objective. Check your Dan Poison level before taking it so you don't waste it during recoil."
+    "Obtain 1 pill named Dan. Check Dan Poison before taking it. You can keep the pill.",
+    "Pills can help you reach a breakthrough quickly, but taking them in succession builds up Dan Poison. During Dan Poison Recoil, neither pills nor meditation can advance your cultivation."
   ],
   "quest.3C80000000000000.quest_desc": [
+    "After both the dagger and pill quests, obtain 1 Soul Sword.",
     "Hold right-click to charge the Soul Sword and release to fire a sword beam. If your realm is below the sword's rank, both beam and melee damage are limited."
   ],
   "quest.3C90000000000000.quest_desc": [
-    "Once you reach Foundation Establishment, hold a usable spirit sword and right-click while airborne to start sword flight. Your Qi and the sword's rank determine whether you can sustain flight.",
-    "Pack eight Firework Rockets for extra thrust on long journeys or a quick escape in an emergency."
+    "Carry 8 Firework Rockets. You can keep them and stay on the ground for this check.",
+    "Once you reach Foundation Establishment, hold a usable spirit sword and right-click while airborne to start sword flight. Your Qi and the sword's rank determine whether you can sustain flight."
   ],
   "quest.3CA0000000000000.quest_desc": [
+    "Defeat 3 Zombies. No death or Karma threshold is required.",
     "Death costs you one minor stage and drains all your Qi. If you die at stage 0, you drop to a lower major realm. Kills add permanent Karma. At 20 Karma or more, a breakthrough also triggers a heart-demon tribulation."
   ],
   "quest.3CB0000000000000.quest_desc": [
+    "After the rocket and zombie quests, carry 8 regular Golden Apples. Enchanted ones do not count.",
     "Pack a weapon suited to your realm, recovery items, spare blocks and a way home. Check the attributes panel in your inventory for health, attack damage, armor, movement speed and breakthrough progress."
   ],
   "quest.3E10000000000000.quest_desc": [
+    "Carry 1 Cultivation Guide. Your first copy works.",
+    "Complete any 1 of the next 4 gathering quests to unlock Join a Sect. Gathering does not choose your sect.",
     "You can choose a sect only once. Read about the bonuses, guards and outposts of all four sects before deciding."
   ],
   "quest.3E20000000000000.quest_desc": [
-    "Gain +3 attack damage and +5% movement speed. Tianshu Sword Attendants patrol the mountains and inflict Slowness on hit. Sword Pavilions and Sword Tombs are good places for sword cultivators to gather Sword Intent Grass (Jianyi Cao) and Gengjin ore."
+    "One of 4 options. Gather 3 Sword Intent Grass (Jianyi Cao). You can still join any sect.",
+    "Joining this sect grants +3 attack damage and +5% movement speed. Tianshu Sword Attendants patrol the mountains and inflict Slowness on hit. Sword Pavilions and Sword Tombs are good places for sword cultivators to gather Sword Intent Grass (Jianyi Cao) and Gengjin ore."
   ],
   "quest.3E30000000000000.quest_desc": [
-    "Gain +3 Luck and recover Qi more efficiently. Creation Sect Disciples excel at healing themselves. Creation Workshops and Hidden Vaults supply materials for artifact crafting and alchemy."
+    "One of 4 options. Gather 3 Drunken Immortal Peaches (Zuixian Tao). You can still join any sect.",
+    "Joining this sect grants +3 Luck and faster Qi recovery. Creation Sect Disciples excel at healing themselves. Creation Workshops and Hidden Vaults supply materials for artifact crafting and alchemy."
   ],
   "quest.3E40000000000000.quest_desc": [
-    "Gain +5 armor and +20% knockback resistance. Thunder Monastery Monks inflict Weakness. Meditation Terraces in the highlands suit defensive melee fighters and body cultivators."
+    "One of 4 options. Gather 3 Withered-Growth Ginseng (Kurong Shen). You can still join any sect.",
+    "Joining this sect grants +5 armor and +20% knockback resistance. Thunder Monastery Monks inflict Weakness. Meditation Terraces in the highlands suit defensive melee fighters and body cultivators."
   ],
   "quest.3E50000000000000.quest_desc": [
-    "Gain +5 attack damage and +8% movement speed. Rakshasa Cultists attack outsiders on sight and inflict Wither. This path offers high burst damage and carries the greatest risk."
+    "One of 4 options. Gather 3 Thousand-Mechanism Herbs (Qianji Yin). You can still join any sect.",
+    "Joining this sect grants +5 attack damage and +8% movement speed. Rakshasa Cultists attack outsiders on sight and inflict Wither. This path offers high burst damage and carries the greatest risk."
   ],
   "quest.3E60000000000000.quest_desc": [
-    "Use /dao join 1, /dao join 2, /dao join 3 or /dao join 4 to join your chosen sect. An administrator can correct a mistaken choice with /dao sect set."
+    "Finish 1 of 4 sect gathering quests.",
+    "Join any sect to earn A Path Chosen.",
+    "Choose one command.",
+    "/dao join 1 or /dao join 2",
+    "/dao join 3 or /dao join 4",
+    "You cannot switch on your own."
   ],
   "quest.3E70000000000000.quest_desc": [
+    "After joining a sect, defeat 1 Rakshasa Cultist. Guards of other sects do not count.",
     "Guards from your sect will not attack you first. Guards from different sects are hostile to each other. Rakshasa Cultists attack all players outside their sect."
   ],
   "quest.3E80000000000000.quest_desc": [
-    "Look for Sword Pavilions in the mountains, Creation Workshops in plains and woodlands, Meditation Terraces in the highlands, and Rakshasa Altars near badlands and caves.",
-    "Obtain one Divine Gengjin Ore (Gengjin Shenkuang) from an outpost or the Western Golden Wastes to show that you know where to find sect resources."
+    "Obtain 1 Divine Gengjin Ore (Gengjin Shenkuang). Ore from the Western Golden Wastes works. Finding an outpost alone does not count.",
+    "Look for Sword Pavilions in the mountains, Creation Workshops in plains and woodlands, Meditation Terraces in the highlands, and Rakshasa Altars near badlands and caves."
   ],
   "quest.3E90000000000000.quest_desc": [
+    "After the Cultist and ore quests, carry 4 Spirit-Conducting Jade (Daoling Yu). If you kept the 3 from Seven Regions, find 1 more.",
     "Defeat guards from rival sects or search outpost chests for Spirit Herbs, Spirit Ore or artifacts. Beware of guards calling for reinforcements."
   ],
   "quest.1200000000000001.quest_desc": [
+    "Obtain 1 World-Severing Gate (Geshi Zhimen). The next quest checks your arrival in the Spirit-Void Realm.",
     "The World-Severing Gate takes you from the Overworld to the Spirit-Void Realm, then to the Emperorfall Abyss, the Eternal Immortal Realm and back to the Overworld. It preserves your X and Z coordinates."
   ],
   "quest.1400000000000001.quest_desc": [
+    "Reach the Spirit-Void Realm. Use the gate in the Overworld to get there.",
     "The Spirit-Void Realm is your main world in the middle of the game. Build a base at your arrival point before exploring the seven regions. Stay close to your return route at first."
   ],
   "quest.1600000000000001.quest_desc": [
-    "Look for Cold Iron (Hantie Kuang) in the Northern Nether Sea, Flame Gold (Lihuo Chijin) in the Southern Flame Domain, Divine Gengjin Ore (Gengjin Shenkuang) in the Western Golden Wastes, Spirit-Conducting Jade (Daoling Yu) in the Central Divine Land and Void Crystals (Xukong Jing) in the Outer Void.",
-    "Gather three of each resource. The quest tracks all five objectives separately and completes automatically when you meet them all."
+    "Collect 3 of each of the 5 resources.",
+    "Extras cannot replace another type.",
+    "Northern Nether Sea",
+    "3 Cold Iron (Hantie Kuang)",
+    "Southern Flame Domain",
+    "3 Flame Gold (Lihuo Chijin)",
+    "Western Golden Wastes",
+    "3 Gengjin Ore (Gengjin Shenkuang)",
+    "Central Divine Land",
+    "3 Spirit Jade (Daoling Yu)",
+    "Outer Void",
+    "3 Void Crystals (Xukong Jing)"
   ],
   "quest.1800000000000001.quest_desc": [
+    "Obtain 1 Ancient Bloodline Challenge. Reaching a landmark alone does not count.",
     "Find a Sword Tomb, Creation Hidden Vault, Ancient Nether Shrine, Void Observatory or Ancient Stele. Meditate near its core for a blessed-ground bonus."
   ],
   "quest.1A00000000000001.quest_desc": [
+    "Complete Seven Regions and Legendary Sites, then enter the Emperorfall Abyss. Use the gate in the Spirit-Void Realm.",
     "Night never ends in the Emperorfall Abyss. Respawn Anchors work here, but beds do not. Before entering, prepare Fire Resistance, a way to break free of disabling effects and Slow Falling."
   ],
   "quest.1C00000000000001.quest_desc": [
+    "Defeat 5 Blazes. This kill objective has no dimension restriction, so a Nether Fortress works too.",
     "Watch for steep drops between the basalt, soul sand and fungal forests. Light the area and secure your retreat before searching for Void Crystals and materials for high-tier challenges."
   ],
   "quest.1E00000000000001.quest_desc": [
+    "Carry 1 Respawn Anchor. Wait for the check mark, then place it in the Emperorfall Abyss and charge it with glowstone.",
     "Set up a Respawn Anchor, storage and a fireproof area. Set your spawn point before carrying all your high-tier materials deeper into the abyss."
   ],
   "quest.2100000000000001.quest_desc": [
+    "Complete the Blaze and Respawn Anchor quests, then enter the Eternal Immortal Realm. Use the gate in the Emperorfall Abyss.",
     "The Eternal Immortal Realm is made of floating islands like those in the End. Teleportation looks for a safe island surface first. If there is no island at your coordinates, you arrive on the central island."
   ],
   "quest.2300000000000001.quest_desc": [
+    "Carry 64 End Stone blocks before building. End Stone Bricks do not count.",
     "Build railings to prevent falls and set up storage. Explore in three stages. Start at a Creation Workshop, then visit an Observatory or Hidden Vault, and finish at an Ancient Stele."
   ],
   "quest.2500000000000001.quest_desc": [
+    "Carry 16 Ender Pearls. Save them for emergencies. You can stay on the island.",
     "If you fall out of the Eternal Immortal Realm, you return high above the same X and Z coordinates in the Overworld with 12 seconds of Slow Falling. Carry Ender Pearls and blocks to help avoid losing your supplies."
   ],
   "quest.2700000000000001.quest_desc": [
+    "Complete the End Stone and Ender Pearl quests, then return to the Overworld. This quest checks your dimension.",
     "Use the World-Severing Gate again to return to the Overworld. Sort the resources from all three realms and prepare for the final Ancient Bloodline Challenge."
   ],
   "quest.56D0715C11000044.title": "Tempering · Your upgrade route",
@@ -2313,5 +2356,41 @@
     "Use a smithing table standing with a real Meow Blade in hand and an amethyst shard offhand. See p. 38.",
     "Smith pink dye, an iron chestplate and the Paw Crystal. Anvil Glimmer Gathering onto it, wear it and gather a natural drop. Or trigger Vein Echo on a Rose Pickaxe.",
     "Rose gear makes level I act as II. Range is 6 instead of 4. Mining reach stays the same. See p. 226."
+  ],
+  "quest.56D0715C110000C9.title": "Homecoming · Set Out",
+  "quest.56D0715C110000C9.quest_desc": [
+    "Overworld Survival. Blade p. 2, bow 63, staff 64, gun 89–90 (TaCZ). Heart recipe on p. 107. Sneak-use it. Rank I costs another 4 amethyst shards, 2 pink petals, 4 spirit and 1 XP level.",
+    "Offhand that weapon. Mine natural Dawn Opal near Y 8 with iron or better. Both rocks, Fortune and Silk Touch work. Placed ore fails.",
+    "Binding starts the clock. Smelt Silk Touch ore into opal. Offhand the gem and use the guide standing. See p. 227."
+  ],
+  "quest.56D0715C110000CA.title": "Homecoming · Solo Win",
+  "quest.56D0715C110000CA.quest_desc": [
+    "After sampling keep the original in your bag. Leave Peaceful. Summon an Overworld guardian yourself.",
+    "Bell Hare needs a solid 3×3 pad. Clear 4 blocks above. Move pets away. Stand off it. Hold a cherry crystal, offhand a carrot and sneak-use the center cherry planks.",
+    "Fight solo within 32 blocks. Earn spirit on the original with a strike, full draw, direct spell or bullet. Wait for Homecoming · Solo victory! See p. 228."
+  ],
+  "quest.56D0715C110000CB.title": "Homecoming · Tea at Home",
+  "quest.56D0715C110000CB.quest_desc": [
+    "After victory invite your spirit to a NEW Overworld picnic. Any class can use a Meow Blade. See p. 185.",
+    "Place a tray on a low cherry tea table. Leave room beside it. Add a shake (milk and sugar). Sneak-use your blade. Stand up. Use a Bond Bell in your main hand on her, then the cup.",
+    "Both stay within 4 blocks. Eat within 60s after she drinks. Full? Try honey tea. If late, invite again. See p. 229."
+  ],
+  "quest.56D0715C110000CC.title": "Homecoming · Deep Start",
+  "quest.56D0715C110000CC.quest_desc": [
+    "Optional. Start on natural Deepslate Dawn Opal below Y 0. Mining again with the same weapon neither resets time nor adds a deep start.",
+    "Lost it or want a new start? Before victory, offhand another tempered original. Sneak and mine fresh wild deep opal. This resets time and requires a new summon.",
+    "After victory finish your picnic first. See p. 230."
+  ],
+  "quest.56D0715C110000CD.title": "Homecoming · Best Picnic",
+  "quest.56D0715C110000CD.quest_desc": [
+    "After winning, sneak-use a Meow Blade to manifest your spirit. Stand. Use the bell in air to preview her wishes in Tea Notes under Picnic. To invite her, use the bell in your main hand on her, then on the shake.",
+    "Match either wish. Drinks work when full. See pp. 69–72.",
+    "Eat at the table within 60s after she drinks. A different valid treat ends the trip without this stamp. Try again next trip. See p. 231."
+  ],
+  "quest.56D0715C110000CE.title": "Homecoming · Return Trip",
+  "quest.56D0715C110000CE.quest_desc": [
+    "Finish two trips on one character. Choose any class each time. No streak or speed target. Sample fresh ore, summon again, win solo and invite anew.",
+    "Stand and use the guide with Dawn Opal offhand. Refresh for current time, last finish and personal best. While the world ticks, time counts even offline.",
+    "Personal stamp only. No extra gear. See p. 232."
   ]
 }

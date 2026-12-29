@@ -144,7 +144,13 @@ public final class JourneyLog {
                     row("ore_charms/gather", "minecraft:iron_chestplate", 223),
                     row("ore_charms/silk", "absmod:rose_gold_pickaxe", 224),
                     row("ore_charms/duet", "absmod:dawn_opal", 225),
-                    row("ore_charms/bloom", "absmod:rose_chestplate", 226)));
+                    row("ore_charms/bloom", "absmod:rose_chestplate", 226)),
+            List.of(row("homecoming/sample", "absmod:dawn_opal", 227),
+                    row("homecoming/victory", "absmod:bell_hare_crest", 228),
+                    row("homecoming/picnic", "absmod:cherry_tea_table", 229),
+                    row("homecoming/deep", "absmod:deepslate_dawn_opal_ore", 230),
+                    row("homecoming/wish", "absmod:dew_cherries", 231),
+                    row("homecoming/encore", "minecraft:clock", 232)));
 
     /** Personal entries occupy the back of the guide, including any newly appended chapter. */
     public static final int LAST_GUIDE_PAGE = PAGES.stream()

@@ -6,6 +6,7 @@ import com.abyssredemption.absmod.entity.BladeSpiritEntity;
 import com.abyssredemption.absmod.expedition.Expedition;
 import com.abyssredemption.absmod.item.MilkshakeItem;
 import com.abyssredemption.absmod.item.MilkshakeVariant;
+import com.abyssredemption.absmod.survey.Homecoming;
 import com.abyssredemption.absmod.survey.PicnicCamp;
 import java.lang.ref.WeakReference;
 import java.util.List;
@@ -92,6 +93,7 @@ public final class Picnic {
         final ItemStack diagonal;
         final MilkshakeVariant cup;
         final long invited;
+        @Nullable final UUID homecoming;
         boolean paired;
         long served = -1;
         Wish wish;
@@ -107,6 +109,7 @@ public final class Picnic {
             this.original = original;
             this.cup = cup;
             invited = now(player);
+            homecoming = Homecoming.invited(player);
             diagonal = tray.cup(slot ^ 3);
             paired = !diagonal.isEmpty() && diagonal.getItem() instanceof MilkshakeItem;
         }
@@ -199,6 +202,14 @@ public final class Picnic {
                 WINDOW_TICKS / 20).copy().withStyle(ChatFormatting.LIGHT_PURPLE));
     }
 
+    /** An older table can still count for an ordinary picnic, but cannot finish the current trip. */
+    public static boolean needsNewInvitation(ServerPlayer owner) {
+        var table = ACTIVE.get(owner);
+        if (table == null) return false;
+        var round = Homecoming.invited(owner);
+        return round != null && !round.equals(table.homecoming);
+    }
+
     public static boolean awaiting(ServerPlayer owner) {
         var table = ACTIVE.get(owner);
         return table != null && table.served < 0;
@@ -262,6 +273,7 @@ public final class Picnic {
         boolean matched = scene.wish.accepts(bite.food);
         var next = history.remember(index, matched, scene);
         if (!next.equals(history)) PicnicLedger.save(player, table.soul, next);
+        if (table.homecoming != null) Homecoming.picnic(player, table.homecoming, table.invited, matched);
         BladeAdvancements.award(player, "picnic/share");
         if (matched) BladeAdvancements.award(player, "picnic/wish");
         if (scene.paired) BladeAdvancements.award(player, "picnic/pair");

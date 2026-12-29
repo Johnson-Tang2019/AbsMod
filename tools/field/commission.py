@@ -23,7 +23,7 @@ def verify(base: Path, jar: Path | None, *, archived=False, compact=False):
     package, = (base / "mods").glob("absmod-neoforge-*.jar")
     last, tabs = layout(package, archived=archived)
     screens = sorted((base / "screenshots").glob("*.png"))
-    count = {7: 25, 8: 29, 9: 31, 10: 33, 11: 36, 12: 39, 13: 42, 14: 45, 15: 48, 16: 51, 17: 54, 18: 57, 19: 60, TAB_COUNT: 63}.get(tabs, 20)
+    count = {7: 25, 8: 29, 9: 31, 10: 33, 11: 36, 12: 39, 13: 42, 14: 45, 15: 48, 16: 51, 17: 54, 18: 57, 19: 60, 20: 63, TAB_COUNT: 66}.get(tabs, 20)
     check(len(screens) == count and all(p.stat().st_size > 5000 for p in screens),
           "Missing board photographs")
     if tabs == 7:
@@ -43,6 +43,8 @@ def verify(base: Path, jar: Path | None, *, archived=False, compact=False):
         print("BOARD_WIDTHS", locale, [int(v[2]) for v in widths], flush=True)
         check({s.stem for s in screens} >= {"26-solo", "27-solo-clear", "28-solo-clean", "29-solo-end"},
               "Missing solo review screens")
+    if tabs >= 21:
+        check({s.stem for s in screens} >= {"64-home", "65-sample", "66-encore"}, "Missing homecoming screens")
     if tabs >= 20:
         check({s.stem for s in screens} >= {"61-books", "62-bind", "63-bloom"}, "Missing ore_charms screens")
     if tabs >= 19:

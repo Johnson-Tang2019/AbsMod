@@ -81,6 +81,12 @@ public final class GuideCompanion {
             add(row("supply", Items.AMETHYST_SHARD, 159, text("gun_plan")));
         }
 
+        var route = com.abyssredemption.absmod.survey.Homecoming.snapshot(player);
+        if (route.available() && route.stage() > 0) {
+            boolean meal = route.stage() == 2;
+            add(row("homecoming", JourneyHints.item(meal ? "cherry_tea_table" : "dawn_opal"), meal ? 229 : 228,
+                    HomecomingHints.hint(player, meal ? "homecoming.picnic" : "homecoming.victory")));
+        }
         var weapon = equipment();
         if (weapon != null) add(weapon.row());
         // A first blade remains a special seven-slot recipe, never a vanilla recipe-book unlock.

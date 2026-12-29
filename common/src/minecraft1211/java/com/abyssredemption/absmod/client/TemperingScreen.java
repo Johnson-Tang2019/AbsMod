@@ -443,9 +443,15 @@ public final class TemperingScreen extends AbstractContainerScreen<TemperingMenu
         }
     }
 
+    /** Keep a fitting label intact when float division rounds its final width up by one ULP. */
+    public static float labelScale(int length, int width) {
+        float scale = Math.clamp(width / (float) Math.max(1, length), .78F, 1F);
+        return length * scale > width ? Math.max(.78F, Math.nextDown(scale)) : scale;
+    }
+
     static void fit(GuiGraphics g, Font font, Component value, int x, int y, int width, int color, boolean center) {
         int length = font.width(value);
-        float scale = Math.clamp(width / (float) Math.max(1, length), .78F, 1F);
+        float scale = labelScale(length, width);
         if (length * scale > width) {
             value = Component.literal(font.plainSubstrByWidth(value.getString(), (int) (width / scale) - font.width("…")) + "…");
             length = font.width(value);

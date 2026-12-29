@@ -2,6 +2,7 @@ package test.local.absfield;
 
 import static test.local.absfield.PinState.*;
 
+import com.abyssredemption.absmod.commission.JourneyLog;
 import java.nio.file.Files;
 import java.util.ArrayDeque;
 import java.util.function.Consumer;
@@ -78,7 +79,7 @@ public final class PinField {
             PinUi.preview(mc, true);
         });
         click(244, 12);
-        for (int i = 0; i < 20; ++i) {
+        for (int i = 0; i < JourneyLog.PAGES.size(); ++i) {
             int page = i;
             act("chapter " + i, 2, mc -> ui.recordActions(mc, page));
         }

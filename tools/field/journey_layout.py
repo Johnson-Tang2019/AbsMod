@@ -7,10 +7,10 @@ from zipfile import ZipFile
 from verify import check
 
 
-LAST_PAGE, TAB_COUNT = 226, 20
+LAST_PAGE, TAB_COUNT = 232, 21
 CHAPTERS = {
-    "zh_cn": "委托 六境 武艺 纪念 寻矿 归途 行记 独战 巡夜 复试 校刀 步法 听锋 野餐 藏卷 弓杖 枪手 矿记 备技 附魔".split(),
-    "en_us": "Jobs Echo Trials Album Ores Tides Field Solo Watch Runs Wild Steps Guard Picnic Hunt Range Gun Rock Spare Books".split(),
+    "zh_cn": "委托 六境 武艺 纪念 寻矿 归途 行记 独战 巡夜 复试 校刀 步法 听锋 野餐 藏卷 弓杖 枪手 矿记 备技 附魔 归营".split(),
+    "en_us": "Jobs Echo Trials Album Ores Tides Field Solo Watch Runs Wild Steps Guard Picnic Hunt Range Gun Rock Spare Books Home".split(),
 }
 REVIEWS = "clear again clean overworld nether end".split()
 PATROLS = "overworld nether end focus relay complete".split()
@@ -26,7 +26,8 @@ def pack_size(tabs):
             17: (301, 703),
             18: (307, 715),
             19: (313, 727),
-            20: (319, 739)}[tabs]
+            20: (319, 739),
+            21: (325, 751)}[tabs]
 
 
 def viewport(log, *, locale=None, compact=False):
@@ -104,6 +105,8 @@ def layout(jar, *, archived=False):
         pages, tabs = 214, 18
     elif archived and jar.name.startswith(("absmod-neoforge-0.40.", "absmod-neoforge-0.41.")):
         pages, tabs = 220, 19
+    elif archived and jar.name.startswith(("absmod-neoforge-0.42.", "absmod-neoforge-0.43.", "absmod-neoforge-0.44.")):
+        pages, tabs = 226, 20
     with ZipFile(jar) as archive:
         for locale in ("zh_cn", "en_us"):
             text = json.loads(archive.read(f"assets/absmod/lang/{locale}.json"))
@@ -146,6 +149,8 @@ def layout(jar, *, archived=False):
                     routes["reserve"] = "fit trigger refill dawn ember tide".split()
                 if tabs >= 20:
                     routes["ore_charms"] = "bind trace gather silk duet bloom".split()
+                if tabs >= 21:
+                    routes["homecoming"] = "sample victory picnic deep wish encore".split()
                 for group, goals in routes.items():
                     for goal in goals:
                         for label in ("name", "action"):

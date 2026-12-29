@@ -4,6 +4,7 @@ import com.abyssredemption.absmod.boss.MoonveilHart.Stance;
 import com.abyssredemption.absmod.landmark.TreasureHunt;
 import com.abyssredemption.absmod.landmark.TreasureRules;
 import com.abyssredemption.absmod.spirit.BladeAdvancements;
+import com.abyssredemption.absmod.survey.Homecoming;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -65,6 +66,7 @@ public abstract class GuardianEncounter extends PathfinderMob implements Enemy {
     private SoloAttempt solo;
     private GuardianDamage.Track roleDamage;
     private TreasureHunt.Duel treasure;
+    private Homecoming.Duel homecoming;
     protected Vec3 direction = Vec3.ZERO;
     protected int sequence, turn;
 
@@ -148,10 +150,15 @@ public abstract class GuardianEncounter extends PathfinderMob implements Enemy {
         return treasure != null && treasure.confirms(player, page);
     }
 
+    public final boolean confirmsHomecoming(ServerPlayer player, UUID round) {
+        return homecoming != null && homecoming.confirms(player, round);
+    }
+
     void start(ServerPlayer player) {
         solo = new SoloAttempt(player.getUUID());
         roleDamage = new GuardianDamage.Track(getHealth());
         treasure = TreasureHunt.summoned(player, this);
+        homecoming = Homecoming.summoned(player, this);
         participants.add(player);
         bar.addPlayer(player);
         enter(Stance.IDLE, 22, null);
@@ -250,6 +257,7 @@ public abstract class GuardianEncounter extends PathfinderMob implements Enemy {
             if (solo != null && !source.is(DamageTypes.GENERIC_KILL) && source.getEntity() instanceof ServerPlayer winner) {
                 var result = solo.finish(winner.getUUID(), tickCount);
                 if (result != null && treasure != null) treasure.won(winner);
+                if (result != null && homecoming != null) homecoming.won(winner);
                 GuardianReviews.record(winner, kind, result, roleDamage);
             }
             MoonveilSigns.bloom((ServerLevel) level(), position());

@@ -22,7 +22,7 @@ import static test.local.absfield.RouteRun.*;
 import static test.local.absfield.RouteWorkshop.*;
 
 final class RoutePages {
-    private static final int FIRST_PAGE = 129, LAST_PAGE = 226;
+    private static final int FIRST_PAGE = 129, LAST_PAGE = 232;
     static final List<String> LAST = List.of("practice/draw", "practice/chain", "practice/step",
             "trek/opal", "trek/silver", "trek/tide",
             "review/clear", "review/again", "review/clean", "review/overworld", "review/nether", "review/end",
@@ -48,7 +48,9 @@ final class RoutePages {
             "reserve/fit", "reserve/trigger", "reserve/refill",
             "reserve/dawn", "reserve/ember", "reserve/tide",
             "ore_charms/bind", "ore_charms/trace", "ore_charms/gather",
-            "ore_charms/silk", "ore_charms/duet", "ore_charms/bloom");
+            "ore_charms/silk", "ore_charms/duet", "ore_charms/bloom",
+            "homecoming/sample", "homecoming/victory", "homecoming/picnic",
+            "homecoming/deep", "homecoming/wish", "homecoming/encore");
     private final JsonObject pages = new JsonObject();
     private final JsonObject quests = new JsonObject();
     private final String locale = System.getProperty("absmod.testLocale");

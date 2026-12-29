@@ -32,6 +32,7 @@ GROUPS = (
     "gun_practice tempo switch loop reload follow reserve", "geology first echo layers span methods worlds",
     "reserve fit trigger refill dawn ember tide",
     "ore_charms bind trace gather silk duet bloom",
+    "homecoming sample victory picnic deep wish encore",
 )
 ROUTES = (
     "guide:1 materials:2 crystal:77 orders:113 estimate:117 list:159 "
@@ -45,7 +46,7 @@ ROUTES = (
 )
 SHORTCUTS = (
     "empty:1 paper:113 amethyst:159 feather:161 compass:101 spyglass:191 crystal:147 "
-    "map:104 flint:209 lantern:158 lens:167 file:173 geode:160"
+    "map:104 flint:209 lantern:158 lens:167 file:173 geode:160 opal:227"
 )
 
 

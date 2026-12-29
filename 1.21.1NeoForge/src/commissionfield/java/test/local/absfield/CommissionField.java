@@ -10,6 +10,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.player.Player;
 import com.abyssredemption.absmod.client.CommissionScreen;
+import com.abyssredemption.absmod.client.TemperingScreen;
 import com.abyssredemption.absmod.growth.WeaponMastery;
 import dev.ftb.mods.ftbquests.client.ClientQuestFile;
 import dev.ftb.mods.ftbquests.client.gui.quests.QuestScreen;
@@ -78,7 +79,9 @@ public final class CommissionField {
             "reserve/fit", "reserve/trigger", "reserve/refill",
             "reserve/dawn", "reserve/ember", "reserve/tide",
             "ore_charms/bind", "ore_charms/trace", "ore_charms/gather",
-            "ore_charms/silk", "ore_charms/duet", "ore_charms/bloom");
+            "ore_charms/silk", "ore_charms/duet", "ore_charms/bloom",
+            "homecoming/sample", "homecoming/victory", "homecoming/picnic",
+            "homecoming/deep", "homecoming/wish", "homecoming/encore");
     private final String world = System.getProperty("absmod.commissionField", "");
     private final boolean compact = Boolean.getBoolean("absfield.compact");
     private boolean launched, done, hovering;
@@ -89,6 +92,8 @@ public final class CommissionField {
 
     public CommissionField() {
         if (world.isBlank()) return;
+        check(139 * TemperingScreen.labelScale(139, 115) <= 115
+                && 148 * TemperingScreen.labelScale(148, 115) > 115, "label clipping boundary");
         check(world.matches("absmod-commission-[0-9]+"), "invalid world");
         NeoForge.EVENT_BUS.addListener(this::tick);
         NeoForge.EVENT_BUS.addListener(this::hover);
@@ -207,8 +212,8 @@ public final class CommissionField {
     }
 
     private static float fitted(int labelWidth, int available) {
-        // Match the actual TemperingScreen.fit minimum text scale.
-        float scale = Math.clamp(available / (float) Math.max(1, labelWidth), .78F, 1F);
+        float scale = TemperingScreen.labelScale(labelWidth, available);
+        check(scale >= .78F && scale <= 1F, "invalid text scale");
         check(labelWidth * scale <= available, "text clipped at " + labelWidth + "/" + available);
         return scale;
     }
@@ -421,7 +426,7 @@ public final class CommissionField {
     private void run(Minecraft mc, int tick) {
         switch (tick) {
             case 1 -> {
-                for (int i = 1; i <= 226; ++i) {
+                for (int i = 1; i <= 232; ++i) {
                     if (i != 1 && i <= 112) continue;
                     var value = Component.translatable("guide.absmod.page." + i);
                     int count = mc.font.split(value, 114).size();
@@ -549,9 +554,9 @@ public final class CommissionField {
                 if (compact) check(mc.screen.width == 320 && mc.screen.height == 240, "wrong compact board");
                 System.out.println("FIELD_LAYOUT " + mc.getLanguageManager().getSelected() + " " + mc.screen.width
                         + "x" + mc.screen.height + " compact=" + compact);
-                check(JourneyLog.PAGES.size() == 20 && JourneyLog.PAGES.stream().allMatch(p -> p.size() == 6)
+                check(JourneyLog.PAGES.size() == 21 && JourneyLog.PAGES.stream().allMatch(p -> p.size() == 6)
                         && JourneyLog.PAGES.stream().flatMap(List::stream).map(JourneyLog.Entry::advancement)
-                                .distinct().count() == 120, "wrong personal stamp layout");
+                                .distinct().count() == 126, "wrong personal stamp layout");
                 chapter(mc, 0);
                 int completed = 0;
                 for (int page = 0; page < JourneyLog.PAGES.size(); ++page) {
@@ -573,7 +578,7 @@ public final class CommissionField {
                     }
                 }
                 check(completed == 6, "wrong stamp count " + completed);
-                System.out.println("BOARD_STAMPS earned=6 entries=120 last=226");
+                System.out.println("BOARD_STAMPS earned=6 entries=126 last=232");
                 capture(mc, "13-personal");
                 chapter(mc, 1);
             }
@@ -801,22 +806,36 @@ public final class CommissionField {
             }
             case 706 -> {
                 capture(mc, "63-bloom");
+                mc.screen.keyPressed(GLFW.GLFW_KEY_ESCAPE, 0, 0);
+                chapter(mc, 20);
+            }
+            case 713 -> {
+                capture(mc, "64-home");
+                click(mc, 110, 63);
+            }
+            case 720 -> {
+                capture(mc, "65-sample");
+                mc.screen.keyPressed(GLFW.GLFW_KEY_ESCAPE, 0, 0);
+                click(mc, 110, 178);
+            }
+            case 727 -> {
+                capture(mc, "66-encore");
                 checkKeys(mc);
                 click(mc, 230, 12);
             }
-            case 717 -> {
+            case 738 -> {
                 capture(mc, "19-back");
                 check(menu(mc).completed(Route.HUNT) == 6, "reading the journal had side effects");
                 mc.screen.onClose();
             }
-            case 732 -> quests = ClientQuestFile.openGui();
-            case 740 -> quests.selectChapter(ClientQuestFile.getInstance().getChapter(0x1C4E810187B7DDC2L));
-            case 747 -> quests.addZoom((16 - quests.getZoom()) / 4.0);
-            case 753 -> quests.questPanel.scrollTo(-13, 1);
-            case 768 -> capture(mc, "11-quests");
-            case 775 -> quests.viewQuest(ClientQuestFile.getInstance().getQuest(OPEN + 3));
-            case 793 -> capture(mc, "12-hunt-quest");
-            case 806 -> {
+            case 753 -> quests = ClientQuestFile.openGui();
+            case 761 -> quests.selectChapter(ClientQuestFile.getInstance().getChapter(0x1C4E810187B7DDC2L));
+            case 768 -> quests.addZoom((16 - quests.getZoom()) / 4.0);
+            case 774 -> quests.questPanel.scrollTo(-13, 1);
+            case 789 -> capture(mc, "11-quests");
+            case 796 -> quests.viewQuest(ClientQuestFile.getInstance().getQuest(OPEN + 3));
+            case 814 -> capture(mc, "12-hunt-quest");
+            case 827 -> {
                 done = true;
                 System.out.println("FIELD_PASS commission first=3 simulated=15 payments=18 ftb=6 tabs=3");
                 mc.stop();

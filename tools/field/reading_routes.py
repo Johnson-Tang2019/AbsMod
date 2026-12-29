@@ -63,6 +63,8 @@ def check_profile(base, jar, *, archived=False):
     previous = archived and packaged.name.startswith("absmod-neoforge-0.30.")
     steps = archived and packaged.name.startswith("absmod-neoforge-0.31.")
     expected = (166, 10) if earlier else (172, 11) if previous else (178, 12) if steps else (LAST_PAGE, TAB_COUNT)
+    if archived and packaged.name.startswith(("absmod-neoforge-0.42.", "absmod-neoforge-0.43.", "absmod-neoforge-0.44.")):
+        expected = (226, 20)
     if archived and packaged.name.startswith(("absmod-neoforge-0.40.", "absmod-neoforge-0.41.")):
         expected = (220, 19)
     if archived and packaged.name.startswith(("absmod-neoforge-0.38.", "absmod-neoforge-0.39.")):

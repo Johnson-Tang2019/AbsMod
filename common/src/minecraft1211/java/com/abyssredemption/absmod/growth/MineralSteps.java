@@ -137,7 +137,8 @@ public final class MineralSteps {
                 && stats.art() >= 1 && stats.art() <= WeaponPaths.ARTS && WeaponPaths.identify(stack) != null;
     }
 
-    static boolean original(ServerPlayer player, ItemStack weapon) {
+    /** Callers supply an inventory stack. A tempered blade must also belong to this player. */
+    public static boolean original(ServerPlayer player, ItemStack weapon) {
         if (!holdsWeapon(weapon) || !weapon.isItemEnabled(player.level().enabledFeatures())) return false;
         var id = weapon.get(WeaponMastery.COMPONENT).id();
         int matches = 0;

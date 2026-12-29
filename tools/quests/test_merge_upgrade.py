@@ -6,10 +6,10 @@ from tempfile import TemporaryDirectory
 import unittest
 
 if __package__:
-    from .merge_upgrade import LOCALES, MAIN, QUESTS, owned, prepare, read_table, remap
+    from .merge_upgrade import DAO_CHAPTERS, LOCALES, MAIN, QUESTS, owned, prepare, read_table, remap
     from .prepare_update import ALIASES, localized
 else:
-    from merge_upgrade import LOCALES, MAIN, QUESTS, owned, prepare, read_table, remap
+    from merge_upgrade import DAO_CHAPTERS, LOCALES, MAIN, QUESTS, owned, prepare, read_table, remap
     from prepare_update import ALIASES, localized
 
 
@@ -46,17 +46,111 @@ class MergeTest(unittest.TestCase):
                     previous[self.custom] = "Custom title"
                 write(source / relative, previous)
 
-    def build(self):
+    def add_dao(self):
+        self.dao_keys = []
+        for name in DAO_CHAPTERS:
+            rel = Path("chapters") / name
+            chapter = read_table(QUESTS / rel)
+            for root in (self.original, self.installed):
+                write(root / rel, chapter)
+            self.dao_keys.extend("quest." + q["id"] + ".quest_desc" for q in chapter["quests"])
+        self.assertEqual(len(set(self.dao_keys)), 31)
+        self.dao_title = self.dao_keys[0].replace(".quest_desc", ".title")
+        for language in LOCALES:
+            rel = Path("lang") / (language + ".snbt")
+            for root in (self.original, self.installed):
+                table = read_table(root / rel)
+                table.update({key: [language + " earlier"] for key in self.dao_keys})
+                table[self.dao_title] = "Custom title" if root == self.installed else "Old title"
+                write(root / rel, table)
+
+    def build(self, *, include_dao=False):
         before = snapshot(self.installed), snapshot(self.original)
         try:
-            return prepare(self.installed, self.original, self.output)
+            return prepare(self.installed, self.original, self.output, include_dao=include_dao)
         finally:
             self.assertEqual(before, (snapshot(self.installed), snapshot(self.original)))
 
-    def refuse(self, cause):
+    def refuse(self, cause, *, include_dao=False):
         with self.assertRaisesRegex(ValueError, cause):
-            self.build()
+            self.build(include_dao=include_dao)
         self.assertFalse(self.output.exists())
+
+    def test_dao_is_opt_in_and_limited_to_descriptions(self):
+        self.add_dao()
+        default = self.build()
+        self.assertNotIn("dao_descriptions", default)
+        first = self.output
+        self.output = first.with_name("with-dao")
+        extra = self.build(include_dao=True)
+        self.assertEqual(extra["dao_descriptions"], 31)
+        self.assertEqual(snapshot(first / "chapters"), snapshot(self.output / "chapters"))
+        self.assertEqual(set(snapshot(self.output / "chapters")), {Path(MAIN)})
+        for language in LOCALES:
+            rel = Path("lang") / (language + ".snbt")
+            before, after = read_table(first / rel), read_table(self.output / rel)
+            live, reference = read_table(self.installed / rel), read_table(QUESTS / rel)
+            self.assertEqual(before.keys(), after.keys())
+            self.assertEqual({k for k in before if before[k] != after[k]}, set(self.dao_keys))
+            self.assertEqual(after[self.dao_title], "Custom title")
+            for key in self.dao_keys:
+                self.assertEqual(before[key], live[key])
+                self.assertEqual(after[key], reference[key])
+            self.assertEqual(extra["languages"][language]["updated"], default["languages"][language]["updated"] + 31)
+
+    def test_dao_conflict_refuses_both_languages_but_default_preserves_it(self):
+        self.add_dao()
+        key = self.dao_keys[-1]
+        local = read_table(self.installed / self.en)
+        local[key] = ["Local directions"]
+        write(self.installed / self.en, local)
+        self.refuse("en_us " + key, include_dao=True)
+        self.build()
+        self.assertEqual(read_table(self.output / self.en)[key], local[key])
+
+    def test_dao_preserves_local_only_edits_and_accepts_current_values(self):
+        self.add_dao()
+        old, local = read_table(self.original / self.en), read_table(self.installed / self.en)
+        a, b = self.dao_keys[:2]
+        fresh = read_table(QUESTS / self.en)
+        old[a] = fresh[a]
+        local[a] = ["Local note"]
+        local[b] = fresh[b]
+        write(self.original / self.en, old)
+        write(self.installed / self.en, local)
+        self.build(include_dao=True)
+        merged = read_table(self.output / self.en)
+        for key in (a, b):
+            self.assertEqual(merged[key], local[key])
+
+    def test_dao_requires_complete_chapters_and_descriptions_on_both_sides(self):
+        self.add_dao()
+        for root in (self.original, self.installed):
+            with self.subTest(root=root.name):
+                path = root / "chapters" / "sects.snbt"
+                chapter = read_table(path)
+                path.unlink()
+                self.refuse("Missing Dao chapter", include_dao=True)
+                write(path, chapter)
+                original = read_table(root / self.en)
+                key = self.dao_keys[0]
+                write(root / self.en, {k: v for k, v in original.items() if k != key})
+                self.refuse("Missing reference keys", include_dao=True)
+                write(root / self.en, {**original, key: ["  "]})
+                self.refuse("Empty or incompatible Dao", include_dao=True)
+                write(root / self.en, original)
+
+    def test_dao_checks_gameplay_even_when_local_and_original_agree(self):
+        self.add_dao()
+        rel = Path("chapters/sects.snbt")
+        chapter = read_table(self.installed / rel)
+        one = next(row for row in chapter["quests"] if row.get("dependency_requirement") == "one_completed")
+        del one["dependency_requirement"]
+        write(self.installed / rel, chapter)
+        self.refuse("Dao chapter differs", include_dao=True)
+        write(self.original / rel, chapter)
+        self.refuse("Dao chapter differs", include_dao=True)
+        self.build()
 
     def test_preserves_foreign_and_independent_edits(self):
         report = self.build()
