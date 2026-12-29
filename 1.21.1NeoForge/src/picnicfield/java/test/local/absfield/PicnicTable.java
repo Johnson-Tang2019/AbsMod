@@ -165,6 +165,10 @@ final class PicnicTable {
     }
 
     boolean served(ServerPlayer p, int round) {
+        return served(p, round, round >= 2);
+    }
+
+    boolean served(ServerPlayer p, int round, boolean moonlitCamp) {
         int buckets = p.getInventory().countItem(Items.BUCKET);
         if (buckets < guests) return false;
         var scene = Picnic.snapshot(p);
@@ -172,7 +176,7 @@ final class PicnicTable {
         check(elapsed >= 32 && buckets == round + 1 && tray(p).cup(0).isEmpty() && !Picnic.awaiting(p)
                 && scene != null && scene.soul().equals(spirit.soulId()) && scene.remainingTicks() > 1140
                 && scene.cup() == cup(round) && scene.wish().equals(wish) && scene.paired() == (round >= 2)
-                && scene.camp() == (round >= 2) && scene.moon() == (round >= 2)
+                && scene.camp() == moonlitCamp && scene.moon() == moonlitCamp
                 && (round == 0 || tray(p).cup(3) == companion) && tea(p) > 0, "Wrong serving " + round + " " + scene);
         preserved(p);
         System.out.println("PICNIC_CUP " + round + " flavor=" + scene.cup() + " buckets=" + buckets
@@ -205,12 +209,29 @@ final class PicnicTable {
         return true;
     }
 
+    void resume(ServerPlayer p) {
+        check(ItemStack.matches(sword, p.getMainHandItem()), "Original missing before next invitation");
+        spirit = SpiritTransformationService.manifest(p);
+        preserved(p);
+    }
+
     void recall(ServerPlayer p) {
+        recall(p, ItemStack.EMPTY);
+    }
+
+    void recall(ServerPlayer p, ItemStack otherBlade) {
         check(Picnic.snapshot(p) == null && !Picnic.awaiting(p), "Dangling picnic");
         var memory = history(p);
         SpiritTransformationService.recall(p, spirit, 0);
+        var bag = p.getInventory();
         check(ItemStack.matches(sword, p.getMainHandItem()) && memory.equals(history(p))
-                && p.getInventory().countItem(sword.getItem()) == 1, "Recall changed the carrier or memory");
+                && bag.countItem(sword.getItem()) == (otherBlade.isEmpty() ? 1 : 2), "Recall changed the carrier or memory");
+        if (!otherBlade.isEmpty()) {
+            check(otherBlade.is(sword.getItem()) && !ItemStack.matches(sword, otherBlade)
+                    && bag.items.stream().filter(stack -> ItemStack.matches(sword, stack)).count() == 1
+                    && bag.items.stream().filter(stack -> ItemStack.matches(otherBlade, stack)).count() == 1,
+                    "The guest blade and combat blade must remain distinct");
+        }
         System.out.println("PICNIC_RECALL original=true affection=1 copies=1");
     }
 }

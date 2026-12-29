@@ -53,6 +53,8 @@ def prepare(group: str, base: Path, jar: Path | None = None, *, mods_from: Path 
         sources.extend(sorted((MOD / "src/expeditionfield/java").rglob("*.java")))
     if group in ("guiderecipe", "compass", "companion"):
         sources.append(MOD / "src/readingroutesfield/java/test/local/absfield/RouteProbe.java")
+    if group == "picnic":
+        sources.append(MOD / "src/homecomingrecoveryfield/java/test/local/absfield/RecoveryOre.java")
     if not sources:
         raise FileNotFoundError(f"No {group} field test sources")
     release = json.loads(read(ROOT / "docs/RELEASE_1211.json"))

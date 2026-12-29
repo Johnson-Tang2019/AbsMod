@@ -34,9 +34,10 @@ import net.neoforged.neoforge.common.NeoForge;
 public final class PicnicField {
     private record Action(String name, int delay, Predicate<Minecraft> task) {}
     private final String name = System.getProperty("absmod.picnicField", "");
+    private final boolean homecoming = Boolean.getBoolean("absmod.homecomingTrip");
     private final boolean reopen = Boolean.getBoolean("absmod.picnicReopen");
     private final ArrayDeque<Action> steps = new ArrayDeque<>();
-    private int wait, busy;
+    private int wait, busy, unexpected;
     private String photo;
     private boolean opened, confirmation, done;
 
@@ -44,7 +45,8 @@ public final class PicnicField {
         check(name.matches("absmod-picnic-[0-9]{13}"), "Invalid picnic session");
         NeoForge.EVENT_BUS.addListener(this::tick);
         NeoForge.EVENT_BUS.addListener(this::frame);
-        new PicnicRoute(this).schedule(reopen);
+        if (homecoming) new HomecomingRoute(this).schedule(reopen);
+        else new PicnicRoute(this).schedule(reopen);
     }
 
     static void check(boolean ok, String message) {
@@ -85,10 +87,22 @@ public final class PicnicField {
         until("capture " + label, mc -> photo == null);
     }
 
+    private boolean allowedScreen(Minecraft mc) {
+        if (mc.screen == null || mc.screen instanceof CatJournalScreen) return true;
+        if (!homecoming) return false;
+        if (mc.screen instanceof com.abyssredemption.absmod.client.TemperingScreen) return true;
+        if (mc.screen instanceof net.minecraft.client.gui.screens.inventory.CraftingScreen)
+            return Boolean.getBoolean("absmod.homecomingStarter");
+        return Boolean.getBoolean("absmod.homecomingEarlyInvite")
+                && (mc.screen instanceof net.minecraft.client.gui.screens.inventory.BookViewScreen
+                    || mc.screen instanceof com.abyssredemption.absmod.client.GuideRouteScreen
+                    || mc.screen instanceof com.abyssredemption.absmod.client.GuideCompanionScreen);
+    }
+
     private void frame(RenderFrameEvent.Post event) {
         if (photo == null || done) return;
         var mc = Minecraft.getInstance();
-        if (mc.getOverlay() != null || mc.screen != null && !(mc.screen instanceof CatJournalScreen)) return;
+        if (mc.getOverlay() != null || !allowedScreen(mc)) return;
         Screenshot.grab(mc.gameDirectory, photo + ".png", mc.getMainRenderTarget(), ignored -> {});
         System.out.println("PICNIC_FRAME " + photo);
         photo = null;
@@ -101,7 +115,7 @@ public final class PicnicField {
             var folder = mc.gameDirectory.toPath().toRealPath();
             var save = folder.resolve("saves").resolve(name);
             if (!opened && mc.screen instanceof TitleScreen) {
-                check(folder.getParent().endsWith("season33/picnic") && name.equals("absmod-picnic-" + folder.getFileName())
+                check(folder.getParent().endsWith(homecoming ? "season45/homecoming" : "season33/picnic") && name.equals("absmod-picnic-" + folder.getFileName())
                         && Files.isRegularFile(folder.resolve("profile.json")) && Files.exists(save) == reopen,
                         "Expected a clean picnic session");
                 check(mc.getLanguageManager().getSelected().equals(System.getProperty("absmod.picnicLanguage")), "Wrong locale");
@@ -120,8 +134,8 @@ public final class PicnicField {
                     rules.getRule(GameRules.RULE_WEATHER_CYCLE).set(false, null);
                     mc.createWorldOpenFlows().createFreshLevel(name, new LevelSettings(name, GameType.SURVIVAL,
                             false, Difficulty.EASY, false, rules, WorldDataConfiguration.DEFAULT),
-                            new WorldOptions(33099L, false, false), lookup -> lookup.lookupOrThrow(Registries.WORLD_PRESET)
-                                    .getOrThrow(WorldPresets.FLAT).value().createWorldDimensions(), new TitleScreen());
+                            new WorldOptions(homecoming ? 7044L : 33099L, false, false), lookup -> lookup.lookupOrThrow(Registries.WORLD_PRESET)
+                                    .getOrThrow(homecoming ? WorldPresets.NORMAL : WorldPresets.FLAT).value().createWorldDimensions(), new TitleScreen());
                 }
                 return;
             }
@@ -137,7 +151,12 @@ public final class PicnicField {
             if (!opened || game == null || mc.level == null || mc.player == null || mc.player.tickCount < 45) return;
             check(!game.isPublished() && game.getPlayerCount() == 1 && game.getWorldData().getLevelName().equals(name)
                     && game.getWorldPath(LevelResource.ROOT).toRealPath().equals(save), "Outside the disposable world");
-            if (mc.getOverlay() != null || mc.screen != null && !(mc.screen instanceof CatJournalScreen)) return;
+            if (mc.getOverlay() != null) return;
+            if (!allowedScreen(mc)) {
+                if (homecoming) check(++unexpected < 180, "Unexpected screen " + mc.screen.getClass().getName());
+                return;
+            }
+            unexpected = 0;
             if (!mc.isWindowActive()) mc.setWindowActive(true);
             mc.getToasts().clear();
             if (wait > 0) { --wait; return; }
@@ -152,6 +171,7 @@ public final class PicnicField {
             }
             var stage = steps.getFirst();
             check(++busy < 450, "Timeout " + stage.name());
+            if (homecoming && busy == 1) System.out.println("TRIP_STEP " + stage.name());
             if (stage.task().test(mc)) {
                 busy = 0;
                 wait = stage.delay();
