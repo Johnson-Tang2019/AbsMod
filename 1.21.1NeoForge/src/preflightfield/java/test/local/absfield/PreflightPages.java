@@ -29,7 +29,8 @@ final class PreflightPages {
         this.scene = scene;
         var screen = (GuideBookAccessor) mc.screen;
         pages = screen.absmod$getBook().pages();
-        check(screen.absmod$getPage() == 0 && pages.size() == (scene.expedition() ? 22 : 42),
+        check(screen.absmod$getPage() == 0 && pages.size() == (scene.expedition() ? 22
+                        : Integer.getInteger("absfield.guardianPages", 47)),
                 "Missing synchronized pages " + scene + " count=" + pages.size());
         var content = mc.player.getMainHandItem().get(DataComponents.WRITTEN_BOOK_CONTENT);
         check(content != null && visible().equals(content.pages().stream().map(p -> p.raw().getString()).toList()),
@@ -104,6 +105,26 @@ final class PreflightPages {
         if (history()) {
             link(14, 24);
             one(24, REVIEW + "title");
+        }
+        if (pages.size() >= 47) {
+            String duel = "guide.absmod.duel.";
+            one(1, duel + "open");
+            link(1, 43);
+            one(43, duel + "title");
+            link(43, 1);
+            link(43, 24);
+            var keys = List.of("hare_draw", "wing_cast", "fox_reload", "hart_return");
+            for (int i = 0; i < keys.size(); ++i) {
+                int detail = 44 + i;
+                one(43, duel + "title." + keys.get(i));
+                link(43, detail);
+                one(detail, duel + "title." + keys.get(i));
+                one(detail, duel + "tips." + keys.get(i));
+                one(detail, duel + "empty");
+                link(detail, 43);
+                link(detail, 3 + i);
+                link(detail, 15 + i);
+            }
         }
         for (var kind : GuardianKind.values()) {
             int old = kind.tier() + 2, n = kind.tier() + 14;

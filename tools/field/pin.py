@@ -49,7 +49,7 @@ def validate_data(base, jar, *, archived=False):
           and (not jar or manifest.get(jar.name) == run.digest(jar)), "Different test profile")
     packaged, = (base / "mods").glob("absmod-neoforge-*.jar")
     last, tabs = layout(packaged, archived=archived)
-    count, fields = pack_size(tabs)
+    count, fields = pack_size(tabs, packaged)
     quests = base / "config/ftbquests/quests"
     chapter = read_table(quests / "chapters/absmod_progression.snbt")
     entries = {q["id"]: q for q in chapter["quests"]}

@@ -20,6 +20,7 @@ import net.minecraft.world.level.GameType;
 /** Read the personal ledger separately from FTB team flags. */
 final class NineLog {
     static final long CHAPTER = 0x1C4E810187B7DDC2L;
+    static final int QUEST_COUNT = Integer.getInteger("absfield.questCount", 329);
     static final int[] VICTORIES = {0x1E, 0x1F, 0x20, 0x1C, 0x21, 0x22, 0x23, 0x24, 0x25};
     static final List<String> REVIEW = List.of("clear", "again", "clean", "overworld", "nether", "end");
     record Entry(int ticks, int hits, int losses) {}
@@ -40,7 +41,7 @@ final class NineLog {
         check(audit.problem == null, audit.problem);
         check(p.isAlive() && !p.getAbilities().invulnerable && p.gameMode.getGameModeForPlayer() == GameType.SURVIVAL
                 && audit.rank == (reopen ? 0 : count) && audit.rank == audit.wins, "wrong session or rank");
-        check(ServerQuestFile.INSTANCE.getChapter(CHAPTER).getQuests().size() == 325, "wrong quest chapter");
+        check(ServerQuestFile.INSTANCE.getChapter(CHAPTER).getQuests().size() == QUEST_COUNT, "wrong quest chapter");
         var bag = p.getInventory();
         check(bag.countItem(item("cherry_crystal")) == 10 - count && bag.countItem(Items.GOLDEN_APPLE) == 9 - count
                 && bag.countItem(item("field_guide")) == 1 && bag.countItem(Items.GLASS_BOTTLE) == (count == 9 ? 1 : 0)

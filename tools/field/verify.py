@@ -34,6 +34,28 @@ def check(ok, message):
         raise ValueError(message)
 
 
+def build_release(jar):
+    match = re.match(r"absmod-neoforge-(\d+)\.(\d+)\.", jar.name)
+    check(match, "Unrecognized test build " + jar.name)
+    return tuple(map(int, match.groups()))
+
+
+def home_pack(jar):
+    """Two quest layouts share the final Home tab. Use the sealed JAR to distinguish them."""
+    release = build_release(jar)
+    check(release >= (0, 45), "Home chapter predates " + jar.name)
+    return (329, 759) if release >= (0, 47) else (325, 751)
+
+
+def check_translations(jar, locale, keys, log):
+    if build_release(jar) >= (0, 45):
+        expected = (home_pack(jar)[1],)
+    else:
+        expected = (499, 529, 547, 571, 583, 595, 607, 619, 631, 643, 655, 667, 679, 691, 703, 715, 727, 739)
+    check(keys in expected and f"received translation table {locale} (with {keys} entries)" in log,
+          f"Missing or wrong {locale} translation table in {jar.name}")
+
+
 def records(lines, prefix):
     return [dict(re.findall(r"(\w+)=([^\s]+)", line))
             for line in lines if line.startswith(prefix + " ")]
@@ -215,8 +237,8 @@ def tempering(stamp, jar):
     check(stamp.isdecimal(), "Expected a numeric tempering session ID")
     base = ROOT / "build/forge18/tempering" / stamp
     build = profile(base, None)
+    file, = (base / "mods").glob("absmod-neoforge-*.jar")
     if jar:
-        file, = (base / "mods").glob("absmod-neoforge-*.jar")
         check(sha256(file.read_bytes()).digest() == sha256(jar.read_bytes()).digest(), "Tempering JAR mismatch")
     world = base / "saves" / f"absmod-tempering-{stamp}"
     personal, = (world / "advancements").glob("*.json")
@@ -236,8 +258,7 @@ def tempering(stamp, jar):
     lines = log.splitlines()
     check(locale in ("zh_cn", "en_us"), f"Unsupported locale {locale}")
     keys = len(read_table(base / f"config/ftbquests/quests/lang/{locale}.snbt"))
-    check(keys in (499, 529, 547, 571, 583, 595, 607, 619, 631, 643, 655, 667, 679, 691, 703, 715, 727, 739, 751) and f"received translation table {locale} (with {keys} entries)" in log,
-          f"Missing locale {locale}")
+    check_translations(file, locale, keys, log)
     check("FIELD_PASS tempering" in log and not records(lines, "FIELD_FAIL"), f"Unfinished GUI test {stamp}")
     # Earlier test worlds predate the explicit graphics profile.
     if (base / "renderer.txt").is_file():

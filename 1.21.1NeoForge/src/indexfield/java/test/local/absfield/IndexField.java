@@ -39,6 +39,7 @@ import org.lwjgl.glfw.GLFW;
 @Mod(value = "absfield", dist = Dist.CLIENT)
 public final class IndexField {
     private static final int LAST = 232;
+    private static final int GUARDIANS = Integer.getInteger("absfield.guardianPages", 47);
     private static final boolean CONTROLS = Boolean.getBoolean("absfield.controls");
     private final String world = System.getProperty("absmod.indexField", "");
     private final boolean compact = Boolean.getBoolean("absfield.compact");
@@ -182,11 +183,32 @@ public final class IndexField {
             if (click == null || click.getAction() != ClickEvent.Action.CHANGE_PAGE
                     || expected > 0 && !Integer.toString(expected).equals(click.getValue())
                     || !book.mouseClicked(x, y, 0)) continue;
-            check(page(mc) > 1 && page(mc) == Integer.parseInt(click.getValue()), "link target " + name);
+            check((expected == 1 || page(mc) > 1) && page(mc) == Integer.parseInt(click.getValue()),
+                    "link target " + name);
             System.out.println((expected == 0 ? "FIELD_RESULT book=" : "INDEX_LINK book=") + name + " link=" + page(mc));
             return;
         }
         throw new AssertionError("no vanilla link " + name);
+    }
+
+    private static void duels(Minecraft mc, int elapsed) {
+        switch (elapsed) {
+            case 0 -> {
+                check(page(mc) == 33, "did not return to the last review");
+                follow(mc, "guardians", 24);
+            }
+            case 6 -> follow(mc, "guardians", 1);
+            case 12 -> follow(mc, "guardians", 43);
+            case 18 -> {
+                capture(mc, "21-duels");
+                follow(mc, "guardians", 47);
+            }
+            case 24 -> {
+                capture(mc, "22-duel-end");
+                follow(mc, "guardians", 43);
+            }
+            case 30 -> follow(mc, "guardians", 1);
+        }
     }
 
     private void run(Minecraft mc, int tick) {
@@ -196,6 +218,13 @@ public final class IndexField {
                 return;
             }
             tick -= 64;
+        }
+        if (GUARDIANS >= 47 && tick >= 280) {
+            if (tick < 316) {
+                duels(mc, tick - 280);
+                return;
+            }
+            tick -= 36;
         }
         switch (tick) {
             case 1 -> open(mc, item("field_guide"), ItemStack.EMPTY);
@@ -322,7 +351,7 @@ public final class IndexField {
                 };
                 if (tick == 169) fit.inspect(mc, "landmarks", 15);
                 if (tick == 198) fit.inspect(mc, "trips", 22);
-                if (tick == 241) fit.inspect(mc, "guardians", 42);
+                if (tick == 241) fit.inspect(mc, "guardians", GUARDIANS);
                 capture(mc, name);
                 follow(mc, name);
                 if (tick == 169 || tick == 302) mc.screen.onClose();
@@ -351,7 +380,7 @@ public final class IndexField {
                 follow(mc, "guardians", 33);
             }
             case 280 -> {
-                check(page(mc) == 33, "did not return to the last review");
+                check(page(mc) == (GUARDIANS >= 47 ? 1 : 33), "wrong final guardian page");
                 mc.screen.onClose();
             }
             case 312 -> open(mc, item("field_guide"), new ItemStack(Items.PAPER));

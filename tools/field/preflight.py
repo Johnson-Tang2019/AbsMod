@@ -7,7 +7,7 @@ import re
 import time
 
 import run
-from journey_layout import GUARDIAN_PAGES, guardian_pages
+from journey_layout import GUARDIAN_PAGES, ROLE_PAGE_END, guardian_argument, guardian_pages
 
 BASE = run.ROOT / "build/season22/preflight"
 SCENES = "DAY SAME NIGHT READY FULL PEACE ADVENTURE TRIPS REOPEN KIT BACK".split()
@@ -82,7 +82,7 @@ def audit(lines, locale, guardians=GUARDIAN_PAGES):
         check(name == key and text and ".absmod." not in text and "\ufffd" not in text
               and bool(re.search(r"[\u4e00-\u9fff]", text)) == (locale == "zh_cn"), f"Wrong feedback {row}")
     history = HISTORY.copy() if counts[False] >= 33 else []
-    if guardians == GUARDIAN_PAGES:
+    if guardians >= ROLE_PAGE_END:
         history.insert(2, ("first-roles", 34))
         history.append(("last-roles", 42))
     views = VIEWS[:5] + history + VIEWS[5:]
@@ -138,7 +138,7 @@ def main():
             run.write(base / "locale.txt", locale + "\n")
             options = run.read(base / "options.txt").replace("lang:zh_cn", "lang:" + locale)
             run.write(base / "options.txt", options + "guiScale:3\n")
-            props = ["-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8",
+            props = ["-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8", guardian_argument(base),
                      f"-Dabsmod.preflightField=absmod-preflight-{base.name}", f"-Dabsmod.preflightLocale={locale}"]
             code, _ = run.launch_client(base, lib, classes, cfg, props, args.timeout)
             for line in observations(base / "qa.log"):

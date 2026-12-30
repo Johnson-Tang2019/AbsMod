@@ -4,7 +4,7 @@ import json
 import re
 from zipfile import ZipFile
 
-from verify import check
+from verify import build_release, check, home_pack
 
 
 LAST_PAGE, TAB_COUNT = 232, 21
@@ -16,9 +16,11 @@ REVIEWS = "clear again clean overworld nether end".split()
 PATROLS = "overworld nether end focus relay complete".split()
 
 
-def pack_size(tabs):
+def pack_size(tabs, package):
     """Current and archived releases with full catalogue measurements."""
     check(tabs in range(8, TAB_COUNT + 1), "No measured journey layout for this chapter")
+    if tabs == 21:
+        return home_pack(package)
     return {8: (247, 595), 9: (253, 607), 10: (259, 619), 11: (265, 631), 12: (271, 643), 13: (277, 655),
             14: (283, 667),
             15: (289, 679),
@@ -26,8 +28,7 @@ def pack_size(tabs):
             17: (301, 703),
             18: (307, 715),
             19: (313, 727),
-            20: (319, 739),
-            21: (325, 751)}[tabs]
+            20: (319, 739)}[tabs]
 
 
 def viewport(log, *, locale=None, compact=False):
@@ -44,20 +45,23 @@ def viewport(log, *, locale=None, compact=False):
     return selected
 
 
-GUARDIAN_PAGES = 42
+ROLE_PAGE_END = 42
+GUARDIAN_PAGES = 47
+DUEL_IDS = ("hare_draw", "wing_cast", "fox_reload", "hart_return")
 
 
 def guardian_pages(jar):
     """Identify archived journals by their actual packaged build, never by the length of a tested log."""
-    match = re.match(r"absmod-neoforge-(\d+)\.(\d+)\.", jar.name)
-    check(match, "Unrecognized guardian build " + jar.name)
-    release = tuple(map(int, match.groups()))
+    release = build_release(jar)
     roles = release >= (0, 43)
+    duels = release >= (0, 47)
     with ZipFile(jar) as archive:
         boss = "com/abyssredemption/absmod/boss/"
         history = boss + "GuardianReviews.class" in archive.namelist()
         check(history or release == (0, 22), "Missing solo history " + jar.name)
         check((boss + "GuardianRoleReviews.class" in archive.namelist()) == roles, "Wrong role build " + jar.name)
+        for name in ("DuelJournal", "DuelRecords"):
+            check((boss + name + ".class" in archive.namelist()) == duels, f"Wrong {name} build {jar.name}")
         for locale in ("zh_cn", "en_us"):
             keys = json.loads(archive.read(f"assets/absmod/lang/{locale}.json"))
             if history:
@@ -65,7 +69,20 @@ def guardian_pages(jar):
             if roles:
                 for key in "open title total blade bow staff gun other note empty old start back".split():
                     check(keys.get("guide.absmod.roles." + key, "").strip(), f"Missing {locale} role label {key}")
-    return GUARDIAN_PAGES if roles else 33 if history else 23
+            if duels:
+                labels = "open title legend rules solo empty unreadable wins best last".split()
+                labels.extend(f"{field}.{name}" for name in DUEL_IDS for field in ("title", "tips"))
+                for key in labels:
+                    check(keys.get("guide.absmod.duel." + key, "").strip(), f"Missing {locale} duel label {key}")
+    if duels:
+        return GUARDIAN_PAGES
+    return ROLE_PAGE_END if roles else 33 if history else 23
+
+
+def guardian_argument(base):
+    """Set the fixture expectation from its installed JAR before a real book is opened."""
+    package, = (base / "mods").glob("absmod-neoforge-*.jar")
+    return f"-Dabsfield.guardianPages={guardian_pages(package)}"
 
 
 def layout(jar, *, archived=False):

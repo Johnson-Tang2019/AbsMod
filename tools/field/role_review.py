@@ -16,6 +16,7 @@ from PIL import Image
 
 import review
 import run
+from journey_layout import guardian_argument, guardian_pages
 from ore_mining import java_tools
 from verify import check, read_table, records
 
@@ -185,6 +186,7 @@ def verify(base, jar, read_only):
     check(world.resolve() == world and world.is_dir(), "Missing closed world")
     player = review.closed_files(world)[1].stem
     signature = profile(base, jar, guns)
+    guardians = guardian_pages(jar)
     if legacy:
         check(player == legacy["player"] and legacy["files"] == {
             f.relative_to(base / "initial-save").as_posix(): run.digest(f) for f in review.closed_files(base / "initial-save")
@@ -228,7 +230,8 @@ def verify(base, jar, read_only):
         for row in events("LINKS"):
             label = row["name"]
             full = label in ("empty", "legacy", "cold")
-            check(int(row["chains"]) == (9 if full else 1) and row["pages"] == "42" and row["size"] == "320x240",
+            check(int(row["chains"]) == (9 if full else 1) and row["pages"] == str(guardians)
+                  and row["size"] == "320x240",
                   "Incomplete book route")
             needed.update((label + "-review", label + "-roles"))
             if full:
@@ -320,7 +323,8 @@ def main():
         options = run.read(base / "options.txt").splitlines()
         options = [line for line in options if not line.startswith(("guiScale:", "lang:"))]
         run.write(base / "options.txt", "\n".join([*options, "lang:" + lang, "guiScale:3", ""]))
-        props = ["-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8", "-Dabsmod.roleField=" + world.name,
+        props = ["-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8", guardian_argument(base),
+                 "-Dabsmod.roleField=" + world.name,
                  "-Dabsmod.roleMode=" + mode, "-Dabsmod.roleGuns=" + str(guns).lower()]
         code, log = run.launch_client(base, libs, classes, cfg, props, args.timeout)
         for src, suffix in (("qa.log", ".log"), ("launch.args", ".args")):

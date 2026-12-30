@@ -9,7 +9,7 @@ import tempfile
 import time
 
 import run
-from verify import check, profile, read_table, records
+from verify import check, check_translations, profile, read_table, records
 
 
 BASE = run.ROOT / "build/forge18/first-steps"
@@ -123,7 +123,7 @@ def verify(stamp, jar=None, require_full=False):
     lines = log.splitlines()
     check("FIELD_PASS first_steps" in log and not records(lines, "FIELD_FAIL"), "No successful run")
     keys = len(read_table(base / "config/ftbquests/quests/lang/zh_cn.snbt"))
-    check(keys in (499, 529, 547, 571, 583, 595, 607, 619, 631, 643, 655, 667, 679, 691, 703, 715, 727, 739, 751) and f"received translation table zh_cn (with {keys} entries)" in log, "Wrong FTB locale")
+    check_translations(release, "zh_cn", keys, log)
     check([r["item"] for r in records(lines, "STEPS_CRAFT")] == CRAFTS, "Crafting mismatch")
     check("STEPS_START levels=0 xp=0 survival=true easy=true mobLoot=true" in lines
           and "STEPS_FRESH kills=0 points=0 level=0 rank=0" in lines, "Missing clean start")

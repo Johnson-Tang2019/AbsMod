@@ -7,7 +7,7 @@ import re
 import time
 
 import run
-from journey_layout import LAST_PAGE, TAB_COUNT, guardian_pages, layout, viewport
+from journey_layout import LAST_PAGE, TAB_COUNT, guardian_argument, guardian_pages, layout, viewport
 from ore_mining import java_tools
 from verify import check, read_table
 
@@ -146,6 +146,8 @@ def execute(group, source, audit, description):
     run.write(base / "options.txt", config + "guiScale:3\n")
     props = ["-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8", f"-Dabsmod.testLocale={args.lang}",
              f"-Dabsmod.readingField=absmod-{group}-{base.name}", f"-Dabsfield.compact={str(args.compact).lower()}"]
+    if source == "readingroutes":
+        props.append(guardian_argument(base))
     code, log = run.launch_client(base, libs, classes, cfg, props, args.timeout)
     for line in log.splitlines():
         if line.startswith(("FIELD_LAYOUT ", "READ_")):

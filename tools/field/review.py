@@ -13,7 +13,7 @@ import tempfile
 import time
 
 import run
-from journey_layout import GUARDIAN_PAGES, guardian_pages
+from journey_layout import ROLE_PAGE_END, guardian_argument, guardian_pages
 from verify import check, profile, read_table, records
 
 
@@ -181,7 +181,7 @@ def validate(base, owner):
             check(view["pages"] == str(guardians) and view["links"] == "9" and int(view["wins"]) == wins and text
                   and (not wins or all(f"{n / 20:.2f}" in text for n in rows[wins][1:3])), "Wrong book " + name)
             books[name] = text
-        expected = [f"REVIEW_ROLES {name} page=34 return=25" for name, _ in pages] if guardians == GUARDIAN_PAGES else []
+        expected = [f"REVIEW_ROLES {name} page=34 return=25" for name, _ in pages] if guardians >= ROLE_PAGE_END else []
         check([line for line in lines if line.startswith("REVIEW_ROLES ")] == expected, "Missing role links " + phase)
     check(books["reopen"] == books["again"] and len(set(books.values())) == 3, "Wrong reopened journal")
     return rows, books
@@ -244,7 +244,7 @@ def main():
     run.write(base / "options.txt", run.read(base / "options.txt") + "guiScale:2\n")
     for phase in PHASES:
         reopen = str(phase == "reopen").lower()
-        props = [f"-Dabsmod.reviewField=absmod-review-{stamp}", f"-Dabsmod.reviewReopen={reopen}"]
+        props = [f"-Dabsmod.reviewField=absmod-review-{stamp}", f"-Dabsmod.reviewReopen={reopen}", guardian_argument(base)]
         code, log = run.launch_client(base, libs, classes, resources, props, args.timeout)
         for src, suffix in (("qa.log", ".log"), ("launch.args", ".args")):
             (base / src).rename(base / (phase + suffix))

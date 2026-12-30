@@ -8,7 +8,7 @@ from zipfile import ZipFile
 
 import index
 import run as field
-from journey_layout import GUARDIAN_PAGES, LAST_PAGE, guardian_pages, layout, viewport
+from journey_layout import DUEL_IDS, GUARDIAN_PAGES, LAST_PAGE, guardian_pages, layout, viewport
 from verify import check
 
 
@@ -40,6 +40,16 @@ def audit(log, locale, lang, last=LAST_PAGE, guardians=GUARDIAN_PAGES):
             reason.append(f"indicator={row['indicator']}")
         if book == "handbook" and lang.get(f"guide.absmod.page.{page}") != value:
             reason.append("page differs from the packaged translation")
+        if book == "guardians" and 43 <= page <= 47:
+            if page == 43:
+                expected_title = lang["guide.absmod.duel.title"]
+                expected_body = ["- " + lang["guide.absmod.duel.title." + name] for name in DUEL_IDS]
+            else:
+                name = DUEL_IDS[page - 44]
+                expected_title = lang["guide.absmod.duel.title." + name]
+                expected_body = [lang["guide.absmod.duel.tips." + name], lang["guide.absmod.duel.empty"]]
+            if not value.startswith(expected_title + "\n") or any(part not in value for part in expected_body):
+                reason.append("wrong or non-empty duel page in a fresh book")
         parts = re.split(r"[\r\n：:]|。|\. ", value, maxsplit=1)
         if len(parts) != 2 or not all(v.strip() for v in parts) or ".absmod." in value or "\ufffd" in value:
             reason.append("missing heading, body or translation")

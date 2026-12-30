@@ -7,7 +7,7 @@ import re
 import time
 
 import run as field
-from journey_layout import GUARDIAN_PAGES, guardian_pages, layout, viewport
+from journey_layout import GUARDIAN_PAGES, ROLE_PAGE_END, guardian_argument, guardian_pages, layout, viewport
 from verify import check, read_table
 
 
@@ -34,9 +34,13 @@ def verify(base, supplied, *, archived=False, compact=False, controls=False, min
         check(("INDEX_TITLES_PASS 203 209" + (" 220" if last >= 220 else "")) in log, "Missing title search")
         check((base / "screenshots/19-alias.png").is_file(), "Missing alias search")
         expected_pictures += 1
-    if guardians == GUARDIAN_PAGES:
+    if guardians >= ROLE_PAGE_END:
         check((base / "screenshots/20-role-end.png").is_file(), "Missing last guardian role report")
         expected_pictures += 1
+    if guardians == GUARDIAN_PAGES:
+        for shot in ("21-duels", "22-duel-end"):
+            check((base / "screenshots" / f"{shot}.png").is_file(), "Missing guardian challenge page " + shot)
+        expected_pictures += 2
     tested = "CONTROL_ROWS_PASS" in log
     if controls or tested:
         check(tested, "Control panel check did not finish")
@@ -61,8 +65,10 @@ def verify(base, supplied, *, archived=False, compact=False, controls=False, min
             check([int(page) for page, _ in details] == list(range(1, count + 1))
                   and all(1 <= int(lines) <= 14 for _, lines in details), "Missing or overflowing " + name)
         links = [("trips", "12"), ("guardians", "14"), ("guardians", "24"), ("guardians", "33")]
-        if guardians == GUARDIAN_PAGES:
+        if guardians >= ROLE_PAGE_END:
             links.extend([("guardians", "42"), ("guardians", "33")])
+        if guardians == GUARDIAN_PAGES:
+            links.extend(("guardians", str(n)) for n in (24, 1, 43, 47, 43, 1))
         check(re.findall(r"(?m)^INDEX_LINK book=(\w+) link=(\d+)$", log) == links,
               "Wrong preflight or review links")
         check({p.stem for p in pictures} >= {"15-trip-check", "16-guardian-check", "17-review", "18-review-end"},
@@ -108,7 +114,7 @@ def launch(jar, locale, compact, timeout, *, compile_only=False, controls=False,
     layout(package)
     settings = field.read(base / "options.txt").replace("lang:zh_cn", "lang:" + locale)
     field.write(base / "options.txt", settings + "guiScale:3\n")
-    props = ["-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8",
+    props = ["-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8", guardian_argument(base),
              f"-Dabsmod.indexField=absmod-index-{base.name}", f"-Dabsmod.testLocale={locale}"]
     if compact:
         props.append("-Dabsfield.compact=true")

@@ -110,9 +110,10 @@ final class RoleBook {
         int review = 25 + index, roles = 34 + index;
         switch (phase) {
             case 0 -> {
-                check(book.width == 320 && book.height == 240 && page(book) == 1 && pages.size() == 42,
+                check(book.width == 320 && book.height == 240 && page(book) == 1
+                                && pages.size() == Integer.getInteger("absfield.guardianPages", 47),
                         "wrong book " + pages.size() + " viewport " + book.width + "x" + book.height);
-                for (int n = 24; n <= 42; ++n) {
+                for (int n = 24; n <= pages.size(); ++n) {
                     var text = pages.get(n - 1);
                     int rows = mc.font.split(text, 114).size();
                     check(rows > 0 && rows <= 14 && !text.getString().contains("guide.absmod.")
@@ -126,7 +127,8 @@ final class RoleBook {
                 check(page(book) == 24, "no index");
                 if (index == limit) {
                     System.out.println("ROLE_NOTIFICATIONS name=" + label + " waited=" + waitTicks);
-                    System.out.println("ROLE_LINKS name=" + label + " chains=" + limit + " pages=42 size=320x240");
+                    System.out.println("ROLE_LINKS name=" + label + " chains=" + limit
+                            + " pages=" + pages.size() + " size=320x240");
                     book.onClose();
                     return true;
                 }

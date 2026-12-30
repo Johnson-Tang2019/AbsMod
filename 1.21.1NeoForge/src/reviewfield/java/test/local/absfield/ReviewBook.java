@@ -49,13 +49,18 @@ final class ReviewBook {
     boolean tick(Minecraft mc, BookViewScreen book, String name, ReviewChecks.Record row) {
         var pages = ((GuideBookAccessor)book).absmod$getBook().pages();
         if (++frames == 5) {
-            check(page(book) == 1 && pages.size() == 42, "unexpected guardian book " + pages.size());
+            check(page(book) == 1 && pages.size() == Integer.getInteger("absfield.guardianPages", 47),
+                    "unexpected guardian book " + pages.size());
             for (int number = 24; number <= pages.size(); number++) {
                 var page = pages.get(number - 1);
                 int lines = mc.font.split(page, 114).size();
                 check(lines > 0 && lines <= 14 && !page.getString().contains("guide.absmod.")
                         && !page.getString().contains("entity.absmod."), "bad layout " + number + " " + lines);
-                if (number > 33) {
+                if (number >= 43) {
+                    String key = number == 43 ? "title" : "empty";
+                    check(page.getString().contains(Component.translatable("guide.absmod.duel." + key).getString()),
+                            "unexpected technique in a hare blade trial " + number);
+                } else if (number > 33) {
                     var kind = GuardianKind.values()[number - 34];
                     String title = Component.translatable("entity.absmod." + kind.id()).getString();
                     var role = number == 34 && row.wins() > 0

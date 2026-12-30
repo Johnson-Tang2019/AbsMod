@@ -26,7 +26,8 @@ RESERVE = GEOLOGY + "BD BE BF C0 C1 C2".split()
 ORIGINAL_BOOKS = RESERVE + "C3 C4 C5 C6 C7 C8".split()
 REVIEW = ORIGINAL_BOOKS[:3] + ["7B", "7C"] + ORIGINAL_BOOKS[3:]
 HOMECOMING = ["00"] + REVIEW + "C9 CA CB CC CD CE D01 D02 D03".split()
-IDS = HOMECOMING[:2] + ["03", "16", "20", "1A0", "1A1", "1A2"] + HOMECOMING[3:]
+CONTROLS = HOMECOMING[:2] + ["03", "16", "20", "1A0", "1A1", "1A2"] + HOMECOMING[3:]
+IDS = CONTROLS[:-3] + "CF D0 D1 D2".split() + CONTROLS[-3:]
 SPECIAL = {
     "00": "5093C5A19DFEFCB0", "01": "2EE6DAB584A476BC", "1A0": "2C65ACFCEBE608D6",
     "1A1": "79667ABB4706871A", "1A2": "71E0E638CC9A9003",
@@ -160,11 +161,13 @@ def verify(root, jar, original, *, reviewing):
         ids = REVIEW
     if reviewing and installed.name.startswith("absmod-neoforge-0.45."):
         ids = HOMECOMING
+    if reviewing and installed.name.startswith("absmod-neoforge-0.46."):
+        ids = CONTROLS
     locale, = re.findall(r"(?m)^lang:(en_us|zh_cn)$", run.read(root / "options.txt"))
     lang, sha = verify_pack(root, original, locale)
     log = run.read(root / "qa.log")
     verify_text(log, lang, locale, ids)
-    if ids in (HOMECOMING, IDS):
+    if ids in (HOMECOMING, CONTROLS, IDS):
         verify_targets(log, original, ids)
     verify_progress(root)
     photos = sorted((root / "screenshots").glob("*.png"))

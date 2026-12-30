@@ -84,7 +84,7 @@ final class NineScreen {
 
     void clientQuests(Minecraft mc) throws IOException {
         var chapter = ClientQuestFile.getInstance().getChapter(NineLog.CHAPTER);
-        check(chapter != null && chapter.getQuests().size() == 325, "client chapter");
+        check(chapter != null && chapter.getQuests().size() == NineLog.QUEST_COUNT, "client chapter");
         var gson = new Gson();
         var fields = new JsonObject();
         fields.addProperty("chapter." + chapter.getCodeString() + ".title", chapter.getTitle().getString());
@@ -121,7 +121,8 @@ final class NineScreen {
     boolean journal(Minecraft mc, BookViewScreen book, List<NineLog.Entry> entries) {
         var pages = ((GuideBookAccessor)book).absmod$getBook().pages();
         if (++frames == 5) {
-            check(page(book) == 1 && pages.size() == 42, "wrong journal size " + pages.size());
+            check(page(book) == 1 && pages.size() == Integer.getInteger("absfield.guardianPages", 47),
+                    "wrong journal size " + pages.size());
             journalPages = pages.size();
             for (int i = 24; i <= pages.size(); i++) {
                 var text = pages.get(i - 1);

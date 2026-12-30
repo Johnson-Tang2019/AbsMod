@@ -14,7 +14,7 @@ import time
 from zipfile import ZipFile
 
 import run
-from journey_layout import GUARDIAN_PAGES, LAST_PAGE, TAB_COUNT, guardian_pages, layout, pack_size
+from journey_layout import ROLE_PAGE_END, LAST_PAGE, TAB_COUNT, guardian_argument, guardian_pages, layout, pack_size
 from verify import check, profile, read_table, records
 
 
@@ -92,8 +92,8 @@ def progression(save, rows):
     return player.stem, team_file.stem, result, team["claimed_rewards"]
 
 
-def languages(base, locales, tabs=TAB_COUNT):
-    count, field_count = pack_size(tabs)
+def languages(base, locales, package, tabs=TAB_COUNT):
+    count, field_count = pack_size(tabs, package)
     pack = base / "config/ftbquests/quests"
     chapter = read_table(pack / "chapters/absmod_progression.snbt")
     quests = {q["id"]: q for q in chapter["quests"]}
@@ -228,7 +228,7 @@ def reports(package, lines, locale, rows):
 def sessions(base, owner, locales, last=LAST_PAGE, tabs=TAB_COUNT):
     package, = (base / "mods").glob("absmod-neoforge-*.jar")
     guardians = guardian_pages(package)
-    count, _ = pack_size(tabs)
+    count, _ = pack_size(tabs, package)
     rows = []
     snapshots = []
     for phase, locale in zip(PHASES, locales, strict=True):
@@ -239,7 +239,7 @@ def sessions(base, owner, locales, last=LAST_PAGE, tabs=TAB_COUNT):
               == [f"FIELD_PASS nine reopen={reopen} wins=9 records=9 regions=3 crests=9 handbook={last} journal={guardians} chapter={count}"],
               "Incomplete " + phase)
         if phase == "initial":
-            rows = combat(lines, owner, guardians == GUARDIAN_PAGES)
+            rows = combat(lines, owner, guardians >= ROLE_PAGE_END)
             snapshots = ordered(lines, "ROW")
         else:
             for name in ("TRAVEL", "START", "WIN", "HIT", "LOSS", "AWARD"):
@@ -251,7 +251,7 @@ def sessions(base, owner, locales, last=LAST_PAGE, tabs=TAB_COUNT):
             check(state["owner"] == owner and int(state["count"]) == n and state["reopen"] == reopen
                   and int(state["crystals"]) == 10 - n and int(state["clean"]) == clean
                   and int(state["personal"]) == int(state["ftb"]) == flags, "Wrong milestone at " + str(n))
-        if guardians == GUARDIAN_PAGES:
+        if guardians >= ROLE_PAGE_END:
             reports(package, lines, locale, rows)
         else:
             check(not any(line.startswith(("NINE_REPORT ", "NINE_ROLES ", "NINE_RETURN ")) for line in lines),
@@ -278,9 +278,9 @@ def verify(base, jar):
     package, = (base / "mods").glob("absmod-neoforge-*.jar")
     last, tabs = layout(package, archived=True)
     rows = sessions(base, owner, locales, last, tabs)
-    languages(base, locales, tabs)
+    languages(base, locales, package, tabs)
     check(progression(base / "initial-save", rows) == progression(world(base), rows), "Changed credit after reopening")
-    with_roles = guardian_pages(package) == GUARDIAN_PAGES
+    with_roles = guardian_pages(package) >= ROLE_PAGE_END
     disk(base, owner, rows, with_roles)
     expected = {key + "-" + shot for key in KINDS for shot in ("warning", "ascend", "counter", "victory")}
     expected.update(phase + "-" + label for phase in PHASES for label in (*KINDS, "manual", "index", "back"))
@@ -330,7 +330,8 @@ def main():
     if args.compile_only:
         return
     package, = (base / "mods").glob("absmod-neoforge-*.jar")
-    layout(package)
+    _, tabs = layout(package)
+    chapter, _ = pack_size(tabs, package)
     language = "en_us" if args.reopen_en else "zh_cn"
     run.write(base / "reopen-locale.txt", language + "\n")
     started = time.monotonic()
@@ -338,7 +339,8 @@ def main():
     for phase, locale in zip(PHASES, ("zh_cn", language)):
         run.write(base / "options.txt", options.replace("lang:zh_cn", "lang:" + locale))
         reopen = str(phase == "reopen").lower()
-        props = [f"-Dabsmod.nineField=absmod-nine-{stamp}", f"-Dabsmod.nineReopen={reopen}"]
+        props = [f"-Dabsmod.nineField=absmod-nine-{stamp}", f"-Dabsmod.nineReopen={reopen}", guardian_argument(base),
+                 f"-Dabsfield.questCount={chapter}"]
         code, log = run.launch_client(base, libs, classes, resources, props, args.timeout)
         for src, suffix in (("qa.log", ".log"), ("launch.args", ".args")):
             (base / src).rename(base / (phase + suffix))
