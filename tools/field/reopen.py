@@ -235,7 +235,7 @@ def main():
     jar = mods / release["file"] if mods else None
     if jar:
         check(run.digest(jar) == release["sha256"], f"Unrecognized release {jar}")
-    libs, classes, cfg = run.prepare("reopen", base, jar, mods_from=mods, quests_from=pack)
+    libs, classes, cfg = run.prepare("reopen", base, jar, mods_from=mods, quests_from=pack, private_window=True)
     if mods:
         check({p.name: run.digest(p) for p in mods.glob("*.jar")} == read_table(base / "profile.json"),
               "Test does not match every installed JAR")

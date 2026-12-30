@@ -11,7 +11,7 @@ from journey_layout import GUARDIAN_PAGES, guardian_pages, layout, viewport
 from verify import check, read_table
 
 
-def verify(base, supplied, *, archived=False, compact=False):
+def verify(base, supplied, *, archived=False, compact=False, controls=False, minimal=False):
     jar, = (base / "mods").glob("absmod-neoforge-*.jar")
     profile = read_table(base / "profile.json")
     check({path.name: field.digest(path) for path in (base / "mods").glob("*.jar")} == profile, "Profile changed")
@@ -37,6 +37,19 @@ def verify(base, supplied, *, archived=False, compact=False):
     if guardians == GUARDIAN_PAGES:
         check((base / "screenshots/20-role-end.png").is_file(), "Missing last guardian role report")
         expected_pictures += 1
+    tested = "CONTROL_ROWS_PASS" in log
+    if controls or tested:
+        check(tested, "Control panel check did not finish")
+        expected = ("overview", "weapons", "petalweaver", "settings", "rebound", "unbound")
+        check(all((base / "screenshots" / f"keys-{name}.png").is_file() for name in expected),
+              "Missing key reference captures")
+        expected_pictures += len(expected)
+        guns = any(name.startswith("tacz-") for name in profile)
+        check(not minimal or not guns and not any(name.startswith("curios-") for name in profile),
+              "Optional keys still installed")
+        check(f"CONTROL_ROWS_PASS pages=18 optional={str(guns).lower()}" in log
+              and log.count("CONTROL_EXCLUDED") == 4 + len(re.findall(r"(?m)^INDEX_LINK book=", log)),
+              "Key reference coverage for books and deep links")
     check(len(pictures) == expected_pictures and all(p.stat().st_size for p in pictures),
           "Missing handbook photographs")
     if last >= 146:
@@ -65,24 +78,30 @@ def main():
     parser.add_argument("--lang", choices=["zh_cn", "en_us"], default="zh_cn")
     parser.add_argument("--compact", action="store_true", help="Use a 320 by 240 viewport at GUI scale 3")
     parser.add_argument("--compile-only", action="store_true")
+    parser.add_argument("--controls", action="store_true", help="Exercise live bindings and the vanilla key editor")
+    parser.add_argument("--minimal", action="store_true", help="Omit TaCZ and Curios in this private profile")
     parser.add_argument("--verify", help="Recheck handbook page notes, screenshots and links in a closed run")
     parser.add_argument("--timeout", type=int, default=420)
     options = parser.parse_args()
+    if options.minimal and not options.controls:
+        parser.error("--minimal requires --controls")
     field.TESTS = field.ROOT / "build/season19"
     if options.verify:
         check(re.fullmatch(r"[0-9]{13}", options.verify), "Expected a numeric index session")
-        verify(field.TESTS / "index" / options.verify, options.jar, archived=True, compact=options.compact)
+        verify(field.TESTS / "index" / options.verify, options.jar, archived=True, compact=options.compact,
+               controls=options.controls, minimal=options.minimal)
         return
-    base = launch(options.jar, options.lang, options.compact, options.timeout, compile_only=options.compile_only)
+    base = launch(options.jar, options.lang, options.compact, options.timeout, compile_only=options.compile_only,
+                  controls=options.controls, minimal=options.minimal)
     if not options.compile_only:
-        verify(base, options.jar, compact=options.compact)
+        verify(base, options.jar, compact=options.compact, controls=options.controls, minimal=options.minimal)
 
 
-def launch(jar, locale, compact, timeout, *, compile_only=False):
+def launch(jar, locale, compact, timeout, *, compile_only=False, controls=False, minimal=False):
     """Create a new profile for one client. The fit audit reuses this exact run."""
     field.TESTS = field.ROOT / "build/season19"
     base = field.TESTS / "index" / str(time.time_ns() // 1_000_000)
-    libs, classes, resources = field.prepare("index", base, jar)
+    libs, classes, resources = field.prepare("index", base, jar, private_window=controls)
     if compile_only:
         return base
     package, = (base / "mods").glob("absmod-neoforge-*.jar")
@@ -93,6 +112,18 @@ def launch(jar, locale, compact, timeout, *, compile_only=False):
              f"-Dabsmod.indexField=absmod-index-{base.name}", f"-Dabsmod.testLocale={locale}"]
     if compact:
         props.append("-Dabsfield.compact=true")
+    if controls:
+        props += ["-Dabsfield.controls=true", f"-Dabsfield.optional={str(not minimal).lower()}"]
+    if minimal:
+        profile = read_table(base / "profile.json")
+        # DaoMod and Cataclysm require Curios. Keep them in all normal runs.
+        for mask in ("tacz-*.jar", "curios-*.jar", "abyssredemptiondaomod-*.jar",
+                     "L_Ender*s Cataclysm*.jar", "lionfishapi-*.jar"):
+            optional, = (base / "mods").glob(mask)
+            check(optional.resolve() == optional and profile.pop(optional.name) == field.digest(optional),
+                  "Unexpected optional mod copy")
+            optional.rename(base / (optional.name + ".disabled"))
+        field.write(base / "profile.json", json.dumps(profile, indent=2) + "\n")
     code, log = field.launch_client(base, libs, classes, resources, props, timeout)
     for line in log.splitlines():
         if re.match(r"FIELD_(PASS|FAIL|RESULT|LAYOUT)\b", line):

@@ -39,6 +39,7 @@ import org.lwjgl.glfw.GLFW;
 @Mod(value = "absfield", dist = Dist.CLIENT)
 public final class IndexField {
     private static final int LAST = 232;
+    private static final boolean CONTROLS = Boolean.getBoolean("absfield.controls");
     private final String world = System.getProperty("absmod.indexField", "");
     private final boolean compact = Boolean.getBoolean("absfield.compact");
     private final IndexBookFit fit = new IndexBookFit();
@@ -172,6 +173,7 @@ public final class IndexField {
 
     private static void follow(Minecraft mc, String name, int expected) {
         var book = (BookViewScreen) mc.screen;
+        if (CONTROLS) ControlRows.excluded(mc);
         check(buttons(mc).stream().noneMatch(b -> b.getMessage().getString().equals(label("open"))), "index on " + name);
         int left = (book.width - 192) / 2 + 36;
         for (int y = 34; y < 158; y += 9) for (int x = left; x < left + 114; x += 2) {
@@ -188,6 +190,13 @@ public final class IndexField {
     }
 
     private void run(Minecraft mc, int tick) {
+        if (CONTROLS && tick >= 19) {
+            if (tick < 83) {
+                ControlRows.test(mc, tick - 19);
+                return;
+            }
+            tick -= 64;
+        }
         switch (tick) {
             case 1 -> open(mc, item("field_guide"), ItemStack.EMPTY);
             case 19 -> {

@@ -25,9 +25,11 @@ GEOLOGY = ["01"] + ORIGINAL_GEOLOGY
 RESERVE = GEOLOGY + "BD BE BF C0 C1 C2".split()
 ORIGINAL_BOOKS = RESERVE + "C3 C4 C5 C6 C7 C8".split()
 REVIEW = ORIGINAL_BOOKS[:3] + ["7B", "7C"] + ORIGINAL_BOOKS[3:]
-IDS = ["00"] + REVIEW + "C9 CA CB CC CD CE D01 D02 D03".split()
+HOMECOMING = ["00"] + REVIEW + "C9 CA CB CC CD CE D01 D02 D03".split()
+IDS = HOMECOMING[:2] + ["03", "16", "20", "1A0", "1A1", "1A2"] + HOMECOMING[3:]
 SPECIAL = {
-    "00": "5093C5A19DFEFCB0", "01": "2EE6DAB584A476BC",
+    "00": "5093C5A19DFEFCB0", "01": "2EE6DAB584A476BC", "1A0": "2C65ACFCEBE608D6",
+    "1A1": "79667ABB4706871A", "1A2": "71E0E638CC9A9003",
     "D01": "3CA0000000000000", "D02": "1600000000000001", "D03": "3E60000000000000",
 }
 BASE = run.ROOT / "build/field/quest-visual"
@@ -156,15 +158,19 @@ def verify(root, jar, original, *, reviewing):
         ids = ORIGINAL_BOOKS
     if reviewing and installed.name.startswith(("absmod-neoforge-0.43.", "absmod-neoforge-0.44.")):
         ids = REVIEW
+    if reviewing and installed.name.startswith("absmod-neoforge-0.45."):
+        ids = HOMECOMING
     locale, = re.findall(r"(?m)^lang:(en_us|zh_cn)$", run.read(root / "options.txt"))
     lang, sha = verify_pack(root, original, locale)
     log = run.read(root / "qa.log")
     verify_text(log, lang, locale, ids)
-    if ids == IDS:
+    if ids in (HOMECOMING, IDS):
         verify_targets(log, original, ids)
     verify_progress(root)
     photos = sorted((root / "screenshots").glob("*.png"))
-    check([p.stem for p in photos] == ["quest-" + tag for tag in ids], "Missing FTB screenshots")
+    # The live order is checked against QUEST_PHOTO above. Special IDs sort differently on disk.
+    expected = sorted("quest-" + tag for tag in ids)
+    check([p.stem for p in photos] == expected, "Missing or unexpected FTB screenshots")
     for p in photos:
         raw = p.read_bytes()
         check(raw.startswith(b"\x89PNG\r\n\x1a\n") and raw.endswith(b"IEND\xae\x42\x60\x82")
@@ -210,7 +216,7 @@ def main():
           "Missing FTB export")
     base = workspace / str(time.time_ns() // 1_000_000)
     run.TESTS = workspace
-    lib, classes, cfg = run.prepare("questvisual", base, args.jar, quests_from=source)
+    lib, classes, cfg = run.prepare("questvisual", base, args.jar, quests_from=source, private_window=True)
     if args.compile_only:
         return
     # Keep a copy of the original export for closed-session verification across updates.

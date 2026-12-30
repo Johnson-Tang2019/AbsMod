@@ -40,7 +40,7 @@ def digest(path):
 
 
 def prepare(group: str, base: Path, jar: Path | None = None, *, mods_from: Path | None = None,
-            quests_from: Path | None = None) -> tuple[list[str], Path, Path]:
+            quests_from: Path | None = None, private_window: bool = False) -> tuple[list[str], Path, Path]:
     """Build a separate test mod without rewriting production classes or any user profile."""
     base = base.resolve()
     if TESTS.resolve() not in base.parents or not re.fullmatch("[a-z]+", group):
@@ -55,8 +55,16 @@ def prepare(group: str, base: Path, jar: Path | None = None, *, mods_from: Path 
         sources.append(MOD / "src/readingroutesfield/java/test/local/absfield/RouteProbe.java")
     if group == "picnic":
         sources.append(MOD / "src/homecomingrecoveryfield/java/test/local/absfield/RecoveryOre.java")
+    if group == "firstcamp":
+        supply = MOD / "src/supplyfield/java/test/local/absfield"
+        sources.extend(supply / f"Supply{name}.java" for name in ("Gather", "Craft", "Spot", "Survey"))
     if not sources:
         raise FileNotFoundError(f"No {group} field test sources")
+    if private_window:
+        # This is opt-in. Mouse and focus tests may require their own specific window configuration.
+        mixins = ["HiddenWindowMixin", "LocalCursorMixin"]
+        window = MOD / "src/heavyinputfield/java/test/local/absfield/mixin"
+        sources.extend(p for name in mixins if (p := window / (name + ".java")) not in sources)
     release = json.loads(read(ROOT / "docs/RELEASE_1211.json"))
     dependencies = json.loads(read(MOD / "runtime-mods.json")) + release["local_dependencies"]
     source = mods_from or Path(os.getenv("FIELD_MODS", MOD / "build/trail-chosen/mods"))
@@ -97,6 +105,14 @@ versionRange="[0.16,)"
 ordering="AFTER"
 side="BOTH"
 ''')
+    if private_window:
+        write(base / "config/fml.toml", "earlyWindowControl = false\n")
+        toml = cfg / "META-INF/neoforge.mods.toml"
+        write(toml, read(toml) + '[[mixins]]\nconfig="absfield.window.json"\n')
+        write(cfg / "absfield.window.json", json.dumps({
+            "required": True, "minVersion": "0.8", "package": "test.local.absfield.mixin",
+            "compatibilityLevel": "JAVA_21", "client": mixins, "injectors": {"defaultRequire": 1},
+        }, indent=2) + "\n")
     lib = read(MD / "clientLegacyClasspath.txt").splitlines() + [str(MD / "artifacts/neoforge-21.1.265.jar")]
     if any("classes/java/main" in item.replace("\\", "/") for item in lib):
         raise ValueError("Dev classes on field test classpath")
