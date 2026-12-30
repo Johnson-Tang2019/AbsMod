@@ -1,5 +1,5 @@
 {
-  "parent": "absmod:progression/paw_crystal",
+  "parent": "absmod:progression/root",
   "display": {
     "icon": {
       "id": "absmod:rose_gold_ingot"

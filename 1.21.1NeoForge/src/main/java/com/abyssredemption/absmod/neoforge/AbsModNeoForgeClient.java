@@ -2,6 +2,7 @@ package com.abyssredemption.absmod.neoforge;
 import com.abyssredemption.absmod.boss.GuardianEncounter;
 import com.abyssredemption.absmod.client.*;
 import com.abyssredemption.absmod.client.boss.GuardianWarnings;
+import com.mojang.blaze3d.platform.InputConstants;
 import java.util.Collections;
 import java.util.IdentityHashMap;
 import java.util.Set;
@@ -120,9 +121,11 @@ public final class AbsModNeoForgeClient {
                 Minecraft.getInstance(), payload);
         // A physical edge can fall between two tick samples. Ignore auto-repeat on a rebound attack key.
         NeoForge.EVENT_BUS.addListener((InputEvent.MouseButton.Post event) -> {
+            combat.weaponKey(Minecraft.getInstance(), InputConstants.Type.MOUSE.getOrCreate(event.getButton()), event.getAction());
             if (Minecraft.getInstance().options.keyAttack.matchesMouse(event.getButton())) practice.clearAttackHold();
         });
         NeoForge.EVENT_BUS.addListener((InputEvent.Key event) -> {
+            combat.weaponKey(Minecraft.getInstance(), InputConstants.getKey(event.getKey(), event.getScanCode()), event.getAction());
             if (event.getAction() != GLFW.GLFW_REPEAT
                     && Minecraft.getInstance().options.keyAttack.matches(event.getKey(), event.getScanCode()))
                 practice.clearAttackHold();
@@ -146,7 +149,7 @@ public final class AbsModNeoForgeClient {
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.ItemTooltipEvent event) ->
                 MasteryVisuals.tooltip(event.getItemStack(), event.getToolTip()));
         NeoForge.EVENT_BUS.addListener(LandmarkTrailClient::onPress);
-        // Resolve the default heavy key before Curios polls its inventory binding in the same phase.
+        // Poll mapping-only clicks before Curios reads its inventory key at the same phase.
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGHEST,
                 (ClientTickEvent.Post event) -> combat.tick(Minecraft.getInstance()));
         NeoForge.EVENT_BUS.addListener(this::tick);

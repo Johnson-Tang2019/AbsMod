@@ -109,7 +109,8 @@
     "Make a Cherry Petalweaver under Rifles at the Gun Smith Table.",
     "Bring 8 iron ingots, 4 cherry planks, 2 amethyst shards and 4 pink petals.",
     "Craft a second tier I gun for the dusk path. Only ordinary tier I can convert.",
-    "Optional planning. Sneak-use a Resonance Heart, select the original weapon and choose Tier guide > Plan supplies. Select a tier and Save total. To include conversion costs, preview the dark path at normal tier I first. See pp. 117 and 159."
+    "R reloads. Tap G with the gun to change mode. See Ctrl+K in the guide.",
+    "Sneak-use a Resonance Heart. Select the gun, then Tier guide and Plan supplies. Preview dusk on tier I for conversion costs. See pp. 117 and 159."
   ],
   "quest.56D0715C11000004.title": "Cherry Petalweaver II",
   "quest.56D0715C11000004.quest_desc": [
@@ -224,7 +225,7 @@
   "quest.56D0715C11000016.quest_desc": [
     "Hit a hostile with a Meow Blade. Hold Attack to keep cutting, even as durability drops. Release and press again after swapping, eating or opening menus.",
     "Against guardians and expedition bosses, melee scales by tier. Normal combos add 1% per stack there and keep their speed boost.",
-    "Press G for dark heavy attacks. Dodge warnings. Aim for an open Hydra mouth. The court is melee only.",
+    "Tap G once per dark heavy strike. Dodge warnings. Aim for an open Hydra mouth. The court is melee only.",
     "Rest in first person. Press ] to adjust grip or hide between cuts. Space compares. Save or Esc. Damage cancels."
   ],
   "quest.56D0715C11000017.title": "Archer · Full Draw",
@@ -303,16 +304,12 @@
   ],
   "quest.56D0715C11000020.title": "III · Spring Fox",
   "quest.56D0715C11000020.quest_desc": [
-    "Overworld · regular tier III suggested",
-    "Non-Peaceful survival. Set moss block in the center of a solid 3×3 floor. Clear four blocks above.",
-    "Sneak-use the top with a Cherry Crystal in your main hand and glow ink sac offhand. One of each is spent.",
-    "",
-    "Stand between the three rays. Avoid both old and new pawprints. Expect rays after a dash.",
-    "Pause at half health. Keep a clear shot within two blocks of its height. Deal damage and survive within 32 blocks for the win. Five minutes, ends early if everyone leaves.",
-    "",
-    "Springtail goes directly to your inventory. Free a slot if full. Use for Water Breathing for 24s. All eight crests share a 30s recharge.",
-    "Hold a Cherry Crystal offhand and use the guide for your journal.",
-    "Use the guide while standing with a cherry crystal in your off hand. Check your altar, supplies and pending prizes on page 14. Use page 24 for solo records. Reopen to refresh."
+    "Overworld · III · non-Peaceful survival",
+    "Moss block centered in solid 3×3 floor. Clear four above. Sneak-use top with Cherry Crystal and offhand glow ink sac. Costs one each.",
+    "Slip between rays. Half-health shield? Stop firing. Reload (R) if rounds remain. Dodge both sets of tracks, then rays after a dash.",
+    "Stay in sight, height gap ≤2. Deal damage. Survive within 32 blocks. Win in 5 min. All leaving ends it.",
+    "Free a slot for Springtail. Use for Water Breathing (24s). Eight crests share 30s.",
+    "Use guide standing with offhand Cherry Crystal. Reopen to refresh. Gear and prizes p.14. Solo p.24."
   ],
   "quest.56D0715C11000021.title": "V · Cinder Lion",
   "quest.56D0715C11000021.quest_desc": [
@@ -815,11 +812,9 @@
   ],
   "quest.2C65ACFCEBE608D6.title": "A Measured Heavy Strike",
   "quest.2C65ACFCEBE608D6.quest_desc": [
-    "Land a Dark Blade Heavy Strike. The default key is G and can be rebound. The windup lasts 0.6 seconds and the cooldown is 8 seconds. A purple ring marks a hit.",
-    "See Ab's Field Guide (book + raw cod) for controls and recipes.",
-    "Equip a Dark Meow Blade in your main hand. No materials are consumed. Aim at a creature you can attack, press the heavy strike key (G by default) and keep your aim steady through the windup.",
-    "Normal dark attacks make short purple arcs. The heavy strike bar shows readiness, windup and cooldown. A purple ring confirms a hit. Switching blades or opening a screen interrupts the windup.",
-    "If the key opens Curios, set a separate key for Heavy Strike under Options → Controls → Key Binds. Check the blade tooltip for your current key."
+    "Hold a real Dark Meow Blade. No extra materials. Aim at a nearby hostile, clear of blocks. Tap G once and hold your aim for 0.6 s. Hit for a violet ring.",
+    "Holding the key gives one strike. Release and tap again after 8 s. Swapping or opening a menu cancels the windup but keeps the cooldown.",
+    "Same key? Petalweaver switches mode. Empty hand opens Curios. In the regular guide press Ctrl+K, then Key binds if needed."
   ],
   "quest.1956B7BEEE9F4513.title": "A Dark Pact",
   "quest.1956B7BEEE9F4513.quest_desc": [
@@ -870,9 +865,9 @@
   ],
   "quest.2EE6DAB584A476BC.title": "Field Guide",
   "quest.2EE6DAB584A476BC.quest_desc": [
-    "Craft the guide with a book and raw cod. Use on cats. To read, stand and use in air with an empty offhand.",
-    "Ctrl+R → What next? Check supplies. Read Offhand guide, then close and equip the item. Reopen for new tips.",
-    "Ctrl+F finds text, stamp names or pages. Ctrl+J opens notes. Press C on a recipe row. Red slots need supplies."
+    "Craft with a book and raw cod. Use on cats. Stand and use in air with an empty offhand to read.",
+    "Ctrl+R → What next? checks supplies and offhand uses. Reopen to refresh. Press C on a recipe row. Red slots need supplies.",
+    "Ctrl+F searches. Ctrl+J opens notes. Ctrl+K shows current controls. Pick a row to read its page or open Key binds."
   ],
   "quest.4A47756BA2B0D3F5.title": "A Little Grooming",
   "quest.4A47756BA2B0D3F5.quest_desc": [
@@ -1037,9 +1032,10 @@
   ],
   "quest.79667ABB4706871A.title": "Rose Gold Alloy",
   "quest.79667ABB4706871A.quest_desc": [
-    "Craft a Rose Gold Ingot.",
-    "Combine 2 gold ingots, 4 copper ingots and 1 Paw Crystal in any arrangement on a crafting table for 2 Rose Gold Ingots. Pack 9 ingots into a Block of Rose Gold or unpack it to recover all 9. Use the ingots at an anvil to repair any piece of rose gold gear.",
-    "Craft a Rose Gold Upgrade Smithing Template with one diamond, one copper block, one Paw Crystal and one pink dye in any order. To get two templates, put the template at the top center, a copper block in the center and gold ingots in the other seven slots. Each upgrade consumes one template and one Rose Gold Ingot."
+    "Obtain one ingot. Choose either route. No blade required.",
+    "Mine with iron or better in new Overworld chunks, Y −48 to 16. Use fuel in a furnace or blast furnace to smelt each raw rose gold into 1 ingot.",
+    "Or craft 2 ingots with 2 gold ingots, 4 copper ingots and 1 Paw Crystal in any arrangement.",
+    "Gear upgrades still need a template made with a Paw Crystal. See handbook page 46."
   ],
   "quest.47BD3124D2193A99.title": "A Silken Edge",
   "quest.47BD3124D2193A99.quest_desc": [
@@ -2219,7 +2215,7 @@
   "quest.56D0715C110000B1.quest_desc": [
     "All six are optional. Install TaCZ on both sides. Play Survival or Adventure outside the arena.",
     "Gun Smith Table, rifles. Use 8 iron ingots, 4 cherry planks, 2 amethyst shards and 4 pink petals for a Petalweaver. Ammo on p. 90.",
-    "G for semi-auto. Hit one hostile mob with two consecutive shots fired 8–24 ticks apart. Aim for half a second. See p. 203."
+    "Tap G for semi-auto. Ctrl+K in the guide shows your keys. Hit one hostile mob with two consecutive shots fired 8–24 ticks apart. Aim for half a second. See p. 203."
   ],
   "quest.56D0715C110000B2.title": "Petalweaver · Changing Focus",
   "quest.56D0715C110000B2.quest_desc": [

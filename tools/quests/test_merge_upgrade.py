@@ -208,6 +208,35 @@ class MergeTest(unittest.TestCase):
         write(self.installed / self.chapter, self.old)
         self.refuse("Local chapter differs")
 
+    def old_alloy(self, *dependencies, extra_reward=False, local_only=False):
+        quest = next(q for q in self.old["quests"] if q["id"] == "79667ABB4706871A")
+        quest["dependencies"] = list(dependencies)
+        if extra_reward:
+            quest["rewards"] = [{"id": "4000000000000001", "type": "xp", "xp": 1}]
+        for root in ((self.installed,) if local_only else (self.original, self.installed)):
+            write(root / self.chapter, self.old)
+
+    def test_both_routes_keep_the_old_alloy_task(self):
+        self.old_alloy("0D575533E7E4BE32")
+        self.build()
+        expected = read_table(QUESTS / self.chapter)
+        self.assertEqual(read_table(self.output / self.chapter), expected)
+        quest = next(q for q in expected["quests"] if q["id"] == "79667ABB4706871A")
+        self.assertFalse(quest.get("dependencies"))
+        self.assertEqual(quest["tasks"][0]["id"], "1240299B47BFBFA8")
+
+    def test_custom_alloy_dependencies_are_never_discarded(self):
+        self.old_alloy("0D575533E7E4BE32", "71E0E638CC9A9003")
+        self.refuse("unchanged chapter prefix")
+
+    def test_custom_alloy_rewards_are_never_discarded(self):
+        self.old_alloy("0D575533E7E4BE32", extra_reward=True)
+        self.refuse("unchanged chapter prefix")
+
+    def test_local_alloy_gate_is_not_a_migration(self):
+        self.old_alloy("0D575533E7E4BE32", local_only=True)
+        self.refuse("Local chapter differs")
+
     def test_local_object_ids(self):
         ids = {key: f"{0x7510000000000000 + i:016X}" for i, key in enumerate(ALIASES.values())}
         write(self.installed / self.chapter, remap(self.old, ids))

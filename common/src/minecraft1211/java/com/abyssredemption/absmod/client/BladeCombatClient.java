@@ -7,6 +7,8 @@ import com.abyssredemption.absmod.item.SpectralBladeItem;
 import com.abyssredemption.absmod.spirit.BladeSoulComponents;
 import com.abyssredemption.absmod.network.AttackIntentPayload;
 import com.abyssredemption.absmod.network.HeavyIntentPayload;
+import com.mojang.blaze3d.platform.InputConstants;
+import net.minecraft.client.KeyMapping;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import com.abyssredemption.absmod.network.BladeCombatStatusPayload;
 import java.util.function.Consumer;
@@ -21,11 +23,15 @@ import net.minecraft.world.phys.HitResult;
 public final class BladeCombatClient {
     public static BladeCombatClient instance;
     private boolean pendingClick;
+    private final BladeKeys keys = new BladeKeys();
     private boolean hudVisible = true;
     private BladeCombatStatusPayload status = BladeCombatStatusPayload.EMPTY;
     private Object statusLevel;
 
     public void acceptStatus(Minecraft minecraft, BladeCombatStatusPayload snapshot) {
+        // Only a completed server windup clears a sent request. An older ready snapshot
+        // can arrive while a new request is still in flight and must not mask cancellation.
+        if (status.windupTicks() > 0 && snapshot.windupTicks() == 0) heavyRequested = false;
         status = snapshot;
         statusLevel = minecraft.level;
     }
@@ -35,6 +41,8 @@ public final class BladeCombatClient {
     }
 
     static boolean hudEnabled() { return instance != null && instance.hudVisible; }
+
+    static KeyMapping heavyProblem() { return instance == null ? null : instance.keys.problem(); }
 
     /** Server-reported windup remains visible on the weapon with the combat HUD disabled. */
     public static BladeCombatStatusPayload motionStatus(Minecraft minecraft) {
@@ -130,9 +138,12 @@ public final class BladeCombatClient {
     private long tick;
 
     public void setEnabled(Minecraft minecraft, boolean value) {
+        keys.cancel();
         if (connection != minecraft.getConnection()) {
             practice.disconnect();
             tracker = new AttackInputTracker();
+            heavySequence = 0;
+            heavyRequested = false;
             status = BladeCombatStatusPayload.EMPTY;
             statusLevel = null;
         }
@@ -149,6 +160,7 @@ public final class BladeCombatClient {
         if (combat == null || !minecraft.isSameThread() || combat.connection == null
                 || combat.connection != minecraft.getConnection()) return;
         combat.pendingClick = false;
+        combat.keys.cancel();
         combat.practice.suspendInput(minecraft, false);
         var intent = combat.tracker.suspend();
         if (intent != null && combat.dimension != null) {
@@ -165,9 +177,31 @@ public final class BladeCombatClient {
         heavyRequested = false;
     }
 
+    private boolean canRead(Minecraft minecraft) {
+        var player = minecraft.player;
+        return enabled && connection != null && connection == minecraft.getConnection()
+                && level == minecraft.level && minecraft.level != null && minecraft.gameMode != null
+                && !minecraft.isPaused() && minecraft.screen == null && minecraft.getOverlay() == null
+                && minecraft.isWindowActive() && player != null && player.isAlive()
+                && !player.isSpectator() && !player.isSleeping();
+    }
+
+    private static boolean canAttack(Minecraft minecraft) {
+        var player = minecraft.player;
+        return !player.isHandsBusy() && !player.isUsingItem() && !minecraft.options.keyUse.isDown()
+                && !minecraft.gameMode.isDestroying() && accepts(player.getMainHandItem())
+                && (minecraft.hitResult == null || minecraft.hitResult.getType() != HitResult.Type.BLOCK);
+    }
+
+    public void weaponKey(Minecraft minecraft, InputConstants.Key key, int action) {
+        keys.onInput(minecraft, key, action, key.equals(BladeKeys.HEAVY.getKey())
+                && canRead(minecraft) && canAttack(minecraft));
+    }
+
     public void tick(Minecraft minecraft) {
         if (connection != minecraft.getConnection()) {
             practice.disconnect();
+            keys.cancel();
             connection = minecraft.getConnection();
             enabled = false;
             status = BladeCombatStatusPayload.EMPTY;
@@ -178,28 +212,18 @@ public final class BladeCombatClient {
         tick++;
         while (BladeKeys.COMBAT_HUD.consumeClick()) { hudVisible = !hudVisible; }
         if (connection == null) { return; }
-        boolean changedLevel = level != minecraft.level;
+        boolean canReadInput = canRead(minecraft);
         level = minecraft.level;
         var player = minecraft.player;
         if (minecraft.level != null) { dimension = minecraft.level.dimension().location(); }
-        boolean canReadInput = enabled && !changedLevel && minecraft.level != null && minecraft.gameMode != null
-                && !minecraft.isPaused() && minecraft.screen == null && minecraft.getOverlay() == null
-                && minecraft.isWindowActive() && player != null && player.isAlive()
-                && !player.isSpectator() && !player.isSleeping();
         boolean suspendPractice = practice.suspendInput(minecraft, canReadInput);
-        boolean eligible = canReadInput && !player.isHandsBusy()
-                && !player.isUsingItem() && !minecraft.options.keyUse.isDown() && !minecraft.gameMode.isDestroying()
-                && accepts(player.getMainHandItem())
-                && (minecraft.hitResult == null || minecraft.hitResult.getType() != HitResult.Type.BLOCK);
-        boolean heavyClick=false;
-        while(BladeKeys.HEAVY.consumeClick())heavyClick=true;
+        boolean eligible = canReadInput && canAttack(minecraft);
+        boolean heavyClick = keys.poll(minecraft, eligible);
         if(player!=null && dimension!=null) {
             if(!eligible && heavyRequested) {
                 cancelHeavy(player.getInventory().selected);
             }
-            if(eligible && heavyClick && player.getMainHandItem().getItem() instanceof MeowBladeItem blade
-                && blade.stage().route()==com.abyssredemption.absmod.item.BladeRoute.DARK) {
-                BladeKeys.resolveSharedDefault(minecraft);
+            if (heavyClick) {
                 sender.accept(new HeavyIntentPayload(++heavySequence,true,player.getInventory().selected,dimension));
                 heavyRequested=true;
             }

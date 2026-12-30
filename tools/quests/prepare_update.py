@@ -122,6 +122,21 @@ def remap(chapter, ids):
     return result
 
 
+def retire_alloy_gate(baseline):
+    """Allow only the pre-0.46 blade prerequisite on the historic rose gold task.
+
+    The caller first compares the installed chapter against its untouched baseline.
+    No local changes are normalized, and the complete result must match the export.
+    """
+    result = deepcopy(baseline)
+    for quest in result["quests"]:
+        if (quest["id"] == "79667ABB4706871A" and quest.get("dependencies") == ["0D575533E7E4BE32"]
+                and len(quest["tasks"]) == 1 and quest["tasks"][0]["id"] == "1240299B47BFBFA8"
+                and quest["tasks"][0].get("advancement") == "absmod:progression/rose_alloy"):
+            del quest["dependencies"]
+    return result
+
+
 def plan(previous):
     """Match by advancement so valid, locally assigned quest and task IDs survive."""
     current = read_table(QUESTS / "chapters" / MAIN)

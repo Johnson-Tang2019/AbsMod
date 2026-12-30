@@ -36,6 +36,11 @@ public final class BladeCombatHud {
                 text = Component.translatable("combat.absmod.hud.heavy_cooldown", status.cooldownSeconds());
                 progress = 1 - (float) status.cooldownSeconds() / BladeTiming.COOLDOWN_SECONDS;
                 accent = 0xFFC9B2E7;
+            } else if (BladeCombatClient.heavyProblem() != null) {
+                text = Component.translatable(BladeKeys.HEAVY.isUnbound()
+                        ? "combat.absmod.hud.heavy_unbound" : "combat.absmod.hud.heavy_conflict");
+                color = 0xFFFFCF75;
+                progress = 0;
             } else {
                 text = Component.translatable("combat.absmod.hud.heavy_ready", BladeKeys.HEAVY.getTranslatedKeyMessage());
                 progress = 1;

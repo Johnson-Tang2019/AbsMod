@@ -24,7 +24,7 @@ class QuestUpdateTest(unittest.TestCase):
         self.assertEqual(fixed, self.main)
         self.assertEqual(aliases, {})
         self.assertEqual(len(ALIASES), 29)
-        self.assertEqual(sum(len(q.get("dependencies", [])) for q in fixed["quests"]), 181)
+        self.assertEqual(sum(len(q.get("dependencies", [])) for q in fixed["quests"]), 180)
 
     def test_tempering_appends_only(self):
         previous = deepcopy(self.main)
@@ -33,7 +33,7 @@ class QuestUpdateTest(unittest.TestCase):
         self.assertEqual(changed, {})
         self.assertEqual(updated["quests"][:191], old_rows)
         self.assertEqual(len(updated["quests"]), 325)
-        self.assertEqual(sum(len(q.get("dependencies", [])) for q in old_rows), 158)
+        self.assertEqual(sum(len(q.get("dependencies", [])) for q in old_rows), 157)
         self.assertTrue(all(row["optional"] and row["tasks"][0]["advancement"].startswith(
             "absmod:progression/tempering/") for row in updated["quests"][191:199]))
         self.assertEqual(plan(updated), (updated, {}))
@@ -282,7 +282,7 @@ class QuestUpdateTest(unittest.TestCase):
         original = previous["quests"] = previous["quests"][:199]
         updated, local = plan(previous)
         self.assertEqual((updated["quests"][:199], local), (original, {}))
-        self.assertEqual(sum(len(q.get("dependencies", [])) for q in original), 164)
+        self.assertEqual(sum(len(q.get("dependencies", [])) for q in original), 163)
         self.assertEqual(len(updated["quests"][199:223]), 24)
         self.assertTrue(all(q["optional"] and not q["rewards"] for q in updated["quests"][199:]))
         self.assertEqual(plan(updated), (updated, {}))

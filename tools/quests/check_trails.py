@@ -10,9 +10,9 @@ import re
 from zipfile import ZipFile
 
 if __package__:
-    from .prepare_update import ALIASES, comparable, read_table, remap
+    from .prepare_update import ALIASES, comparable, read_table, remap, retire_alloy_gate
 else:
-    from prepare_update import ALIASES, comparable, read_table, remap
+    from prepare_update import ALIASES, comparable, read_table, remap, retire_alloy_gate
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -37,6 +37,7 @@ def verify_release_classes(files):
                  "growth/UpgradePlan", "commission/CommissionLedger", "commission/CommissionMenu",
                  "commission/JourneyLog", "client/JourneyPages",
                  "client/CommissionScreen", "client/GuideIndexScreen", "client/RelayFeedback",
+                 "client/GuideControlsScreen", "client/WeaponKeyPress",
                  "landmark/LandmarkEchoes", "neoforge/client/GuideIndexEvents", "growth/WeaponMastery", "growth/MasteryCombat", "growth/TemperingMenu", "client/TemperingScreen",
                  "client/animation/BladeMotionPlayer", "client/MasteryVisuals", "network/BladeWindupPayload",
                  "growth/MineralSteps", "growth/MineralStepMenu", "growth/StepPursuit",
@@ -105,7 +106,7 @@ def verify(jar, baseline=None, previous=None):
     entries = chapter["quests"]
     check(len(entries) == 325, "Unexpected chapter size")
     if previous:
-        old = remap(read_table(previous), ALIASES)
+        old = retire_alloy_gate(remap(read_table(previous), ALIASES))
         check(old["id"] == chapter["id"], "Unexpected chapter ID")
         if len(old["quests"]) == len(entries):
             check(comparable(old) == comparable(chapter), "Existing quest structure changed")
@@ -150,12 +151,19 @@ def verify(jar, baseline=None, previous=None):
             all_ids.add(key)
     check(len(graph) == 356 and len(list(TopologicalSorter(graph).static_order())) == len(graph),
           "Missing FTB prerequisite or unexpected quest count")
-    check(sum(len(row.get("dependencies", [])) for row in entries) == 181, "Changed main quest links")
-    check(sum(map(len, graph.values())) == 219, "Changed combined quest links")
+    check(sum(len(row.get("dependencies", [])) for row in entries) == 180, "Changed main quest links")
+    check(sum(map(len, graph.values())) == 218, "Changed combined quest links")
     check(set(ALIASES.values()) <= all_ids, "Missing stable replacement ID")
     check(sorted(item_limits) == [3] * 9 + [4, 8, 8, 8, 16, 64], "Unexpected collection targets")
     with ZipFile(jar) as archive:
         files = set(archive.namelist())
+        alloy = json.loads(archive.read("data/absmod/advancement/progression/rose_alloy.json"))
+        check(graph["79667ABB4706871A"] == [] and alloy["parent"] == "absmod:progression/root",
+              "Rose gold smelting must remain independent of the blade route")
+        acquire = alloy["criteria"]["acquire"]
+        check(acquire["trigger"] == "minecraft:inventory_changed" and
+              acquire["conditions"]["items"] == [{"items": "absmod:rose_gold_ingot"}],
+              "Both smelting and crafting must award the same rose gold advancement")
         if baseline:
             with ZipFile(baseline) as before:
                 baseline_images, packaged = image_map(before), image_map(archive)

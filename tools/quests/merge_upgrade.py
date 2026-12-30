@@ -8,9 +8,9 @@ from pathlib import Path
 import re
 
 if __package__:
-    from .prepare_update import ALIASES, MAIN, QUESTS, check, comparable, localized, plan, read_table, remap
+    from .prepare_update import ALIASES, MAIN, QUESTS, check, comparable, localized, plan, read_table, remap, retire_alloy_gate
 else:
-    from prepare_update import ALIASES, MAIN, QUESTS, check, comparable, localized, plan, read_table, remap
+    from prepare_update import ALIASES, MAIN, QUESTS, check, comparable, localized, plan, read_table, remap, retire_alloy_gate
 
 
 LOCALES = ("zh_cn", "en_us")
@@ -101,7 +101,7 @@ def prepare(installed, baseline, output, *, include_dao=False):
     check(comparable(expected) == comparable(remap(current, ALIASES)),
           "Local chapter differs from the reference. Review quest IDs, rewards and dependencies manually")
     prefix = {**chapter, "quests": chapter["quests"][:len(expected["quests"])]}
-    check(comparable(expected) == comparable(prefix), "The baseline is not an unchanged chapter prefix")
+    check(comparable(retire_alloy_gate(expected)) == comparable(prefix), "The baseline is not an unchanged chapter prefix")
     ids = objects(chapter)
     for other in sorted((installed / "chapters").glob("*.snbt")):
         if other.name != MAIN:

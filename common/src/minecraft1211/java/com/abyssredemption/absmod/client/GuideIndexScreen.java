@@ -72,6 +72,7 @@ public final class GuideIndexScreen extends Screen {
         private final GuideJournalScreen.Position journal = new GuideJournalScreen.Position();
         private String query = "";
         private int offset = -1;
+        int controlTab;
         private boolean savedOnly, opening;
 
         private final GuideCompanionPayload snapshot;
@@ -101,6 +102,10 @@ public final class GuideIndexScreen extends Screen {
                     GuideRouteScreen.text(room < 48 ? "short" : "open"), b -> routes(book));
             paths.setTooltip(Tooltip.create(GuideRouteScreen.text("shortcut")));
             add.accept(paths);
+            var controls = TemperingScreen.button(x, 88, room, 19,
+                    GuideControlsScreen.text(room < 48 ? "short" : "open"), b -> controls(book));
+            controls.setTooltip(Tooltip.create(GuideControlsScreen.text("shortcut")));
+            add.accept(controls);
             if (room < 48) return;
             add.accept(new Button(x, 44, room, 19, text("save"), b -> notes.toggle(current(book)), source -> source.get()) {
                 @Override protected void renderWidget(GuiGraphics g, int mx, int my, float tick) {
@@ -122,11 +127,27 @@ public final class GuideIndexScreen extends Screen {
             show(new GuideRouteScreen(book, this, routes, Minecraft.getInstance().screen instanceof GuideIndexScreen));
         }
 
+        private void controls(BookViewScreen book) {
+            show(new GuideControlsScreen(book, this));
+        }
+
+        /** Do not intercept keys assigned to another active screen action. */
+        public boolean controlsShortcut(BookViewScreen book, int key, int scan, int modifiers) {
+            if (key != GLFW.GLFW_KEY_K || Minecraft.getInstance().screen != book
+                    || !availableChord(key, scan, modifiers)) return false;
+            controls(book);
+            return true;
+        }
+
         /** Local to this ordinary book. Leave other GUI bindings and injected text widgets alone. */
         public boolean journalShortcut(BookViewScreen book, int key, int scan, int modifiers) {
+            return key == GLFW.GLFW_KEY_J && availableChord(key, scan, modifiers) && journal(book);
+        }
+
+        private static boolean availableChord(int key, int scan, int modifiers) {
             // A quick release can precede the render-thread callback. Keep the press-time modifiers.
             int modifier = Minecraft.ON_OSX ? GLFW.GLFW_MOD_SUPER : GLFW.GLFW_MOD_CONTROL;
-            if (key != GLFW.GLFW_KEY_J || ((modifiers & modifier) == 0 && !hasControlDown())
+            if (((modifiers & modifier) == 0 && !hasControlDown())
                     || hasAltDown() || hasShiftDown()
                     || (modifiers & (GLFW.GLFW_MOD_ALT | GLFW.GLFW_MOD_SHIFT)) != 0) return false;
             var mc = Minecraft.getInstance();
@@ -138,7 +159,7 @@ public final class GuideIndexScreen extends Screen {
             for (var mapping : mc.options.keyMappings) {
                 if (mapping.matches(key, scan) && mapping.isConflictContextAndModifierActive()) return false;
             }
-            return journal(book);
+            return true;
         }
 
         boolean journal(BookViewScreen book) {

@@ -36,7 +36,7 @@ public final class MasteryVisuals {
     private LocalPlayer wielder;
     private final ArtFeedback arts = new ArtFeedback();
     private final RelayFeedback relay = new RelayFeedback();
-    private boolean warned;
+    private Component lastWarning;
 
     private record Flight(Burst cue, long time) {}
 
@@ -46,14 +46,10 @@ public final class MasteryVisuals {
 
     private static Component conflict() {
         var key = BladeKeys.HEAVY;
-        if (key.isUnbound()) return label("unbound");
-        for (var other : Minecraft.getInstance().options.keyMappings) {
-            if (other != key && other.getKey().equals(key.getKey()) && other.getKeyModifier() == key.getKeyModifier()
-                    && other.getKeyConflictContext().isActive()) {
-                return label("conflict", key.getTranslatedKeyMessage(), Component.translatable(other.getName()));
-            }
-        }
-        return null;
+        var other = BladeCombatClient.heavyProblem();
+        if (other == null) return null;
+        return other == key ? label("unbound")
+                : label("conflict", key.getTranslatedKeyMessage(), other.getDisplayName());
     }
 
     public static void tooltip(ItemStack stack, List<Component> lines) {
@@ -71,10 +67,21 @@ public final class MasteryVisuals {
             lines.add(label(enough ? "eligible" : "remaining", Math.max(0, needed - p.points()))
                     .copy().withStyle(enough ? ChatFormatting.GREEN : ChatFormatting.GRAY));
         }
-        if (stack.getItem() instanceof MeowBladeItem blade && blade.stage().route() == BladeRoute.DARK) {
-            var key = BladeKeys.HEAVY;
-            lines.add(label("heavy", key.getTranslatedKeyMessage()).copy().withStyle(ChatFormatting.GRAY));
+        boolean dark = stack.getItem() instanceof MeowBladeItem blade && blade.stage().route() == BladeRoute.DARK;
+        if (!dark && !BladeKeys.petalweaver(stack)) return;
+        var mc = Minecraft.getInstance();
+        var mode = BladeKeys.fireMode(mc);
+        var key = dark ? BladeKeys.HEAVY : mode;
+        if (key == null) return;
+        if (key.isUnbound()) {
+            lines.add(label(dark ? "unbound" : "fire_unbound").copy().withStyle(ChatFormatting.GOLD));
+            return;
         }
+        lines.add(label(dark ? "heavy" : "fire_mode", key.getTranslatedKeyMessage()).copy().withStyle(ChatFormatting.GRAY));
+        if (dark && BladeKeys.shared(key, mode))
+            lines.add(label("shared_fire").copy().withStyle(ChatFormatting.GRAY));
+        if (BladeKeys.sharesMenu(mc, key))
+            lines.add(label("shared_curios").copy().withStyle(ChatFormatting.GRAY));
     }
 
     public void accept(CombatFeedback event) {
@@ -98,7 +105,7 @@ public final class MasteryVisuals {
         wielder = mc.player;
         arts.clear();
         relay.clear();
-        warned = false;
+        lastWarning = null;
         flights.clear();
     }
 
@@ -108,13 +115,14 @@ public final class MasteryVisuals {
         if (world == null || mc.player == null || mc.isPaused()) return;
         arts.tick();
         relay.tick(mc);
-        if (!warned && mc.screen == null && mc.player.getMainHandItem().getItem() instanceof MeowBladeItem blade
-                && blade.stage().route() == BladeRoute.DARK) {
+        if (mc.screen == null && mc.getOverlay() == null && mc.isWindowActive() && mc.player.isAlive()
+                && !mc.player.isSpectator() && !mc.player.isSleeping()
+                && mc.player.getMainHandItem().getItem() instanceof MeowBladeItem blade && blade.stage().route() == BladeRoute.DARK) {
             var warning = conflict();
-            if (warning != null) {
+            if (warning != null && !warning.equals(lastWarning)) {
                 mc.player.displayClientMessage(warning.copy().withStyle(ChatFormatting.GOLD), false);
-                warned = true;
             }
+            lastWarning = warning;
         }
         if (CombatVisuals.reduced()) flights.clear();
         for (var iterator = flights.iterator(); iterator.hasNext();) {
