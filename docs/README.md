@@ -1,5 +1,7 @@
 # Ab's Mod 文档入口
 
+[0.48 露樱果园、授粉和樱泉茶点](CHERRY_ORCHARD.md) · [旧枝与单人存档实测](ORCHARD_FIELD.md) · [游戏截图](../art/validation/0.48/README.md)
+
 [0.47 四职独战技](DUELS.md) · [个人存档](DUEL_RECORDS.md) · [弓杖判定](DUEL_RANGED.md) · [玩家路线](PLAYER_GUIDE.md) · [本版任务](FTB_1211.md)
 
 [0.46 按键速查](GUIDE_INDEX.md) · [同键操作](HEAVY_INPUT.md)与[按键测试](HEAVY_INPUT_FIELD.md) · [空包开营](FIRST_CAMP_FIELD.md) · [玫瑰金旧档](ALLOY_UNLOCK_FIELD.md) · [狐与鹿的四职业实战](MIDRANKS_FIELD.md) · [实拍](../art/validation/0.46/README.md)

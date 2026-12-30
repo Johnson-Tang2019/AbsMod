@@ -2,7 +2,11 @@
 
 English | [简体中文](README.zh-CN.md)
 
-**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 232 pages plus five journals for guardians (47 pages), landmarks (15), expeditions (22), patrols (6) and trial scores (8). The optional FTB pack contains 329 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
+**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 232 pages plus five bound journals for guardians (47 pages), landmarks (15), expeditions (22), patrols (6) and trial scores (8). The optional FTB pack contains 335 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
+
+## 0.48.0 · From blossom to breakfast
+
+In Overworld Survival, stand and tap a bud with a brush. Within 60 seconds, use that brush in the same slot on another unripe cluster within eight blocks. The third cherry marks success. Pick it ripe with an empty main hand for one extra cherry. For the next five minutes, finish one cordial for Haste or a tart for Speed. Drink entirely in one hot spring for Night Vision too. Use the Field Guide with Dew Cherries offhand to check your time, six marks and recipes. [Orchard notes](docs/CHERRY_ORCHARD.md) · [Screenshots](art/validation/0.48/README.md)
 
 ## 0.47.0 · Four solo techniques
 
@@ -20,7 +24,7 @@ In Overworld Survival, put a Temper I or better weapon in your offhand and mine 
 
 Use the field guide with Dawn Opal in your offhand to check your weapon, next stop and best time. Remove the opal to read pages 227–232. [Play the route](docs/HOMECOMING.en.md) · [FTB objectives and upgrades](docs/FTB_1211.md)
 
-**Offline guide** · After building the release, run `python -B tools/quests/solo_guide.py` for the bilingual handbook or `python -B tools/quests/play_guide.py` for the full tour. Extract the ZIP in `build/` and open `Start-Here.html`. The Chinese tour links 36 illustrated stops to the bilingual index. Search 232 pages and 360 quests, filter 60 field objectives, six Homecoming objectives or four solo techniques and bookmark a route. No save access is required. [Screenshots](art/validation/0.47/README.md)
+**Offline guide** · After building the release, run `python -B tools/quests/solo_guide.py` for the bilingual handbook or `python -B tools/quests/play_guide.py` for the full tour. Extract the ZIP in `build/` and open `Start-Here.html`. The Chinese tour links 40 illustrated stops to the bilingual index. Search 232 pages and 366 quests, filter 60 field objectives, the six Homecoming stops, four solo techniques or six orchard tasks and bookmark a route. No save access is required. [Screenshots](art/validation/0.48/README.md)
 
 ## 0.44.0 · Full inventory rewards
 
