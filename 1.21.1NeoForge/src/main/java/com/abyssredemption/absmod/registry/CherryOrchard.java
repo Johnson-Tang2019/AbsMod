@@ -25,6 +25,7 @@ public final class CherryOrchard {
 
     private CherryOrchard() {}
     public static void register(IEventBus bus) {
+        com.abyssredemption.absmod.neoforge.orchard.OrchardPollinationEvents.register();
         ModItems.ITEMS.registerItem("fragrant_cherry_blossom", p -> new BlockItem(CLUSTER.get(), p) {
             @Override public String getDescriptionId() { return getOrCreateDescriptionId(); }
         });

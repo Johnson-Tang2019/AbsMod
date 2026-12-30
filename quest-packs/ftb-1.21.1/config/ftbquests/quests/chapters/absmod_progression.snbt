@@ -6480,6 +6480,144 @@
       ],
       "rewards": [],
       "optional": true
+    },
+    {
+      "id": "56D0715C110000D3",
+      "x": -18,
+      "y": 46,
+      "icon": {
+        "id": "minecraft:brush",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000D3",
+          "type": "advancement",
+          "advancement": "absmod:progression/orchard/gather",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:brush",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000D4",
+      "x": -16,
+      "y": 46,
+      "icon": {
+        "id": "absmod:fragrant_cherry_blossom",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000D4",
+          "type": "advancement",
+          "advancement": "absmod:progression/orchard/pair",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:fragrant_cherry_blossom",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000D5",
+      "x": -14,
+      "y": 46,
+      "icon": {
+        "id": "absmod:dew_cherries",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000D5",
+          "type": "advancement",
+          "advancement": "absmod:progression/orchard/pick",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:dew_cherries",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000D6",
+      "x": -12,
+      "y": 46,
+      "icon": {
+        "id": "absmod:dew_cherry_cordial",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000D6",
+          "type": "advancement",
+          "advancement": "absmod:progression/orchard/cordial",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:dew_cherry_cordial",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000D7",
+      "x": -10,
+      "y": 46,
+      "icon": {
+        "id": "absmod:cherry_tart",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000D7",
+          "type": "advancement",
+          "advancement": "absmod:progression/orchard/tart",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:cherry_tart",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000D8",
+      "x": -8,
+      "y": 46,
+      "icon": {
+        "id": "absmod:blossom_spring_stone",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000D8",
+          "type": "advancement",
+          "advancement": "absmod:progression/orchard/spring",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:blossom_spring_stone",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
     }
   ]
 }

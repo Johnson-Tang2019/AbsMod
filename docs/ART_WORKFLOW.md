@@ -1,5 +1,11 @@
 # 贴图重绘工作台
 
+## 0.48 · 授粉枝第三颗果实
+
+沿用[七张果园贴图](textures/orchard.md)，本次无新画或改色。资源根为 `1.21.1NeoForge/src/main/resources/assets/absmod/`。`blockstates/hanging_cherries.json` 用 multipart 在原有四份 `models/block/hanging_cherries_0…3.json` 上叠加对应的 [extra_cherry_0](../1.21.1NeoForge/src/main/resources/assets/absmod/models/block/orchard/extra_cherry_0.json) 至 [extra_cherry_3](../1.21.1NeoForge/src/main/resources/assets/absmod/models/block/orchard/extra_cherry_3.json)。只在 `pollinated=true` 出现。空枝和正常成熟的轮廓不变。
+
+七个元素为三段果梗、果身和底面、前后两面高光。共增加 42 面，按原版方块局部坐标自动投影 UV，不烘焙新图。果实中线 x=8，z=4.82。由粉色羊毛、黄绿色陶瓦、白色陶瓦过渡到自有浅粉 `ripe_cherry_skin.png`。第三颗低于原果底缘，成熟时点击区底面 y=2。还原原版模型的材质槽时，同时核对额外挂果的同名槽。重绘需按上方 GPT Image 2 要求保留原图和工作稿，用南北视角查看高光与垂坠轮廓，再用清单脚本核对发布 JAR。重画果皮不能取代几何调整。
+
 **2026-12-25 美术边界**　香草纪元：食旅纪行的任何贴图均不得直接使用，不导出、改色、转贴、截取入库或写入 Ab's Mod。其作用限于只读参考模组列表、任务组织和玩法。FTB 的图标用现有注册物品 ID。光影对照图是独立测试客户端的实机截图，不作为贴图原稿。
 
 先在 [4,933 张入包 PNG 索引](TEXTURE_REPAINT.md) 按主题查文件。每一行保留原尺寸、可见区域、透明像素数、五个以内的代表色和 SHA-256，点「源码」可直接查看当前图。完整美术约定见 [ART_GUIDE](ART_GUIDE.md)。本文补充图集坐标、重绘时应锁定的位置和样片验收方法。

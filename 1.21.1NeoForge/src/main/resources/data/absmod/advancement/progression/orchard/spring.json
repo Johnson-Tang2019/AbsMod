@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/root",
+  "display": {
+    "icon": {
+      "id": "absmod:blossom_spring_stone"
+    },
+    "title": {
+      "translate": "advancement.absmod.orchard.spring.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.orchard.spring.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

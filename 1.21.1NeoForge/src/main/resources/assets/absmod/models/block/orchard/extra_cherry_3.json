@@ -1,0 +1,235 @@
+{
+  "textures": {
+    "stem": "minecraft:block/stripped_dark_oak_log",
+    "leaf": "minecraft:block/moss_block",
+    "fruit": "absmod:block/ripe_cherry_skin",
+    "shine": "minecraft:block/white_wool",
+    "particle": "absmod:item/dew_cherries"
+  },
+  "elements": [
+    {
+      "from": [
+        8.06,
+        13.04,
+        5.35
+      ],
+      "to": [
+        8.94,
+        13.8,
+        7.18
+      ],
+      "faces": {
+        "up": {
+          "texture": "#stem"
+        },
+        "down": {
+          "texture": "#stem"
+        },
+        "north": {
+          "texture": "#stem"
+        },
+        "east": {
+          "texture": "#stem"
+        },
+        "west": {
+          "texture": "#stem"
+        },
+        "south": {
+          "texture": "#stem"
+        }
+      }
+    },
+    {
+      "from": [
+        7.72,
+        11.6,
+        4.4
+      ],
+      "to": [
+        8.7,
+        13.7,
+        5.38
+      ],
+      "faces": {
+        "up": {
+          "texture": "#stem"
+        },
+        "down": {
+          "texture": "#stem"
+        },
+        "north": {
+          "texture": "#stem"
+        },
+        "east": {
+          "texture": "#stem"
+        },
+        "west": {
+          "texture": "#stem"
+        },
+        "south": {
+          "texture": "#stem"
+        }
+      }
+    },
+    {
+      "from": [
+        7.72,
+        4.87,
+        4.35
+      ],
+      "to": [
+        8.5,
+        11.6,
+        5.13
+      ],
+      "faces": {
+        "up": {
+          "texture": "#stem"
+        },
+        "down": {
+          "texture": "#stem"
+        },
+        "north": {
+          "texture": "#stem"
+        },
+        "east": {
+          "texture": "#stem"
+        },
+        "west": {
+          "texture": "#stem"
+        },
+        "south": {
+          "texture": "#stem"
+        }
+      }
+    },
+    {
+      "from": [
+        6.35,
+        2.706,
+        3.17
+      ],
+      "to": [
+        9.65,
+        4.95,
+        6.47
+      ],
+      "faces": {
+        "up": {
+          "texture": "#fruit"
+        },
+        "down": {
+          "texture": "#fruit"
+        },
+        "north": {
+          "texture": "#fruit"
+        },
+        "east": {
+          "texture": "#fruit"
+        },
+        "west": {
+          "texture": "#fruit"
+        },
+        "south": {
+          "texture": "#fruit"
+        }
+      }
+    },
+    {
+      "from": [
+        7.01,
+        2.211,
+        3.83
+      ],
+      "to": [
+        8.99,
+        2.706,
+        5.81
+      ],
+      "faces": {
+        "up": {
+          "texture": "#fruit"
+        },
+        "down": {
+          "texture": "#fruit"
+        },
+        "north": {
+          "texture": "#fruit"
+        },
+        "east": {
+          "texture": "#fruit"
+        },
+        "west": {
+          "texture": "#fruit"
+        },
+        "south": {
+          "texture": "#fruit"
+        }
+      }
+    },
+    {
+      "from": [
+        6.928,
+        3.795,
+        3.12
+      ],
+      "to": [
+        8,
+        4.521,
+        3.17
+      ],
+      "faces": {
+        "up": {
+          "texture": "#shine"
+        },
+        "down": {
+          "texture": "#shine"
+        },
+        "north": {
+          "texture": "#shine"
+        },
+        "east": {
+          "texture": "#shine"
+        },
+        "west": {
+          "texture": "#shine"
+        },
+        "south": {
+          "texture": "#shine"
+        }
+      }
+    },
+    {
+      "from": [
+        8.05,
+        3.795,
+        6.47
+      ],
+      "to": [
+        9.072,
+        4.521,
+        6.52
+      ],
+      "faces": {
+        "up": {
+          "texture": "#shine"
+        },
+        "down": {
+          "texture": "#shine"
+        },
+        "north": {
+          "texture": "#shine"
+        },
+        "east": {
+          "texture": "#shine"
+        },
+        "west": {
+          "texture": "#shine"
+        },
+        "south": {
+          "texture": "#shine"
+        }
+      }
+    }
+  ]
+}
