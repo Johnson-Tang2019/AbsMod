@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/root",
+  "display": {
+    "icon": {
+      "id": "absmod:rose_gold_ingot"
+    },
+    "title": {
+      "translate": "advancement.absmod.nether_echoes.repeat.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.nether_echoes.repeat.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

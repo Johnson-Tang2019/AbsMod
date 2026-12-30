@@ -8,6 +8,7 @@ import com.abyssredemption.absmod.growth.WeaponMastery;
 import com.abyssredemption.absmod.growth.WeaponPaths;
 import com.abyssredemption.absmod.item.BladeRoute;
 import com.abyssredemption.absmod.spirit.ResonanceMenu.Cost;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import net.minecraft.client.Minecraft;
@@ -19,6 +20,7 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
@@ -239,7 +241,9 @@ public final class TemperingScreen extends AbstractContainerScreen<TemperingMenu
         hoveredStack = ItemStack.EMPTY;
         hint = null;
         super.render(graphics, mouseX, mouseY, partialTick);
-        if (hint != null) graphics.renderComponentTooltip(font, hint, mouseX, mouseY);
+        if (hint != null && !hoveredStack.isEmpty())
+            graphics.renderTooltip(font, hint, hoveredStack.getTooltipImage(), hoveredStack, mouseX, mouseY);
+        else if (hint != null) graphics.renderComponentTooltip(font, hint, mouseX, mouseY);
         else if (!hoveredStack.isEmpty()) graphics.renderTooltip(font, hoveredStack, mouseX, mouseY);
         else if (sum.isHovered() && plan != null && !sum.active)
             graphics.renderTooltip(font, text(plan.hasNext() ? "plan.more" : "plan.single"), mouseX, mouseY);
@@ -380,11 +384,8 @@ public final class TemperingScreen extends AbstractContainerScreen<TemperingMenu
                 draw(g, need, x + 18, y + 2, width - 21, INK);
                 draw(g, shortfall, x + 18, y + 12, width - 21, color);
             }
-            if (inside(mx, my, x, y, width - 2, 22)) {
-                String id = BuiltInRegistries.ITEM.getKey(cost.item()).getPath();
-                hint = List.of(cost.item().getDescription(), text("plan.counts", have, cost.count(), gap),
-                        text("plan.source." + id));
-            }
+            if (inside(mx, my, x, y, width - 2, 22))
+                hint = materialHint(cost.item(), have, cost.count(), List.of(cost.item().getDescription()));
         }
         if (plan.source().role() == Role.BLADE) {
             int bond = menu.affectionTenths() / 10;
@@ -410,8 +411,25 @@ public final class TemperingScreen extends AbstractContainerScreen<TemperingMenu
             g.renderItem(stack, x + 3, y);
             draw(g, Component.literal(have + " / " + cost.count()), x + 24, y + 4, width - 32,
                     have >= cost.count() ? OK : NEED);
-            if (inside(mx, my, x, y - 2, width - 4, 21)) hoveredStack = stack;
+            if (inside(mx, my, x, y - 2, width - 4, 21)) {
+                hoveredStack = stack;
+                if (stack.is(Items.ECHO_SHARD) && have < cost.count())
+                    hint = materialHint(cost.item(), have, cost.count(), getTooltipFromItem(minecraft, stack));
+            }
         }
+    }
+
+    /** Use the same sources in the workshop and the saved supply list. Keep item tooltips on direct costs. */
+    static List<Component> materialHint(Item item, int have, int need, List<Component> title) {
+        var lines = new ArrayList<>(title);
+        lines.add(text("plan.counts", have, need, Math.max(0, need - have)));
+        lines.add(text("plan.source." + BuiltInRegistries.ITEM.getKey(item).getPath()));
+        if (item == Items.ECHO_SHARD && have < need) {
+            lines.add(text("plan.echo.seals"));
+            lines.add(text("plan.echo.guide"));
+            lines.add(text("plan.echo.confirm"));
+        }
+        return lines;
     }
 
     private Component detail(int choice, int rank) {

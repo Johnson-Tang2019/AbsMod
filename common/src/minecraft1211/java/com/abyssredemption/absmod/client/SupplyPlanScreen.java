@@ -12,7 +12,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.Item;
@@ -183,11 +182,7 @@ public final class SupplyPlanScreen extends AbstractContainerScreen<SupplyPlanMe
         center(g, Component.literal(Integer.toString(row.available())), 141, y + 4, 47, INK);
         center(g, Component.literal(Integer.toString(row.required())), 189, y + 4, 47, INK);
         center(g, gap == 0 ? text("enough") : Component.literal(Integer.toString(gap)), 237, y + 4, 47, color);
-        if (hover) {
-            var source = BuiltInRegistries.ITEM.getKey(row.item()).getPath();
-            hint = List.of(row.item().getDescription(),
-                    Component.translatable("mastery.absmod.plan.counts", row.available(), row.required(), gap),
-                    Component.translatable("mastery.absmod.plan.source." + source));
-        }
+        if (hover) hint = TemperingScreen.materialHint(row.item(), row.available(), row.required(),
+                List.of(row.item().getDescription()));
     }
 }

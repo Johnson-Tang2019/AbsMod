@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/root",
+  "display": {
+    "icon": {
+      "id": "absmod:magma_scorpion_crest"
+    },
+    "title": {
+      "translate": "advancement.absmod.nether_echoes.scorpion.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.nether_echoes.scorpion.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

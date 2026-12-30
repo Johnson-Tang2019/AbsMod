@@ -29,6 +29,10 @@ public final class FieldGuideItem extends WrittenBookItem {
             }
             return net.minecraft.world.InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide());
         }
+        if (NetherEchoJournal.matches(player, hand)) {
+            if (player instanceof ServerPlayer owner && !player.isSpectator()) NetherEchoJournal.open(owner);
+            return net.minecraft.world.InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide());
+        }
         if (OrchardJournal.matches(player, hand)) {
             if (player instanceof ServerPlayer owner && !player.isSpectator()) OrchardJournal.open(owner);
             return net.minecraft.world.InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide());

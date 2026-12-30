@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/root",
+  "display": {
+    "icon": {
+      "id": "absmod:ember_phoenix_crest"
+    },
+    "title": {
+      "translate": "advancement.absmod.nether_echoes.phoenix.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.nether_echoes.phoenix.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

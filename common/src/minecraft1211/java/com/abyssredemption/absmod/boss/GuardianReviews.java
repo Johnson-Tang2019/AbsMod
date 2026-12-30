@@ -90,6 +90,7 @@ public final class GuardianReviews {
                 || player.server.getPlayerList().getPlayer(player.getUUID()) != player) return;
         var change = save(player.getPersistentData(), guardian.id(), guardian.health(), fight, roleDamage);
         if (change == null) return;
+        NetherEchoRoute.won(player, guardian);
         var before = change.before();
         var after = change.after();
 
