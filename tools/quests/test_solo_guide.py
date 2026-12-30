@@ -20,8 +20,8 @@ class SoloGuideTests(unittest.TestCase):
         self.assertIn("raw cod", text[1])
 
     def test_quest_objectives_and_levels(self):
-        self.assertEqual(366, len(self.quests))
-        self.assertEqual(370, sum(len(q["targets"]) for q in self.quests.values()))
+        self.assertEqual(372, len(self.quests))
+        self.assertEqual(376, sum(len(q["targets"]) for q in self.quests.values()))
         self.assertEqual(20, sum(bool(q["levels"]) for q in self.quests.values()))
         self.assertEqual(1, sum(q["chooseOne"] for q in self.quests.values()))
         self.assertTrue(self.quests["3E60000000000000"]["chooseOne"])
@@ -37,6 +37,13 @@ class SoloGuideTests(unittest.TestCase):
             self.assertEqual([], row["deps"])
             self.assertEqual(0, row["levels"])
             self.assertEqual(["absmod:progression/homecoming/" + name], [key for _, key in row["targets"]])
+
+    def test_nether_echoes(self):
+        for index, name in enumerate(("lion", "scorpion", "phoenix", "trio", "exchange", "repeat"), 0xD9):
+            row = self.quests[f"56D0715C110000{index:02X}"]
+            self.assertEqual([], row["deps"])
+            self.assertEqual(0, row["levels"])
+            self.assertEqual(["absmod:progression/nether_echoes/" + name], [key for _, key in row["targets"]])
 
     def test_orchard_route(self):
         for index, name in enumerate(("gather", "pair", "pick", "cordial", "tart", "spring"), 0xD3):

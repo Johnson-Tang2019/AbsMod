@@ -32,7 +32,7 @@ class QuestUpdateTest(unittest.TestCase):
         updated, changed = plan(previous)
         self.assertEqual(changed, {})
         self.assertEqual(updated["quests"][:191], old_rows)
-        self.assertEqual(len(updated["quests"]), 335)
+        self.assertEqual(len(updated["quests"]), 341)
         self.assertEqual(sum(len(q.get("dependencies", [])) for q in old_rows), 157)
         self.assertTrue(all(row["optional"] and row["tasks"][0]["advancement"].startswith(
             "absmod:progression/tempering/") for row in updated["quests"][191:199]))
@@ -231,6 +231,21 @@ class QuestUpdateTest(unittest.TestCase):
             task, = row["tasks"]
             self.assertEqual(task["id"], f"56D0715C220000{i:02X}")
             self.assertEqual(task["advancement"], "absmod:progression/homecoming/" + key)
+        self.assertEqual(plan(updated), (updated, {}))
+
+    def test_nether_echoes_keep_older_orchard_steps(self):
+        previous = deepcopy(self.main)
+        previous["quests"] = previous["quests"][:335]
+        updated, aliases = plan(previous)
+        self.assertEqual(aliases, {})
+        self.assertEqual(updated["quests"][:335], previous["quests"])
+        names = ("lion", "scorpion", "phoenix", "trio", "exchange", "repeat")
+        for i, (row, key) in enumerate(zip(updated["quests"][335:341], names, strict=True), 0xD9):
+            self.assertEqual(row["id"], f"56D0715C110000{i:02X}")
+            self.assertTrue(row["optional"] and not row.get("dependencies") and not row["rewards"])
+            task, = row["tasks"]
+            self.assertEqual(task["id"], f"56D0715C220000{i:02X}")
+            self.assertEqual(task["advancement"], "absmod:progression/nether_echoes/" + key)
         self.assertEqual(plan(updated), (updated, {}))
 
     def test_orchard_appends_without_rewriting_duels(self):

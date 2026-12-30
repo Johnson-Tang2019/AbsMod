@@ -6618,6 +6618,144 @@
       ],
       "rewards": [],
       "optional": true
+    },
+    {
+      "id": "56D0715C110000D9",
+      "x": -18,
+      "y": 48,
+      "icon": {
+        "id": "absmod:cinder_lion_crest",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000D9",
+          "type": "advancement",
+          "advancement": "absmod:progression/nether_echoes/lion",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:cinder_lion_crest",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000DA",
+      "x": -16,
+      "y": 48,
+      "icon": {
+        "id": "absmod:magma_scorpion_crest",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000DA",
+          "type": "advancement",
+          "advancement": "absmod:progression/nether_echoes/scorpion",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:magma_scorpion_crest",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000DB",
+      "x": -14,
+      "y": 48,
+      "icon": {
+        "id": "absmod:ember_phoenix_crest",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000DB",
+          "type": "advancement",
+          "advancement": "absmod:progression/nether_echoes/phoenix",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:ember_phoenix_crest",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000DC",
+      "x": -12,
+      "y": 48,
+      "icon": {
+        "id": "minecraft:crying_obsidian",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000DC",
+          "type": "advancement",
+          "advancement": "absmod:progression/nether_echoes/trio",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:crying_obsidian",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000DD",
+      "x": -10,
+      "y": 48,
+      "icon": {
+        "id": "minecraft:echo_shard",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000DD",
+          "type": "advancement",
+          "advancement": "absmod:progression/nether_echoes/exchange",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:echo_shard",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000DE",
+      "x": -8,
+      "y": 48,
+      "icon": {
+        "id": "absmod:rose_gold_ingot",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000DE",
+          "type": "advancement",
+          "advancement": "absmod:progression/nether_echoes/repeat",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:rose_gold_ingot",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
     }
   ]
 }
