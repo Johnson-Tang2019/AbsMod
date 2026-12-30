@@ -146,7 +146,8 @@ function header(){
  $("chapter").setAttribute("aria-label",say("按章节筛选","Filter by chapter"));
  const recent=data.quests.filter(isRecent).length;
  const filters=[[say("全部章节","All chapters"),"all"],[say("归营纪行","Homecoming"),"trip"],
- [say("从 0.30 升级 · "+recent+" 项","Since 0.30 · "+recent+" quests"),"new"],
+ [say("四职独战技","Solo techniques"),"duel"],
+ [say("手册野外目标 · "+recent+" 项","Field objectives · "+recent+" quests"),"new"],
  ...data.chapters.map((t,i)=>[t[lang],String(i)])];
  $("chapter").replaceChildren(...filters.map(([t,v])=>new Option(t,v)));
  $("chapter").value=scope;
@@ -168,6 +169,7 @@ function selection(){
  if(tab===0)return data.stops.map(id=>book.get(id));
  if(tab===1)return data.quests.filter(q=>{
   if(scope==="trip")return q.targets.some(([,key])=>key.startsWith("absmod:progression/homecoming/"));
+  if(scope==="duel")return q.targets.some(([,key])=>key.startsWith("absmod:progression/duel/"));
   if(scope==="new")return isRecent(q);
   return scope==="all"||String(q.chapter)===scope;
  });
@@ -239,8 +241,10 @@ function render(first=false,reveal=false){
  }
  // The in-game quest window wraps Chinese instructions much earlier than the browser.
  const lines=row.body[lang];
- const continuous=lang===0&&row.targets?.some(([,id])=>id.startsWith("absmod:progression/homecoming/"));
- const paragraphs=continuous?lines.join("").split(/(?<=[。！？])/u).filter(Boolean):lines;
+ const duels=row.targets?.some(([,id])=>id.startsWith("absmod:progression/duel/"));
+ const continuous=lang===0&&(duels||row.targets?.some(([,id])=>id.startsWith("absmod:progression/homecoming/")));
+ const paragraphs=continuous?lines.join("").split(/(?<=[。！？])/u).filter(Boolean):
+   duels?lines.join(" ").split(/(?<=[.!?]) +/u):lines;
  for(const text of paragraphs)$("copy").append(element("p",text));
  relations(row);
  if(position>0)$("actions").append(link(results[position-1].id,say("‹ 上一条","‹ Previous")));

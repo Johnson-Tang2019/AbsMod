@@ -97,6 +97,7 @@ public final class AbsModNeoForgeClient {
         com.abyssredemption.absmod.neoforge.client.MineralStepEvents.register(bus);
         ClientPayloadBridge.guideCompanion = com.abyssredemption.absmod.neoforge.client.GuideIndexEvents::accept;
         com.abyssredemption.absmod.neoforge.client.RangedPracticeEvents.register();
+        ClientPayloadBridge.duelHint = com.abyssredemption.absmod.client.DuelHintHud::accept;
         com.abyssredemption.absmod.neoforge.client.BladeCalibrationEvents.register(bus);
         new com.abyssredemption.absmod.neoforge.client.ListeningGuardClient();
         ClientPayloadBridge.fieldTemper = (payload, connection) -> {

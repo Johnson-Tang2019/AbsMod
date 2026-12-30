@@ -152,11 +152,11 @@ def collect(jar):
         for dep in record["deps"]:
             records[dep]["following"].append(record["id"])
     graph = {uid: row["deps"] for uid, row in records.items()}
-    check(len(list(TopologicalSorter(graph).static_order())) == len(records) == 356, "Unexpected quest count")
+    check(len(list(TopologicalSorter(graph).static_order())) == len(records) == 360, "Unexpected quest count")
     check(sum(len(links) for links in graph.values()) == 218, "Unexpected dependency count")
     check(sum(len(page["links"]) for page in pages) == len(assignments) == 126, "Missing personal stamp")
     check(sum(row["chapter"] == 0 for row in records.values()) == release["main_quests"], "Wrong main chapter")
-    check(sum(len(row["targets"]) for row in records.values()) == 360, "Missing objectives")
+    check(sum(len(row["targets"]) for row in records.values()) == 364, "Missing objectives")
     return dict(version=release["version"], hash=release["sha256"], chapters=chapters, pages=pages,
                 stops=["p" + str(n) for n in STOPS], quests=list(records.values())), emblem
 
@@ -187,7 +187,7 @@ def main():
         with target.open("xb") as stream:
             stream.write(expected)
     check(expected == target.read_bytes(), "Offline guide is out of date")
-    print("SOLO_GUIDE_OK", target, "languages=2 pages=232 quests=356 targets=360 edges=218 links=126",
+    print("SOLO_GUIDE_OK", target, "languages=2 pages=232 quests=360 targets=364 edges=218 links=126",
           sha256(expected).hexdigest())
 
 

@@ -64,6 +64,7 @@ public abstract class GuardianEncounter extends PathfinderMob implements Enemy {
     private Vec3 anchor;
     private boolean finished;
     private SoloAttempt solo;
+    DuelChallenge duel;
     private GuardianDamage.Track roleDamage;
     private TreasureHunt.Duel treasure;
     private Homecoming.Duel homecoming;
@@ -156,6 +157,7 @@ public abstract class GuardianEncounter extends PathfinderMob implements Enemy {
 
     void start(ServerPlayer player) {
         solo = new SoloAttempt(player.getUUID());
+        duel = DuelChallenge.start(this, player);
         roleDamage = new GuardianDamage.Track(getHealth());
         treasure = TreasureHunt.summoned(player, this);
         homecoming = Homecoming.summoned(player, this);
@@ -219,10 +221,11 @@ public abstract class GuardianEncounter extends PathfinderMob implements Enemy {
         var track = roleDamage;
         if (track != null) track.begin(before);
         super.actuallyHurt(source, amount);
-        if (track != null) track.end(getHealth(), getHealth() < before
-                ? GuardianRoleReviews.source(this, source) : GuardianDamage.Source.OTHER);
+        var role = getHealth() < before ? GuardianRoleReviews.source(this, source) : GuardianDamage.Source.OTHER;
+        if (track != null) track.end(getHealth(), role);
         if (getHealth() >= before || !(source.getEntity() instanceof ServerPlayer player)) return;
         if (solo != null) solo.strike(player.getUUID());
+        if (duel != null) duel.hurt(player, source, before, role);
         if (participants.add(player)) bar.addPlayer(player);
         if (contributors.add(player.getUUID()) && kind.isHart()) {
             BladeAdvancements.award(player, "moonveil_call");
@@ -259,6 +262,7 @@ public abstract class GuardianEncounter extends PathfinderMob implements Enemy {
                 if (result != null && treasure != null) treasure.won(winner);
                 if (result != null && homecoming != null) homecoming.won(winner);
                 GuardianReviews.record(winner, kind, result, roleDamage);
+                if (result != null && duel != null) duel.won(winner);
             }
             MoonveilSigns.bloom((ServerLevel) level(), position());
             sound(SoundEvents.AMETHYST_BLOCK_RESONATE, 1.5F);
@@ -270,6 +274,8 @@ public abstract class GuardianEncounter extends PathfinderMob implements Enemy {
     public void endEncounter() {
         finished = true;
         solo = null;
+        if (duel != null) duel.close();
+        duel = null;
         roleDamage = null;
         bar.removeAllPlayers();
         participants.clear();
@@ -286,6 +292,7 @@ public abstract class GuardianEncounter extends PathfinderMob implements Enemy {
         entityData.set(STANCE, stance.ordinal());
         entityData.set(LENGTH, duration);
         entityData.set(START, level().getGameTime());
+        if (duel != null) duel.transition(previousStance(), stance);
         getNavigation().stop();
         setDeltaMovement(0, getDeltaMovement().y, 0);
         if (message != null) {
@@ -347,6 +354,7 @@ public abstract class GuardianEncounter extends PathfinderMob implements Enemy {
                 MoonveilRitual.tell(player, kind, departure(player));
                 bar.removePlayer(player);
                 if (solo != null) solo.leave(player.getUUID());
+                if (duel != null) duel.close();
                 roster.remove();
                 contributors.remove(player.getUUID());
             }
@@ -367,6 +375,7 @@ public abstract class GuardianEncounter extends PathfinderMob implements Enemy {
         if (TIMEOUT - tickCount <= 1200 && tickCount % 20 == 0) bar.setName(title());
         if (isNoAi()) return;
         face();
+        if (duel != null) duel.observe();
         tickCombat(level, party);
     }
 

@@ -1,6 +1,7 @@
 package com.abyssredemption.absmod.neoforge.boss;
 
 import com.abyssredemption.absmod.boss.BlossomGuardian;
+import com.abyssredemption.absmod.boss.DuelChallenge;
 import com.abyssredemption.absmod.boss.GuardianEncounter;
 import com.abyssredemption.absmod.boss.GuardianKind;
 import com.abyssredemption.absmod.boss.GuardianRewards;
@@ -15,6 +16,7 @@ import net.minecraft.world.entity.EntityType;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.damagesource.DamageContainer;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.common.util.TriState;
 import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
@@ -60,6 +62,11 @@ public final class MoonveilEncounters {
         });
         game.addListener((EntityLeaveLevelEvent event) -> {
             if (event.getEntity() instanceof GuardianEncounter guardian) guardian.endEncounter();
+            if (event.getEntity() instanceof ServerPlayer player) DuelChallenge.departed(player);
+        });
+        game.addListener((LivingDamageEvent.Post event) -> {
+            if (event.getEntity() instanceof ServerPlayer player && (event.getNewDamage() > 0
+                    || event.getReduction(DamageContainer.Reduction.ABSORPTION) > 0)) DuelChallenge.injured(player);
         });
         game.addListener(EventPriority.HIGHEST, (LivingIncomingDamageEvent event) -> {
             if (event.getEntity() instanceof GuardianEncounter && event.getSource().getEntity() instanceof FakePlayer)

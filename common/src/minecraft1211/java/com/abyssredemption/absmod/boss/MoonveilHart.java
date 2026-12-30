@@ -69,6 +69,7 @@ public final class MoonveilHart extends GuardianEncounter {
             enter(Stance.STARFALL, 38, "starfall");
             telegraph(stars.stream().<GuardianZone>map(center ->
                     new GuardianZone.Circle(center, 0, STAR_RADIUS)).toList());
+            if (duel != null) duel.stars();
             sound(SoundEvents.AMETHYST_BLOCK_CHIME, .75F);
         } else if (move == (awakened() ? 2 : 1)) {
             enter(Stance.REAR, awakened() ? 24 : 32, "rear");
@@ -140,6 +141,7 @@ public final class MoonveilHart extends GuardianEncounter {
             }
         }
         sound(SoundEvents.AMETHYST_BLOCK_RESONATE, 1.7F);
+        if (duel != null) duel.landed();
         stars.clear();
         recover();
     }

@@ -85,7 +85,8 @@ public final class GuardianJournal {
                 .append("  ").append(link(Component.translatable(GUIDE + "party_link"), 12, ROSE))
                 .append("  ").append(link(Component.translatable(GUIDE + "crests_link"), 13, ROSE));
         if (player instanceof ServerPlayer) index.append("\n").append(link(label("open"), CHECKLIST, ROSE))
-                .append("  ").append(link(review("open"), REVIEW, ROSE));
+                .append("  ").append(link(review("open"), REVIEW, ROSE))
+                .append("\n").append(link(Component.translatable("guide.absmod.duel.open"), DuelJournal.INDEX, ROSE));
         pages.add(Filterable.passThrough(index));
         pages.add(chapter("ritual", 0));
         for (var kind : GuardianKind.values()) {
@@ -97,6 +98,7 @@ public final class GuardianJournal {
             addChecklist(server, pages);
             addReviews(server, pages);
             addRoles(server, pages);
+            DuelJournal.append(server, pages);
         }
         return pages;
     }

@@ -6388,6 +6388,98 @@
       ],
       "rewards": [],
       "optional": true
+    },
+    {
+      "id": "56D0715C110000CF",
+      "x": -18,
+      "y": 44,
+      "icon": {
+        "id": "absmod:meow_blade",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000CF",
+          "type": "advancement",
+          "advancement": "absmod:progression/duel/hart_return",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:meow_blade",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000D0",
+      "x": -16,
+      "y": 44,
+      "icon": {
+        "id": "minecraft:firework_star",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000D0",
+          "type": "advancement",
+          "advancement": "absmod:progression/duel/fox_reload",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:firework_star",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000D1",
+      "x": -14,
+      "y": 44,
+      "icon": {
+        "id": "absmod:blossom_bow",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000D1",
+          "type": "advancement",
+          "advancement": "absmod:progression/duel/hare_draw",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:blossom_bow",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000D2",
+      "x": -12,
+      "y": 44,
+      "icon": {
+        "id": "absmod:blossom_staff",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000D2",
+          "type": "advancement",
+          "advancement": "absmod:progression/duel/wing_cast",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:blossom_staff",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
     }
   ]
 }

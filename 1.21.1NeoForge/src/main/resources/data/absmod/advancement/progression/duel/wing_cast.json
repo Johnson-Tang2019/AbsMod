@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/root",
+  "display": {
+    "icon": {
+      "id": "absmod:blossom_staff"
+    },
+    "title": {
+      "translate": "advancement.absmod.duel.wing_cast.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.duel.wing_cast.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

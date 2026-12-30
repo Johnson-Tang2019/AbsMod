@@ -1,5 +1,6 @@
 package com.abyssredemption.absmod.growth;
 
+import com.abyssredemption.absmod.boss.DuelChallenge;
 import com.abyssredemption.absmod.boss.GuardianEncounter;
 import com.abyssredemption.absmod.combat.BladeAttackScope;
 import com.abyssredemption.absmod.combat.BlossomRelay.Role;
@@ -58,6 +59,7 @@ public final class MasteryCombat {
         var id = WeaponMastery.identify(weapon);
         data.putUUID(FIRED_FROM, id);
         data.putUUID(FIRED_BY, player.getUUID());
+        DuelChallenge.fired(player, weapon, shot);
         TechniqueTrials.launched(player, shot, role, id);
         FieldTemper.launched(player, shot, weapon, role, id);
         StepPursuit.launched(player, shot, weapon, role, id);
@@ -81,6 +83,13 @@ public final class MasteryCombat {
             if (previous == null) DIRECT.remove();
             else DIRECT.set(previous);
         }
+    }
+
+    /** The direct cast is scoped to the exact victim and damage event. Never identify or upgrade a stack here. */
+    @Nullable
+    public static ItemStack directStaff(LivingEntity target, DamageSource source) {
+        var spell = DIRECT.get();
+        return spell != null && spell.target == target && spell.source == source ? spell.weapon : null;
     }
 
     private static int points(ServerPlayer player, LivingEntity target) {

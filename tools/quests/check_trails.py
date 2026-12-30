@@ -38,6 +38,8 @@ def verify_release_classes(files):
                  "commission/JourneyLog", "client/JourneyPages",
                  "client/CommissionScreen", "client/GuideIndexScreen", "client/RelayFeedback",
                  "client/GuideControlsScreen", "client/WeaponKeyPress",
+                 "boss/DuelChallenge", "boss/DuelWindow", "boss/DuelRanged", "boss/DuelRecords",
+                 "boss/DuelJournal", "network/DuelHintPayload", "client/DuelHintHud", "neoforge/combat/DuelHintBridge",
                  "landmark/LandmarkEchoes", "neoforge/client/GuideIndexEvents", "growth/WeaponMastery", "growth/MasteryCombat", "growth/TemperingMenu", "client/TemperingScreen",
                  "client/animation/BladeMotionPlayer", "client/MasteryVisuals", "network/BladeWindupPayload",
                  "growth/MineralSteps", "growth/MineralStepMenu", "growth/StepPursuit",
@@ -104,14 +106,14 @@ def verify(jar, baseline=None, previous=None):
                                      for old, new in ALIASES.items()), "Unexpected legacy ID mapping")
     chapter = read(QUESTS / "chapters/absmod_progression.snbt")
     entries = chapter["quests"]
-    check(len(entries) == 325, "Unexpected chapter size")
+    check(len(entries) == 329, "Unexpected chapter size")
     if previous:
         old = retire_alloy_gate(remap(read_table(previous), ALIASES))
         check(old["id"] == chapter["id"], "Unexpected chapter ID")
         if len(old["quests"]) == len(entries):
             check(comparable(old) == comparable(chapter), "Existing quest structure changed")
         else:
-            check(len(old["quests"]) in (175, 191, 199, 223, 235, 241, 247, 253, 259, 265, 271, 277, 283, 289, 295, 301, 307, 313, 319), "Unknown previous chapter size")
+            check(len(old["quests"]) in (175, 191, 199, 223, 235, 241, 247, 253, 259, 265, 271, 277, 283, 289, 295, 301, 307, 313, 319, 325), "Unknown previous chapter size")
             # FTB omits empty rewards, dependencies and count=1 when serializing an existing world.
             if len(old["quests"]) >= 191:
                 prefix = {**chapter, "quests": entries[:len(old["quests"])]}
@@ -122,7 +124,7 @@ def verify(jar, baseline=None, previous=None):
                         check(row.get(field) == old_row.get(field), (field, row["id"]))
     translations = {lang: read(QUESTS / "lang" / (lang + ".snbt")) for lang in LOCALES}
     verify_locales(chapter, translations)
-    check(len(translations["zh_cn"]) == 751, "Unexpected FTB language size")
+    check(len(translations["zh_cn"]) == 759, "Unexpected FTB language size")
     overlay = {lang: read(PORT / "src/main/language" / (lang + ".json")) for lang in LOCALES}
     check(overlay["zh_cn"].keys() == overlay["en_us"].keys(), "Unpaired language keys")
     all_ids, positions = set(), set()
@@ -149,7 +151,7 @@ def verify(jar, baseline=None, previous=None):
             check(re.fullmatch("[0-7][0-9A-F]{15}", key) and int(key, 16) > 1, "Invalid FTB ID: " + key)
             check(key not in all_ids, "Colliding quest object " + key)
             all_ids.add(key)
-    check(len(graph) == 356 and len(list(TopologicalSorter(graph).static_order())) == len(graph),
+    check(len(graph) == 360 and len(list(TopologicalSorter(graph).static_order())) == len(graph),
           "Missing FTB prerequisite or unexpected quest count")
     check(sum(len(row.get("dependencies", [])) for row in entries) == 180, "Changed main quest links")
     check(sum(map(len, graph.values())) == 218, "Changed combined quest links")
@@ -291,6 +293,8 @@ def verify(jar, baseline=None, previous=None):
         additions.update({suffix: ("ore_charms/" + name, ()) for suffix, name in enumerate(ore_charms, 0xC3)})
         homecoming = ("sample", "victory", "picnic", "deep", "wish", "encore")
         additions.update({suffix: ("homecoming/" + name, ()) for suffix, name in enumerate(homecoming, 0xC9)})
+        duels = ("hart_return", "fox_reload", "hare_draw", "wing_cast")
+        additions.update({suffix: ("duel/" + name, ()) for suffix, name in enumerate(duels, 0xCF)})
         for entry, (suffix, (name, parents)) in zip(entries[199:], additions.items(), strict=True):
             key = "absmod:progression/" + name
             check(entry["id"] == f"56D0715C110000{suffix:02X}" and entry.get("optional")

@@ -25,5 +25,7 @@ public final class ClientPayloadBridge {
             (payload, connection) -> {};
     public static java.util.function.BiConsumer<GuideCompanionPayload, net.minecraft.network.Connection> guideCompanion =
             (payload, connection) -> {};
+    public static java.util.function.BiConsumer<DuelHintPayload, net.minecraft.network.Connection> duelHint =
+            (payload, connection) -> {};
     private ClientPayloadBridge() {}
 }

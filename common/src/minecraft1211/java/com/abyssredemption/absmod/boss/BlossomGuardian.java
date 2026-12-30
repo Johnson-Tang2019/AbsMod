@@ -143,6 +143,7 @@ public final class BlossomGuardian extends GuardianEncounter {
         }
         enter(move.stance, warningTicks(), move.message);
         telegraph(zones);
+        if (duel != null) duel.warning(move);
         sound(SoundEvents.AMETHYST_BLOCK_CHIME, move.stance == Stance.STARFALL ? .7F : 1);
     }
 
@@ -223,6 +224,7 @@ public final class BlossomGuardian extends GuardianEncounter {
     }
 
     private void impact(ServerLevel level, List<ServerPlayer> party) {
+        if (duel != null) duel.impact(move);
         enter(Stance.STOMP, 7, null);
         sound(SoundEvents.GOAT_RAM_IMPACT, .75F);
         MoonveilSigns.bloom(level, position());

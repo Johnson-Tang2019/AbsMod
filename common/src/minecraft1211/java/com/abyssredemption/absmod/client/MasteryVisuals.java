@@ -105,6 +105,7 @@ public final class MasteryVisuals {
         wielder = mc.player;
         arts.clear();
         relay.clear();
+        DuelHintHud.clear();
         lastWarning = null;
         flights.clear();
     }
@@ -176,6 +177,6 @@ public final class MasteryVisuals {
             }
         }
         arts.draw(mc, g);
-        relay.draw(mc, g);
+        if (!DuelHintHud.draw(mc, g)) relay.draw(mc, g);
     }
 }

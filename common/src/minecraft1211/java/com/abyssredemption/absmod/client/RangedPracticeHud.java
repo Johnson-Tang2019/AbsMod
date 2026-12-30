@@ -77,7 +77,7 @@ public final class RangedPracticeHud {
     }
 
     public static void render(Minecraft mc, GuiGraphics gui) {
-        if (!current(mc) || !BladeCombatClient.hudEnabled() || mc.options.hideGui
+        if (!current(mc) || !BladeCombatClient.hudEnabled() || mc.options.hideGui || DuelHintHud.active(mc)
                 || mc.screen != null || mc.getOverlay() != null || mc.getDebugOverlay().showDebugScreen()
                 || mc.getCameraEntity() != player || player.isSleeping() || player.isPassenger()
                 || !matches(player.getMainHandItem()) && !matches(player.getOffhandItem())) return;

@@ -1,5 +1,6 @@
 package com.abyssredemption.absmod.combat;
 
+import com.abyssredemption.absmod.boss.DuelChallenge;
 import com.abyssredemption.absmod.combat.BlossomRelay.Role;
 import com.abyssredemption.absmod.growth.WeaponMastery;
 import com.abyssredemption.absmod.growth.WeaponPaths;
@@ -115,7 +116,9 @@ public final class GunPractice {
         var session = current(player, now);
         if (session == null || gun != player.getMainHandItem()) return;
         session.activity = now;
-        session.run.begin(now, reader.applyAsInt(player, gun));
+        int ammo = reader.applyAsInt(player, gun);
+        session.run.begin(now, ammo);
+        DuelChallenge.reload(player, gun, ammo, true, false);
     }
 
     public static void finishReload(ServerPlayer player, ItemStack gun) {
@@ -123,7 +126,10 @@ public final class GunPractice {
         var session = current(player, now);
         if (session == null || gun != player.getMainHandItem()) return;
         session.activity = now;
-        award(player, session.run.finish(now, reader.applyAsInt(player, gun)));
+        int ammo = reader.applyAsInt(player, gun);
+        int result = session.run.finish(now, ammo);
+        DuelChallenge.reload(player, gun, ammo, false, (result & GunRules.RELOAD) != 0);
+        award(player, result);
     }
 
     /** Never award on a repeated hit. Advancement toasts and an explicitly pinned goal are the only feedback. */

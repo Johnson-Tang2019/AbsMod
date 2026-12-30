@@ -124,6 +124,7 @@ public final class AbsModNeoForge {
         new com.abyssredemption.absmod.neoforge.journey.JourneyPinBridge(modEventBus);
         new com.abyssredemption.absmod.neoforge.growth.MineralStepBridge(modEventBus);
         com.abyssredemption.absmod.neoforge.combat.RangedPracticeBridge.register(modEventBus);
+        com.abyssredemption.absmod.neoforge.combat.DuelHintBridge.register(modEventBus);
         new com.abyssredemption.absmod.neoforge.growth.ListeningGuardBridge(modEventBus);
         com.abyssredemption.absmod.neoforge.spirit.PicnicEvents.register();
         new com.abyssredemption.absmod.neoforge.growth.BladeColorBridge(modEventBus);
