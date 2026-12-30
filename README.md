@@ -2,7 +2,11 @@
 
 English | [简体中文](README.zh-CN.md)
 
-**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 232 pages plus five bound journals for guardians (47 pages), landmarks (15), expeditions (22), patrols (6) and trial scores (8). The optional FTB pack contains 335 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
+**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 232 pages plus six bound journals for guardians (47 pages), landmarks (15), expeditions (22), patrols (6), trial scores (8) and Nether Echoes (6). The optional FTB pack contains 341 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
+
+## 0.49.0 · Nether Echoes
+
+Summon and defeat Nether guardians V, VI and VII solo in Survival, in any order. Stand upright and right-click air with the field guide in your main hand and a plain rose gold ingot in your offhand. Preview the trade, then confirm to exchange all three personal seals, one ingot and four plain amethyst shards for one echo shard. Leave room for the output before paying. Previous victories and team quests grant no seals. [Screenshots](art/validation/0.49/README.md)
 
 ## 0.48.0 · From blossom to breakfast
 
@@ -24,7 +28,7 @@ In Overworld Survival, put a Temper I or better weapon in your offhand and mine 
 
 Use the field guide with Dawn Opal in your offhand to check your weapon, next stop and best time. Remove the opal to read pages 227–232. [Play the route](docs/HOMECOMING.en.md) · [FTB objectives and upgrades](docs/FTB_1211.md)
 
-**Offline guide** · After building the release, run `python -B tools/quests/solo_guide.py` for the bilingual handbook or `python -B tools/quests/play_guide.py` for the full tour. Extract the ZIP in `build/` and open `Start-Here.html`. The Chinese tour links 40 illustrated stops to the bilingual index. Search 232 pages and 366 quests, filter 60 field objectives, the six Homecoming stops, four solo techniques or six orchard tasks and bookmark a route. No save access is required. [Screenshots](art/validation/0.48/README.md)
+**Offline guide** · After building the release, run `python -B tools/quests/solo_guide.py` for the bilingual handbook or `python -B tools/quests/play_guide.py` for the full tour. Extract the ZIP in `build/` and open `Start-Here.html`. The Chinese tour links 44 illustrated stops to the bilingual index. Search 232 pages and 372 quests, filter 60 field objectives, the six Homecoming stops, four solo techniques, six orchard tasks or six Nether Echoes tasks and bookmark a route. No save access is required. [Screenshots](art/validation/0.49/README.md)
 
 ## 0.44.0 · Full inventory rewards
 

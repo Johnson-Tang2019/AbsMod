@@ -1,5 +1,7 @@
 # Ab's Mod 文档入口
 
+[0.49 下界淬响](PLAYER_GUIDE.md) · [任务](FTB_1211.md) · [交易实测](ECHO_JOURNAL_FIELD.md) · [游戏截图](../art/validation/0.49/README.md)
+
 [0.48 露樱果园、授粉和樱泉茶点](CHERRY_ORCHARD.md) · [旧枝与单人存档实测](ORCHARD_FIELD.md) · [游戏截图](../art/validation/0.48/README.md)
 
 [0.47 四职独战技](DUELS.md) · [个人存档](DUEL_RECORDS.md) · [弓杖判定](DUEL_RANGED.md) · [玩家路线](PLAYER_GUIDE.md) · [本版任务](FTB_1211.md)
