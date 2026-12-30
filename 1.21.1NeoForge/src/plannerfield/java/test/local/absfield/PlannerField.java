@@ -19,6 +19,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.client.gui.screens.inventory.BookViewScreen;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -44,6 +45,7 @@ import net.neoforged.neoforge.common.NeoForge;
 public final class PlannerField {
     private final String world = System.getProperty("absmod.plannerField", "");
     private final boolean compact = Boolean.getBoolean("absfield.compact");
+    private final EchoHints echo = Boolean.getBoolean("absfield.echoHints") ? new EchoHints() : null;
     private boolean launched, done, hovering;
     private int age, stale;
     private List<ItemStack> original;
@@ -84,7 +86,8 @@ public final class PlannerField {
             check(!game.isPublished() && game.getWorldData().getLevelName().equals(world)
                     && game.getPlayerCount() == 1, "wrong world");
             mc.getToasts().clear();
-            run(mc, ++age);
+            if (echo == null) run(mc, ++age);
+            else runEcho(mc, ++age);
         } catch (Throwable error) {
             done = true;
             System.out.println("FIELD_FAIL tick=" + age + " screen=" + mc.screen + " error=" + error);
@@ -132,8 +135,10 @@ public final class PlannerField {
         bag.setItem(10, new ItemStack(Items.AMETHYST_SHARD, 8));
         bag.setItem(11, new ItemStack(Items.AMETHYST_BLOCK, 14));
         bag.setItem(12, new ItemStack(Items.DIAMOND, 8));
-        bag.setItem(13, new ItemStack(Items.CRYING_OBSIDIAN));
-        bag.setItem(14, new ItemStack(Items.ECHO_SHARD));
+        if (echo == null) {
+            bag.setItem(13, new ItemStack(Items.CRYING_OBSIDIAN));
+            bag.setItem(14, new ItemStack(Items.ECHO_SHARD));
+        }
         bag.setItem(15, new ItemStack(Items.COPPER_INGOT, 5));
         bag.setItem(16, new ItemStack(Items.COPPER_INGOT, 3));
         p.setExperienceLevels(12);
@@ -211,6 +216,86 @@ public final class PlannerField {
         check(missing == expectedMissing, "wrong shortage " + missing + " for " + path);
         System.out.println("FIELD_RESULT role=" + role + " route=" + plan.route() + " from=" + path.stage()
                 + " to=" + target + " steps=" + plan.steps() + " items=" + plan.costs(true).size() + " missing=" + missing);
+    }
+
+    // Check real screen clicks, server slot updates and the final positioned tooltip without paying for a craft.
+    private void runEcho(Minecraft mc, int tick) {
+        final int passLength = 165;
+        boolean second = tick > passLength;
+        boolean narrow = compact != second;
+        switch (second ? tick - passLength : tick) {
+            case 1 -> server(mc, this::setup);
+            case 20 -> {
+                var ui = screen(mc);
+                check(ui.width == (narrow ? 320 : 440) && ui.height == (narrow ? 240 : 272),
+                        "viewport " + ui.width + "x" + ui.height);
+                click(mc, 270, 73);
+                click(mc, 278, 43);
+            }
+            case 36 -> {
+                check(screen(mc).getMenu().position() == 2, "not the bow");
+                click(mc, 41, 165);
+                echo.hover(false, Items.ECHO_SHARD, 0);
+            }
+            case 45 -> {
+                echo.verify(mc, "01-route-missing");
+                click(mc, 50, 198);
+                echo.hover(true, Items.ECHO_SHARD, 0);
+            }
+            case 54 -> {
+                inspect(mc, Role.BOW, true, 1, 2);
+                echo.verify(mc, "02-plan-missing");
+                echo.hover(true, Items.CRYING_OBSIDIAN, 0);
+            }
+            case 63 -> {
+                echo.verify(mc, "03-other");
+                server(mc, p -> {
+                    unchanged(p);
+                    var bag = p.getInventory();
+                    bag.setItem(13, new ItemStack(Items.CRYING_OBSIDIAN));
+                    bag.setItem(14, new ItemStack(Items.ECHO_SHARD));
+                    original = bag.items.stream().map(ItemStack::copy).toList();
+                    p.containerMenu.broadcastChanges();
+                });
+            }
+            case 79 -> {
+                inspect(mc, Role.BOW, true, 1, 0);
+                echo.hover(true, Items.ECHO_SHARD, 1);
+            }
+            case 88 -> {
+                echo.verify(mc, "04-plan-ready");
+                click(mc, 50, 198);
+                check(!visible(mc, "sum") && visible(mc, "open"), "route not restored");
+                echo.hover(false, Items.ECHO_SHARD, 1);
+            }
+            case 97 -> {
+                echo.verify(mc, "05-route-ready");
+                click(mc, 233, 198);
+            }
+            case 113 -> {
+                server(mc, p -> {
+                    check(p.containerMenu == p.inventoryMenu, "workshop still open");
+                    progress(p, false);
+                    p.setItemInHand(InteractionHand.MAIN_HAND, item("field_guide"));
+                    p.inventoryMenu.broadcastChanges();
+                    p.gameMode.useItem(p, p.level(), p.getMainHandItem(), InteractionHand.MAIN_HAND);
+                });
+            }
+            case 128 -> echo.openPage(mc);
+            case 138 -> {
+                echo.verifyPage(mc);
+                ((BookViewScreen) mc.screen).onClose();
+            }
+            case 148 -> {
+                check(mc.screen == null, "book stayed open");
+                if (!second) mc.getWindow().setWindowed(narrow ? 1320 : 960, narrow ? 816 : 720);
+                else {
+                    done = true;
+                    System.out.println("FIELD_PASS echo_hints viewports=2 tooltips=10 books=2 mutation=0");
+                    mc.stop();
+                }
+            }
+        }
     }
 
     private void run(Minecraft mc, int tick) {

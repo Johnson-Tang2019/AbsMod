@@ -28,7 +28,8 @@ REVIEW = ORIGINAL_BOOKS[:3] + ["7B", "7C"] + ORIGINAL_BOOKS[3:]
 HOMECOMING = ["00"] + REVIEW + "C9 CA CB CC CD CE D01 D02 D03".split()
 CONTROLS = HOMECOMING[:2] + ["03", "16", "20", "1A0", "1A1", "1A2"] + HOMECOMING[3:]
 DUELS = CONTROLS[:-3] + "CF D0 D1 D2".split() + CONTROLS[-3:]
-IDS = DUELS[:-3] + "D3 D4 D5 D6 D7 D8".split() + DUELS[-3:]
+ORCHARD = DUELS[:-3] + "D3 D4 D5 D6 D7 D8".split() + DUELS[-3:]
+IDS = ORCHARD[:-3] + "D9 DA DB DC DD DE".split() + ORCHARD[-3:]
 SPECIAL = {
     "00": "5093C5A19DFEFCB0", "01": "2EE6DAB584A476BC", "1A0": "2C65ACFCEBE608D6",
     "1A1": "79667ABB4706871A", "1A2": "71E0E638CC9A9003",
@@ -166,11 +167,13 @@ def verify(root, jar, original, *, reviewing):
         ids = CONTROLS
     if reviewing and installed.name.startswith("absmod-neoforge-0.47."):
         ids = DUELS
+    if reviewing and installed.name.startswith("absmod-neoforge-0.48."):
+        ids = ORCHARD
     locale, = re.findall(r"(?m)^lang:(en_us|zh_cn)$", run.read(root / "options.txt"))
     lang, sha = verify_pack(root, original, locale)
     log = run.read(root / "qa.log")
     verify_text(log, lang, locale, ids)
-    if ids in (HOMECOMING, CONTROLS, DUELS, IDS):
+    if ids in (HOMECOMING, CONTROLS, DUELS, ORCHARD, IDS):
         verify_targets(log, original, ids)
     verify_progress(root)
     photos = sorted((root / "screenshots").glob("*.png"))
