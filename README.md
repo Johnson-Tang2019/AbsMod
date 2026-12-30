@@ -4,13 +4,19 @@ English | [简体中文](README.zh-CN.md)
 
 **Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 232 pages plus five journals for guardians (42 pages), landmarks (15), expeditions (22), patrols (6) and trial scores (8). The optional FTB pack contains 325 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
 
+## 0.46.0 · Controls and a staff-first start
+
+With an empty offhand, stand and use the field guide in air. Press **Ctrl+K** to see your actual controls, jump to a page or change a binding. If G is shared, tap it with a dark blade to begin one heavy strike, with a Petalweaver to change mode, or with an empty hand to open Curios. Other guns keep their own controls.
+
+Smelting raw rose gold now completes the FTB objective without a Paw Crystal. Update the main chapter and both translations along with the JAR. A player who earned the ingot advancement can get credit even after spending the ingot. The alloy recipe and gear template still use a Paw Crystal. [Controls](docs/HEAVY_INPUT.md) · [First camp](docs/FIRST_CAMP_FIELD.md) · [Upgrade tests](docs/ALLOY_UNLOCK_FIELD.md) · [Screenshots](art/validation/0.46/README.md)
+
 ## 0.45.0 · Homecoming
 
 In Overworld Survival, put a Temper I or better weapon in your offhand and mine natural Dawn Opal with an iron or better pick. Keep that weapon, summon an Overworld guardian yourself and win solo with it. Invite your own blade spirit to a fresh picnic after the fight. Finish a snack to record the trip.
 
 Use the field guide with Dawn Opal in your offhand to check your weapon, next stop and best time. Remove the opal to read pages 227–232. [Play the route](docs/HOMECOMING.en.md) · [FTB objectives and upgrades](docs/FTB_1211.md)
 
-**Offline guide** · After building the release, run `python -B tools/quests/solo_guide.py` for the bilingual handbook or `python -B tools/quests/play_guide.py` for the full tour. Extract the ZIP in `build/` and open `Start-Here.html`. The Chinese tour links 26 illustrated stops to the bilingual index. Search 232 pages and 356 quests, filter the 60 new quests or just the six Homecoming objectives and bookmark a route. No save access is required. [Screenshots](art/validation/0.45/README.md)
+**Offline guide** · After building the release, run `python -B tools/quests/solo_guide.py` for the bilingual handbook or `python -B tools/quests/play_guide.py` for the full tour. Extract the ZIP in `build/` and open `Start-Here.html`. The Chinese tour links 32 illustrated stops to the bilingual index. Search 232 pages and 356 quests, filter 60 field objectives or just the six Homecoming objectives and bookmark a route. No save access is required. [Screenshots](art/validation/0.46/README.md)
 
 ## 0.44.0 · Full inventory rewards
 

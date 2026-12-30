@@ -1,5 +1,7 @@
 # Ab's Mod 文档入口
 
+[0.46 按键速查](GUIDE_INDEX.md) · [同键操作](HEAVY_INPUT.md)与[按键测试](HEAVY_INPUT_FIELD.md) · [空包开营](FIRST_CAMP_FIELD.md) · [玫瑰金旧档](ALLOY_UNLOCK_FIELD.md) · [狐与鹿的四职业实战](MIDRANKS_FIELD.md) · [实拍](../art/validation/0.46/README.md)
+
 [0.45 归营纪行](HOMECOMING.md) · [English](HOMECOMING.en.md) · [FTB 六项印记和升级](FTB_1211.md) · [刀与冷启动](HOMECOMING_FIELD.md) · [弓杖铳实战](HOMECOMING_RANGED_FIELD.md) · [满包过门实测](TROPHY_PORTAL_FIELD.md)
 
 [0.43 单人生存路线](PLAY_043.md) · [English](PLAY_043.en.md) · [职业战报](GUARDIAN_ROLES.md) · [独战实测](GUARDIAN_ROLES_FIELD.md) · [旧档待领与恢复](GUARDIAN_RETRY.md)
