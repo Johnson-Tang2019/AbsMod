@@ -147,6 +147,7 @@ function header(){
  const recent=data.quests.filter(isRecent).length;
  const filters=[[say("全部章节","All chapters"),"all"],[say("归营纪行","Homecoming"),"trip"],
  [say("四职独战技","Solo techniques"),"duel"],
+ [say("授粉与尝鲜","Orchard tasting"),"orchard"],
  [say("手册野外目标 · "+recent+" 项","Field objectives · "+recent+" quests"),"new"],
  ...data.chapters.map((t,i)=>[t[lang],String(i)])];
  $("chapter").replaceChildren(...filters.map(([t,v])=>new Option(t,v)));
@@ -169,6 +170,7 @@ function selection(){
  if(tab===0)return data.stops.map(id=>book.get(id));
  if(tab===1)return data.quests.filter(q=>{
   if(scope==="trip")return q.targets.some(([,key])=>key.startsWith("absmod:progression/homecoming/"));
+  if(scope==="orchard")return q.targets.some(([,key])=>key.startsWith("absmod:progression/orchard/"));
   if(scope==="duel")return q.targets.some(([,key])=>key.startsWith("absmod:progression/duel/"));
   if(scope==="new")return isRecent(q);
   return scope==="all"||String(q.chapter)===scope;
@@ -241,10 +243,10 @@ function render(first=false,reveal=false){
  }
  // The in-game quest window wraps Chinese instructions much earlier than the browser.
  const lines=row.body[lang];
- const duels=row.targets?.some(([,id])=>id.startsWith("absmod:progression/duel/"));
- const continuous=lang===0&&(duels||row.targets?.some(([,id])=>id.startsWith("absmod:progression/homecoming/")));
+ const joined=row.targets?.some(([,id])=>/^absmod:progression\/(duel|orchard)\//.test(id));
+ const continuous=lang===0&&(joined||row.targets?.some(([,id])=>id.startsWith("absmod:progression/homecoming/")));
  const paragraphs=continuous?lines.join("").split(/(?<=[。！？])/u).filter(Boolean):
-   duels?lines.join(" ").split(/(?<=[.!?]) +/u):lines;
+   joined?lines.join(" ").split(/(?<=[.!?]) +/u):lines;
  for(const text of paragraphs)$("copy").append(element("p",text));
  relations(row);
  if(position>0)$("actions").append(link(results[position-1].id,say("‹ 上一条","‹ Previous")));
