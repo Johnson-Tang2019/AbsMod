@@ -32,7 +32,7 @@ class QuestUpdateTest(unittest.TestCase):
         updated, changed = plan(previous)
         self.assertEqual(changed, {})
         self.assertEqual(updated["quests"][:191], old_rows)
-        self.assertEqual(len(updated["quests"]), 347)
+        self.assertEqual(len(updated["quests"]), 353)
         self.assertEqual(sum(len(q.get("dependencies", [])) for q in old_rows), 157)
         self.assertTrue(all(row["optional"] and row["tasks"][0]["advancement"].startswith(
             "absmod:progression/tempering/") for row in updated["quests"][191:199]))
@@ -233,6 +233,21 @@ class QuestUpdateTest(unittest.TestCase):
             self.assertEqual(task["advancement"], "absmod:progression/homecoming/" + key)
         self.assertEqual(plan(updated), (updated, {}))
 
+    def test_sounding_appends_only_optional_personal_advancements(self):
+        previous = deepcopy(self.main)
+        previous["quests"] = previous["quests"][:347]
+        updated, aliases = plan(previous)
+        self.assertEqual(aliases, {})
+        self.assertEqual(updated["quests"][:347], previous["quests"])
+        names = ("signal", "closer", "chord", "cradle", "cluster", "sow")
+        for suffix, (row, name) in enumerate(zip(updated["quests"][347:], names, strict=True), 0xE5):
+            self.assertEqual(row["id"], f"56D0715C110000{suffix:02X}")
+            self.assertTrue(row["optional"] and not row.get("dependencies") and not row["rewards"])
+            task, = row["tasks"]
+            self.assertEqual(task["id"], f"56D0715C220000{suffix:02X}")
+            self.assertEqual(task["advancement"], "absmod:progression/sounding/" + name)
+        self.assertEqual(plan(updated), (updated, {}))
+
     def test_crystal_tray_extends_the_nether_release(self):
         previous = deepcopy(self.main)
         previous["quests"] = previous["quests"][:341]
@@ -240,7 +255,7 @@ class QuestUpdateTest(unittest.TestCase):
         self.assertEqual(aliases, {})
         self.assertEqual(updated["quests"][:341], previous["quests"])
         names = ("seed", "chime", "harvest", "tint", "blossom", "harmony")
-        for suffix, (row, name) in enumerate(zip(updated["quests"][341:], names, strict=True), 0xDF):
+        for suffix, (row, name) in enumerate(zip(updated["quests"][341:347], names, strict=True), 0xDF):
             self.assertEqual(row["id"], f"56D0715C110000{suffix:02X}")
             self.assertTrue(row["optional"] and not row.get("dependencies") and not row["rewards"])
             task, = row["tasks"]

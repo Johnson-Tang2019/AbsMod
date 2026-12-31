@@ -25,6 +25,14 @@ class PlayGuideTests(unittest.TestCase):
             with self.subTest(after=after), self.assertRaises(ValueError):
                 tour(self.page.replace(before, after), self.data, "guide.html")
 
+    def test_one_capture_folder_per_scene(self):
+        path = "media/0.51/sounding/a01-signal.png"
+        page = self.page.replace("media/0.45/sample.png", path)
+        self.assertEqual(tour(page, self.data, "guide.html")[1], [path])
+        for part in ("..", "../a", ".hidden", "..%2fother", "scene/more"):
+            with self.subTest(part=part), self.assertRaises(ValueError):
+                tour(page.replace("/sounding/", "/" + part + "/"), self.data, "guide.html")
+
     def test_media_must_be_local(self):
         for path in ("../sample.png", "media/../file.png", "https://example.invalid/photo.png",
                      "media/0.45/archive.zip", "file:///sample.png"):

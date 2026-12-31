@@ -20,8 +20,8 @@ class SoloGuideTests(unittest.TestCase):
         self.assertIn("raw cod", text[1])
 
     def test_quest_objectives_and_levels(self):
-        self.assertEqual(378, len(self.quests))
-        self.assertEqual(382, sum(len(q["targets"]) for q in self.quests.values()))
+        self.assertEqual(384, len(self.quests))
+        self.assertEqual(388, sum(len(q["targets"]) for q in self.quests.values()))
         self.assertEqual(20, sum(bool(q["levels"]) for q in self.quests.values()))
         self.assertEqual(1, sum(q["chooseOne"] for q in self.quests.values()))
         self.assertTrue(self.quests["3E60000000000000"]["chooseOne"])
@@ -40,13 +40,21 @@ class SoloGuideTests(unittest.TestCase):
     def test_homecoming(self):
         expected = "sample victory picnic deep wish encore".split()
         recent = [q for q in self.quests.values() if q.get("guide") and int(q["guide"][1:]) >= 173]
-        self.assertEqual(66, len(recent))
+        self.assertEqual(72, len(recent))
         for offset, name in enumerate(expected):
             row = self.quests[f"56D0715C110000{0xC9 + offset:02X}"]
             self.assertEqual("p" + str(227 + offset), row["guide"])
             self.assertEqual([], row["deps"])
             self.assertEqual(0, row["levels"])
             self.assertEqual(["absmod:progression/homecoming/" + name], [key for _, key in row["targets"]])
+
+    def test_geode_route_maps_each_tap_to_its_personal_guide_page(self):
+        for offset, name in enumerate("signal closer chord cradle cluster sow".split()):
+            row = self.quests[f"56D0715C110000{0xE5 + offset:02X}"]
+            self.assertEqual("p" + str(239 + offset), row["guide"])
+            self.assertEqual([], row["deps"])
+            self.assertEqual(0, row["levels"])
+            self.assertEqual(["absmod:progression/sounding/" + name], [key for _, key in row["targets"]])
 
     def test_tray_routes_link_to_the_right_instructions(self):
         names = ("seed", "chime", "harvest", "tint", "blossom", "harmony")

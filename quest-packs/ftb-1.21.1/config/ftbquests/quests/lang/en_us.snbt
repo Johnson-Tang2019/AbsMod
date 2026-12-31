@@ -896,14 +896,15 @@
   "quest.10D294E7E7DE7BAA.title": "First Meow",
   "quest.10D294E7E7DE7BAA.quest_desc": [
     "Craft in any arrangement with a diamond sword, 4 amethyst shards in separate slots, raw cod and pink dye.",
+    "Need shards? Tap stone with a copper ingot and a stick on p. 239. Grow more on p. 233.",
     "See Ab's Field Guide (book + raw cod) for controls and recipes.",
     "Hold Attack with a normal Meow Blade in your main hand. Only valid primary hits build your combo. The bar shows your current stacks, when you reach the cap and how stacks decay."
   ],
   "quest.3FA472D83CF0C5FF.title": "Normal Resonance · Stage 2",
   "quest.3FA472D83CF0C5FF.quest_desc": [
-    "Recall your original blade first. The upgrade requires 10 affection. Bring 8 amethyst shards and 8 copper ingots.",
-    "See Ab's Field Guide (book + raw cod) for controls and recipes.",
-    "Use the Resonance Heart to open the pink panel. Place the original blade on the left and the materials on the right. Once you meet the affection requirement, click Resonate and take back your upgraded blade."
+    "Recall your blade. Reach 10 affection on that weapon. Bring 8 amethyst shards and 8 copper ingots.",
+    "Use a Resonance Heart while standing. Place the blade on the left and the materials on the right. Confirm and take back the same blade at tier II.",
+    "Skip costs already paid. To update a saved list, sneak-use the Heart, pick your blade and choose Tier guide → Resume. Check the slot and click Replace. See guide p. 159."
   ],
   "quest.3AAF35B040478285.title": "Normal Resonance · Stage 3",
   "quest.3AAF35B040478285.quest_desc": [
@@ -1594,13 +1595,13 @@
     "Sneak-use it. Pick a low weapon.",
     "Tier guide, Plan supplies, Final tier,",
     "Total. View at least two steps.",
-    "Click costs for sources. Up or down",
-    "finds shortages. Esc returns.",
-    "Save total keeps one list. No fee.",
-    "Use guide with shard offhand.",
-    "Bag and hotbar only. Save again",
-    "after upgrading. See p. 159.",
-    "Saving alone does not count."
+    "Saving or resuming does not count.",
+    "Click costs for tips. Up/down: gaps.",
+    "Save total. Use guide, shard offhand.",
+    "Bag and hotbar only. See p. 159.",
+    "Skip paid tiers. Sneak-use Heart.",
+    "Pick weapon. Tier guide → Resume.",
+    "Check slot. Replace is free."
   ],
   "quest.56D0715C1100004D.title": "Three voices · Pass the mark",
   "quest.56D0715C1100004D.quest_desc": [
@@ -2689,7 +2690,9 @@
     "Brush the glowing gold edge.",
     "The light moves. Hit three times",
     "on one tray. One wear per hit.",
-    "Misses are free. No time limit."
+    "Misses are free. No time limit.",
+    "First person. Follow the gold pip.",
+    "Tap once when on target."
   ],
   "quest.56D0715C110000E1.title": "Spring Tray · Amethyst Crop",
   "quest.56D0715C110000E1.quest_desc": [
@@ -2738,5 +2741,76 @@
     "Replant after each harvest.",
     "Comparator levels go 0, 4, 8, 12.",
     "Each chime adds one."
+  ],
+  "quest.56D0715C110000E5.title": "Geode Sounding · First Echo",
+  "quest.56D0715C110000E5.quest_desc": [
+    "Overworld Survival. Smelt copper.",
+    "Hold one ingot in your main hand",
+    "and a stick in your offhand.",
+    "Sneak-use stone or deepslate.",
+    "Try every 2 s. Both items stay.",
+    "Hear budding blocks within 32.",
+    "Read direction, height and volume.",
+    "Quiet? Try a different tunnel.",
+    "Dig stairs. See p. 239."
+  ],
+  "quest.56D0715C110000E6.title": "Geode Sounding · Closing In",
+  "quest.56D0715C110000E6.quest_desc": [
+    "Overworld Survival. Main copper",
+    "ingot, offhand stick. Sneak-use",
+    "stone. Follow the first signal.",
+    "Get 4 blocks closer to the same",
+    "base in 2 min. Tap rock again.",
+    "Height counts. Too close? Back",
+    "up and tap before approaching.",
+    "Leaving resets the echo.",
+    "See p. 240."
+  ],
+  "quest.56D0715C110000E7.title": "Geode Sounding · Cavern Trio",
+  "quest.56D0715C110000E7.quest_desc": [
+    "Overworld Survival. Main copper",
+    "ingot, offhand stick. Sneak-use",
+    "smooth basalt, calcite and a plain",
+    "amethyst block, once each.",
+    "All within 12 of the same budding",
+    "block. Any order in 2 min.",
+    "Read the hint for the next rock.",
+    "90 s night vision. No refresh.",
+    "Leaving resets tones. See p. 241."
+  ],
+  "quest.56D0715C110000E8.title": "Geode Sounding · Room to Grow",
+  "quest.56D0715C110000E8.quest_desc": [
+    "Overworld Survival. Find cracks",
+    "in budding amethyst. Leave air",
+    "or a full water source beside it.",
+    "Main copper ingot, offhand stick.",
+    "Sneak-use the base. Check for",
+    "at least one open face. If none,",
+    "clear ordinary rock and retry.",
+    "Never mine the base. See p. 242."
+  ],
+  "quest.56D0715C110000E9.title": "Geode Sounding · Pick the Ripe",
+  "quest.56D0715C110000E9.quest_desc": [
+    "Overworld Survival. Hold a copper",
+    "ingot, stick offhand. Sneak-use",
+    "a bud on budding amethyst.",
+    "Stages 1 to 3 need more time.",
+    "Only stage 4 counts. Displays",
+    "on a plain block do not qualify.",
+    "Use a plain iron pick to get four",
+    "shards. Leave the base. See p. 243."
+  ],
+  "quest.56D0715C110000EA.title": "Geode Sounding · Echo at Home",
+  "quest.56D0715C110000EA.quest_desc": [
+    "Check a ripe cluster yourself on",
+    "p. 243. Team checks do not count.",
+    "Build a warm tray on p. 233.",
+    "Stand and use one plain shard.",
+    "Any plain shard works. Plant again",
+    "if you sowed before checking.",
+    "Relogging is fine. For a Heart",
+    "and a blade use two purple trays.",
+    "Brush one three times. Pick both",
+    "and replant. See p. 244."
   ]
 }

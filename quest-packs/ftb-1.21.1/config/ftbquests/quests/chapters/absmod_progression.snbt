@@ -6894,6 +6894,144 @@
       ],
       "rewards": [],
       "optional": true
+    },
+    {
+      "id": "56D0715C110000E5",
+      "x": -18,
+      "y": 52,
+      "icon": {
+        "id": "minecraft:copper_ingot",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000E5",
+          "type": "advancement",
+          "advancement": "absmod:progression/sounding/signal",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:copper_ingot",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000E6",
+      "x": -16,
+      "y": 52,
+      "icon": {
+        "id": "minecraft:deepslate",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000E6",
+          "type": "advancement",
+          "advancement": "absmod:progression/sounding/closer",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:deepslate",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000E7",
+      "x": -14,
+      "y": 52,
+      "icon": {
+        "id": "minecraft:calcite",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000E7",
+          "type": "advancement",
+          "advancement": "absmod:progression/sounding/chord",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:calcite",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000E8",
+      "x": -12,
+      "y": 52,
+      "icon": {
+        "id": "minecraft:budding_amethyst",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000E8",
+          "type": "advancement",
+          "advancement": "absmod:progression/sounding/cradle",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:budding_amethyst",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000E9",
+      "x": -10,
+      "y": 52,
+      "icon": {
+        "id": "minecraft:amethyst_cluster",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000E9",
+          "type": "advancement",
+          "advancement": "absmod:progression/sounding/cluster",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:amethyst_cluster",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000EA",
+      "x": -8,
+      "y": 52,
+      "icon": {
+        "id": "absmod:spring_crystal_tray",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000EA",
+          "type": "advancement",
+          "advancement": "absmod:progression/sounding/sow",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:spring_crystal_tray",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
     }
   ]
 }

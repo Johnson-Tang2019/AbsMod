@@ -52,7 +52,7 @@ def linked_page(page, data, guide, companion):
         if document == guide:
             check(not anchor or anchor in destinations, "Missing guide entry " + link)
         else:
-            check(re.fullmatch(r"media/[0-9]+\.[0-9]+/[\w.-]+\.(?:png|mp4)", link), "Unexpected media " + link)
+            check(re.fullmatch(r"media/[0-9]+\.[0-9]+/(?:[a-z][a-z0-9_-]*/)?[\w-][\w.-]*\.(?:png|mp4)", link), "Unexpected media " + link)
             files.add(link)
     check(len(links) >= 2 and "@@" not in page, "Incomplete tour")
     return page, sorted(files), links
