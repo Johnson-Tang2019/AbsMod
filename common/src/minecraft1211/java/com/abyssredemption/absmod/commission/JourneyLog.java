@@ -162,7 +162,13 @@ public final class JourneyLog {
                     row("sounding/chord", "minecraft:calcite", 241),
                     row("sounding/cradle", "minecraft:budding_amethyst", 242),
                     row("sounding/cluster", "minecraft:amethyst_cluster", 243),
-                    row("sounding/sow", "absmod:spring_crystal_tray", 244)));
+                    row("sounding/sow", "absmod:spring_crystal_tray", 244)),
+            List.of(row("spring_fishing/cast", "minecraft:fishing_rod", 245),
+                    row("spring_fishing/catch", "minecraft:cod", 246),
+                    row("spring_fishing/lantern", "absmod:cherry_blossom_lantern", 247),
+                    row("spring_fishing/pair", "minecraft:salmon", 248),
+                    row("spring_fishing/steam", "minecraft:cooked_cod", 249),
+                    row("spring_fishing/gift", "absmod:meow_blade", 250)));
 
     /** Personal entries occupy the back of the guide, including any newly appended chapter. */
     public static final int LAST_GUIDE_PAGE = PAGES.stream()

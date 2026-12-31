@@ -72,7 +72,10 @@ public final class BladeAffection {
         double earned = award(owner,spirit.soulId(),gift?2:1);
         if(gift && !owner.hasInfiniteMaterials())owner.getItemInHand(hand).shrink(1);
         store.put(new BladeGrowthStore.Day(d.soul(),d.day(),d.walking(),d.follow(),d.hits(),d.combat(),d.talked()||!gift,d.gifted()||gift,d.targets(), d.bathed()));
-        if (gift) SpiritKeepsake.receiveGift(owner, spirit);
+        if (gift) {
+            SpiritKeepsake.receiveGift(owner, spirit);
+            com.abyssredemption.absmod.garden.SpringFishing.afterPaidGift(owner);
+        }
         if (owner.connection != null) {
             var message = earned > 0
                     ? net.minecraft.network.chat.Component.translatable("resonance.absmod.affection_gained",

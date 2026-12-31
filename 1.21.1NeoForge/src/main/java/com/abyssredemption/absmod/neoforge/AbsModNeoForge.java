@@ -99,6 +99,7 @@ public final class AbsModNeoForge {
         com.abyssredemption.absmod.registry.CherryGarden.register(modEventBus);
         com.abyssredemption.absmod.registry.VeinSurveyContent.register();
         com.abyssredemption.absmod.neoforge.survey.CrystalSoundingEvents.register();
+        com.abyssredemption.absmod.neoforge.orchard.SpringFishingEvents.register();
         BLOCK_ENTITIES.register("garden_timer", () -> net.minecraft.world.level.block.entity.BlockEntityType.Builder.of(
                 com.abyssredemption.absmod.garden.GardenTimer::new,
                 com.abyssredemption.absmod.registry.CherryGarden.SAPLING.get(),
