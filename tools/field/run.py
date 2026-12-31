@@ -55,7 +55,7 @@ def prepare(group: str, base: Path, jar: Path | None = None, *, mods_from: Path 
         sources.append(MOD / "src/readingroutesfield/java/test/local/absfield/RouteProbe.java")
     if group == "picnic":
         sources.append(MOD / "src/homecomingrecoveryfield/java/test/local/absfield/RecoveryOre.java")
-    if group == "firstcamp":
+    if group in ("firstcamp", "empty"):
         supply = MOD / "src/supplyfield/java/test/local/absfield"
         sources.extend(supply / f"Supply{name}.java" for name in ("Gather", "Craft", "Spot", "Survey"))
     if group == "traywild":

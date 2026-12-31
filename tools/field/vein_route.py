@@ -118,6 +118,8 @@ def review(base, supplied=None, *, compact=False):
         shots += ["marks-22", "guide-238"]
     if tabs >= 23:
         shots += ["marks-23", "guide-244"]
+    if tabs >= 24:
+        shots += ["marks-24", "guide-250"]
     expected = read_table(base / "route-expected.json")
     check(expected == language(base, jar, last), "Quest pack changed after reload")
     current = snapshot(base)

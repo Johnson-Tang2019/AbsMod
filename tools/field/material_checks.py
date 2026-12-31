@@ -48,16 +48,19 @@ def main():
                         help="Existing dependencies for a source check.")
     parser.add_argument("--moddev", type=Path, default=MODULE / "build/moddev")
     args = parser.parse_args()
-    inputs = [MODULE / "src/materialchecks/java" / PACKAGE / "MaterialGuideCheck.java"]
+    inputs = [MODULE / "src/materialchecks/java" / PACKAGE / "MaterialGuideCheck.java",
+              MODULE / "src/materialchecks/java" / PACKAGE.parent / "garden/SpringCreelCheck.java"]
     if args.jar:
         with ZipFile(args.jar) as jar:
             for name in UI:
                 jar.getinfo((PACKAGE / (name + ".class")).as_posix())
-            if (PACKAGE / "MaterialGuideCheck.class").as_posix() in jar.namelist():
+            jar.getinfo((PACKAGE.parent / "garden/SpringCreel.class").as_posix())
+            if any(path.endswith(("MaterialGuideCheck.class", "SpringCreelCheck.class")) for path in jar.namelist()):
                 raise ValueError("Test class in release")
             languages(jar)
     else:
         inputs += [ROOT / "common/src/minecraft1211/java" / PACKAGE / (name + ".java") for name in UI]
+        inputs.append(ROOT / "common/src/minecraft1211/java" / PACKAGE.parent / "garden/SpringCreel.java")
 
     moddev = args.moddev.resolve()
     dependencies = (moddev / "clientLegacyClasspath.txt").read_text(encoding="utf-8-sig").splitlines()

@@ -49,25 +49,25 @@ public final class RoseStandaloneTest {
         com.mojang.logging.LogUtils.getLogger().info("SPRING_TRAY_STANDALONE_PASS recipe, timer, six advancements");
     }
 
-    private static void sounding(MinecraftServer server) {
-        var tab = JourneyLog.PAGES.get(22);
-        var paths = List.of("signal", "closer", "chord", "cradle", "cluster", "sow");
-        if (tab.size() != paths.size()) throw new IllegalStateException("Incomplete geode journal");
+    private static void journal(MinecraftServer server, int tabIndex, int page, String chapter, List<String> paths) {
+        var tab = JourneyLog.PAGES.get(tabIndex);
+        if (tab.size() != paths.size()) throw new IllegalStateException("Incomplete journal for " + chapter);
         for (int i = 0; i < paths.size(); i++) {
-            var id = ResourceLocation.fromNamespaceAndPath("absmod", "progression/sounding/" + paths.get(i));
+            var id = ResourceLocation.fromNamespaceAndPath("absmod", "progression/" + chapter + "/" + paths.get(i));
             var entry = tab.get(i);
-            if (server.getAdvancements().get(id) == null || !entry.advancement().equals(id) || entry.page() != 239 + i) {
-                throw new IllegalStateException("Unmatched geode entry " + id);
-            }
+            if (server.getAdvancements().get(id) == null || !entry.advancement().equals(id) || entry.page() != page + i)
+                throw new IllegalStateException("Unmatched journal entry " + id);
         }
-        com.mojang.logging.LogUtils.getLogger().info("SOUNDING_STANDALONE_PASS six advancements and journal pages");
     }
 
     private void started(ServerStartedEvent event) {
         var server = event.getServer();
         TemperingPathsTest.run(server);
         springTray(server);
-        sounding(server);
+        journal(server, 22, 239, "sounding", List.of("signal", "closer", "chord", "cradle", "cluster", "sow"));
+        com.mojang.logging.LogUtils.getLogger().info("SOUNDING_STANDALONE_PASS six advancements and journal pages");
+        journal(server, 23, 245, "spring_fishing", List.of("cast", "catch", "lantern", "pair", "steam", "gift"));
+        com.mojang.logging.LogUtils.getLogger().info("FISHING_STANDALONE_PASS six advancements and journal pages");
         if (ModList.get().isLoaded("curios") || ModList.get().isLoaded("farmersdelight")) throw new IllegalStateException("Expected standalone environment");
         for (String path : java.util.List.of("cherry_blossom_lantern", "blossom_bow_stage_9", "blossom_staff_stage_9",
                 "dark_blossom_bow_stage_8", "dark_blossom_staff_stage_8")) {

@@ -72,6 +72,8 @@ def expected_entries():
         entries.append(("spring_tray/" + name, number, suffix))
     for index, name in enumerate("signal closer chord cradle cluster sow".split()):
         entries.append(("sounding/" + name, 239 + index, f"{0xE5 + index:02X}"))
+    for index, name in enumerate("cast catch lantern pair steam gift".split()):
+        entries.append(("spring_fishing/" + name, 245 + index, f"{0xEB + index:02X}"))
     return entries
 
 

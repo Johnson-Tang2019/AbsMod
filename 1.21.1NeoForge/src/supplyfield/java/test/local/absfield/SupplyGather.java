@@ -24,12 +24,18 @@ import net.minecraft.world.phys.Vec3;
 final class SupplyGather {
     private final ServerPlayer player;
     private final ServerLevel level;
+    private final boolean campaign;
     private SupplySpot spot;
     private Block previous;
     private long deadline;
     private int phase, countBefore, breaks;
 
     SupplyGather(ServerPlayer player) {
+        this(player, false);
+    }
+
+    SupplyGather(ServerPlayer player, boolean campaign) {
+        this.campaign = campaign;
         this.player = player;
         level = player.serverLevel();
     }
@@ -56,6 +62,7 @@ final class SupplyGather {
 
     void travel(BlockPos feet, Vec3 aim) {
         check(player.containerMenu == player.inventoryMenu, "Travel with open menu");
+        if (campaign) System.out.println("PATH_MOVE tick=" + level.getGameTime() + " feet=" + feet.toShortString());
         player.teleportTo(level, feet.getX() + .5, feet.getY(), feet.getZ() + .5, 0, 0);
         player.lookAt(EntityAnchorArgument.Anchor.EYES, aim);
     }
@@ -94,13 +101,13 @@ final class SupplyGather {
                 check(tool == Items.AIR ? player.getMainHandItem().isEmpty() : player.getMainHandItem().is(tool),
                         "Wrong tool for " + at);
                 var ray = level.clip(new ClipContext(player.getEyePosition(),
-                        SupplySpot.focus(spot.goal(), target),
+                        SupplySpot.focus(level, spot.goal(), target),
                         ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, player));
                 check(ray.getType() == HitResult.Type.BLOCK && ray.getBlockPos().equals(at), "Obstructed " + at
                         + " by " + ray.getType() + " " + ray.getBlockPos() + " from " + player.getEyePosition());
                 if (state.is(target)) check(player.hasCorrectToolForDrops(state, level, at), "Wrong harvest tool");
                 float step = state.getDestroyProgress(player, level, at);
-                check(step > 0 && ++breaks <= 112, "Unsafe mining plan");
+                check(step > 0 && ++breaks <= (campaign ? 450 : 112), "Unsafe mining plan");
                 player.gameMode.handleBlockBreakAction(at, Action.START_DESTROY_BLOCK, spot.hit().getDirection(),
                         level.getMaxBuildHeight(), 0);
                 deadline = now + Math.max(1, (int) Math.ceil(1.0 / step));
@@ -127,8 +134,10 @@ final class SupplyGather {
                 System.out.println("SUPPLY_BREAK block=" + BuiltInRegistries.BLOCK.getKey(previous)
                         + " goal=" + BuiltInRegistries.BLOCK.getKey(target)
                         + " x=" + at.getX() + " y=" + at.getY() + " z=" + at.getZ()
-                        + " tool=" + tool + " item=" + desired + " gained=" + gained + " total=" + count(desired));
-                if (previous == target) check(gained > 0, "No pickup for " + target + " at " + at);
+                        + " tool=" + tool + " item=" + desired + " gained=" + gained + " total=" + count(desired) + " tick=" + now);
+                // A natural blossom is a chance drop. A broken leaf need not yield one.
+                if (previous == target && !(campaign && target == net.minecraft.world.level.block.Blocks.CHERRY_LEAVES))
+                    check(gained > 0, "No pickup for " + target + " at " + at);
                 phase = 0;
                 deadline = 0;
             }

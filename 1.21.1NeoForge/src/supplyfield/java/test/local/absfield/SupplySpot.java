@@ -41,6 +41,13 @@ record SupplySpot(BlockPos feet, BlockPos goal, BlockHitResult hit) {
         return state.getFluidState().isEmpty() && state.getCollisionShape(level, pos).isEmpty();
     }
 
+    static Vec3 focus(ServerLevel level, BlockPos goal, Block block) {
+        // A small cluster may hang from any face. Aim inside the real outline.
+        if (block == Blocks.AMETHYST_CLUSTER)
+            return level.getBlockState(goal).getShape(level, goal).bounds().move(goal).getCenter();
+        return focus(goal, block);
+    }
+
     static Vec3 focus(BlockPos goal, Block block) {
         var center = Vec3.atCenterOf(goal);
         return block == Blocks.PINK_PETALS ? center.add(0, -.47, 0) : center;
@@ -52,7 +59,7 @@ record SupplySpot(BlockPos feet, BlockPos goal, BlockHitResult hit) {
         double score = Double.MAX_VALUE;
         for (var target : candidates) {
             if (!level.getBlockState(target).is(block)) continue;
-            Vec3 end = focus(target, block);
+            Vec3 end = focus(level, target, block);
             for (var cursor : BlockPos.betweenClosed(target.offset(-4, -5, -4), target.offset(4, 2, 4))) {
                 Vec3 eye = Vec3.atBottomCenterOf(cursor).add(0, 1.62, 0);
                 double distance = eye.distanceToSqr(end);

@@ -49,9 +49,21 @@ public final class SpringTrayField {
 
     public SpringTrayField() {
         check(world.matches("absmod-spring-tray-[0-9]{13}")
-                && List.of("grow", "resume", "edges", "replant", "unload", "heart").contains(mode),
+                && List.of("grow", "resume", "edges", "replant", "unload", "heart", "angling").contains(mode),
                 "Unexpected test mode or world");
         NeoForge.EVENT_BUS.addListener(this::tick);
+        if (mode.equals("angling")) {
+            NeoForge.EVENT_BUS.addListener((ClientChatReceivedEvent.System event) -> {
+                if (event.getMessage().getContents() instanceof TranslatableContents t && t.getKey().startsWith("angling.absmod.")) {
+                    cue = t.getKey().substring("angling.absmod.".length());
+                    var mc = Minecraft.getInstance();
+                    String text = event.getMessage().getString();
+                    System.out.println("ANGLING_TEXT key=" + cue + " overlay=" + event.isOverlay()
+                            + " width=" + mc.font.width(text) + " available=" + mc.getWindow().getGuiScaledWidth()
+                            + " text=" + text);
+                }
+            });
+        }
         NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post event) -> shore.monitor(event.getServer()));
         NeoForge.EVENT_BUS.addListener((ClientChatReceivedEvent.System event) -> {
             if (event.getMessage().getContents() instanceof TranslatableContents t && t.getKey().startsWith(PREFIX)) {
@@ -74,7 +86,7 @@ public final class SpringTrayField {
     private void open(Minecraft mc) throws Exception {
         var root = mc.gameDirectory.toPath().toRealPath();
         var save = root.resolve("saves").resolve(world);
-        String parent = Boolean.getBoolean("absfield.resumeBill")
+        String parent = mode.equals("angling") ? "build/season52/angling/" : Boolean.getBoolean("absfield.resumeBill")
                 ? "build/season51/review-transfer/" : "build/season50/spring-tray/";
         check(root.endsWith(parent + world.substring(world.length() - 13))
                 && locale.equals(mc.getLanguageManager().getSelected()), "Unexpected launcher");
@@ -169,6 +181,7 @@ public final class SpringTrayField {
                 started = true;
                 if (!chapter.isEmpty() && mode.equals("resume")) new SecondStage(this).schedule(chapter);
                 else if (mode.equals("heart")) new ClusterRoute(this, shore).schedule();
+                else if (mode.equals("angling")) new AnglingField(this).schedule();
                 else new TrayRoute(this, shore).schedule(mode);
                 step("end", 35, current -> {
                     check(mc.screen == null && !current.options.keyUse.isDown() && !current.options.keyAttack.isDown(),

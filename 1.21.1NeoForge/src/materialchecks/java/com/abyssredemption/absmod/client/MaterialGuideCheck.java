@@ -87,15 +87,17 @@ public final class MaterialGuideCheck {
         return checks + 1;
     }
 
+    private static final int HANDBOOK_PAGES = 250;
+
     private static void handbooks() {
         var expected = List.of(1, 113, 159, 161, 101, 191, 147, 104, 209, 158, 167, 173, 160, 227, 72, 109);
-        for (int pages = 0; pages <= 244; ++pages) {
+        for (int pages = 0; pages <= HANDBOOK_PAGES; ++pages) {
             int last = pages;
             var actual = GuideCompanionCards.shortcuts(pages);
             check(actual.stream().map(row -> row.page()).toList().equals(
                     expected.stream().filter(id -> id <= last).toList()), "short book " + pages);
         }
-        var rows = GuideCompanionCards.shortcuts(244);
+        var rows = GuideCompanionCards.shortcuts(HANDBOOK_PAGES);
         check(rows.get(14).icon().toString().equals("absmod:dew_cherries")
                 && rows.get(15).icon().toString().equals("absmod:rose_gold_ingot"), "offhand icons");
     }
@@ -104,8 +106,9 @@ public final class MaterialGuideCheck {
         LoadingModList.of(List.of(), List.of(), List.of(), List.of(), Map.of());
         SharedConstants.tryDetectVersion();
         Bootstrap.bootStrap();
+        com.abyssredemption.absmod.garden.SpringCreelCheck.run();
         int bills = plans(), skipped = skipReady();
         handbooks();
-        System.out.println("MATERIAL_GUIDE_PASS plans=" + bills + " navigation=" + skipped + " books=245 shortcuts=16");
+        System.out.println("MATERIAL_GUIDE_PASS plans=" + bills + " navigation=" + skipped + " books=" + (HANDBOOK_PAGES + 1) + " shortcuts=16");
     }
 }
