@@ -1,5 +1,17 @@
 # Ab's Mod 当前状态、TODO 与下一批任务
 
+## 2026-12-31 · 0.51.0 叩石听晶与备料接续
+
+本地 `main` 从 `91855d5` 接续，开工与交付前均检查工作树。两个未跟踪剑灵资料目录未纳入。只交付 1.21.1 NeoForge 21.1.265。**已安装并复核**。以下首先区分游戏内行为、测试场景和仍需人工确认的部分。
+
+- **SOUND-51**　`survey/GeodeReading`、`GeodeSearch`、`CrystalSounding` 与 `CrystalSoundingEvents` 实现主世界铜锭探听、靠近比较、洞壁三声、母岩和成熟簇辨认。随行提示、原版进度与任务 E5～EA 对应[手册 239～244 页](GEODE_SOUNDING.md)。六项均可跳过。只在玩家实际下种后核对本人辨认进度。[实测](GEODE_SOUNDING_FIELD.md)有天然晶洞、真实采掘和关服物品，含定位与辅料协助。
+- **HUD-51**　`SpringTrayHud` 显示目标边、三声进度和产量。准星金点只给本地玩家看。三套光影、光影关闭、无 Iris 及英文低帧率均跑到采收，场次与构建见[对照表](SHADER_COMPATIBILITY.md)。`traypartyfield` 在[两场双人测试](TRAY_PARTY_FIELD.md)复核同队 E9 区分、延迟、抢收、复种和重连。测试使用同机连接与人工布置试台。
+- **PLAN-51**　`SupplyReview`、`TemperingMenu` 和 `TemperingScreen` 核对原件后接续清单，预览与替换分开。`GuideCompanion`、`SupplyPlanScreen`、手册 159 页、FTB `56D0715C1100004C` 和 `3FA472D83CF0C5FF` 同步。保留五字段，联机两端需同版。候选四重跑中英和[0.50 付款档副本](SUPPLY_REVIEW_FIELD.md)，二阶原魂、好感与物品保留。
+- **READ-51**　[FTB](FTB_1211.md)主章 353 项，另三章共 31 项。简中、英文实开各 384 个任务面板。对 244 页主册、84 页附册在两个客户端实际测宽，共 656 页次。`guide_fit.py` 同时检查 129～244 页行记摘录。实测矿线复开无重复通知。离线本体索引、60 张实拍卡、试算和窄屏浏览见[玩家入口](../README.zh-CN.md)。
+- **CHECK-51**　`tools/quests` 97 项和 `tools/field` 9 项离线测试通过。备料 19,040 对、动作编码 4,200 次、材料导航 393,221 次、72 项双语足迹核对通过。上述为程序检查。另有独立开发服 8 项、自带 12 个依赖的开发客户端工坊和四章 FTB 联动通过。外部模组仍报部分实体图标、字幕、标签和网络警告。
+- **SHIP-51**　根构建和独立模块构建均成功。继夹具之后强制重编，7,523 项顺序与文件全部一致。`absmod-neoforge-0.51.0+1.21.1.jar` SHA-256 `0ebb75531946e36c49452b9206690be30cea34a1bd13d7e28c6684851887e6da`，[发行摘要](RELEASE_1211.json)。4,933 张 PNG 沿用原样。仅向 `1.21.1-NeoForge_21.1.265_miao` 安装本体、主章和两语表，备份 `absmod-backups/miao-20261231-223928-503802`。实查旧四份、新四份与十五份保留文件。玩家世界未打开，历史版本未动。
+- **尚未验收**　辅助瞄准、位置跳转和程序点击不能替代真人游玩。未核定无辅助找路、异地联机、所有自定义资源包、武器逐阶实付和最终经济。声距、夜视时长、育晶耗时及产量均为 **PROPOSED**，多人分配 **TBD**。[实拍索引](../art/validation/0.51/README.md)
+
 ## 2026-12-31 · 0.50.0 樱泉晶盘
 
 - **TRAY-50**　`SpringCrystalTray`、`GardenTimer` 和 `CherryOrchard` 接入岸边育晶、变色、三次刷边、收取与比较器。`JourneyLog`、`SpringTrayHints` 加入第 22 签，[手册 233～238 页](SPRING_TRAY.md)和 [FTB DF～E4](FTB_1211.md)配套。产量、耐久和用时是 **PROPOSED** 试玩值。使用原版资源标识和新几何，JAR 的 4,933 张 PNG 与 0.49 相同。

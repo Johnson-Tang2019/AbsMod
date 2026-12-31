@@ -2,7 +2,13 @@
 
 English | [简体中文](README.zh-CN.md)
 
-**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 238 pages plus six bound journals for guardians (47 pages), landmarks (15), expeditions (22), patrols (6), trial scores (8) and Nether Echoes (6). The optional FTB pack contains 347 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
+**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 244 pages plus six bound journals for guardians (47 pages), landmarks (15), expeditions (22), patrols (6), trial scores (8) and Nether Echoes (6). The optional FTB pack contains 353 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
+
+## 0.51.0 · Sounding for amethyst
+
+Take a copper ingot in your main hand and a stick in your off hand. In Overworld Survival, sneak and use them on stone. Follow the direction, elevation and strength hints, then try again at least four blocks closer. Tap smooth basalt, calcite and amethyst near the same budding block for a short burst of Night Vision. Leave the budding block intact. Check the cluster with copper, mine the ripe cluster with a plain iron pick and plant one shard at a warm Spring Tray. These six quests are optional. [Steps and limits in Chinese](docs/GEODE_SOUNDING.md) · [Game captures](art/validation/0.51/README.md)
+
+Aim a brush at a ripe tray. Move the crosshair toward the gold dot and use the brush when the text turns green. After upgrading a weapon, sneak and use the Resonance Heart, pick the original weapon and preview the next shopping list. The old list stays until you confirm the replacement. [Stage 2 walkthrough](docs/TRAY_TO_STAGE_II.en.md)
 
 ## 0.50.0 · Spring Tray and material sources
 
@@ -38,7 +44,7 @@ In Overworld Survival, put a Temper I or better weapon in your offhand and mine 
 
 Use the field guide with Dawn Opal in your offhand to check your weapon, next stop and best time. Remove the opal to read pages 227–232. [Play the route](docs/HOMECOMING.en.md) · [FTB objectives and upgrades](docs/FTB_1211.md)
 
-**Offline guide** · After building the release, run `python -B tools/quests/solo_guide.py` for the bilingual handbook or `python -B tools/quests/play_guide.py` for the full tour. Extract the ZIP in `build/` and open `Start-Here.html`. The Chinese tour links 54 illustrated stops to the bilingual index. Search 238 pages and 378 quests, filter 66 field objectives, the six Homecoming stops, four solo techniques, six orchard tasks, six Nether Echoes tasks or six Spring Tray tasks and bookmark a route. Open `Harvest.html` to compare tray colors and calculate how many harvests you need for the recipes and Stage 2. No save access is required. [Screenshots](art/validation/0.50/README.md)
+**Offline guide** · After building the release, run `python -B tools/quests/solo_guide.py` for the bilingual handbook or `python -B tools/quests/play_guide.py` for the full tour. Extract the ZIP in `build/` and open `Start-Here.html`. The Chinese tour links 60 illustrated stops to the bilingual index. Search 244 pages and 384 quests, filter 72 field objectives, the six Homecoming stops, four solo techniques, six orchard tasks, six Nether Echoes tasks, six Spring Tray tasks or six geode tasks and bookmark a route. Open `Harvest.html` to compare tray colors and calculate how many harvests you need for the recipes and Stage 2. No save access is required. [Screenshots](art/validation/0.51/README.md)
 
 ## 0.44.0 · Full inventory rewards
 

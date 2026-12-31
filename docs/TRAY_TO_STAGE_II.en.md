@@ -33,7 +33,13 @@ Stand and right-click the air with the Heart. Put your blade on the left and bot
 
 ## Still missing eight shards?
 
-**You’ve already paid.** The saved list still tracks Stage 1 → 2. Close the workshop, sneak-use the Heart and select the upgraded blade. Go to **Tier guide** → **Plan supplies** and check that the target is Stage 3.
+**You’ve already paid.** The saved list still tracks Stage 1 → 2. Close the workshop, sneak-use the Heart and select the blade you just upgraded. In **Tier guide**, choose **Resume**. Check the slot, Stage 2 start and Stage 3 goal before clicking **Replace**. If your original goal was higher, Resume keeps it and skips the steps you completed. No items or XP are spent.
+
+[Resume in 0.51](../art/validation/0.51/review/25-resume.png) · [Stage 2 to 3 on the new list](../art/validation/0.51/review/28-stage-three.png)
+
+### Pick a different goal manually, as in 0.50
+
+Choose **Plan supplies** and set Stage 3.
 
 **Total** is greyed out for a single upgrade. Stay on **One step** and click **Replace** at the bottom. When it changes to **Saved**, open the guide with a shard in your offhand. The new list survives a reload. To stop tracking, use **Clear list** at the bottom left of the guide’s supply list.
 

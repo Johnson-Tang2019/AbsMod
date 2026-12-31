@@ -1,5 +1,9 @@
 # 个人足迹达成通知
 
+## 0.51 · 叩石听晶
+
+第 23 签依次对应 `sounding/{signal,closer,chord,cradle,cluster,sow}`。由服务端听到信号、靠近同一母岩、敲齐三色、检查有生长面的母岩、辨认连接正确的成熟簇和本人观察后成功播种触发。[触发条件](GEODE_SOUNDING.md) · [同队归属](TRAY_PARTY_FIELD.md)。两分钟的探路和洞壁记录不写入人物存档，个人进度仍随原版进度保存。
+
 ## 0.50 · 樱泉晶盘
 
 第 22 签依次对应 `spring_tray/{seed,tint,chime,harvest,blossom,harmony}`。个人记录取真正下种、染色、刷出第三声及成功收取的人。满背包和错边不触发，完成三声的粉色收获同时满足最后两项。FTB 的 DF～E4 顺序按收成分路，详见[页码表](FTB_1211.md)。

@@ -1,5 +1,9 @@
 # Ab's Mod 文档入口
 
+## 0.51.0 · 找到第一簇，接着升一阶
+
+初次游玩先看[叩石听晶](GEODE_SOUNDING.md)和[二阶实操](TRAY_TO_STAGE_II.md)。已付过款的玩家看[清单接续](SUPPLY_REVIEW_FIELD.md)。手册第 239～244 页接[任务第 23 签](FTB_1211.md)，六项均为选做。[天然晶洞](GEODE_SOUNDING_FIELD.md)、[两人同盘](TRAY_PARTY_FIELD.md)、[光影抽样](SHADER_COMPATIBILITY.md)与[实拍索引](../art/validation/0.51/README.md)分开记录。开发接续查[状态](STATUS.md)、[任务单](CURRENT_TASK.md)和[开发日志](DEVELOPMENT_LOG.md)。
+
 [0.50 樱泉晶盘](SPRING_TRAY.md) · [材料来源](MATERIAL_GUIDE_FIELD.md) · [FTB 任务表](FTB_1211.md) · [游戏截图](../art/validation/0.50/README.md)
 
 [首簇用料](TRAY_MATERIALS.md) · [好感与二阶](TRAY_TO_STAGE_II.md) · [Stage 2 in English](TRAY_TO_STAGE_II.en.md) · [自订 FTB 迁移](FTB_MERGE_FIELD.md)
