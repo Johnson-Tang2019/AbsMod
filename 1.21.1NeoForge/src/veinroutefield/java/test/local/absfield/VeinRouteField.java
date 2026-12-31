@@ -241,11 +241,21 @@ public final class VeinRouteField {
     /** Give each stamp and its book extract a separate tick even as new journal tabs are added. */
     private void readRoutes(Minecraft mc, int index) throws IOException {
         int count = 2 + RoutePages.LAST.size() / 6;
+        // Tab 25 begins a new group with only one tab in 0.53.
+        final int supperIndex = 24 - 4;
+        if (index > supperIndex && index <= supperIndex + 12) {
+            pages.supper(mc, index - supperIndex - 1);
+            if (index == supperIndex + 12) {
+                if (count == supperIndex + 1) mc.screen.onClose();
+                else RoutePages.click(mc, "chapter.25");
+            }
+            return;
+        }
+        if (index > supperIndex) index -= 12;
         if (index < count) {
             int tab = index + 4;
             pages.stamps(mc, tab);
-            if (index + 1 == count) mc.screen.onClose();
-            else RoutePages.click(mc, "chapter." + (tab + 1));
+            if (index != supperIndex) RoutePages.click(mc, "chapter." + (tab + 1));
             return;
         }
         index -= count;

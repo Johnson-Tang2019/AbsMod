@@ -87,7 +87,9 @@ public final class CommissionField {
             "sounding/signal", "sounding/closer", "sounding/chord",
             "sounding/cradle", "sounding/cluster", "sounding/sow",
             "spring_fishing/cast", "spring_fishing/catch", "spring_fishing/lantern",
-            "spring_fishing/pair", "spring_fishing/steam", "spring_fishing/gift");
+            "spring_fishing/pair", "spring_fishing/steam", "spring_fishing/gift",
+            "spring_supper/meal", "spring_supper/tea", "spring_supper/cordial",
+            "spring_supper/lantern", "spring_supper/cat", "spring_supper/menu");
     private final String world = System.getProperty("absmod.commissionField", "");
     private final boolean compact = Boolean.getBoolean("absfield.compact");
     private boolean launched, done, hovering;
@@ -353,7 +355,7 @@ public final class CommissionField {
         var menu = (CommissionMenu) p.containerMenu;
         check(menu.check(Route.KITCHEN) == Result.MISSING && menu.available(menu.offer(Route.KITCHEN).supplies().getFirst()) == 2,
                 "named supplies were accepted");
-        // 255 selects the 128th stamp. The first unused pair follows the 144th stamp.
+        // 255 selects the 128th stamp. The first unused pair follows the 150th stamp.
         for (int action : new int[] {-1, 0, 11, 15, 17 + 4, 32, 47, 48, 127, 404, 405, Integer.MAX_VALUE})
             check(!menu.clickMenuButton(p, action), "invalid delivery " + action);
         check(p.getInventory().getItem(1).has(DataComponents.CUSTOM_NAME)
@@ -433,7 +435,7 @@ public final class CommissionField {
     private void run(Minecraft mc, int tick) {
         switch (tick) {
             case 1 -> {
-                for (int i = 1; i <= 250; ++i) {
+                for (int i = 1; i <= 256; ++i) {
                     if (i != 1 && i <= 112) continue;
                     var value = Component.translatable("guide.absmod.page." + i);
                     int count = mc.font.split(value, 114).size();
@@ -561,9 +563,9 @@ public final class CommissionField {
                 if (compact) check(mc.screen.width == 320 && mc.screen.height == 240, "wrong compact board");
                 System.out.println("FIELD_LAYOUT " + mc.getLanguageManager().getSelected() + " " + mc.screen.width
                         + "x" + mc.screen.height + " compact=" + compact);
-                check(JourneyLog.PAGES.size() == 24 && JourneyLog.PAGES.stream().allMatch(p -> p.size() == 6)
+                check(JourneyLog.PAGES.size() == 25 && JourneyLog.PAGES.stream().allMatch(p -> p.size() == 6)
                         && JourneyLog.PAGES.stream().flatMap(List::stream).map(JourneyLog.Entry::advancement)
-                                .distinct().count() == 144, "wrong personal stamp layout");
+                                .distinct().count() == 150, "wrong personal stamp layout");
                 chapter(mc, 0);
                 int completed = 0;
                 for (int page = 0; page < JourneyLog.PAGES.size(); ++page) {
@@ -585,7 +587,7 @@ public final class CommissionField {
                     }
                 }
                 check(completed == 6, "wrong stamp count " + completed);
-                System.out.println("BOARD_STAMPS earned=6 entries=144 last=250");
+                System.out.println("BOARD_STAMPS earned=6 entries=150 last=256");
                 capture(mc, "13-personal");
                 chapter(mc, 1);
             }

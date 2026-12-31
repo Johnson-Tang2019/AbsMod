@@ -49,10 +49,10 @@ public final class SpringTrayField {
 
     public SpringTrayField() {
         check(world.matches("absmod-spring-tray-[0-9]{13}")
-                && List.of("grow", "resume", "edges", "replant", "unload", "heart", "angling").contains(mode),
+                && List.of("grow", "resume", "edges", "replant", "unload", "heart", "angling", "supper").contains(mode),
                 "Unexpected test mode or world");
         NeoForge.EVENT_BUS.addListener(this::tick);
-        if (mode.equals("angling")) {
+        if (mode.equals("angling") || mode.equals("supper")) {
             NeoForge.EVENT_BUS.addListener((ClientChatReceivedEvent.System event) -> {
                 if (event.getMessage().getContents() instanceof TranslatableContents t && t.getKey().startsWith("angling.absmod.")) {
                     cue = t.getKey().substring("angling.absmod.".length());
@@ -86,15 +86,17 @@ public final class SpringTrayField {
     private void open(Minecraft mc) throws Exception {
         var root = mc.gameDirectory.toPath().toRealPath();
         var save = root.resolve("saves").resolve(world);
-        String parent = mode.equals("angling") ? "build/season52/angling/" : Boolean.getBoolean("absfield.resumeBill")
+        String parent = mode.equals("supper") ? "build/season53/supper/"
+                : mode.equals("angling") ? "build/season52/angling/" : Boolean.getBoolean("absfield.resumeBill")
                 ? "build/season51/review-transfer/" : "build/season50/spring-tray/";
-        check(root.endsWith(parent + world.substring(world.length() - 13))
+        String stamp = mode.equals("supper") ? System.getProperty("absfield.session", "") : world.substring(world.length() - 13);
+        check(stamp.matches("[0-9]{13}") && root.endsWith(parent + stamp)
                 && locale.equals(mc.getLanguageManager().getSelected()), "Unexpected launcher");
         opening = true;
         mc.options.pauseOnLostFocus = false;
         mc.options.tutorialStep = net.minecraft.client.tutorial.TutorialSteps.NONE;
         mc.getWindow().setWindowed(960, 720);
-        if (mode.equals("resume")) {
+        if (resume()) {
             check(save.toRealPath().equals(save) && Files.isRegularFile(save.resolve("level.dat"))
                     && Files.isRegularFile(root.resolve("source.json")), "Need sealed tray world");
             mc.createWorldOpenFlows().openWorld(world, () -> { throw new AssertionError("Cannot open copy"); });
@@ -110,6 +112,10 @@ public final class SpringTrayField {
                     lookup -> lookup.lookupOrThrow(Registries.WORLD_PRESET).getOrThrow(WorldPresets.FLAT)
                             .value().createWorldDimensions(), new TitleScreen());
         }
+    }
+
+    private boolean resume() {
+        return mode.equals("resume") || mode.equals("supper") && !chapter.equals("first");
     }
 
     static <T> T server(Minecraft mc, Function<ServerPlayer,T> action) {
@@ -162,7 +168,7 @@ public final class SpringTrayField {
             if (!opening && mc.screen instanceof TitleScreen) open(mc);
             if (opening && !started) {
                 check(++loadingFrames < 2600, "World loading timed out at " + mc.screen);
-                if (!confirmed && mode.equals("resume") && mc.screen instanceof BackupConfirmScreen prompt) {
+                if (!confirmed && resume() && mc.screen instanceof BackupConfirmScreen prompt) {
                     confirmed = true;
                     String label = Component.translatable("selectWorld.backupJoinConfirmButton").getString();
                     prompt.children().stream().filter(Button.class::isInstance).map(Button.class::cast)
@@ -182,6 +188,9 @@ public final class SpringTrayField {
                 if (!chapter.isEmpty() && mode.equals("resume")) new SecondStage(this).schedule(chapter);
                 else if (mode.equals("heart")) new ClusterRoute(this, shore).schedule();
                 else if (mode.equals("angling")) new AnglingField(this).schedule();
+                // Keep the earlier spring and fishing fixtures runnable against their archived JARs.
+                else if (mode.equals("supper")) Class.forName("test.local.absfield.SupperField")
+                        .getDeclaredMethod("schedule", SpringTrayField.class, String.class).invoke(null, this, chapter);
                 else new TrayRoute(this, shore).schedule(mode);
                 step("end", 35, current -> {
                     check(mc.screen == null && !current.options.keyUse.isDown() && !current.options.keyAttack.isDown(),

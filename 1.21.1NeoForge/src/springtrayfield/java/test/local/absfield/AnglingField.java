@@ -310,6 +310,24 @@ final class AnglingField {
     }
 
     private void reelUntil(boolean forGift) {
+        reelUntil(forGift, null);
+    }
+
+    void dinnerTrip() {
+        run.inspect("set up the fishing grounds", 3, p -> {
+            prepare(p);
+            p.getInventory().setItem(4, ItemStack.EMPTY);
+            heat(p, true);
+        });
+        run.step("wait for shore", 35, mc -> check(mc.player.onGround(), "Missing shore"));
+    }
+
+    void catchForDinner(Item target) {
+        check(target == Items.COD || target == Items.SALMON, "Invalid recipe");
+        reelUntil(false, target);
+    }
+
+    private void reelUntil(boolean forGift, Item target) {
         run.select(0);
         pose();
         run.until(
@@ -321,6 +339,7 @@ final class AnglingField {
                     int since;
                     int iteration;
                     int before;
+                    int ingredients;
                     boolean reached;
 
                     public boolean test(Minecraft mc) {
@@ -342,6 +361,7 @@ final class AnglingField {
                                                                     && p.getOffhandItem()
                                                                             .is(item(LAMP)),
                                                             "Invalid fishing equipment");
+                                                    if (target != null) ingredients = p.getInventory().countItem(target);
                                                     loot = null;
                                                     return events;
                                                 });
@@ -389,7 +409,9 @@ final class AnglingField {
                             }
                             case TAKE -> {
                                 if (elapsed < 17) return false;
-                                if (elapsed < 45 && !server(mc, AnglingField.this::pickedUp))
+                                if (elapsed < 45 && !server(mc, p -> target == null
+                                        ? pickedUp(p)
+                                        : loot != target || p.getInventory().countItem(target) > ingredients))
                                     return false;
                                 reached =
                                         server(
@@ -400,7 +422,14 @@ final class AnglingField {
                                                                     && events == before + 1
                                                                     && loot != null,
                                                             "Missing real catch event");
-                                                    return evaluate(p, forGift);
+                                                    if (target == null) return evaluate(p, forGift);
+                                                    reels++;
+                                                    if (loot != target) return false;
+                                                    check(p.getInventory().countItem(target) == ingredients + 1
+                                                            && SpringFishing.remaining(p, target) >= 297,
+                                                            "Catch did not arrive with a fresh cooking window");
+                                                    System.out.println("SUPPER_CATCH item=" + target + " roll=" + events);
+                                                    return true;
                                                 });
                                 frame(mc, "catch-" + reels);
                                 phase = Phase.RESULT;
@@ -465,12 +494,12 @@ final class AnglingField {
         return 1 | (catches > 0 ? 6 : 0) | (paired ? 8 : 0) | (cooked ? 16 : 0) | (gifted ? 32 : 0);
     }
 
-    private static void pickup(Minecraft mc, int slot, int button) {
+    static void pickup(Minecraft mc, int slot, int button) {
         mc.gameMode.handleInventoryMouseClick(
                 mc.player.containerMenu.containerId, slot, button, ClickType.PICKUP, mc.player);
     }
 
-    private static int slot(Minecraft mc, Item item) {
+    static int slot(Minecraft mc, Item item) {
         var inv = mc.player.getInventory();
         for (int i = 0; i < 36; i++) if (inv.getItem(i).is(item)) return i < 9 ? i + 36 : i;
         throw new IllegalStateException("No " + item + " in " + inv.items);
@@ -511,7 +540,7 @@ final class AnglingField {
         run.step("settle", 12, mc -> check(mc.player.onGround(), "Player off the dock"));
     }
 
-    private void top() {
+    void top() {
         run.select(1);
         run.step(
                 "crouch and aim",
@@ -533,7 +562,7 @@ final class AnglingField {
                 });
     }
 
-    private void useBowl(String key) {
+    void useBowl(String key) {
         run.step("bowl " + key, 5, AnglingField::click);
         run.verifyCue(key);
     }

@@ -68,6 +68,8 @@ public final class RoseStandaloneTest {
         com.mojang.logging.LogUtils.getLogger().info("SOUNDING_STANDALONE_PASS six advancements and journal pages");
         journal(server, 23, 245, "spring_fishing", List.of("cast", "catch", "lantern", "pair", "steam", "gift"));
         com.mojang.logging.LogUtils.getLogger().info("FISHING_STANDALONE_PASS six advancements and journal pages");
+        journal(server, 24, 251, "spring_supper", List.of("meal", "tea", "cordial", "lantern", "cat", "menu"));
+        com.mojang.logging.LogUtils.getLogger().info("SUPPER_STANDALONE_PASS six advancements and journal pages");
         if (ModList.get().isLoaded("curios") || ModList.get().isLoaded("farmersdelight")) throw new IllegalStateException("Expected standalone environment");
         for (String path : java.util.List.of("cherry_blossom_lantern", "blossom_bow_stage_9", "blossom_staff_stage_9",
                 "dark_blossom_bow_stage_8", "dark_blossom_staff_stage_8")) {

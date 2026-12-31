@@ -74,6 +74,8 @@ def expected_entries():
         entries.append(("sounding/" + name, 239 + index, f"{0xE5 + index:02X}"))
     for index, name in enumerate("cast catch lantern pair steam gift".split()):
         entries.append(("spring_fishing/" + name, 245 + index, f"{0xEB + index:02X}"))
+    for index, name in enumerate("meal tea cordial lantern cat menu".split()):
+        entries.append(("spring_supper/" + name, 251 + index, f"{0xF1 + index:02X}"))
     return entries
 
 
@@ -135,6 +137,8 @@ def audit(jar, quests, javap):
     require(steps == labels(ROUTES), f"Route step targets changed: {steps}")
     supplies = PACKAGE.replace(".", "/") + "client/MaterialGuideScreen.class" in names
     shortcuts = SHORTCUTS + (" cherries:72 rose_gold:109" if supplies else "")
+    if PACKAGE.replace(".", "/") + "cat/SupperJournal.class" in names:
+        shortcuts += " bowl:251"
     require(not has_cards or hands == labels(shortcuts), f"Check offhand links (lantern must explain the guide): {hands}")
     indexed = "GuideSearch.titles:" in code and "GuideSearch$Titles.add:" in code
     require(not has_cards or indexed, "Post-companion guide is missing the localized name or route index")

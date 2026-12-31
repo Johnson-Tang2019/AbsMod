@@ -8,6 +8,8 @@ import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.tutorial.TutorialSteps;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
@@ -30,13 +32,36 @@ public final class EmptyField {
     private boolean started, done, backedUp;
     // Journey resolves registered items, so load it only after the game has started.
     private final boolean resume = !"gather".equals(System.getProperty("absmod.journey"));
+    private final boolean upgrade = Boolean.getBoolean("absmod.upgrade53");
+    private final String isolatedRoot =
+            upgrade ? "build/season53/empty-pack" : "build/season52/empty-pack";
     private java.util.function.Supplier<String> run;
     private int settle;
 
     public EmptyField() {
         if (!world.matches("absmod-supply-[0-9]{13}"))
             throw new IllegalStateException("Unknown material test");
+        if (upgrade && !"reload".equals(System.getProperty("absmod.journey")))
+            throw new IllegalStateException("Upgrade requires a previously paid blade");
         NeoForge.EVENT_BUS.addListener(this::tick);
+    }
+
+    private static void expectEmpty(ServerPlayer player, String group, String... goals) {
+        for (String name : goals) {
+            var id =
+                    ResourceLocation.fromNamespaceAndPath(
+                            "absmod", "progression/" + group + "/" + name);
+            var advancement = player.server.getAdvancements().get(id);
+            if (advancement == null
+                    || player.getAdvancements().getOrStartProgress(advancement).hasProgress())
+                throw new IllegalStateException("Missing or credited goal " + id);
+        }
+    }
+
+    private static void verifyUpgrade(ServerPlayer player) {
+        expectEmpty(player, "spring_fishing", "cast", "catch", "lantern", "pair", "steam", "gift");
+        expectEmpty(player, "spring_supper", "meal", "tea", "cordial", "lantern", "cat", "menu");
+        System.out.println("PATH_UPDATE fishing=0/6 supper=0/6");
     }
 
     private void tick(ClientTickEvent.Post event) {
@@ -45,11 +70,14 @@ public final class EmptyField {
         try {
             if (!started && client.screen instanceof TitleScreen) {
                 var root = client.gameDirectory.toPath().toRealPath();
-                if (!root.getParent().endsWith("build/season52/empty-pack")
+                if (!root.getParent().endsWith(isolatedRoot)
                         || !root.getFileName().toString().matches("[0-9]{13}"))
                     throw new IllegalStateException("Expected isolated campaign directory");
-                var save = client.gameDirectory.toPath().resolve("saves").resolve(world);
-                if (resume != Files.exists(save))
+                var save = root.resolve("saves").resolve(world);
+                if (resume != Files.exists(save)
+                        || (resume
+                                && (!Files.isRegularFile(root.resolve("origin.json"))
+                                        || !save.toRealPath().equals(save))))
                     throw new IllegalStateException("Unexpected test, world or mode");
                 started = true;
                 client.options.pauseOnLostFocus = false;
@@ -93,7 +121,7 @@ public final class EmptyField {
                 if (!Files.isRegularFile(folder.resolve("origin.json"))
                         || !copy.toRealPath().equals(copy)
                         || !folder.getFileName().toString().matches("[0-9]{13}")
-                        || !folder.getParent().endsWith("season52/empty-pack"))
+                        || !folder.getParent().endsWith(isolatedRoot))
                     throw new IllegalStateException("Expected isolated campaign world");
                 String title =
                         Component.translatable("selectWorld.backupJoinConfirmButton").getString();
@@ -140,6 +168,7 @@ public final class EmptyField {
                                                     || player.serverLevel().getSeed() != seed)
                                                 throw new IllegalStateException(
                                                         "Unexpected seed or player");
+                                            if (upgrade) verifyUpgrade(player);
                                             run = new Journey(player)::tick;
                                         }
                                         return run.get();

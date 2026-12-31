@@ -58,6 +58,8 @@ def prepare(group: str, base: Path, jar: Path | None = None, *, mods_from: Path 
     if group in ("firstcamp", "empty"):
         supply = MOD / "src/supplyfield/java/test/local/absfield"
         sources.extend(supply / f"Supply{name}.java" for name in ("Gather", "Craft", "Spot", "Survey"))
+    if group == "supper":
+        sources.extend(sorted((MOD / "src/springtrayfield/java").rglob("*.java")))
     if group == "traywild":
         sources.append(MOD / "src/springtrayfield/java/test/local/absfield/TrayRendererProbe.java")
     if not sources:

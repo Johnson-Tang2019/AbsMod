@@ -54,7 +54,7 @@ def upgrade(home, parent, previous, *, destination=None):
     """Check the copy opened with the newer game, leaving its original and backup untouched."""
     info = read_table(home / "seal.json")
     original = previous["world"]
-    check(info["part"] == "migrate" and info["world"] == original and info["source"] == parent.name
+    check(info["part"] in ("migrate", "migrate53") and info["world"] == original and info["source"] == parent.name
           and info.get("archive51", False) == (parent.parent.name == "sessions")
           and version(home, info) != version(parent, previous), "Not an upgrade of this source")
     check(snapshot(home / "saves" / original) == info["world_files"], "Migrated world changed")
@@ -73,9 +73,9 @@ def upgrade(home, parent, previous, *, destination=None):
 
 def verify_transition(current, info, parent, previous, root):
     part = info["part"]
-    if part == "migrate":
+    if part in ("migrate", "migrate53"):
         upgrade(current, parent, previous)
-    elif part in ("restore", "recheck"):
+    elif part in ("restore", "recheck", "recheck53"):
         check(version(current, info) == version(parent, previous), "Expected a same-version reopen")
         verify_empty(current)
         if part == "restore":

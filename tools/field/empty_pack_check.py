@@ -8,6 +8,7 @@ from PIL import Image
 from echo_journal_save import folder
 from field_nbt import read_player
 from empty_backup import verify_transition
+from empty_upgrade import CURRENT, STAGES, check_migration
 from reopen import snapshot
 from review import closed_files
 import run
@@ -22,33 +23,44 @@ ORDER = ("gather", "ore", "blossom", "coast", "feather", "spring", "seed", "hear
 NEXT = {name: set(ORDER[i + 1:i + 2]) for i, name in enumerate(ORDER)}
 NEXT["company"].add("blocked")
 NEXT["reload"].update(("migrate", "restore"))
-NEXT.update(blocked=set(), migrate={"recheck"}, restore=set(), recheck=set())
+NEXT.update(blocked=set(), migrate={"recheck", "migrate53"}, restore=set(), recheck={"migrate53"},
+            migrate53={"recheck53"}, recheck53=set())
+REPLAYS = {"migrate", "restore", "recheck", *STAGES}
 BOND = {"company": 4, "blocked": 4, "dawn": 7, "walk1": 8, "walk2": 9, "walk3": 10,
-        "upgrade": 10, "reload": 10, "migrate": 10, "restore": 10, "recheck": 10}
+        "upgrade": 10, "reload": 10, **dict.fromkeys(REPLAYS, 10)}
 GEM = (-338, 19, 1496)
 MOTHER = (-338, 18, 1496)
 POOL = (-326, 83, 1511)
 TRAYS = ((-326, 84, 1510), (-327, 84, 1511))
 
 
+def phase(part):
+    """Reuse the real workbench gesture on each copied, paid blade."""
+    return "reload" if part in REPLAYS else part
+
+
 def ancestry(home):
     branches = []
+    seen = set()
     while True:
-        check(home.parent in (BASE, ARCHIVE) and home == folder(home.parent, home.name)
-              and len(branches) <= len(ORDER) + 1, "Invalid or cyclic source")
+        check(home.parent in (BASE, ARCHIVE, CURRENT) and home == folder(home.parent, home.name)
+              and home not in seen and len(seen) < len(NEXT), "Invalid or cyclic source")
+        seen.add(home)
         info = read_table(home / "seal.json")
         check(re.fullmatch("absmod-supply-[0-9]{13}", info["world"]), "Unknown world")
         if home.parent == ARCHIVE and info["part"] == "fishing":
             # The early fixture named its melee shoreline collection phase "fishing".
             info["part"] = "coast"
         check(info["part"] in NEXT and info["files"], "Unknown or empty session")
+        check((home.parent == CURRENT) == (info["part"] in STAGES), "Unexpected campaign directory")
         for key, expected in info["files"].items():
             p = home / key
             check(p.resolve().is_relative_to(home) and p.is_file() and run.digest(p) == expected, "Changed " + key)
         check(snapshot(home / "saves" / info["world"]) == info["world_files"], "Closed save changed")
         pack = read_table(home / "profile.json")
-        check(profile(home, None) and pack == {p.name: run.digest(p) for p in (home / "mods").glob("*.jar")},
-              "Different game files")
+        # The seal loop just hashed every archived JAR. Re-list the folder to catch unsealed additions.
+        actual = {p.name: info["files"].get("mods/" + p.name) for p in (home / "mods").glob("*.jar")}
+        check(profile(home, None) and pack == actual, "Different game files")
         if home.parent == ARCHIVE:
             check(pack.get("absmod-neoforge-0.51.0+1.21.1.jar") == BASELINE, "Different 0.51 baseline")
         if branches:
@@ -57,13 +69,15 @@ def ancestry(home):
             check(origin["files"] == info["world_files"] and origin["source"] == home.name
                   and config["world"] == info["world"] and config["part"] in NEXT[info["part"]], "Invalid checkpoint")
             verify_transition(child, config, home, info, BASE)
-            if config["part"] != "migrate":
+            if config["part"] in STAGES:
+                check_migration(child, config, home, info)
+            if config["part"] not in ("migrate", "migrate53"):
                 check(read_table(child / "profile.json") == pack, "Unexpected update during a chapter")
         branches.append((home, info))
         if "source" not in info:
             check(info["part"] == "gather" and info["world"].endswith(home.name), "Missing world origin")
             return branches[::-1]
-        parent = ARCHIVE if info.get("archive51") else home.parent
+        parent = BASE if info["part"] == "migrate53" else ARCHIVE if info.get("archive51") else home.parent
         home = folder(parent, info["source"])
 
 
@@ -140,8 +154,9 @@ def materials(world, home, age, bag, part, rows, stats):
     check(stats.get("minecraft:killed", {}).get("minecraft:cod", 0) == picked.get("minecraft:cod", 0) == fished
           and not stats["minecraft:custom"].get("minecraft:fish_caught"), "Wrong fish source")
 
+
 def identity(world, uid, part, inventory, protocol, clock, previous):
-    tier = 2 if part in ("upgrade", "reload", "migrate", "restore", "recheck") else 1
+    tier = 2 if phase(part) in ("upgrade", "reload") else 1
     soul, = read_player(world / "data/absmod_blade_souls.dat")["data"]["records"]
     day, = read_player(world / "data/absmod_blade_growth.dat")["data"]["days"]
     ref = UUID(bytes=soul["soul_id"])
@@ -173,7 +188,7 @@ def identity(world, uid, part, inventory, protocol, clock, previous):
               and all(0 <= float(r["range"]) < 16 for r in readings)
               and 5600 <= elapsed < 7200 and wall >= 275000 and float(readings[-1]["total"]) > 1100,
               "Missing ordinary movement")
-    if part in ("blocked", "upgrade", "reload", "migrate", "restore", "recheck"):
+    if phase(part) in ("blocked", "upgrade", "reload"):
         pay = part == "upgrade"
         rows = records(protocol, "PATH_WORKSHOP")
         clicks = records(protocol, "PATH_BUTTON")
@@ -196,8 +211,7 @@ def verify(home):
     for root, info in trail:
         world = root / "saves" / info["world"]
         part = info["part"]
-        phase = {"blocked": "company", "migrate": "reload", "restore": "reload", "recheck": "reload"}.get(part, part)
-        age = ORDER.index(phase)
+        age = ORDER.index("company" if part == "blocked" else phase(part))
         level, player_file, team_file, goals_file, stat_file = closed_files(world)
         data = read_player(level, 64 << 20)["Data"]
         player = read_player(player_file)

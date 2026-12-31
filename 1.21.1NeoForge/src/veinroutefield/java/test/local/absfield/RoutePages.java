@@ -22,7 +22,7 @@ import static test.local.absfield.RouteRun.*;
 import static test.local.absfield.RouteWorkshop.*;
 
 final class RoutePages {
-    private static final int FIRST_PAGE = 129, LAST_PAGE = 250;
+    private static final int FIRST_PAGE = 129, LAST_PAGE = 256;
     static final List<String> LAST = List.of("practice/draw", "practice/chain", "practice/step",
             "trek/opal", "trek/silver", "trek/tide",
             "review/clear", "review/again", "review/clean", "review/overworld", "review/nether", "review/end",
@@ -56,7 +56,9 @@ final class RoutePages {
             "sounding/signal", "sounding/closer", "sounding/chord",
             "sounding/cradle", "sounding/cluster", "sounding/sow",
             "spring_fishing/cast", "spring_fishing/catch", "spring_fishing/lantern",
-            "spring_fishing/pair", "spring_fishing/steam", "spring_fishing/gift");
+            "spring_fishing/pair", "spring_fishing/steam", "spring_fishing/gift",
+            "spring_supper/meal", "spring_supper/tea", "spring_supper/cordial",
+            "spring_supper/lantern", "spring_supper/cat", "spring_supper/menu");
     private final JsonObject pages = new JsonObject();
     private final JsonObject quests = new JsonObject();
     private final String locale = System.getProperty("absmod.testLocale");
@@ -80,15 +82,15 @@ final class RoutePages {
     }
 
     static void click(Minecraft mc, String key) {
-        if (key.equals("chapter.6") || key.equals("chapter.12") || key.equals("chapter.18")) {
+        int tab = key.startsWith("chapter.") ? Integer.parseInt(key.substring("chapter.".length())) : -1;
+        if (tab > 0 && tab % 6 == 0) {
             var board = (CommissionScreen) mc.screen;
             check(board.mouseClicked(board.getGuiLeft() + 281, board.getGuiTop() + 37, 0), "next tab group");
             board.mouseReleased(board.getGuiLeft() + 281, board.getGuiTop() + 37, 0);
         }
         var button = find(mc, label(key));
-        if (key.startsWith("chapter.")) {
+        if (tab >= 0) {
             var board = (CommissionScreen) mc.screen;
-            int tab = Integer.parseInt(key.substring("chapter.".length()));
             check(button.getX() == board.getGuiLeft() + 29 + 40 * (tab % 6) && button.getWidth() == 38
                     && mc.font.width(button.getMessage()) <= 31
                     && button.getY() == board.getGuiTop() + 28 && button.getHeight() == 18, "tab layout " + key);
@@ -131,6 +133,27 @@ final class RoutePages {
         }
         photo(mc, "marks-" + (tab + 1));
         System.out.println("ROUTE_STAMPS group=" + (tab + 1) + " earned=" + earned);
+    }
+
+    // Use the same six row buttons a player uses. Leave a render interval before capturing the extract.
+    void supper(Minecraft mc, int step) {
+        int row = step / 2;
+        var entry = JourneyLog.PAGES.get(24).get(row);
+        int page = entry.page();
+        check(page == 251 + row, "supper page " + row);
+        String message = label(entry.key() + ".name") + " " + label(entry.key() + ".action") + " " + label("pending");
+        if (step % 2 == 0) {
+            var button = find(mc, message);
+            int x = button.getX() + button.getWidth() / 2, y = button.getY() + button.getHeight() / 2;
+            check(mc.screen.mouseClicked(x, y, 0), "open supper extract " + page);
+            mc.screen.mouseReleased(x, y, 0);
+        } else {
+            find(mc, label("back"));
+            photo(mc, "extract-" + page);
+            click(mc, "back");
+            find(mc, message);
+            System.out.println("ROUTE_EXTRACT page=" + page + " row=" + row);
+        }
     }
 
     void book(Minecraft mc) {

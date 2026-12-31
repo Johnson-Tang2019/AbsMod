@@ -1,4 +1,4 @@
-"""Check the 0.31–0.52 field journal entries against the guide, personal journal and pin dispatch.
+"""Check the 0.31–0.53 field journal entries against the guide, personal journal and pin dispatch.
 
 Run at the repository root. Add --jar PATH to check packaged resources and JourneyLog
 bytecode with the JDK's javap. All negative controls modify in-memory copies only.
@@ -16,12 +16,12 @@ import subprocess
 from zipfile import ZipFile
 
 
-# FTB_1211.md assigns 93-CE and DF-F0 to pages 173-250, six rows per tab starting at tab 12.
+# FTB_1211.md assigns 93-CE and DF-F6 to pages 173-256, six rows per tab starting at tab 12.
 # Reviewed headings are independent of the Java page numbers. A swapped translation
 # still uses a valid key and a valid page, so key existence alone cannot catch it.
 # CF-DE are independent paths. The six tray quests split into two crops,
 # while the journal shows tinting immediately after planting.
-QUEST_IDS = (*range(0x93, 0xCF), 0xDF, 0xE2, 0xE0, 0xE1, 0xE3, 0xE4, *range(0xE5, 0xF1))
+QUEST_IDS = (*range(0x93, 0xCF), 0xDF, 0xE2, 0xE0, 0xE1, 0xE3, 0xE4, *range(0xE5, 0xF7))
 TOPICS = [
     ("StepHints", "矿辉步法 · 选式|矿辉步法 · 晨辉冲步|矿辉步法 · 焰银回步|矿辉步法 · 星潮轻跃|三境留痕|一步回锋",
      "Mineral Steps|Dawn Dash|Ember Sidestep|Tide Leap|Across Three Realms|Step and Strike"),
@@ -49,6 +49,8 @@ TOPICS = [
      "First Echo|Closing In|Cavern Trio|Room to Grow|Pick the Ripe|Echo at Home"),
     ("FishingHints", "静水落漂|樱泉初钓|灯下收线|双鱼同游|一碗泉鲜|留给你的鱼",
      "Settle the float|Spring catch|Lantern catch|Two fish, one pool|Spring supper|A fish for you"),
+    ("SupperHints", "趁热开席|蜜茶暖身|果饮逐浪|一灯一席|猫来作伴|四味食单",
+     "While it is hot|Honey and flame|Cherry currents|One night|Purring guest|Four pairings"),
 ]
 
 # Some quests point to prerequisites. Lists and ranges are deliberately distinct.
@@ -60,6 +62,7 @@ LINKS = {
     223: "221,223", 224: "223,46,224", 225: "221,225", 226: "38,226",
     227: "2,63,64,89-90,107-109,227", 228: "69,77,228", 229: "185,229", 231: "69-72,231", 233: "73,233",
     244: "243,233,244", 245: "73,245", 246: "245,2,246", 248: "246,248", 249: "250,249", 250: "2,249,250",
+    251: "249,251", 252: "251,252", 253: "251,253", 254: "251,254", 255: "251,255", 256: "251,256",
 }
 EN_LINKS = {**LINKS, 246: "245,2,246", 248: "248", 249: "249", 250: "250", 183: "173,183", 185: "55-56,71-72,185", 188: "131,185,188",
             207: "206-207", 208: "208", 210: "210", 216: "216", 224: "223,46-47,224",
@@ -91,7 +94,7 @@ def documented_rows(root):
         if int(suffix, 16) in QUEST_IDS:
             check(suffix in rows, False, "duplicate documented quest " + suffix)
             rows[suffix] = (int(page), objective.strip())
-    check(len(rows), len(QUEST_IDS), "FTB_1211.md quest rows 93-CE and DF-F0")
+    check(len(rows), len(QUEST_IDS), "FTB_1211.md quest rows 93-CE and DF-F6")
     return rows
 
 
@@ -100,7 +103,7 @@ def java_rows(base):
     source = re.sub(r"//[^\n]*|/\*.*?\*/", "", source, flags=re.S)
     tabs = re.findall(r"List\.of\(\s*(row\(.*?\))\s*\)", source, re.S)
     rows = [re.findall(r'row\("([^"]+)",\s*"([^"]+)",\s*(\d+)\)', tab) for tab in tabs]
-    check([len(tab) for tab in rows], [6] * 24, "JourneyLog tab sizes")
+    check([len(tab) for tab in rows], [6] * 25, "JourneyLog tab sizes")
     hints = (base / "JourneyHints.java").read_text(encoding="utf8")
     hints = re.sub(r"//[^\n]*|/\*.*?\*/", "", hints, flags=re.S)
     routes = {}
@@ -211,7 +214,7 @@ def verify(root, jar):
                     rejected += negative_controls(record)
     check(rejected, 16, "negative controls")
     check(totals["direct"], 2 * len(QUEST_IDS), "Expected every new description to include its target page")
-    print(f"JOURNEY_INTEGRITY_PASS quests={len(QUEST_IDS)} documented={len(documented)} locales=2 journal=173-250 pin_routes={len(QUEST_IDS)} "
+    print(f"JOURNEY_INTEGRITY_PASS quests={len(QUEST_IDS)} documented={len(documented)} locales=2 journal=173-256 pin_routes={len(QUEST_IDS)} "
           f"direct={totals['direct']} prerequisite={totals['prerequisite']} "
           f"unlinked={totals['unlinked']} rejected={rejected} jar={bool(jar)}")
 

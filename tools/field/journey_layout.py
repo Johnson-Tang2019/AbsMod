@@ -7,10 +7,10 @@ from zipfile import ZipFile
 from verify import build_release, check, home_pack
 
 
-LAST_PAGE, TAB_COUNT = 250, 24
+LAST_PAGE, TAB_COUNT = 256, 25
 CHAPTERS = {
-    "zh_cn": "委托 六境 武艺 纪念 寻矿 归途 行记 独战 巡夜 复试 校刀 步法 听锋 野餐 藏卷 弓杖 枪手 矿记 备技 附魔 归营 晶盘 听晶 垂钓".split(),
-    "en_us": "Jobs Echo Trials Album Ores Tides Field Solo Watch Runs Wild Steps Guard Picnic Hunt Range Gun Rock Spare Books Home Tray Cave Fish".split(),
+    "zh_cn": "委托 六境 武艺 纪念 寻矿 归途 行记 独战 巡夜 复试 校刀 步法 听锋 野餐 藏卷 弓杖 枪手 矿记 备技 附魔 归营 晶盘 听晶 垂钓 小席".split(),
+    "en_us": "Jobs Echo Trials Album Ores Tides Field Solo Watch Runs Wild Steps Guard Picnic Hunt Range Gun Rock Spare Books Home Tray Cave Fish Dine".split(),
 }
 REVIEWS = "clear again clean overworld nether end".split()
 PATROLS = "overworld nether end focus relay complete".split()
@@ -130,6 +130,8 @@ def layout(jar, *, archived=False):
         pages, tabs = 238, 22
     elif archived and build_release(jar) == (0, 51):
         pages, tabs = 244, 23
+    elif archived and build_release(jar) == (0, 52):
+        pages, tabs = 250, 24
     with ZipFile(jar) as archive:
         for locale in ("zh_cn", "en_us"):
             text = json.loads(archive.read(f"assets/absmod/lang/{locale}.json"))
@@ -180,6 +182,8 @@ def layout(jar, *, archived=False):
                     routes["sounding"] = "signal closer chord cradle cluster sow".split()
                 if tabs >= 24:
                     routes["spring_fishing"] = "cast catch lantern pair steam gift".split()
+                if tabs >= 25:
+                    routes["spring_supper"] = "meal tea cordial lantern cat menu".split()
                 for group, goals in routes.items():
                     for goal in goals:
                         for label in ("name", "action"):
@@ -187,6 +191,11 @@ def layout(jar, *, archived=False):
                             check(text.get(key, "").strip(), f"Missing {locale} {key}")
                         path = f"{group}/{goal}"
                         entry = json.loads(archive.read(f"data/absmod/advancement/progression/{path}.json"))
-                        check(set(entry["criteria"]) == {"complete"} and not entry.get("rewards"),
+                        expected = {"complete"}
+                        if path == "spring_supper/menu":
+                            expected = {"cod_tea", "cod_cordial", "salmon_tea", "salmon_cordial"}
+                            check(sorted(entry["requirements"]) == sorted([name] for name in expected),
+                                  "Each supper pairing must be individually required")
+                        check(set(entry["criteria"]) == expected and not entry.get("rewards"),
                               f"Unexpected criterion or reward for {path}")
     return pages, tabs
