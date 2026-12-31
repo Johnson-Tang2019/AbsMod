@@ -1,5 +1,11 @@
 # Ab's Mod 文档入口
 
+## 0.54.0 · 原刀升三阶
+
+[好感与共鸣](BOND_GUIDE.md) · [生存流程](THIRD_STAGE_FIELD.md) · [四项任务引导](FTB_1211.md) · [游戏截图](../art/validation/0.54/README.md) · [开发记录](DEVELOPMENT_LOG.md) · [状态](STATUS.md) · [接续](CURRENT_TASK.md)
+
+备料清单看物品，站立使用共鸣之心看当前原刀的好感。离线游玩指南里的 `Bond.html` 可以按剩余鱼数和时间试算。
+
 ## 0.53.0 · 樱泉小席
 
 [从煨鱼到四味食单](SPRING_SUPPER.md) · [FTB 第 25 签](FTB_1211.md) · [存档连续升级](EMPTY_PACK_FIELD.md) · [中英文截图及测试条件](../art/validation/0.53/README.md) · [开发记录](DEVELOPMENT_LOG.md) · [当前状态](STATUS.md) · [接续任务](CURRENT_TASK.md)

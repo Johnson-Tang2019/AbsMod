@@ -4,6 +4,12 @@ English | [简体中文](README.zh-CN.md)
 
 **Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 256 pages plus six bound journals for guardians (47 pages), landmarks (15), expeditions (22), patrols (6), trial scores (8) and Nether Echoes (6). The optional FTB pack contains 365 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
 
+## 0.54.0 · The next step for your blade
+
+Use a Resonance Heart while standing. Put your original blade on the left and hover over the affection meter. It shows what your blade can still earn today, how much walking or combat remains, and when the Overworld day turns over. Each blade keeps its own record. The offline guide includes a bilingual planner in `Bond.html`.
+
+For normal stage III, bring the stage II blade, 2 diamonds and 16 lapis lazuli. Reach 25 total affection. You keep the affection after the upgrade. A saved materials list can be ready while affection is still short. [Instructions in Chinese](docs/BOND_GUIDE.md) · [In-game checks](art/validation/0.54/README.md)
+
 ## 0.53.0 · Spring dining
 
 After simmering a cod or salmon in your spring, eat the same cooked kind within five minutes. Finish honey tea or cordial within two minutes for one minute of Fire Resistance or Dolphin’s Grace. Try both drinks with both fish. For two optional memories, keep your own seated cat within four blocks and hold a Cherry Blossom Lantern off hand by the original pool at night. Both the last bite and last sip count.
