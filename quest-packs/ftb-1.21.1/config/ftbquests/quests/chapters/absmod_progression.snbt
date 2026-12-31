@@ -7170,6 +7170,144 @@
       ],
       "rewards": [],
       "optional": true
+    },
+    {
+      "id": "56D0715C110000F1",
+      "x": -18,
+      "y": 56,
+      "icon": {
+        "id": "minecraft:cooked_cod",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000F1",
+          "type": "advancement",
+          "advancement": "absmod:progression/spring_supper/meal",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:cooked_cod",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000F2",
+      "x": -16,
+      "y": 56,
+      "icon": {
+        "id": "absmod:blossom_tea",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000F2",
+          "type": "advancement",
+          "advancement": "absmod:progression/spring_supper/tea",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:blossom_tea",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000F3",
+      "x": -14,
+      "y": 56,
+      "icon": {
+        "id": "absmod:dew_cherry_cordial",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000F3",
+          "type": "advancement",
+          "advancement": "absmod:progression/spring_supper/cordial",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:dew_cherry_cordial",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000F4",
+      "x": -12,
+      "y": 56,
+      "icon": {
+        "id": "absmod:cherry_blossom_lantern",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000F4",
+          "type": "advancement",
+          "advancement": "absmod:progression/spring_supper/lantern",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:cherry_blossom_lantern",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000F5",
+      "x": -10,
+      "y": 56,
+      "icon": {
+        "id": "minecraft:cat_spawn_egg",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000F5",
+          "type": "advancement",
+          "advancement": "absmod:progression/spring_supper/cat",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:cat_spawn_egg",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000F6",
+      "x": -8,
+      "y": 56,
+      "icon": {
+        "id": "minecraft:bowl",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000F6",
+          "type": "advancement",
+          "advancement": "absmod:progression/spring_supper/menu",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:bowl",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
     }
   ]
 }

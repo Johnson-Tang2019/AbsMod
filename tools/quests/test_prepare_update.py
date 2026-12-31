@@ -32,7 +32,7 @@ class QuestUpdateTest(unittest.TestCase):
         updated, changed = plan(previous)
         self.assertEqual(changed, {})
         self.assertEqual(updated["quests"][:191], old_rows)
-        self.assertEqual(len(updated["quests"]), 359)
+        self.assertEqual(len(updated["quests"]), 365)
         self.assertEqual(sum(len(q.get("dependencies", [])) for q in old_rows), 157)
         self.assertTrue(all(row["optional"] and row["tasks"][0]["advancement"].startswith(
             "absmod:progression/tempering/") for row in updated["quests"][191:199]))
@@ -231,6 +231,21 @@ class QuestUpdateTest(unittest.TestCase):
             task, = row["tasks"]
             self.assertEqual(task["id"], f"56D0715C220000{i:02X}")
             self.assertEqual(task["advancement"], "absmod:progression/homecoming/" + key)
+        self.assertEqual(plan(updated), (updated, {}))
+
+    def test_spring_supper_appends_only_optional_personal_advancements(self):
+        previous = deepcopy(self.main)
+        previous["quests"] = previous["quests"][:359]
+        updated, aliases = plan(previous)
+        self.assertEqual(aliases, {})
+        self.assertEqual(updated["quests"][:359], previous["quests"])
+        names = ("meal", "tea", "cordial", "lantern", "cat", "menu")
+        for suffix, (row, name) in enumerate(zip(updated["quests"][359:365], names, strict=True), 0xF1):
+            self.assertEqual(row["id"], f"56D0715C110000{suffix:02X}")
+            self.assertTrue(row["optional"] and not row.get("dependencies") and not row["rewards"])
+            task, = row["tasks"]
+            self.assertEqual(task["id"], f"56D0715C220000{suffix:02X}")
+            self.assertEqual(task["advancement"], "absmod:progression/spring_supper/" + name)
         self.assertEqual(plan(updated), (updated, {}))
 
     def test_spring_fishing_appends_only_optional_personal_advancements(self):

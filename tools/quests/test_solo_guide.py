@@ -3,7 +3,7 @@
 import json
 import unittest
 
-from tools.quests.solo_guide import ROOT, RELEASE, collect, objective
+from tools.quests.solo_guide import ROOT, RELEASE, collect, objective, supper_menu
 
 
 class SoloGuideTests(unittest.TestCase):
@@ -11,6 +11,7 @@ class SoloGuideTests(unittest.TestCase):
     def setUpClass(cls):
         jar = ROOT / "1.21.1NeoForge/build/libs" / json.loads(RELEASE.read_bytes())["file"]
         data, _ = collect(jar)
+        cls.data = data
         cls.quests = {row["id"][1:]: row for row in data["quests"]}
 
     def test_entry(self):
@@ -20,8 +21,8 @@ class SoloGuideTests(unittest.TestCase):
         self.assertIn("raw cod", text[1])
 
     def test_quest_objectives_and_levels(self):
-        self.assertEqual(390, len(self.quests))
-        self.assertEqual(394, sum(len(q["targets"]) for q in self.quests.values()))
+        self.assertEqual(396, len(self.quests))
+        self.assertEqual(400, sum(len(q["targets"]) for q in self.quests.values()))
         self.assertEqual(20, sum(bool(q["levels"]) for q in self.quests.values()))
         self.assertEqual(1, sum(q["chooseOne"] for q in self.quests.values()))
         self.assertTrue(self.quests["3E60000000000000"]["chooseOne"])
@@ -40,7 +41,7 @@ class SoloGuideTests(unittest.TestCase):
     def test_homecoming(self):
         expected = "sample victory picnic deep wish encore".split()
         recent = [q for q in self.quests.values() if q.get("guide") and int(q["guide"][1:]) >= 173]
-        self.assertEqual(78, len(recent))
+        self.assertEqual(84, len(recent))
         for offset, name in enumerate(expected):
             row = self.quests[f"56D0715C110000{0xC9 + offset:02X}"]
             self.assertEqual("p" + str(227 + offset), row["guide"])
@@ -63,6 +64,34 @@ class SoloGuideTests(unittest.TestCase):
             self.assertEqual([], row["deps"])
             self.assertEqual(0, row["levels"])
             self.assertEqual(["absmod:progression/spring_fishing/" + name], [key for _, key in row["targets"]])
+
+    def test_supper_pages_and_quests_link_both_ways_without_gates_or_rewards(self):
+        self.assertEqual(256, len(self.data["pages"]))
+        self.assertEqual(["p245", "p251", "p256"], self.data["stops"][-3:])
+        for offset, name in enumerate("meal tea cordial lantern cat menu".split()):
+            row = self.quests[f"56D0715C110000{0xF1 + offset:02X}"]
+            page = self.data["pages"][250 + offset]
+            self.assertEqual("p" + str(251 + offset), row["guide"])
+            self.assertEqual(row["guide"], page["id"])
+            self.assertEqual([row["id"]], page["links"])
+            self.assertEqual([], row["deps"])
+            self.assertEqual(0, row["levels"])
+            self.assertEqual(["absmod:progression/spring_supper/" + name], [key for _, key in row["targets"]])
+
+    def test_supper_materials_are_for_one_bottle_and_pair_with_each_fish(self):
+        tea, cordial = self.data["supper"]
+        self.assertEqual({"香樱花": 1, "蜂蜜瓶": 1, "玻璃瓶": 1}, {k[0]: n for k, n in tea["materials"]})
+        self.assertEqual({"Dew Cherries": 2, "Sugar": 1, "Glass Bottle": 1}, {k[1]: n for k, n in cordial["materials"]})
+        self.assertIn("Fire Resistance", tea["effect"][1])
+        self.assertIn("海豚的恩惠", cordial["effect"][0])
+        self.assertEqual([["鳕鱼配蜜茶", "Cod with honey tea"], ["鲑鱼配蜜茶", "Salmon with honey tea"]], tea["pairs"])
+        self.assertEqual([["鳕鱼配果饮", "Cod with cordial"], ["鲑鱼配果饮", "Salmon with cordial"]], cordial["pairs"])
+
+    def test_menu_rejects_a_single_choice_between_four_pairings(self):
+        pairs = ["cod_tea", "cod_cordial", "salmon_tea", "salmon_cordial"]
+        menu = {"criteria": dict.fromkeys(pairs), "requirements": [pairs]}
+        with self.assertRaisesRegex(ValueError, "four separate supper pairings"):
+            supper_menu(None, {"absmod:progression/spring_supper/menu": menu}, [])
 
     def test_tray_routes_link_to_the_right_instructions(self):
         names = ("seed", "chime", "harvest", "tint", "blossom", "harmony")

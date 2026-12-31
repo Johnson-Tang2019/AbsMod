@@ -2,6 +2,7 @@
 
 from argparse import ArgumentParser
 from base64 import b64encode
+from collections import Counter
 from graphlib import TopologicalSorter
 from hashlib import sha256
 import json
@@ -17,12 +18,16 @@ from quests.prepare_update import MAIN, QUESTS, check, read_table
 
 
 LANGS = ("zh_cn", "en_us")
-STOPS = (1, 2, 63, 64, 89, 10, 107, 129, 167, 173, 179, 197, 203, 185, 191, 209, 215, 221, 147, 148, 227, 239, 233)
+STOPS = (1, 2, 63, 64, 89, 10, 107, 129, 167, 173, 179, 197, 203, 185, 191, 209, 215, 221,
+         147, 148, 227, 239, 233, 245, 251, 256)
 RELEASE = ROOT / "docs" / "RELEASE_1211.json"
 
 
 # Preserve the existing external registry keys while giving the quest targets readable labels.
 LABELS = {
+    "minecraft:glass_bottle": ("玻璃瓶", "Glass Bottle"),
+    "minecraft:honey_bottle": ("蜂蜜瓶", "Honey Bottle"),
+    "minecraft:sugar": ("糖", "Sugar"),
     "minecraft:experience_bottle": ("附魔之瓶", "Bottle o' Enchanting"),
     "minecraft:firework_rocket": ("烟花火箭", "Firework Rocket"),
     "minecraft:zombie": ("僵尸", "Zombie"),
@@ -94,6 +99,31 @@ def objective(task, advancements, languages):
     return [f"{verb} {label} × {number}" for verb, label in zip(verbs, LABELS[key])], key
 
 
+def supper_menu(archive, advancements, languages):
+    """Read the per-bottle shopping list and the four independent menu entries from the release."""
+    def translated(key):
+        return [lang[key] for lang in languages]
+
+    def item_name(key):
+        return translated("item." + key.replace(":", ".")) if key.startswith("absmod:") else LABELS[key]
+
+    menu = advancements["absmod:progression/spring_supper/menu"]
+    pairs = {fish + "_" + drink for fish in ("cod", "salmon") for drink in ("tea", "cordial")}
+    check(set(menu["criteria"]) == pairs and
+          sorted(menu["requirements"]) == [[pair] for pair in sorted(pairs)], "Expected four separate supper pairings")
+    drinks = []
+    for drink, item, benefit in (("tea", "blossom_tea", "fire"), ("cordial", "dew_cherry_cordial", "swim")):
+        recipe = json.loads(archive.read(f"data/absmod/recipe/{item}.json"))
+        result = recipe["result"]
+        check(recipe["type"] == "minecraft:crafting_shapeless" and result["id"] == "absmod:" + item and
+              result.get("count", 1) == 1, "Expected a single shapeless drink " + item)
+        counts = Counter(part["item"] for part in recipe["ingredients"])
+        drinks.append(dict(name=item_name(result["id"]), effect=translated("supper.absmod.ui." + benefit),
+                           materials=[(item_name(key), n) for key, n in counts.items()],
+                           pairs=[translated(f"supper.absmod.ui.{fish}_{drink}") for fish in ("cod", "salmon")]))
+    return drinks
+
+
 def collect(jar):
     release = json.loads(RELEASE.read_bytes())
     check(sha256(jar.read_bytes()).hexdigest() == release["sha256"], "The selected JAR differs from RELEASE_1211")
@@ -103,8 +133,9 @@ def collect(jar):
         prefix = "data/absmod/advancement/"
         advancements = {"absmod:" + path[len(prefix):-5]: json.loads(archive.read(path))
                         for path in archive.namelist() if path.startswith(prefix) and path.endswith(".json")}
+        supper = supper_menu(archive, advancements, languages)
     pages = []
-    for page in range(1, 251):
+    for page in range(1, 257):
         titles, paragraphs = [], []
         for lang in languages:
             title, *body = lang[f"guide.absmod.page.{page}"].splitlines()
@@ -152,13 +183,13 @@ def collect(jar):
         for dep in record["deps"]:
             records[dep]["following"].append(record["id"])
     graph = {uid: row["deps"] for uid, row in records.items()}
-    check(len(list(TopologicalSorter(graph).static_order())) == len(records) == 390, "Unexpected quest count")
+    check(len(list(TopologicalSorter(graph).static_order())) == len(records) == 396, "Unexpected quest count")
     check(sum(len(links) for links in graph.values()) == 218, "Unexpected dependency count")
-    check(sum(len(page["links"]) for page in pages) == len(assignments) == 144, "Missing personal stamp")
+    check(sum(len(page["links"]) for page in pages) == len(assignments) == 150, "Missing personal stamp")
     check(sum(row["chapter"] == 0 for row in records.values()) == release["main_quests"], "Wrong main chapter")
-    check(sum(len(row["targets"]) for row in records.values()) == 394, "Missing objectives")
+    check(sum(len(row["targets"]) for row in records.values()) == 400, "Missing objectives")
     return dict(version=release["version"], hash=release["sha256"], chapters=chapters, pages=pages,
-                stops=["p" + str(n) for n in STOPS], quests=list(records.values())), emblem
+                stops=["p" + str(n) for n in STOPS], quests=list(records.values()), supper=supper), emblem
 
 
 def render(jar):
@@ -187,7 +218,7 @@ def main():
         with target.open("xb") as stream:
             stream.write(expected)
     check(expected == target.read_bytes(), "Offline guide is out of date")
-    print("SOLO_GUIDE_OK", target, "languages=2 pages=250 quests=390 targets=394 edges=218 links=144",
+    print("SOLO_GUIDE_OK", target, "languages=2 pages=256 quests=396 targets=400 edges=218 links=150",
           sha256(expected).hexdigest())
 
 

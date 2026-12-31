@@ -57,6 +57,10 @@ h3{font-size:15px;margin:25px 0 9px;color:var(--teal)}
 .meta{font-weight:600;color:var(--berry);overflow-wrap:anywhere}
 .links a{display:inline-block;background:#edf5f1;color:#245854;padding:7px 12px;margin:0 7px 7px 0;font-size:14px}
 .links a:hover{background:#dcebe4}
+.menu{width:100%;border-collapse:collapse;font-size:14px;overflow-wrap:anywhere}
+.menu th,.menu td{padding:9px 7px;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}
+.menu th{background:var(--pink);color:#732041}
+.menu small{display:block;color:var(--teal);line-height:1.5;margin-top:4px}
 .actions{margin-top:24px;border-top:1px solid var(--rule);padding-top:16px;flex-wrap:wrap;justify-content:space-between}
 .actions a{padding:6px 10px;font-size:14px;max-width:100%;overflow-wrap:anywhere}
 .hint{margin-top:12px}
@@ -115,7 +119,9 @@ function persist(){
 const say=(zh,en)=>lang?en:zh;
 const title=row=>row.title[lang];
 const plain=value=>value.normalize("NFKC").toLowerCase().replace(/\s+/g,"");
-const index=new Map(entries.map(row=>[row.id,plain([row.id,...row.title,...row.body.flat(),...(row.targets||[]).flat(2)].join(" "))]));
+const hasMenu=row=>(row.guide||row.id)==="p256";
+const menuWords=data.supper.flatMap(drink=>[drink.name,drink.effect,drink.materials,drink.pairs]).flat(Infinity).join(" ");
+const index=new Map(entries.map(row=>[row.id,plain([row.id,...row.title,...row.body.flat(),...(row.targets||[]).flat(2),hasMenu(row)?menuWords:""].join(" "))]));
 function element(type,text){
  const node=document.createElement(type);
  if(text!==undefined) node.textContent=text;
@@ -150,6 +156,7 @@ function header(){
  [say("授粉与尝鲜","Orchard tasting"),"orchard"],
  [say("下界淬响","Nether Echoes"),"nether_echoes"],
  [say("樱泉垂钓","Spring Fishing"),"spring_fishing"],
+ [say("樱泉小席","Spring dining"),"spring_supper"],
  [say("叩石听晶","Geode Sounding"),"sounding"],
  [say("樱泉晶盘","Spring Tray"),"spring_tray"],
  [say("手册野外目标 · "+recent+" 项","Field objectives · "+recent+" quests"),"new"],
@@ -177,6 +184,7 @@ function selection(){
   if(scope==="orchard")return q.targets.some(([,key])=>key.startsWith("absmod:progression/orchard/"));
   if(scope==="nether_echoes")return q.targets.some(([,key])=>key.startsWith("absmod:progression/nether_echoes/"));
   if(scope==="spring_fishing")return q.targets.some(([,key])=>key.startsWith("absmod:progression/spring_fishing/"));
+  if(scope==="spring_supper")return q.targets.some(([,key])=>key.startsWith("absmod:progression/spring_supper/"));
   if(scope==="sounding")return q.targets.some(([,key])=>key.startsWith("absmod:progression/sounding/"));
   if(scope==="spring_tray")return q.targets.some(([,key])=>key.startsWith("absmod:progression/spring_tray/"));
   if(scope==="duel")return q.targets.some(([,key])=>key.startsWith("absmod:progression/duel/"));
@@ -185,6 +193,25 @@ function selection(){
  });
  if(tab===2)return data.pages;
  return Array.from(bookmarks,id=>book.get(id));
+}
+function supperTable(dest){
+ const table=element("table");
+ table.className="menu";
+ const heading=element("tr");
+ for(const text of [say("餐后饮品","After the fish"),say("每瓶材料","For one bottle"),say("食单搭配","Pairings")]){
+  const th=element("th",text);th.scope="col";heading.append(th);
+ }
+ table.append(heading);
+ for(const drink of data.supper){
+  const row=element("tr"),name=element("td"),materials=element("td"),pairs=element("td");
+  name.append(element("strong",drink.name[lang]),element("small",drink.effect[lang]));
+  for(const [label,count] of drink.materials)materials.append(element("div",label[lang]+" × "+count));
+  for(const pair of drink.pairs)pairs.append(element("div",pair[lang]));
+  row.append(name,materials,pairs);table.append(row);
+ }
+ dest.append(element("h3",say("四味食单 · 工作台无序合成","Four pairings · Shapeless crafting")),table,
+  element("p",say("两种饮品各备两瓶。两颗露樱桃分两格放。每席只配一瓶，吃完鱼后两分钟内喝完。","Prepare two bottles of each drink. Put the cherries in separate slots. Finish one bottle within two minutes of eating the fish.")),
+  element("p",say("提灯和猫可选。食单可跨日收集，FTB 队伍勾选不补个人记录。","The lantern and cat are optional. Your menu carries over to the next day and is separate from team quest marks.")));
 }
 function relations(row){
  const dest=$("related");dest.replaceChildren();
@@ -197,6 +224,12 @@ function relations(row){
    div.append(link(id,(target.page?"#"+target.page+" · ":"")+title(target)));
   }
   dest.append(div);
+ }
+ const page=row.guide||row.id;
+ if(hasMenu(row))supperTable(dest);
+ const supperPages=["p249","p251","p252","p253","p254","p255","p256"];
+ if(supperPages.includes(page)){
+  group(say("从池边到食单","From pond to plate"),supperPages.filter(id=>id!==page));
  }
  if(row.page)group(say("对应 FTB 任务","Matching FTB quests"),row.links);
  else{
@@ -251,10 +284,10 @@ function render(first=false,reveal=false){
  }
  // The in-game quest window wraps Chinese instructions much earlier than the browser.
  const lines=row.body[lang];
- const joined=row.id==="q0D575533E7E4BE32"||row.targets?.some(([,id])=>/^absmod:progression\/(duel|orchard|nether_echoes|spring_tray|sounding|spring_fishing)\//.test(id));
+ const joined=row.id==="q0D575533E7E4BE32"||row.targets?.some(([,id])=>/^absmod:progression\/(duel|orchard|nether_echoes|spring_tray|sounding|spring_fishing|spring_supper)\//.test(id));
  const continuous=lang===0&&(joined||row.targets?.some(([,id])=>id.startsWith("absmod:progression/homecoming/")));
  const paragraphs=continuous?lines.join("").split(/(?<=[。！？])/u).filter(Boolean):
-   joined?lines.join(" ").split(/(?<=[.!?]) +/u):lines;
+   joined?lines.join(" ").split(/(?<=[.!?])(?<!\bp\.) +/u):lines;
  for(const text of paragraphs)$("copy").append(element("p",text));
  relations(row);
  if(position>0)$("actions").append(link(results[position-1].id,say("‹ 上一条","‹ Previous")));

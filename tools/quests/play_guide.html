@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ab's Mod · 归营纪行 · 单人路线</title>
+<title>Ab's Mod · 樱泉小席 · 单人路线</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#fcf6f5;color:#382533;font:16px/1.75 'Microsoft YaHei',sans-serif}
@@ -61,34 +61,45 @@ article dl{display:grid;grid-template-columns:max-content 1fr;gap:3px 12px;align
 article dt{font-size:14px;color:#24605e}
 article dd{margin:0;font-weight:bold;color:#68283f}
 article p{text-wrap:pretty}
-#arena{border-left:4px solid #b45377;background:#ffe9ed;padding:15px 20px;margin:0 0 20px;border-radius:0 15px 15px 0}
-#arena a{color:#8b2f55;text-decoration:underline}
+#arena,#supper{border-left:4px solid #b45377;background:#ffe9ed;padding:15px 20px;margin:0 0 20px;border-radius:0 15px 15px 0}
+#arena a,#supper a{color:#8b2f55;text-decoration:underline}
 #results{font-size:15px;color:#7f4055;margin-bottom:15px}
 </style>
 </head>
 <body>
 <main><header><strong>Ab's Mod　/　@@VERSION@@　·　1.21.1 NeoForge</strong>
 <div class="links"><a class="planner" href="Harvest.html">晶盘收成计算器 ↗</a><a href="@@SOLO@@">查阅双语手册 ↗</a></div></header>
-<section class="feature"><div class="word"><small>本次更新　/　樱泉垂钓</small>
-<h1>一尾送给剑灵，<br>一尾留作晚餐。</h1>
-<p>提灯放副手，在樱泉边等浮漂下沉。先给自己的剑灵留一条生鳕鱼，再拿碗煨一条鲑鱼。刚起步的旅人，也能从一簇紫晶和两只晶盘走到二阶。</p>
-<a class="go" href="@@SOLO@@#p245">去池边抛竿　↗</a><a class="sub" href="@@SOLO@@#p239">从寻找晶洞开始　↗</a></div>
-<a class="still" href="media/0.52/angling/zh-01-warm.png"><img src="media/0.52/angling/zh-01-warm.png" alt="主手持竿，副手提灯，樱泉落漂提示已出现"></a></section>
+<section class="feature"><div class="word"><small>本次更新　/　樱泉小席</small>
+<h1>今夜在泉边煨鱼，<br>给猫也留个座。</h1>
+<p>趁热吃完刚煨好的鱼，再喝一瓶蜜茶或果饮。带上提灯和自家的猫，喝下最后一口时听听身旁的呼噜声。两种鱼各搭两种饮品，分几天尝也能集齐四味。</p>
+<a class="go" href="@@SOLO@@#p256">查食单和材料　↗</a><a class="sub" href="@@SOLO@@#p245">从池边抛竿开始　↗</a></div>
+<a class="still" href="media/0.53/supper/zh-cat.png"><img src="media/0.53/supper/zh-cat.png" alt="樱泉小席的猫来作伴纪念"></a></section>
 <h2>挑选一段今天想走的路</h2>
 <p>点击实拍打开离线手册。在游戏里，副手留空，站立对空使用观察手册。按 Ctrl+F 搜页码，按 Ctrl+K 看自己的按键。</p>
-<nav aria-label="按主题筛选"><button aria-pressed="true">全部</button><button>樱泉垂钓</button><button>空包开荒</button><button>归营</button><button>起步</button><button>叩石听晶</button><button>矿脉</button><button>交锋</button><button>主世界四守</button><button>旅途</button><button>开营路线</button><button>独战技</button><button>果园</button><button>下界淬响</button><button>樱泉晶盘</button></nav>
-<div id="results" aria-live="polite">全部 · 72 张路线卡</div>
+<nav aria-label="按主题筛选"><button aria-pressed="true">全部</button><button>樱泉小席</button><button>樱泉垂钓</button><button>空包开荒</button><button>归营</button><button>起步</button><button>叩石听晶</button><button>矿脉</button><button>交锋</button><button>主世界四守</button><button>旅途</button><button>开营路线</button><button>独战技</button><button>果园</button><button>下界淬响</button><button>樱泉晶盘</button></nav>
+<div id="results" aria-live="polite">全部 · 78 张路线卡</div>
+<aside id="supper" hidden>
+<strong>四席备料</strong>
+<p>在主世界生存模式<a href="@@SOLO@@#p73">搭好樱泉</a>，带钓鱼竿、一只碗、两瓶蜜茶和两瓶果饮。鳕鱼和鲑鱼各钓两次，每钓一条先<a href="@@SOLO@@#p249">回原池煨熟</a>，吃完再喝。想先做喵刀就多留一条生鳕鱼。</p>
+<p>每席只配一种饮品。松手后可在剩余时间内重试。新菜替换旧菜，退出、死亡、换维度或模式后需重煨。已尝过的搭配会保留。灯和猫是额外纪念，可以分开完成。<a href="@@SOLO@@#p256">查看每瓶材料和四种搭配 ↗</a></p>
+</aside>
 <aside id="arena" hidden>
 <strong>主世界四守共用的召唤步骤</strong>
 <p>在非和平的生存模式铺实心 3×3 平地，按下方卡片放好阵心，整个阵上方留空四格。站在阵外，主手拿樱晶，副手拿对应祭品，潜行右键中心方块顶面。</p>
 <p>亲自召唤，留在 32 格内，五分钟内独胜。打独战技时动作完成前别换手、别切槽。若还想完成归营，先采样，再用原件收尾获得战意。守卫半血觉醒期间免伤。灵鹿需等到夜间。<a href="@@SOLO@@#p150">查看四守速查页 ↗</a></p>
 </aside>
 <div id="list">
+<article data-tag="樱泉小席"><a href="@@SOLO@@#q56D0715C110000F1"><img loading="lazy" alt="煨鱼后趁热开席" src="media/0.53/supper/zh-meal.png"><div><small>樱泉小席　 / 　FTB F1</small><h3>给晚餐留一点胃口 ↗</h3><p>先让饥饿值降一点。按第 249 页亲手煨鳕鱼或鲑鱼，出锅后五分钟内按住使用键吃完同种熟鱼。接下来有两分钟选饮品并喝完。</p></div></a></article>
+<article data-tag="樱泉小席"><a href="@@SOLO@@#q56D0715C110000F2"><img loading="lazy" alt="樱花蜜茶和抗火效果" src="media/0.53/supper/zh-tea.png"><div><small>樱泉小席　 / 　FTB F2</small><h3>下矿前喝一瓶蜜茶 ↗</h3><p>工作台上放香樱花、蜂蜜瓶和玻璃瓶各一，位置不限。吃完鱼后两分钟内喝完樱花蜜茶，获得一分钟抗火。先喝不算搭配。</p></div></a></article>
+<article data-tag="樱泉小席"><a href="@@SOLO@@#q56D0715C110000F3"><img loading="lazy" alt="露樱桃果饮和海豚的恩惠" src="media/0.53/supper/zh-cordial.png"><div><small>樱泉小席　 / 　FTB F3</small><h3>配一杯果饮再下水 ↗</h3><p>两颗露樱桃分放两格，加糖和玻璃瓶各一。吃完鱼后两分钟内喝完果饮，获得一分钟海豚的恩惠。两种配餐都保留更强或更久的效果。</p></div></a></article>
+<article data-tag="樱泉小席"><a href="@@SOLO@@#q56D0715C110000F4"><img loading="lazy" alt="提灯在副手的泉边夜餐" src="media/0.53/supper/zh-lantern.png"><div><small>樱泉小席　 / 　FTB F4</small><h3>在同一晚吃完喝完 ↗</h3><p>主世界第 13000 至 22999 刻。最后一口鱼和最后一口饮品都要在原池热水中心六格内，副手持樱花提灯。看完食单记得换回灯，饰品槽不算。</p></div></a></article>
+<article data-tag="樱泉小席"><a href="@@SOLO@@#q56D0715C110000F5"><img loading="lazy" alt="自家猫陪伴用餐" src="media/0.53/supper/zh-cat.png"><div><small>樱泉小席　 / 　FTB F5</small><h3>听听身旁的呼噜声 ↗</h3><p>右键让自家驯服猫在四格内坐好。吃完时，坐着的猫里离你最近的那只会成为座上客。喝完时它也要坐在四格内。不用多备鱼，白天也行。</p></div></a></article>
+<article data-tag="樱泉小席"><a href="@@SOLO@@#q56D0715C110000F6"><img loading="lazy" alt="个人四味食单" src="media/0.53/supper/zh-menu.png"><div><small>樱泉小席　 / 　FTB F6</small><h3>把四种滋味记进食单 ↗</h3><p>鳕鱼配蜜茶、鳕鱼配果饮、鲑鱼配蜜茶、鲑鱼配果饮各尝一次。每次重钓重煨。主手拿观察手册，副手拿碗，站立对空右键查个人记录。队友的勾选不代填。</p></div></a></article>
 <article data-tag="樱泉垂钓"><a href="@@SOLO@@#q56D0715C110000EB"><img loading="lazy" alt="浮漂先在水里停一秒" src="media/0.52/angling/zh-01-warm.png"><div><small>樱泉垂钓　 / 　FTB EB</small><h3>浮漂先在水里停一秒 ↗</h3><p>按第 73 页搭一眼樱泉。站到岸边最后一格，低头朝池里抛竿。听见第一声就等水花，别急着收线。</p></div></a></article>
-<article data-tag="樱泉垂钓"><a href="@@SOLO@@#q56D0715C110000EC"><img loading="lazy" alt="水花靠近再收线" src="media/0.52/angling/zh-catch-1.png"><div><small>樱泉垂钓　 / 　FTB EC</small><h3>水花靠近再收线 ↗</h3><p>浮漂往下沉时，再按一次使用键。低飞的鱼可能还在水里，靠近池沿捡起来。第一条生鳕鱼也能做喵刀。</p></div></a></article>
+<article data-tag="樱泉垂钓"><a href="@@SOLO@@#q56D0715C110000EC"><img loading="lazy" alt="水花靠近再收线" src="media/0.52/angling/zh-catch-1.png"><div><small>樱泉垂钓　 / 　FTB EC</small><h3>水花靠近再收线 ↗</h3><p>小池对岸的朋友先退开四格，免得先捡走鱼。浮漂下沉时再按一次使用键。鱼掉回水里就走近池沿捡，第一条生鳕鱼可以留给喵刀。</p></div></a></article>
 <article data-tag="樱泉垂钓"><a href="@@SOLO@@#q56D0715C110000ED"><img loading="lazy" alt="把灯拿在手上" src="media/0.52/angling/zh-catch-3.png"><div><small>樱泉垂钓　 / 　FTB ED</small><h3>把灯拿在手上 ↗</h3><p>樱花提灯放副手，主手继续持竿。夜里 13000 至 22999 刻收竿钓到一尾，灯下渔获就会亮起。</p></div></a></article>
 <article data-tag="樱泉垂钓"><a href="@@SOLO@@#q56D0715C110000EE"><img loading="lazy" alt="五分钟里遇见两种鱼" src="media/0.52/angling/zh-catch-2.png"><div><small>樱泉垂钓　 / 　FTB EE</small><h3>五分钟里遇见两种鱼 ↗</h3><p>在同一块泉石供热的水域接着钓。重复的鱼不续时，换一种就能得到 90 秒水下呼吸。</p></div></a></article>
-<article data-tag="樱泉垂钓"><a href="@@SOLO@@#q56D0715C110000EF"><img loading="lazy" alt="三秒后起锅" src="media/0.52/angling/zh-05-steam.png"><div><small>樱泉垂钓　 / 　FTB EF</small><h3>三秒后起锅 ↗</h3><p>钓到生鳕鱼或生鲑鱼后，主手拿碗，副手留一条同种生鱼。潜行点击原泉石顶面，等铃声再点。中断也能留住鱼。</p></div></a></article>
+<article data-tag="樱泉垂钓"><a href="@@SOLO@@#q56D0715C110000EF"><img loading="lazy" alt="三秒后起锅" src="media/0.52/angling/zh-05-steam.png"><div><small>樱泉垂钓　 / 　FTB EF</small><h3>三秒后起锅 ↗</h3><p>钓到鳕鱼或鲑鱼后五分钟内，主手拿碗，副手只放一条同种普通生鱼。潜行右键水下原樱泉石顶面。等满三秒，在十五秒前再潜行右键同处。</p></div></a></article>
 <article data-tag="樱泉垂钓"><a href="@@SOLO@@#q56D0715C110000F0"><img loading="lazy" alt="今天这条鱼送给你" src="media/0.52/angling/zh-02-gift.png"><div><small>樱泉垂钓　 / 　FTB F0</small><h3>今天这条鱼送给你 ↗</h3><p>亲手钓到生鳕鱼后五分钟内，持刀潜行右键，站起后主手拿鱼右键剑灵。赠鱼和煨鳕鱼共用这次机会。</p></div></a></article>
 <article data-tag="空包开荒"><a href="@@SOLO@@#p243"><img loading="lazy" alt="留住开花的紫晶" src="media/0.52/campaign/06-geode.png"><div><small>空包开荒　 / 　第 1 步</small><h3>留住开花的紫晶 ↗</h3><p>铁镐挖成熟簇，保留下方的紫水晶母岩。四片都留在主包，接着找铜、金、钻石和方解石。</p></div></a></article>
 <article data-tag="空包开荒"><a href="@@SOLO@@#p233"><img loading="lazy" alt="先把家安在泉边" src="media/0.52/campaign/29-two-trays.png"><div><small>空包开荒　 / 　第 2 步</small><h3>先把家安在泉边 ↗</h3><p>预留 13 个铜锭。两盘用 4 个，刷子用 1 个，余下 8 个升阶。樱泉石上放静水，水面旁各摆一盘。</p></div></a></article>
@@ -160,13 +171,14 @@ article p{text-wrap:pretty}
 <h2>回看早期战斗录像</h2>
 <section><figure><video controls muted playsinline preload="metadata" poster="media/0.41/new-2.png" src="media/0.41/blade-motion.mp4"></video><figcaption>五式挥刀慢放　·　0.41 实机</figcaption></figure>
 <figure><video controls muted playsinline preload="metadata" poster="media/0.43/clear-right-1-000.png" src="media/0.43/blade-duo.mp4"></video><figcaption>同一场交锋的两个视角　·　0.43 本地双客户端</figcaption></figure></section>
-<footer>截图来自 0.31–0.52 的隔离测试世界。空包开荒在 0.51 和平模式完成，脚本缩短了赶路和拾取。樱泉垂钓在 0.52 生存模式的预设小池实测。部分场景预置装备、材料并辅助站位，用时仅供核对计时。两段无声录像标有原实测版本。请保留文件间的相对位置，压缩包需先完整解压。</footer>
+<footer>截图来自 0.31–0.53 的隔离测试世界。空包开荒在 0.51 和平模式完成，脚本缩短了赶路和拾取。樱泉垂钓来自 0.52 生存模式的预设小池，樱泉小席来自 0.53。部分场景预置装备、材料并辅助站位，用时仅供核对计时。两段无声录像标有原实测版本。请保留文件间的相对位置，压缩包需先完整解压。</footer>
 </main>
 <script>
 const filters = Array.from(document.querySelectorAll("nav button"));
 const cards = Array.from(document.querySelectorAll("article"));
 function select(button) {
   const category = button.textContent;
+  document.getElementById("supper").hidden = category !== "樱泉小席";
   document.getElementById("arena").hidden = category !== "主世界四守" && category !== "独战技";
   for (const item of filters) item.setAttribute("aria-pressed", String(item === button));
   for (const card of cards) card.hidden = button !== filters[0] && card.dataset.tag !== category;
