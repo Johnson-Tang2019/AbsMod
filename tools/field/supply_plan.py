@@ -52,18 +52,23 @@ VIEWS = {
 MENUS = {"S": "SupplyPlanScreen", "T": "TemperingScreen", "C": "CommissionScreen"}
 
 
-def profile(base, jar):
+def profile(base, jar, *, saved_list=True):
+    """Check the selected planning feature. Version 0.19 predates saved shopping lists."""
     manifest = read_table(base / "profile.json")
-    check(manifest == {p.name: run.digest(p) for p in (base / "mods").glob("*.jar")}
-          and (not jar or manifest.get(jar.name) == run.digest(jar)), "Different test profile")
+    check(manifest == {p.name: run.digest(p) for p in (base / "mods").glob("*.jar")}, "Different test profile")
     chapter = read_table(base / "config/ftbquests/quests/chapters/absmod_progression.snbt")
     quest, = (q for q in chapter["quests"] if q["id"] == QUEST)
     task, = quest["tasks"]
     check(task["id"] == TASK and task["advancement"] == GOAL, "Wrong planning quest")
     packaged, = (base / "mods").glob("absmod-neoforge-*.jar")
+    check(not jar or manifest[packaged.name] == run.digest(jar), "Different Ab's Mod release")
     with ZipFile(packaged) as archive:
         for lang in ("zh_cn", "en_us"):
             data = json.loads(archive.read(f"assets/absmod/lang/{lang}.json"))
+            for key in ("open", "step", "sum", "counts", "source.amethyst_shard", "source.echo_shard"):
+                check(data.get("mastery.absmod.plan." + key), f"Missing {lang} plan.{key}")
+            if not saved_list:
+                continue
             for key in ("hud.missing", "hud.ready", "hud.title", "hud.tag", "filter", "clear", "keep", "kept"):
                 check(data.get("supply.absmod." + key), f"Missing {lang} {key}")
 
@@ -119,7 +124,7 @@ def audit(phase, lines):
     return owner
 
 
-def frames(base, phase, lines):
+def frames(base, phase, lines, *, compact=False):
     pictures = {}
     for name in FRAMES[phase]:
         pic = base / "screenshots" / f"{name}.png"
@@ -128,6 +133,9 @@ def frames(base, phase, lines):
         check(header.startswith(b"\x89PNG\r\n\x1a\n") and pic.stat().st_size > 5000
               and int.from_bytes(header[16:20], "big") >= 960 and int.from_bytes(header[20:24], "big") >= 720,
               f"Truncated frame {name}")
+        if compact:
+            check(int.from_bytes(header[16:20], "big") == 960 and int.from_bytes(header[20:24], "big") == 720,
+                  f"Expected a compact frame {name}")
         pictures[name] = run.digest(pic)
     rows = [s for s in lines if s.startswith("SUP_LIST_PIXELS ")]
     for name, row in zip(HUD[phase], rows, strict=True):
@@ -165,16 +173,25 @@ def saved(folder, owner, first):
     return scores.name, team["completed"][QUEST], flags[GOAL]
 
 
-def verify(session, jar):
+def verify(session, jar, *, locale=None, compact=False):
     check(re.fullmatch(r"\d{13}", session), "Expected a numeric field session")
     base = BASE / session
     check(base.resolve() == base, "Linked test directory")
     profile(base, jar)
+    launch = run.read(base / "launch.args").splitlines()
+    check(f"-Dabsmod.supplyPlanField=absmod-supply-plan-{session}" in launch
+          and "-Dabsmod.supplyPlanReopen=true" in launch, "Wrong world or missing second launch")
+    prop = "-Dabsmod.supplyPlanLanguage="
+    recorded, = [line.removeprefix(prop) for line in launch if line.startswith(prop)]
+    check(recorded in ("zh_cn", "en_us") and (not locale or locale == recorded)
+          and f"lang:{recorded}" in run.read(base / "options.txt").splitlines(), "Wrong supply-plan language")
+    narrow = "-Dabsfield.compact=true" in launch
+    check(not compact or narrow, "Expected a compact supply-plan run")
     owners, hashes = set(), {}
     for phase in STATES:
         lines = records(base / f"{phase}.log")
         owners.add(audit(phase, lines))
-        hashes.update(frames(base, phase, lines))
+        hashes.update(frames(base, phase, lines, compact=narrow))
     owner, = owners
     check(hashes == read_table(base / "frames.json"), "Changed screenshots")
     before = saved(base / "first-save", owner, True)
@@ -186,7 +203,8 @@ def verify(session, jar):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--jar", type=Path)
-    parser.add_argument("--lang", choices=["zh_cn", "en_us"], default="zh_cn")
+    parser.add_argument("--lang", choices=["zh_cn", "en_us"], help="New run or expected archive language")
+    parser.add_argument("--private-window", action="store_true", help="Launch in a hidden desktop window")
     parser.add_argument("--compact", action="store_true", help="Run at 960 by 720 with 3x menus")
     parser.add_argument("--timeout", type=int, default=600, help="Seconds per client process")
     action = parser.add_mutually_exclusive_group()
@@ -194,13 +212,16 @@ def main():
     action.add_argument("--verify", metavar="SESSION")
     args = parser.parse_args()
     if args.verify:
-        verify(args.verify, args.jar)
+        if args.private_window:
+            parser.error("--private-window applies to launches only")
+        verify(args.verify, args.jar, locale=args.lang, compact=args.compact)
         return
+    args.lang = args.lang or "zh_cn"
     java_tools()
     run.TESTS = BASE
     base = BASE / str(time.time_ns() // 1_000_000)
     check(base.resolve() == base, "Linked test directory")
-    libs, classes, cfg = run.prepare("supplyplan", base, args.jar)
+    libs, classes, cfg = run.prepare("supplyplan", base, args.jar, private_window=args.private_window)
     if args.compile_only:
         return
     profile(base, args.jar)
@@ -230,7 +251,7 @@ def main():
             for folder in ("advancements", "playerdata", "ftbquests"):
                 shutil.copytree(save / folder, checkpoint / folder)
     run.write(base / "frames.json", json.dumps(hashes, indent=2) + "\n")
-    verify(base.name, args.jar)
+    verify(base.name, args.jar, locale=args.lang, compact=args.compact)
 
 
 if __name__ == "__main__":

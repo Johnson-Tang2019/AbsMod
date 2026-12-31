@@ -48,6 +48,24 @@ final class SupplyControls {
         System.out.println("SUP_LIST_CLICK " + x + " " + y);
     }
 
+    static void openSurvey(Minecraft mc) {
+        var screen = menu(mc);
+        String title = Component.translatable("journey.absmod.chapter.4").getString();
+        var chip = screen.children().stream().filter(Button.class::isInstance).map(Button.class::cast)
+                .filter(b -> b.visible && b.active && b.getMessage().getString().equals(title))
+                .findFirst().orElseThrow(() -> new AssertionError("Missing survey chapter"));
+        click(mc, chip.getX() + chip.getWidth() / 2 - screen.getGuiLeft(),
+                chip.getY() + chip.getHeight() / 2 - screen.getGuiTop());
+    }
+
+    static void toggleSignal(Minecraft mc, boolean track) {
+        String name = Component.translatable("journey.absmod.survey.signal.name").getString();
+        String action = Component.translatable("journey.absmod.pin." + (track ? "start" : "stop")).getString();
+        check(button(mc, 110, 63).getMessage().getString().contains(name)
+                && button(mc, 274, 63).getMessage().getString().equals(action), "Unexpected survey row or action");
+        click(mc, 274, 63);
+    }
+
     static void kept(Minecraft mc, SupplyChecks.Bill bill) {
         var menu = ((TemperingScreen)mc.screen).getMenu();
         check(!button(mc, 126, 199).active && button(mc, 171, 199).active

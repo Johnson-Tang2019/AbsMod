@@ -50,6 +50,7 @@ def session(stamp, workspace):
     check(re.fullmatch(r"[0-9]{13}", stamp), "Expected a numeric field session")
     path = workspace / stamp
     if path.is_dir():
+        check(path.resolve() == path, "Expected an isolated, unlinked field directory")
         return path
     check(workspace == BASE, f"Missing session {stamp} in {workspace}")
     matches = list((run.ROOT / "build").glob(f"*/quest-visual-stage/instances/{stamp}"))
@@ -57,7 +58,18 @@ def session(stamp, workspace):
     return matches[0]
 
 
+def panel_ids(pack):
+    ids = [quest["id"] for file in sorted((pack / "chapters").glob("*.snbt"))
+           for quest in read_table(file)["quests"]]
+    check(all(re.fullmatch("[0-9A-F]{16}", key) for key in ids)
+          and len(ids) == len(set(ids)) and {quest_id(tag) for tag in IDS} <= set(ids),
+          "Expected a complete export with all original panel IDs")
+    return ids
+
+
 def quest_id(tag):
+    if re.fullmatch("[0-9A-F]{16}", tag):
+        return tag
     return SPECIAL.get(tag, "56D0715C110000" + tag)
 
 
@@ -73,6 +85,8 @@ def verify_targets(log, original, ids):
         for task in quest["tasks"]:
             if task["type"] == "item":
                 targets.append(f"{task['item']['id']}*{task.get('count', 1)}")
+            elif task["type"] == "dimension":
+                targets.append(task["dimension"])
             elif task["type"] == "kill":
                 targets.append(f"{task['entity']}*{task['value']}")
             else:
@@ -102,7 +116,9 @@ def verify_pack(root, original, locale):
     return read_table(files / f"lang/{locale}.snbt"), snapshot[f"lang/{locale}.snbt"]
 
 
-def verify_text(log, lang, locale, ids):
+def verify_text(log, lang, locale, ids, *, exhaustive=False):
+    scrolls = []
+    fixed = {quest_id(tag) for tag in IDS}
     check(re.findall(r"(?m)^QUEST_VISUAL_PASS panels=(\d+)$", log) == [str(len(ids))]
           and "QUEST_VISUAL_FAIL" not in log, "Missing successful FTB exit")
     check(re.findall(r"(?m)^QUEST_PHOTO quest-(\w+)$", log) == ids, "Bad screenshot order")
@@ -114,11 +130,22 @@ def verify_text(log, lang, locale, ids):
         key = "quest." + quest_id(tag)
         check(title == lang[key + ".title"], "Different title for " + tag)
         lines = re.findall(r"(?m)^QUEST_LINE " + tag + " (.*)$", log)
-        check(lines and lines == lang[key + ".quest_desc"], "Different description for " + tag)
+        expected = lang[key + ".quest_desc"]
+        if exhaustive:
+            expected = [s.replace("\\", "\\\\").replace("\n", "\\n").replace("\r", "\\r") for s in expected]
+        check(lines and lines == expected, "Different description for " + tag)
         gui_w, gui_h, box_w, box_h, body_w, body_h, used = map(int, sizes)
-        check(0 < body_w <= box_w <= gui_w and 0 < used <= body_h <= box_h <= gui_h,
-              "Content needs scrolling on " + tag)
-        print("QUEST_VISUAL_PANEL", tag, "rows", len(lines), "fits", used, "/", body_h, title)
+        check(0 < body_w <= box_w <= gui_w and 0 < body_h <= box_h <= gui_h and used > 0,
+              "Invalid content bounds on " + tag)
+        if used > body_h:
+            check(exhaustive and tag not in fixed, "Content needs scrolling on " + tag)
+            scrolls.append((tag, str(used - body_h)))
+        print("QUEST_VISUAL_PANEL", tag, "rows", len(lines), "fits" if used <= body_h else "scrolled",
+              used, "/", body_h, title)
+    if exhaustive:
+        check(re.findall(r"(?m)^QUEST_SCROLL quest-(\w+) start=0 end=(\d+)$", log) == scrolls,
+              "Incomplete scroll measurements")
+    return [tag for tag, _ in scrolls]
 
 
 def verify_progress(root):
@@ -132,7 +159,7 @@ def verify_progress(root):
         check(data.get(key) == {}, "Unexpected FTB progress " + key)
 
 
-def verify(root, jar, original, *, reviewing, expected_locale=None, wide=False):
+def verify(root, jar, original, *, reviewing, expected_locale=None, wide=False, all_panels=False):
     files = read_table(root / "profile.json")
     check({f.name: run.digest(f) for f in (root / "mods").glob("*.jar")} == files, "Changed profile")
     installed, = (root / "mods").glob("absmod-neoforge-*.jar")
@@ -184,15 +211,25 @@ def verify(root, jar, original, *, reviewing, expected_locale=None, wide=False):
         "12d0c2dfc13f07874bf78c504591849c39cf4387e21b32f28102a1310e4016c0",
     }:
         ids = TRAY
-    verify_text(log, lang, locale, ids)
-    if ids in (HOMECOMING, CONTROLS, DUELS, ORCHARD, NETHER, TRAY, IDS):
+    panel_file = root / "all-panels.txt"
+    # The first complete run embedded its ordered IDs in the client test class.
+    exhaustive = panel_file.is_file() or (root / "bottom.json").is_file()
+    check(not all_panels or exhaustive, "Expected all panels, found a selected capture")
+    if exhaustive:
+        ids = panel_ids(original)
+        if panel_file.is_file() or "-Dabsmod.questAll=true" in run.read(root / "launch.args"):
+            check(panel_file.is_file() and run.read(panel_file).splitlines() == ids, "Changed list of panels")
+    bottoms = verify_text(log, lang, locale, ids, exhaustive=exhaustive)
+    if exhaustive or ids in (HOMECOMING, CONTROLS, DUELS, ORCHARD, NETHER, TRAY, IDS):
         verify_targets(log, original, ids)
     verify_progress(root)
     photos = sorted((root / "screenshots").glob("*.png"))
     # The live order is checked against QUEST_PHOTO above. Special IDs sort differently on disk.
     expected = sorted("quest-" + tag for tag in ids)
     check([p.stem for p in photos] == expected, "Missing or unexpected FTB screenshots")
-    for p in photos:
+    tails = sorted((root / "bottom/screenshots").glob("*.png")) if exhaustive else []
+    check([p.stem for p in tails] == sorted("quest-" + tag for tag in bottoms), "Incomplete bottom images")
+    for p in photos + tails:
         raw = p.read_bytes()
         if wide:
             check((int.from_bytes(raw[16:20], "big"), int.from_bytes(raw[20:24], "big")) == (1650, 1050),
@@ -200,7 +237,16 @@ def verify(root, jar, original, *, reviewing, expected_locale=None, wide=False):
         check(raw.startswith(b"\x89PNG\r\n\x1a\n") and raw.endswith(b"IEND\xae\x42\x60\x82")
               and len(raw) > 5000, "Incomplete image " + p.name)
     catalog = {p.name: run.digest(p) for p in photos}
-    check(len(set(catalog.values())) == len(ids), "Repeated image")
+    tail_hashes = {p.name: run.digest(p) for p in tails}
+    check(len(set(catalog.values()) | set(tail_hashes.values())) == len(ids) + len(bottoms), "Repeated image")
+    if exhaustive:
+        if reviewing:
+            check(read_table(root / "bottom.json") == tail_hashes, "Changed bottom screenshots")
+        else:
+            with (root / "bottom.json").open("x", encoding="utf-8") as out:
+                json.dump(tail_hashes, out, indent=2)
+                out.write("\n")
+        print("QUEST_ALL_PANELS", root.name, "scrolls=" + str(len(bottoms)))
     if reviewing:
         check(read_table(root / "images.json") == catalog, "Changed screenshots")
     else:
@@ -220,20 +266,23 @@ def main():
     parser.add_argument("--lang", choices=("zh_cn", "en_us"),
                         help="Expected language (default: zh_cn for a new run, recorded language for --verify)")
     parser.add_argument("--wide", action="store_true", help="Use 1650x1050 instead of 1320x816 at GUI scale 3")
-    parser.add_argument("--timeout", type=int, default=340)
+    parser.add_argument("--all-panels", action="store_true",
+                        help="Open the full export, checking scrolls on additional long panels")
+    parser.add_argument("--timeout", type=int)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--compile-only", action="store_true")
     mode.add_argument("--verify", metavar="SESSION", help="Check an existing capture without starting Minecraft")
     args = parser.parse_args()
     workspace = (args.workspace / "quest-visual").resolve()
-    check((run.ROOT / "build").resolve() in workspace.parents and workspace.name == "quest-visual",
+    check(run.ROOT / "build" in workspace.parents and workspace.name == "quest-visual",
           "Expected an isolated workspace under build/")
     if args.verify:
         root = session(args.verify, workspace)
         source = args.quests or root / "original-quests"
         if args.quests is None and not source.is_dir() and root.parent != workspace:
             source = root.parents[1] / "original-quests"
-        verify(root, args.jar, source, reviewing=True, expected_locale=args.lang, wide=args.wide)
+        verify(root, args.jar, source, reviewing=True, expected_locale=args.lang,
+               wide=args.wide, all_panels=args.all_panels)
         return
 
     args.lang = args.lang or "zh_cn"
@@ -241,8 +290,12 @@ def main():
     check((source / "lang/zh_cn.snbt").is_file() and (source / "chapters/absmod_progression.snbt").is_file(),
           "Missing FTB export")
     base = workspace / str(time.time_ns() // 1_000_000)
-    run.TESTS = workspace
-    lib, classes, cfg = run.prepare("questvisual", base, args.jar, quests_from=source, private_window=True)
+    previous = run.TESTS
+    try:
+        run.TESTS = workspace
+        lib, classes, cfg = run.prepare("questvisual", base, args.jar, quests_from=source, private_window=True)
+    finally:
+        run.TESTS = previous
     if args.compile_only:
         return
     # Keep a copy of the original export for closed-session verification across updates.
@@ -258,13 +311,18 @@ def main():
              "-Dabsmod.questVisual=absmod-quest-visual-" + base.name, "-Dabsmod.questLanguage=" + args.lang]
     if args.wide:
         props.append("-Dabsmod.questWide=true")
-    code, log = run.launch_client(base, lib, classes, cfg, props, args.timeout)
+    if args.all_panels:
+        props.append("-Dabsmod.questAll=true")
+        run.write(base / "all-panels.txt", "\n".join(panel_ids(original)) + "\n")
+    timeout = args.timeout if args.timeout is not None else (1150 if args.all_panels else 340)
+    code, log = run.launch_client(base, lib, classes, cfg, props, timeout)
     for line in log.splitlines():
         if line.startswith("QUEST_"):
             print(line, flush=True)
     if code:
         raise SystemExit(f"Game failed, inspect {base / 'qa.log'}")
-    verify(base, args.jar, original, reviewing=False, expected_locale=args.lang, wide=args.wide)
+    verify(base, args.jar, original, reviewing=False, expected_locale=args.lang,
+           wide=args.wide, all_panels=args.all_panels)
 
 
 if __name__ == "__main__":

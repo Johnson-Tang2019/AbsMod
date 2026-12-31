@@ -51,7 +51,11 @@ public final class QuestVisualField {
             0x4C, 0xDF, 0xE0, 0xE1, 0xE2, 0xE3, 0xE4, 0x1A3,
             0xD01, 0xD02, 0xD03};
 
-    private static long questId(int index) {
+    private long[] all;
+    private boolean bottom;
+
+    private long questId(int index) {
+        if (all != null) return all[index];
         return switch (IDS[index]) {
             case 0x00 -> 0x5093C5A19DFEFCB0L;
             case 0x01 -> 0x2EE6DAB584A476BCL;
@@ -90,6 +94,12 @@ public final class QuestVisualField {
                 && world.equals("absmod-quest-visual-" + dir.getFileName()) && Files.notExists(dir.resolve("saves").resolve(world))
                 && Files.isRegularFile(dir.resolve("profile.json")), "Not a new isolated profile");
         check(mc.getLanguageManager().getSelected().equals(System.getProperty("absmod.questLanguage", "zh_cn")), "Wrong locale");
+        if (Boolean.getBoolean("absmod.questAll")) {
+            all = Files.readAllLines(dir.resolve("all-panels.txt")).stream()
+                    .mapToLong(id -> Long.parseUnsignedLong(id, 16)).toArray();
+            check(all.length > 0, "Missing panel list");
+            Files.createDirectories(dir.resolve("bottom").resolve("screenshots"));
+        }
         opened = true;
         mc.options.pauseOnLostFocus = false;
         mc.options.tutorialStep = TutorialSteps.NONE;
@@ -111,7 +121,9 @@ public final class QuestVisualField {
             } else {
                 var tag = new CompoundTag();
                 task.writeData(tag, mc.level.registryAccess());
-                if (tag.contains("entity")) {
+                if (tag.contains("dimension")) {
+                    targets.add(tag.getString("dimension"));
+                } else if (tag.contains("entity")) {
                     targets.add(tag.getString("entity") + "*" + task.getMaxProgress());
                 } else {
                     targets.add(tag.getString("advancement") + "/" + tag.getString("criterion"));
@@ -125,15 +137,19 @@ public final class QuestVisualField {
                 data.getString("dependency_requirement"));
     }
 
-    private String contentSize() {
+    private Panel content() {
         try {
             var field = screen.viewQuestPanel.getClass().getDeclaredField("panelContent");
             field.setAccessible(true);
-            var area = (Panel) field.get(screen.viewQuestPanel);
-            return area.getWidth() + "x" + area.getHeight() + " content=" + area.getContentHeight();
-        } catch (ReflectiveOperationException | RuntimeException ignored) {
-            return "unknown";
+            return (Panel) field.get(screen.viewQuestPanel);
+        } catch (ReflectiveOperationException failure) {
+            throw new AssertionError(failure);
         }
+    }
+
+    private String contentSize() {
+        var area = content();
+        return area.getWidth() + "x" + area.getHeight() + " content=" + area.getContentHeight();
     }
 
     private void tick(ClientTickEvent.Post event) {
@@ -160,11 +176,13 @@ public final class QuestVisualField {
             if (time == 10) screen.selectChapter(ClientQuestFile.getInstance().getChapter(CHAPTER));
             if (time == 15) screen.addZoom((16 - screen.getZoom()) / 4.0);
             if (time < 26) return;
-            int index = (time - 26) / 26, moment = (time - 26) % 26;
-            if (index == IDS.length) {
+            int count = all == null ? IDS.length : all.length;
+            int interval = all == null ? 26 : 6;
+            int index = (time - 26) / interval, moment = (time - 26) % interval;
+            if (index == count) {
                 if (moment == 0) mc.screen.onClose();
-                if (moment == 18) {
-                    check(captured == IDS.length && mc.player.getInventory().isEmpty(), "Unexpected progress or photos");
+                if (moment == (all == null ? 18 : 5)) {
+                    check(captured == count && mc.player.getInventory().isEmpty(), "Unexpected progress or photos");
                     done = true;
                     System.out.println("QUEST_VISUAL_PASS panels=" + captured);
                     mc.stop();
@@ -176,22 +194,26 @@ public final class QuestVisualField {
             check(quest != null && quest.id == id && mc.screen != null, "Missing quest " + id);
             if (moment == 0 && !screen.isChapterSelected(quest.getChapter())) screen.selectChapter(quest.getChapter());
             if (moment == 1) screen.questPanel.scrollTo(quest.getX(), quest.getY());
-            if (moment == 6) screen.viewQuest(quest);
-            if (moment == 19) {
+            if (moment == (all == null ? 6 : 2)) screen.viewQuest(quest);
+            if (moment == (all == null ? 19 : 4)) {
                 check(screen.isViewingQuest() && screen.getViewedQuest().id == id, "Different quest");
                 check(screen.isChapterSelected(quest.getChapter()), "Wrong chapter");
-                String label = String.format(Locale.ROOT, "%02X", IDS[index]);
+                String label = all == null ? String.format(Locale.ROOT, "%02X", IDS[index])
+                        : String.format(Locale.ROOT, "%016X", id);
                 String name = quest.getTitle().getString();
                 targets(mc, quest, label);
                 System.out.println("QUEST_VIEW " + label + " gui=" + mc.screen.width + "x" + mc.screen.height
                         + " box=" + screen.viewQuestPanel.getWidth() + "x" + screen.viewQuestPanel.getHeight()
                         + " body=" + contentSize() + " name=" + name);
-                for (var line : quest.getDescription())
-                    System.out.println("QUEST_LINE " + label + " " + line.getString());
+                for (var line : quest.getDescription()) {
+                    var text = line.getString();
+                    if (all != null) text = text.replace("\\", "\\\\").replace("\n", "\\n").replace("\r", "\\r");
+                    System.out.println("QUEST_LINE " + label + " " + text);
+                }
                 pending = "quest-" + label;
                 frames = 0;
             }
-            if (moment == 22) screen.closeQuest();
+            if (moment == (all == null ? 22 : 5)) screen.closeQuest();
         } catch (Throwable failure) {
             done = true;
             System.out.println("QUEST_VISUAL_FAIL tick=" + time + " " + failure);
@@ -205,8 +227,25 @@ public final class QuestVisualField {
         if (done || pending == null || mc.getOverlay() != null || ++frames < 6) return;
         if (mc.screen == null || !screen.isViewingQuest()
                 || screen.getViewedQuest().id != questId(captured)) return;
-        Screenshot.grab(mc.gameDirectory, pending + ".png", mc.getMainRenderTarget(), ignored -> {});
-        System.out.println("QUEST_PHOTO " + pending);
+        var panel = content();
+        int overflow = panel.getContentHeight() - panel.getHeight();
+        if (!bottom) {
+            check(all == null || panel.getScrollY() == 0, "Not at start of " + pending);
+            Screenshot.grab(mc.gameDirectory, pending + ".png", mc.getMainRenderTarget(), ignored -> {});
+            System.out.println("QUEST_PHOTO " + pending);
+            if (all != null && overflow > 0) {
+                check(panel.movePanelScroll(0, panel.getContentHeight()), "Scroll refused on " + pending);
+                bottom = true;
+                frames = 0;
+                return;
+            }
+        } else {
+            check(overflow > 0 && panel.getScrollY() == overflow, "Scroll failed on " + pending);
+            Screenshot.grab(new java.io.File(mc.gameDirectory, "bottom"), pending + ".png",
+                    mc.getMainRenderTarget(), ignored -> {});
+            System.out.println("QUEST_SCROLL " + pending + " start=0 end=" + overflow);
+            bottom = false;
+        }
         pending = null;
         ++captured;
     }

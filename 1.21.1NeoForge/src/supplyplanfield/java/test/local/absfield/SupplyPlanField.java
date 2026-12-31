@@ -262,8 +262,8 @@ public final class SupplyPlanField {
         swapPaper();
         open(5, CommissionScreen.class);
         click(244, 12);
-        click(121, 37);
-        click(274, 63);
+        act("survey chapter", 12, SupplyControls::openSurvey);
+        act("survey signal", 12, mc -> SupplyControls.toggleSignal(mc, track));
         act("close", 15, mc -> mc.screen.onClose());
         swapPaper();
         slot(5);
