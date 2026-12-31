@@ -20,23 +20,42 @@ class SoloGuideTests(unittest.TestCase):
         self.assertIn("raw cod", text[1])
 
     def test_quest_objectives_and_levels(self):
-        self.assertEqual(372, len(self.quests))
-        self.assertEqual(376, sum(len(q["targets"]) for q in self.quests.values()))
+        self.assertEqual(378, len(self.quests))
+        self.assertEqual(382, sum(len(q["targets"]) for q in self.quests.values()))
         self.assertEqual(20, sum(bool(q["levels"]) for q in self.quests.values()))
         self.assertEqual(1, sum(q["chooseOne"] for q in self.quests.values()))
         self.assertTrue(self.quests["3E60000000000000"]["chooseOne"])
         self.assertEqual(4, len(self.quests["3E60000000000000"]["deps"]))
 
+    def test_paw_imprint_distinguishes_the_tool_from_the_quest_prerequisite(self):
+        paw = self.quests["0D575533E7E4BE32"]
+        self.assertEqual(["q10D294E7E7DE7BAA"], paw["deps"])
+        self.assertEqual("absmod:progression/paw_crystal", paw["targets"][0][1])
+        for locale, (dark, replay) in enumerate((("暗刀", "不用重刻"), ("dark blade", "No second imprint"))):
+            body = " ".join(paw["body"][locale])
+            self.assertIn(self.quests["10D294E7E7DE7BAA"]["title"][locale], body)
+            self.assertIn(dark, body)
+            self.assertIn(replay, body)
+
     def test_homecoming(self):
         expected = "sample victory picnic deep wish encore".split()
         recent = [q for q in self.quests.values() if q.get("guide") and int(q["guide"][1:]) >= 173]
-        self.assertEqual(60, len(recent))
+        self.assertEqual(66, len(recent))
         for offset, name in enumerate(expected):
             row = self.quests[f"56D0715C110000{0xC9 + offset:02X}"]
             self.assertEqual("p" + str(227 + offset), row["guide"])
             self.assertEqual([], row["deps"])
             self.assertEqual(0, row["levels"])
             self.assertEqual(["absmod:progression/homecoming/" + name], [key for _, key in row["targets"]])
+
+    def test_tray_routes_link_to_the_right_instructions(self):
+        names = ("seed", "chime", "harvest", "tint", "blossom", "harmony")
+        for suffix, (name, page) in enumerate(zip(names, (233, 235, 236, 234, 237, 238), strict=True), 0xDF):
+            row = self.quests[f"56D0715C110000{suffix:02X}"]
+            self.assertEqual("p" + str(page), row["guide"])
+            self.assertEqual([], row["deps"])
+            self.assertEqual(0, row["levels"])
+            self.assertEqual(["absmod:progression/spring_tray/" + name], [key for _, key in row["targets"]])
 
     def test_nether_echoes(self):
         for index, name in enumerate(("lion", "scorpion", "phoenix", "trio", "exchange", "repeat"), 0xD9):

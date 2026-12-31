@@ -149,6 +149,7 @@ function header(){
  [say("四职独战技","Solo techniques"),"duel"],
  [say("授粉与尝鲜","Orchard tasting"),"orchard"],
  [say("下界淬响","Nether Echoes"),"nether_echoes"],
+ [say("樱泉晶盘","Spring Tray"),"spring_tray"],
  [say("手册野外目标 · "+recent+" 项","Field objectives · "+recent+" quests"),"new"],
  ...data.chapters.map((t,i)=>[t[lang],String(i)])];
  $("chapter").replaceChildren(...filters.map(([t,v])=>new Option(t,v)));
@@ -173,6 +174,7 @@ function selection(){
   if(scope==="trip")return q.targets.some(([,key])=>key.startsWith("absmod:progression/homecoming/"));
   if(scope==="orchard")return q.targets.some(([,key])=>key.startsWith("absmod:progression/orchard/"));
   if(scope==="nether_echoes")return q.targets.some(([,key])=>key.startsWith("absmod:progression/nether_echoes/"));
+  if(scope==="spring_tray")return q.targets.some(([,key])=>key.startsWith("absmod:progression/spring_tray/"));
   if(scope==="duel")return q.targets.some(([,key])=>key.startsWith("absmod:progression/duel/"));
   if(scope==="new")return isRecent(q);
   return scope==="all"||String(q.chapter)===scope;
@@ -245,7 +247,7 @@ function render(first=false,reveal=false){
  }
  // The in-game quest window wraps Chinese instructions much earlier than the browser.
  const lines=row.body[lang];
- const joined=row.targets?.some(([,id])=>/^absmod:progression\/(duel|orchard|nether_echoes)\//.test(id));
+ const joined=row.id==="q0D575533E7E4BE32"||row.targets?.some(([,id])=>/^absmod:progression\/(duel|orchard|nether_echoes|spring_tray)\//.test(id));
  const continuous=lang===0&&(joined||row.targets?.some(([,id])=>id.startsWith("absmod:progression/homecoming/")));
  const paragraphs=continuous?lines.join("").split(/(?<=[。！？])/u).filter(Boolean):
    joined?lines.join(" ").split(/(?<=[.!?]) +/u):lines;

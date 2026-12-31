@@ -6756,6 +6756,144 @@
       ],
       "rewards": [],
       "optional": true
+    },
+    {
+      "id": "56D0715C110000DF",
+      "x": -18,
+      "y": 50,
+      "icon": {
+        "id": "absmod:spring_crystal_tray",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000DF",
+          "type": "advancement",
+          "advancement": "absmod:progression/spring_tray/seed",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:spring_crystal_tray",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000E0",
+      "x": -16,
+      "y": 50,
+      "icon": {
+        "id": "minecraft:brush",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000E0",
+          "type": "advancement",
+          "advancement": "absmod:progression/spring_tray/chime",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:brush",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000E1",
+      "x": -14,
+      "y": 50,
+      "icon": {
+        "id": "minecraft:amethyst_shard",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000E1",
+          "type": "advancement",
+          "advancement": "absmod:progression/spring_tray/harvest",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:amethyst_shard",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000E2",
+      "x": -12,
+      "y": 50,
+      "icon": {
+        "id": "absmod:fragrant_cherry_blossom",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000E2",
+          "type": "advancement",
+          "advancement": "absmod:progression/spring_tray/tint",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:fragrant_cherry_blossom",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000E3",
+      "x": -10,
+      "y": 50,
+      "icon": {
+        "id": "absmod:cherry_crystal",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000E3",
+          "type": "advancement",
+          "advancement": "absmod:progression/spring_tray/blossom",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:cherry_crystal",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000E4",
+      "x": -8,
+      "y": 50,
+      "icon": {
+        "id": "minecraft:amethyst_cluster",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000E4",
+          "type": "advancement",
+          "advancement": "absmod:progression/spring_tray/harmony",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:amethyst_cluster",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
     }
   ]
 }

@@ -992,7 +992,17 @@
   ],
   "quest.0D575533E7E4BE32.title": "First Paw Imprint",
   "quest.0D575533E7E4BE32.quest_desc": [
-    "Hold any physical Meow Blade in your main hand and an amethyst shard in your offhand. Right-click a smithing table without sneaking to imprint one Paw Crystal at a time. You keep your blade and its durability. Spectral blades cannot imprint crystals."
+    "Hold a physical Meow Blade.",
+    "Put one amethyst shard in your",
+    "offhand. Stand and right-click a",
+    "smithing table. Keep the blade",
+    "and its durability. Spectral blades",
+    "cannot imprint Paw Crystals.",
+    "This quest requires First Meow.",
+    "A dark blade still earns the",
+    "advancement. Obtain a normal",
+    "stage I blade for automatic credit.",
+    "No second imprint is needed."
   ],
   "quest.73663AD296E12DB4.title": "Feline Curios",
   "quest.73663AD296E12DB4.quest_desc": [
@@ -1579,11 +1589,18 @@
   ],
   "quest.56D0715C1100004C.title": "Plan supplies · Pack for the whole trip",
   "quest.56D0715C1100004C.quest_desc": [
-    "Craft a Resonance Heart with four amethyst shards, a gold ingot and pink dye. Carry a blade, bow, staff or gun with at least two upgrades ahead.",
-    "Sneak and use the Heart. Pick a weapon, then Tier guide, Plan supplies, Final tier and Total. Hover over an item for your stock, shortfall and a source.",
-    "Preview a dark conversion from a normal tier 1 bow, staff or gun. Dark blades have their own starting item. Try a lower tier if only one step remains. Planning is free. Upgrade one step at a time.",
-    "Choose a target and click Save total. Stand and use your guide in air with an amethyst shard offhand to read or clear your list. Only your main inventory and hotbar count. Replace it after each upgrade.",
-    "One list per player. With no goal pinned, the first shortage appears at top left. Check bond and mirror requirements separately. To complete this quest, view Total for at least two steps. Saving alone does not count. See p. 159."
+    "Heart recipe: 4 amethyst shards,",
+    "1 gold ingot and 1 pink dye.",
+    "Sneak-use it. Pick a low weapon.",
+    "Tier guide, Plan supplies, Final tier,",
+    "Total. View at least two steps.",
+    "Click costs for sources. Up or down",
+    "finds shortages. Esc returns.",
+    "Save total keeps one list. No fee.",
+    "Use guide with shard offhand.",
+    "Bag and hotbar only. Save again",
+    "after upgrading. See p. 159.",
+    "Saving alone does not count."
   ],
   "quest.56D0715C1100004D.title": "Three voices · Pass the mark",
   "quest.56D0715C1100004D.quest_desc": [
@@ -2646,5 +2663,80 @@
     "gun from VI to VII. Dark conversion",
     "also uses one. Further trades work",
     "after this quest is complete."
+  ],
+  "quest.56D0715C110000DF.title": "Spring Tray · Warm Start",
+  "quest.56D0715C110000DF.quest_desc": [
+    "Overworld Survival. Find a spring",
+    "or build one using p. 73.",
+    "Get a shard from a geode or a",
+    "kitchen commission. Stack",
+    "copper, calcite, copper above",
+    "three cherry planks.",
+    "Place on a solid bank, base flush",
+    "with still water on one side.",
+    "Set a Blossom Spring Stone just",
+    "under that water to warm it.",
+    "Leave air above. Stand and use a",
+    "plain amethyst shard. See p. 233."
+  ],
+  "quest.56D0715C110000E0.title": "Spring Tray · Three Chimes",
+  "quest.56D0715C110000E0.quest_desc": [
+    "Guide p. 235. Plant a shard.",
+    "Heat and air are checked every",
+    "45s. With steady heat, wait 90s.",
+    "Craft a brush with feather, copper",
+    "and stick in a column.",
+    "Brush the glowing gold edge.",
+    "The light moves. Hit three times",
+    "on one tray. One wear per hit.",
+    "Misses are free. No time limit."
+  ],
+  "quest.56D0715C110000E1.title": "Spring Tray · Amethyst Crop",
+  "quest.56D0715C110000E1.quest_desc": [
+    "Guide p. 236. Plant a shard and",
+    "wait for the gold rim. Stay purple.",
+    "Use an empty main hand. Keep",
+    "another slot free for the crop.",
+    "Take four amethyst shards, or",
+    "six after three chimes.",
+    "Replant one. You have three left,",
+    "or five with chimes. Combine four",
+    "with a gold ingot and pink dye",
+    "to craft a Resonance Heart."
+  ],
+  "quest.56D0715C110000E2.title": "Spring Tray · Petal Tint",
+  "quest.56D0715C110000E2.quest_desc": [
+    "Guide p. 234. Break natural",
+    "cherry leaves without shears or",
+    "Silk Touch for a chance to get",
+    "a Fragrant Cherry Blossom.",
+    "Plant a shard by a warm spring.",
+    "At the gold rim, use one plain",
+    "blossom before harvesting.",
+    "Tinting changes this crop to pink."
+  ],
+  "quest.56D0715C110000E3.title": "Spring Tray · Cherry Crop",
+  "quest.56D0715C110000E3.quest_desc": [
+    "Guide p. 237. Grow a tray to",
+    "maturity and tint with a blossom.",
+    "Use an empty hand. Leave room",
+    "for one Cherry Crystal, or two",
+    "after three chimes. Use them to",
+    "summon guardians or temper.",
+    "Breaking refunds only inputs."
+  ],
+  "quest.56D0715C110000E4.title": "Spring Tray · Full Bloom",
+  "quest.56D0715C110000E4.quest_desc": [
+    "Guide p. 238. Bring a shard, a",
+    "blossom and a brush with at least",
+    "three uses left. Grow a tray.",
+    "Tint and chime in either order",
+    "on the same tray. Look for pink",
+    "crystals and four gold studs.",
+    "Leave a free slot. Use an empty",
+    "hand to take two Cherry Crystals.",
+    "Replant after each harvest.",
+    "Comparator levels go 0, 4, 8, 12.",
+    "Each chime adds one."
   ]
 }
