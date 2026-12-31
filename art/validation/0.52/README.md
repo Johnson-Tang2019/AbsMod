@@ -38,3 +38,9 @@
 5. [赠礼](campaign/gift-first.png) · [每日上限](campaign/gift-limit.png) · [同行](campaign/walk-bond-4.png) · [未达标](campaign/bench-blocked.png)
 6. [次日交谈](campaign/talk-second.png) · [再次赠礼](campaign/gift-second.png) · [同行至 9](campaign/walk-bond-9.png) · [同行至 10](campaign/walk-bond-10.png)
 7. [付费前](campaign/bench-upgrade.png) · [付费后](campaign/bench-paid.png) · [取回原剑](campaign/return-upgrade.png) · [同版重开](campaign/bench-reload.png) · [升版重开](campaign/bench-migrate.png) · [再次取回](campaign/return-migrate.png)
+
+## 双人和恢复补测
+
+[同一刻下碗](../../../docs/POND_PARTY_FIELD.md)列出双端操作和物品收支。[甲出锅](pond-party/alpha-serve-after.png) · [乙重进后](pond-party/beta-serve-after.png) · [乙再钓后](pond-party/beta-new-serve-after.png)
+
+[0.51 从备份恢复](campaign/bench-restore.png) · [0.52 再次进入](campaign/bench-recheck.png) · [验证记录](../../../docs/EMPTY_PACK_FIELD.md#实际从-zip-重进旧版)
