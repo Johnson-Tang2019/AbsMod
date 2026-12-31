@@ -45,3 +45,19 @@ python -B -X utf8 tools/field/planner.py --jar "<候选 JAR 路径>" --lang en_u
 ```
 
 预期对照 280 条可达路线、24 种材料来源，验证未打开计划、单步、超出上限、原件被替换、旧按钮和重复点击等情况。查看 `build/season19/planner/<编号>/qa.log` 的 `FIELD_PASS planner` 和同场 `screenshots` 下的 12 张截图。测试源码在 `1.21.1NeoForge/src/plannerfield`，不参加发行包。仅有代码编译结果不能证明界面、任务或真实生存流程已通过，实际运行记录见[开发状态](STATUS.md)。
+
+
+## 0.50.0 实测与重放
+
+`1798712357259` 简中 320×240、`1798712743994` 英文 440×272。两场分别核对 280 条路线、24 种升阶材料来源、四种武器的六组预览、过期请求与重复点击。未变动材料。展示一次单步未给 4C，查看两步合计后个人与 FTB 同时达成，关服复读两处记录。[保存后再打开清单](SUPPLY_PLAN_FIELD.md)使用另两份独立存档。
+
+[简中](../art/validation/0.50/echo-hint.png) `1798713144353` 从宽窗切到窄窗，[英文](../art/validation/0.50/echo-hint-en.png) `1798712890510` 相反。各检查 10 处回响或对照提示及两次第 109 页。英文窄窗书页达到 14 行，最宽 111 像素，追加文字后需复测。`--echo-hints` 使用 `build/season49/echo-hints/`，普通计划沿用 `build/season19/planner/`。实测版本应按场次的 JAR 摘要区分。
+
+```powershell
+py -3.14 -B -X utf8 tools/field/planner.py --verify 1798712357259 --compact --lang zh_cn
+py -3.14 -B -X utf8 tools/field/planner.py --verify 1798712743994 --lang en_us
+py -3.14 -B -X utf8 tools/field/planner.py --verify 1798713144353 --echo-hints --lang zh_cn
+py -3.14 -B -X utf8 tools/field/planner.py --verify 1798712890510 --echo-hints --lang en_us --compact
+```
+
+归档复核检查实际包、截图顺序与尺寸、角色材料统计或提示框边界。`--private-window` 只用于新开游戏。历史 0.19 可检查计划，个人随身清单自 0.25 起另行验证。

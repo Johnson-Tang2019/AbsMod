@@ -10,6 +10,10 @@ Plant one plain amethyst shard in a Spring Tray on a solid bank beside warm spri
 
 Left-click a material in a tempering menu, upgrade plan or saved list to see where to find it. Press up or down to find missing ingredients and left or right to turn pages. Esc returns to your plan. Reading a card costs nothing. The [guide](docs/GUIDE_INDEX.md) lists 16 offhand choices. Use an empty offhand for the book, Dew Cherries for the orchard or a Rose Gold Ingot for Nether Echoes. For a Resonance Heart, chime three times before harvesting six shards so you can replant one and spend four. [Controls and tests](docs/MATERIAL_GUIDE_FIELD.md)
 
+To craft both the Resonance Heart and your first blade, keep both trays purple. Chime one and harvest the other directly. Replant both, then split the remaining eight shards between the two recipes. Bring two raw cod if you also need a Field Guide. Set aside a third for the spirit. [Material list and crafting examples](docs/TRAY_MATERIALS.md) · [Upgrade the same blade to Stage 2](docs/TRAY_TO_STAGE_II.en.md)
+
+For a customized FTB pack, [compare the original and local configurations](docs/FTB_MERGE_FIELD.md). Chapter groups and reward tables share IDs with quests. Run the same merge command with `--recheck` immediately before applying the reviewed files. Keep the original review digest and check it again.
+
 ## 0.49.0 · Nether Echoes
 
 Summon and defeat Nether guardians V, VI and VII solo in Survival, in any order. Stand upright and right-click air with the field guide in your main hand and a plain rose gold ingot in your offhand. Preview the trade, then confirm to exchange all three personal seals, one ingot and four plain amethyst shards for one echo shard. Leave room for the output before paying. Previous victories and team quests grant no seals. [Screenshots](art/validation/0.49/README.md)
@@ -34,7 +38,7 @@ In Overworld Survival, put a Temper I or better weapon in your offhand and mine 
 
 Use the field guide with Dawn Opal in your offhand to check your weapon, next stop and best time. Remove the opal to read pages 227–232. [Play the route](docs/HOMECOMING.en.md) · [FTB objectives and upgrades](docs/FTB_1211.md)
 
-**Offline guide** · After building the release, run `python -B tools/quests/solo_guide.py` for the bilingual handbook or `python -B tools/quests/play_guide.py` for the full tour. Extract the ZIP in `build/` and open `Start-Here.html`. The Chinese tour links 54 illustrated stops to the bilingual index. Search 238 pages and 378 quests, filter 66 field objectives, the six Homecoming stops, four solo techniques, six orchard tasks, six Nether Echoes tasks or six Spring Tray tasks and bookmark a route. No save access is required. [Screenshots](art/validation/0.50/README.md)
+**Offline guide** · After building the release, run `python -B tools/quests/solo_guide.py` for the bilingual handbook or `python -B tools/quests/play_guide.py` for the full tour. Extract the ZIP in `build/` and open `Start-Here.html`. The Chinese tour links 54 illustrated stops to the bilingual index. Search 238 pages and 378 quests, filter 66 field objectives, the six Homecoming stops, four solo techniques, six orchard tasks, six Nether Echoes tasks or six Spring Tray tasks and bookmark a route. Open `Harvest.html` to compare tray colors and calculate how many harvests you need for the recipes and Stage 2. No save access is required. [Screenshots](art/validation/0.50/README.md)
 
 ## 0.44.0 · Full inventory rewards
 

@@ -2,6 +2,10 @@
 
 [0.50 樱泉晶盘](SPRING_TRAY.md) · [材料来源](MATERIAL_GUIDE_FIELD.md) · [FTB 任务表](FTB_1211.md) · [游戏截图](../art/validation/0.50/README.md)
 
+[首簇用料](TRAY_MATERIALS.md) · [好感与二阶](TRAY_TO_STAGE_II.md) · [Stage 2 in English](TRAY_TO_STAGE_II.en.md) · [自订 FTB 迁移](FTB_MERGE_FIELD.md)
+
+[天然紫晶洞](SPRING_TRAY_WILD.md) · [双盘合成](HEART_FROM_SHARDS.md) · [原刀升阶](SECOND_STAGE_FIELD.md) · [48 盘同区块](SPRING_TRAY_BATCH.md) · [光影对照](SHADER_COMPATIBILITY.md)
+
 [晶盘实测](SPRING_TRAY_FIELD.md) · [两名玩家](ECHO_PARTY_FIELD.md) · [织霞铳三守](NETHER_ECHO_FIELD.md) · [第二轮兑换](ECHO_REPEAT_FIELD.md) · [付款档升级](ECHO_RELEASE_UPGRADE.md) · [暗刀刻印](PAW_GATE_FIELD.md)
 
 [0.49 下界淬响](PLAYER_GUIDE.md) · [任务](FTB_1211.md) · [交易实测](ECHO_JOURNAL_FIELD.md) · [游戏截图](../art/validation/0.49/README.md)
