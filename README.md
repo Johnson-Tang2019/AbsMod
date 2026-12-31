@@ -2,7 +2,15 @@
 
 English | [简体中文](README.zh-CN.md)
 
-**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 244 pages plus six bound journals for guardians (47 pages), landmarks (15), expeditions (22), patrols (6), trial scores (8) and Nether Echoes (6). The optional FTB pack contains 353 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
+**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 250 pages plus six bound journals for guardians (47 pages), landmarks (15), expeditions (22), patrols (6), trial scores (8) and Nether Echoes (6). The optional FTB pack contains 359 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
+
+## 0.52.0 · Spring fishing
+
+In Overworld Survival, place a Blossom Spring Stone underneath the middle of a 3×3 pool of still water. Cast a vanilla rod from your main hand. Wait for the splash and the bobber to dip before reeling in. Try a Cherry Blossom Lantern in your off hand at night. Catch two different fish at the same spring within five minutes for 90 seconds of Water Breathing.
+
+After catching cod or salmon, put one plain raw fish of that kind in your off hand and a bowl in your main hand. Sneak and use the top of the same stone twice, waiting at least three seconds and less than fifteen between uses. You can spend a cod catch on the first successful daily gift to your blade spirit instead. Both options share the five-minute window. Pages 245–250 and FTB EB–F0 are optional. [Screenshots](art/validation/0.52/README.md)
+
+For Stage II, keep all four shards from your first cluster in your main inventory. Plant two trays, brush one tray in the first round and keep both purple. After making the Heart and the Blade, a second round with no brushing covers the eight shards and leaves both trays seeded. [Walkthrough](docs/TRAY_TO_STAGE_II.en.md) · [Upgrade test](docs/EMPTY_PACK_FIELD.md)
 
 ## 0.51.0 · Sounding for amethyst
 
@@ -44,7 +52,7 @@ In Overworld Survival, put a Temper I or better weapon in your offhand and mine 
 
 Use the field guide with Dawn Opal in your offhand to check your weapon, next stop and best time. Remove the opal to read pages 227–232. [Play the route](docs/HOMECOMING.en.md) · [FTB objectives and upgrades](docs/FTB_1211.md)
 
-**Offline guide** · After building the release, run `python -B tools/quests/solo_guide.py` for the bilingual handbook or `python -B tools/quests/play_guide.py` for the full tour. Extract the ZIP in `build/` and open `Start-Here.html`. The Chinese tour links 60 illustrated stops to the bilingual index. Search 244 pages and 384 quests, filter 72 field objectives, the six Homecoming stops, four solo techniques, six orchard tasks, six Nether Echoes tasks, six Spring Tray tasks or six geode tasks and bookmark a route. Open `Harvest.html` to compare tray colors and calculate how many harvests you need for the recipes and Stage 2. No save access is required. [Screenshots](art/validation/0.51/README.md)
+**Offline guide** · After building the release, run `python -B tools/quests/solo_guide.py` for the bilingual handbook or `python -B tools/quests/play_guide.py` for the full tour. Extract the ZIP in `build/` and open `Start-Here.html`. The Chinese tour links 72 illustrated stops to the bilingual index. Search 250 pages and 390 quests, filter 78 field objectives, the six Homecoming stops, four solo techniques, six orchard tasks, six Nether Echoes tasks, six Spring Tray tasks, six geode tasks or six spring fishing tasks and bookmark a route. Open `Harvest.html` to compare tray colors and calculate how many harvests you need for the recipes and Stage 2. No save access is required. [Screenshots](art/validation/0.52/README.md)
 
 ## 0.44.0 · Full inventory rewards
 

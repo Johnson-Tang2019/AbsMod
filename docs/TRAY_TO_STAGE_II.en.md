@@ -4,6 +4,10 @@
 
 Upgrading a normal Stage 1 blade takes **10 Affection on that blade, 8 amethyst shards and 8 copper ingots**. You keep the Affection.
 
+[Starting from one cluster](TRAY_MATERIALS.md)
+
+If all four shards stay in your main inventory, brush just one tray three times in the first round. Harvest and replant both trays. Crafting the Heart and blade leaves two shards. Harvest both trays without brushing in round two and replant both to reach eight shards with just three points of brush wear. The single round below starts with an empty reserve.
+
 ## Harvest eight shards after replanting
 
 Plant plain amethyst in both trays. Keep them purple. Each tray needs a warm water source beside it, level with its base, and clear space above. Wait for the gold rim after two heat checks, about 90 seconds.

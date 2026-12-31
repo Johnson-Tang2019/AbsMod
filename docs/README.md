@@ -1,5 +1,9 @@
 # Ab's Mod 文档入口
 
+## 0.52.0 · 樱泉垂钓与空包开荒
+
+从[第一条鱼](SPRING_FISHING.md)开始，手册 245～250 页对应 [FTB EB～F0](FTB_1211.md)。[双盘开荒](TRAY_MATERIALS.md)给出从第一簇到二阶的收支。[连续存档实测](EMPTY_PACK_FIELD.md)记录同一把刀在 0.51 首付、重登与升到 0.52 后的状态。[实拍与客户端检查](../art/validation/0.52/README.md) · [状态](STATUS.md) · [接续任务](CURRENT_TASK.md) · [日志](DEVELOPMENT_LOG.md)
+
 ## 0.51.0 · 找到第一簇，接着升一阶
 
 初次游玩先看[叩石听晶](GEODE_SOUNDING.md)和[二阶实操](TRAY_TO_STAGE_II.md)。已付过款的玩家看[清单接续](SUPPLY_REVIEW_FIELD.md)。手册第 239～244 页接[任务第 23 签](FTB_1211.md)，六项均为选做。[天然晶洞](GEODE_SOUNDING_FIELD.md)、[两人同盘](TRAY_PARTY_FIELD.md)、[光影抽样](SHADER_COMPATIBILITY.md)与[实拍索引](../art/validation/0.51/README.md)分开记录。开发接续查[状态](STATUS.md)、[任务单](CURRENT_TASK.md)和[开发日志](DEVELOPMENT_LOG.md)。
