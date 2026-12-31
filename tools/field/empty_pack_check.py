@@ -7,6 +7,7 @@ from uuid import UUID
 from PIL import Image
 from echo_journal_save import folder
 from field_nbt import read_player
+from empty_backup import verify_transition
 from reopen import snapshot
 from review import closed_files
 import run
@@ -20,10 +21,10 @@ ORDER = ("gather", "ore", "blossom", "coast", "feather", "spring", "seed", "hear
          "friends", "company", "dawn", "walk1", "walk2", "walk3", "upgrade", "reload")
 NEXT = {name: set(ORDER[i + 1:i + 2]) for i, name in enumerate(ORDER)}
 NEXT["company"].add("blocked")
-NEXT["reload"].add("migrate")
-NEXT.update(blocked=set(), migrate=set())
+NEXT["reload"].update(("migrate", "restore"))
+NEXT.update(blocked=set(), migrate={"recheck"}, restore=set(), recheck=set())
 BOND = {"company": 4, "blocked": 4, "dawn": 7, "walk1": 8, "walk2": 9, "walk3": 10,
-        "upgrade": 10, "reload": 10, "migrate": 10}
+        "upgrade": 10, "reload": 10, "migrate": 10, "restore": 10, "recheck": 10}
 GEM = (-338, 19, 1496)
 MOTHER = (-338, 18, 1496)
 POOL = (-326, 83, 1511)
@@ -34,7 +35,7 @@ def ancestry(home):
     branches = []
     while True:
         check(home.parent in (BASE, ARCHIVE) and home == folder(home.parent, home.name)
-              and len(branches) <= len(ORDER), "Invalid or cyclic source")
+              and len(branches) <= len(ORDER) + 1, "Invalid or cyclic source")
         info = read_table(home / "seal.json")
         check(re.fullmatch("absmod-supply-[0-9]{13}", info["world"]), "Unknown world")
         if home.parent == ARCHIVE and info["part"] == "fishing":
@@ -55,6 +56,7 @@ def ancestry(home):
             origin = read_table(child / "origin.json")
             check(origin["files"] == info["world_files"] and origin["source"] == home.name
                   and config["world"] == info["world"] and config["part"] in NEXT[info["part"]], "Invalid checkpoint")
+            verify_transition(child, config, home, info, BASE)
             if config["part"] != "migrate":
                 check(read_table(child / "profile.json") == pack, "Unexpected update during a chapter")
         branches.append((home, info))
@@ -139,7 +141,7 @@ def materials(world, home, age, bag, part, rows, stats):
           and not stats["minecraft:custom"].get("minecraft:fish_caught"), "Wrong fish source")
 
 def identity(world, uid, part, inventory, protocol, clock, previous):
-    tier = 2 if part in ("upgrade", "reload", "migrate") else 1
+    tier = 2 if part in ("upgrade", "reload", "migrate", "restore", "recheck") else 1
     soul, = read_player(world / "data/absmod_blade_souls.dat")["data"]["records"]
     day, = read_player(world / "data/absmod_blade_growth.dat")["data"]["days"]
     ref = UUID(bytes=soul["soul_id"])
@@ -171,7 +173,7 @@ def identity(world, uid, part, inventory, protocol, clock, previous):
               and all(0 <= float(r["range"]) < 16 for r in readings)
               and 5600 <= elapsed < 7200 and wall >= 275000 and float(readings[-1]["total"]) > 1100,
               "Missing ordinary movement")
-    if part in ("blocked", "upgrade", "reload", "migrate"):
+    if part in ("blocked", "upgrade", "reload", "migrate", "restore", "recheck"):
         pay = part == "upgrade"
         rows = records(protocol, "PATH_WORKSHOP")
         clicks = records(protocol, "PATH_BUTTON")
@@ -194,7 +196,7 @@ def verify(home):
     for root, info in trail:
         world = root / "saves" / info["world"]
         part = info["part"]
-        phase = {"blocked": "company", "migrate": "reload"}.get(part, part)
+        phase = {"blocked": "company", "migrate": "reload", "restore": "reload", "recheck": "reload"}.get(part, part)
         age = ORDER.index(phase)
         level, player_file, team_file, goals_file, stat_file = closed_files(world)
         data = read_player(level, 64 << 20)["Data"]
