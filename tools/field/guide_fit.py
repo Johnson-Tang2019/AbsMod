@@ -28,12 +28,19 @@ def audit(log, locale, lang, last=LAST_PAGE, guardians=GUARDIAN_PAGES):
                       min(len(actual), len(expected)))
         check(False, f"{locale} missing, duplicate or reordered book page at {offset + 1}. "
                      f"Expected {expected[offset:offset+1]}, found {actual[offset:offset+1]}")
+    # Pre-extract sessions only contain the book dimensions.
+    if any("journalRows" in row for row in rows):
+        measured = [(row["book"], row["page"]) for row in rows if "journalRows" in row]
+        check(measured == [("handbook", page) for page in range(129, last + 1)],
+              f"{locale} incomplete or unexpected journal extracts")
     errors = []
     for row in rows:
         book, page, value = row["book"], row["page"], row["text"]
         reason = []
         if row["errors"]:
             reason.append(row["errors"])
+        if "journalRows" in row and not (book == "handbook" and page >= 129 and 1 <= row["journalRows"] <= 9):
+            reason.append(f"journal rows={row['journalRows']}")
         if not 1 <= row["lines"] <= 14 or not 1 <= row["width"] <= 114:
             reason.append(f"lines={row['lines']} width={row['width']}")
         if not 1 <= row["indicator"] <= 112:

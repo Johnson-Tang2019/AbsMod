@@ -3,12 +3,14 @@ package test.local.absfield;
 import static test.local.absfield.SpringTrayField.check;
 import static test.local.absfield.SpringTrayField.server;
 
+import com.abyssredemption.absmod.client.JourneyPinHud;
 import com.abyssredemption.absmod.client.SupplyPlanScreen;
 import com.abyssredemption.absmod.client.TemperingScreen;
 import com.abyssredemption.absmod.combat.BlossomRelay.Role;
 import com.abyssredemption.absmod.growth.SupplyPlan;
 import com.abyssredemption.absmod.growth.TemperingMenu;
 import com.abyssredemption.absmod.item.BladeRoute;
+import com.abyssredemption.absmod.network.JourneyPinPayload;
 import com.abyssredemption.absmod.spirit.BladeSoulComponents;
 import java.util.List;
 import net.minecraft.client.Minecraft;
@@ -20,6 +22,7 @@ import net.minecraft.world.item.Items;
 final class StageChecklist {
     private final SecondStage route;
     private final SpringTrayField run;
+    private final boolean resume = Boolean.getBoolean("absfield.resumeBill");
 
     StageChecklist(SecondStage route) {
         this.route = route;
@@ -29,6 +32,10 @@ final class StageChecklist {
     void schedule(String chapter) {
         identity();
         if (chapter.equals("replace")) {
+            if (resume) {
+                run.until("paid tier hint", 80, this::paidHint);
+                run.capture("24-paid-hud");
+            }
             route.list("25-old-list", 0, 0);
             planner();
             run.capture("26-replace");
@@ -61,13 +68,32 @@ final class StageChecklist {
         });
     }
 
+    private boolean paidHint(Minecraft mc) {
+        try {
+            var field = JourneyPinHud.class.getDeclaredField("current");
+            field.setAccessible(true);
+            var packet = (JourneyPinPayload) field.get(null);
+            var expected = Component.translatable("supply.absmod.hud.reached", 2).getString();
+            return mc.screen == null && packet != null && packet.page() == -2 && packet.row() == -1
+                    && !expected.contains("absmod.") && expected.equals(packet.hint().getString());
+        } catch (ReflectiveOperationException error) {
+            throw new AssertionError(error);
+        }
+    }
+
     private void planner() {
         run.select(2);
         route.air(true);
         run.until("sneak-use Heart", 80, mc -> mc.screen instanceof TemperingScreen);
         run.step("release crouch", 4, mc -> mc.options.keyShift.setDown(false));
         press("mastery.absmod.tab.2");
-        press("mastery.absmod.plan.open");
+        if (resume) {
+            run.capture("25-resume");
+            press("supply.absmod.next", 3);
+            run.until("server preview", 80, mc -> mc.screen.children().stream().anyMatch(widget ->
+                    widget instanceof Button b && b.visible && b.active && b.getMessage().getString().equals(
+                            Component.translatable("supply.absmod.replace").getString())));
+        } else press("mastery.absmod.plan.open");
         run.until("check selected blade", 80, mc -> planned(mc, false));
     }
 
@@ -93,17 +119,17 @@ final class StageChecklist {
         });
     }
 
-    private static Button action(Minecraft mc, String key) {
-        String label = Component.translatable(key).getString();
+    private static Button action(Minecraft mc, String key, Object... args) {
+        String label = Component.translatable(key, args).getString();
         var buttons = mc.screen.children().stream().filter(Button.class::isInstance).map(Button.class::cast)
                 .filter(b -> b.visible && b.getMessage().getString().equals(label)).toList();
         check(!key.equals(label) && buttons.size() == 1, "Missing or duplicate visible button " + label);
         return buttons.getFirst();
     }
 
-    private void press(String key) {
+    private void press(String key, Object... args) {
         run.step(key, 7, mc -> {
-            var button = action(mc, key);
+            var button = action(mc, key, args);
             String text = button.getMessage().getString();
             int x = button.getX() + button.getWidth() / 2;
             int y = button.getY() + button.getHeight() / 2;

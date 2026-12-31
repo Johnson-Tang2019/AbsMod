@@ -74,7 +74,9 @@ public final class SpringTrayField {
     private void open(Minecraft mc) throws Exception {
         var root = mc.gameDirectory.toPath().toRealPath();
         var save = root.resolve("saves").resolve(world);
-        check(root.endsWith("build/season50/spring-tray/" + world.substring(world.length() - 13))
+        String parent = Boolean.getBoolean("absfield.resumeBill")
+                ? "build/season51/review-transfer/" : "build/season50/spring-tray/";
+        check(root.endsWith(parent + world.substring(world.length() - 13))
                 && locale.equals(mc.getLanguageManager().getSelected()), "Unexpected launcher");
         opening = true;
         mc.options.pauseOnLostFocus = false;

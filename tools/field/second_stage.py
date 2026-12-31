@@ -54,21 +54,37 @@ def main():
     mode = cli.add_mutually_exclusive_group(required=True)
     mode.add_argument("--source", type=Path, help="Closed heart or growth checkpoint. Launch only the next chapter.")
     mode.add_argument("--verify", type=Path, help="Offline check of this and all earlier sealed checkpoints.")
+    cli.add_argument("--review-jar", type=Path,
+                     help="Test Resume on a copy of the paid 0.50 recheck with the supplied 0.51 release.")
     cli.add_argument("--compile-only", action="store_true")
     args = cli.parse_args()
+    review = args.review_jar.resolve(strict=True) if args.review_jar else None
+    if review:
+        check(re.fullmatch(r"absmod-neoforge-0\.51\.\d+\+1\.21\.1\.jar", review.name), "Expected a 0.51 release")
     if args.verify:
         check(not args.compile_only, "Use --compile-only with --source")
-        chain(args.verify.resolve())
+        base = args.verify.resolve()
+        if review:
+            from stage_check import verify
+            check_root(base)
+            src = run.ROOT / read_table(base / "source.json")["location"]
+            check(chain(src)[0] == PHASES.index("replace"), "Expected a paid 0.50 recheck")
+            verify(base, False, review_jar=review)
+        else:
+            chain(base)
         return
     src = args.source.resolve()
     world = check_root(src)
     index, expected = chain(src)
     check(index < len(PHASES), "Tier II checklist confirmed and removed")
     chapter = PHASES[index]
+    if review:
+        check(chapter == "replace", "Resume requires the paid 0.50 recheck")
     previous = src / ("heart-result.json" if index == 0 else "stage-result.json")
     first = snapshot(world)
     stamp = str(time.time_ns() // 1_000_000)
-    base = BASE / stamp
+    parent = run.ROOT / "build/season51/review-transfer" if review else BASE
+    base = parent / stamp
     check(base.resolve() == base and not base.exists(), "Fresh folder required")
     key = "absmod-spring-tray-" + stamp
     jar, = (src / "mods").glob("absmod-neoforge-*.jar")
@@ -76,9 +92,9 @@ def main():
     java_tools()
     before = run.TESTS
     try:
-        run.TESTS = BASE
-        client = run.prepare("springtray", base, jar, mods_from=src / "mods",
-                             quests_from = src / "quest-input", private_window=True)
+        run.TESTS = parent
+        client = run.prepare("springtray", base, review or jar, mods_from=src / "mods",
+                             quests_from=None if review else src / "quest-input", private_window=True)
     finally:
         run.TESTS = before
     if args.compile_only:
@@ -99,6 +115,8 @@ def main():
              "-Djdk.net.hosts.file=offline.hosts", "-Djava.net.useSystemProxies=false",
              "-Dhttp.proxyHost=127.0.0.1", "-Dhttp.proxyPort=9", "-Dhttps.proxyHost=127.0.0.1", "-Dhttps.proxyPort=9",
              "-DsocksProxyHost=127.0.0.1", "-DsocksProxyPort=9", "-Dhttp.nonProxyHosts=localhost|127.*|[::1]"]
+    if review:
+        props.append("-Dabsfield.resumeBill=true")
     run.write(base / "fixture.json", json.dumps({p.name: run.digest(p) for p in sorted(
         (run.MOD / "src/springtrayfield").rglob("*.java"))}, indent=2) + "\n")
     print("STAGE_COPY", chapter, key, "files", len(first), flush=True)
@@ -109,7 +127,7 @@ def main():
             print(line)
     check(code == 0 and "TRAY_PASS " in log and "TRAY_FAIL " not in log, f"Exit {code} in {base}")
     from stage_check import verify
-    verify(base, True)
+    verify(base, True, review_jar=review)
 
 
 if __name__ == "__main__":

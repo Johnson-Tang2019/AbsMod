@@ -58,6 +58,8 @@ def prepare(group: str, base: Path, jar: Path | None = None, *, mods_from: Path 
     if group == "firstcamp":
         supply = MOD / "src/supplyfield/java/test/local/absfield"
         sources.extend(supply / f"Supply{name}.java" for name in ("Gather", "Craft", "Spot", "Survey"))
+    if group == "traywild":
+        sources.append(MOD / "src/springtrayfield/java/test/local/absfield/TrayRendererProbe.java")
     if not sources:
         raise FileNotFoundError(f"No {group} field test sources")
     if private_window:

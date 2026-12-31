@@ -7,10 +7,10 @@ from zipfile import ZipFile
 from verify import build_release, check, home_pack
 
 
-LAST_PAGE, TAB_COUNT = 238, 22
+LAST_PAGE, TAB_COUNT = 244, 23
 CHAPTERS = {
-    "zh_cn": "委托 六境 武艺 纪念 寻矿 归途 行记 独战 巡夜 复试 校刀 步法 听锋 野餐 藏卷 弓杖 枪手 矿记 备技 附魔 归营 晶盘".split(),
-    "en_us": "Jobs Echo Trials Album Ores Tides Field Solo Watch Runs Wild Steps Guard Picnic Hunt Range Gun Rock Spare Books Home Tray".split(),
+    "zh_cn": "委托 六境 武艺 纪念 寻矿 归途 行记 独战 巡夜 复试 校刀 步法 听锋 野餐 藏卷 弓杖 枪手 矿记 备技 附魔 归营 晶盘 听晶".split(),
+    "en_us": "Jobs Echo Trials Album Ores Tides Field Solo Watch Runs Wild Steps Guard Picnic Hunt Range Gun Rock Spare Books Home Tray Cave".split(),
 }
 REVIEWS = "clear again clean overworld nether end".split()
 PATROLS = "overworld nether end focus relay complete".split()
@@ -126,6 +126,8 @@ def layout(jar, *, archived=False):
         pages, tabs = 226, 20
     elif archived and (0, 45) <= build_release(jar) < (0, 50):
         pages, tabs = 232, 21
+    elif archived and build_release(jar) == (0, 50):
+        pages, tabs = 238, 22
     with ZipFile(jar) as archive:
         for locale in ("zh_cn", "en_us"):
             text = json.loads(archive.read(f"assets/absmod/lang/{locale}.json"))
@@ -172,6 +174,8 @@ def layout(jar, *, archived=False):
                     routes["homecoming"] = "sample victory picnic deep wish encore".split()
                 if tabs >= 22:
                     routes["spring_tray"] = "seed tint chime harvest blossom harmony".split()
+                if tabs >= 23:
+                    routes["sounding"] = "signal closer chord cradle cluster sow".split()
                 for group, goals in routes.items():
                     for goal in goals:
                         for label in ("name", "action"):

@@ -47,6 +47,7 @@ public final class PlannerField {
     private final boolean compact = Boolean.getBoolean("absfield.compact");
     private final EchoHints echo = Boolean.getBoolean("absfield.echoHints") ? new EchoHints() : null;
     private final MaterialProbe materials = Boolean.getBoolean("absfield.materialGuide") ? new MaterialProbe() : null;
+    private final SupplyReviewProbe review = Boolean.getBoolean("absfield.supplyReview") ? new SupplyReviewProbe() : null;
     private boolean launched, done, hovering;
     private int age, stale;
     private List<ItemStack> original;
@@ -87,7 +88,8 @@ public final class PlannerField {
             check(!game.isPublished() && game.getWorldData().getLevelName().equals(world)
                     && game.getPlayerCount() == 1, "wrong world");
             mc.getToasts().clear();
-            if (materials != null) done = materials.step(mc, ++age, compact);
+            if (review != null) done = review.step(mc, ++age, compact);
+            else if (materials != null) done = materials.step(mc, ++age, compact);
             else if (echo == null) run(mc, ++age);
             else runEcho(mc, ++age);
         } catch (Throwable error) {

@@ -44,6 +44,8 @@ def home_pack(jar):
     """Several quest layouts share the final Home tab. Use the sealed JAR to distinguish them."""
     release = build_release(jar)
     check(release >= (0, 45), "Home chapter predates " + jar.name)
+    if release >= (0, 51):
+        return (353, 807)
     if release >= (0, 50):
         return (347, 795)
     if release >= (0, 49):

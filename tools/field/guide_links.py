@@ -70,6 +70,8 @@ def expected_entries():
     for number, (name, suffix) in enumerate((("seed", "DF"), ("tint", "E2"), ("chime", "E0"),
                                              ("harvest", "E1"), ("blossom", "E3"), ("harmony", "E4")), 233):
         entries.append(("spring_tray/" + name, number, suffix))
+    for index, name in enumerate("signal closer chord cradle cluster sow".split()):
+        entries.append(("sounding/" + name, 239 + index, f"{0xE5 + index:02X}"))
     return entries
 
 

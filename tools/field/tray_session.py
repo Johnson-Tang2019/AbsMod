@@ -80,13 +80,15 @@ def field_main(description, mode, records, launch, verify):
     verify(home, archive=True)
 
 
-def read_session(home, mode):
+def read_session(home, mode, *, candidate=None):
     profile(home, None)
     cfg = read_table(home / "input.json")
     check(cfg["world"] == f"absmod-{mode}-{home.name}", "Unexpected tray world")
     world = home / "saves" / cfg["world"]
     check(home.resolve() == home and world.resolve() == world, "Unexpected linked field world")
-    check(run.digest(home / "mods" / FILENAME) == cfg["sha256"] == DIGEST, "Incorrect game binary")
+    package = home / "mods" / (FILENAME if candidate is None else candidate.name)
+    expected = DIGEST if candidate is None else run.digest(candidate)
+    check(run.digest(package) == cfg["sha256"] == expected, "Incorrect game binary")
     log = run.read(home / "qa.log")
     check("All dimensions are saved" in log and mode.upper() + "_FAIL" not in log, "Incomplete session")
     # The installed export also includes other chapters. Preserve the complete frozen manifest.

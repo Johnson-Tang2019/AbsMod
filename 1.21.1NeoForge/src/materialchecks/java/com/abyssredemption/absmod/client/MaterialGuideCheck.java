@@ -89,13 +89,13 @@ public final class MaterialGuideCheck {
 
     private static void handbooks() {
         var expected = List.of(1, 113, 159, 161, 101, 191, 147, 104, 209, 158, 167, 173, 160, 227, 72, 109);
-        for (int pages = 0; pages <= 238; ++pages) {
+        for (int pages = 0; pages <= 244; ++pages) {
             int last = pages;
             var actual = GuideCompanionCards.shortcuts(pages);
             check(actual.stream().map(row -> row.page()).toList().equals(
                     expected.stream().filter(id -> id <= last).toList()), "short book " + pages);
         }
-        var rows = GuideCompanionCards.shortcuts(238);
+        var rows = GuideCompanionCards.shortcuts(244);
         check(rows.get(14).icon().toString().equals("absmod:dew_cherries")
                 && rows.get(15).icon().toString().equals("absmod:rose_gold_ingot"), "offhand icons");
     }
@@ -106,6 +106,6 @@ public final class MaterialGuideCheck {
         Bootstrap.bootStrap();
         int bills = plans(), skipped = skipReady();
         handbooks();
-        System.out.println("MATERIAL_GUIDE_PASS plans=" + bills + " navigation=" + skipped + " books=239 shortcuts=16");
+        System.out.println("MATERIAL_GUIDE_PASS plans=" + bills + " navigation=" + skipped + " books=245 shortcuts=16");
     }
 }

@@ -233,174 +233,58 @@ public final class VeinRouteField {
                 RoutePages.click(mc, "open");
             }
             case 22 -> RoutePages.click(mc, "chapter.4");
-            case 23 -> {
-                pages.stamps(mc, 4);
-                RoutePages.click(mc, "chapter.5");
-            }
-            case 24 -> {
-                pages.stamps(mc, 5);
-                RoutePages.click(mc, "chapter.6");
-            }
-            case 25 -> {
-                pages.stamps(mc, 6);
-                RoutePages.click(mc, "chapter.7");
-            }
-            case 26 -> {
-                pages.stamps(mc, 7);
-                RoutePages.click(mc, "chapter.8");
-            }
-            case 27 -> {
-                pages.stamps(mc, 8);
-                RoutePages.click(mc, "chapter.9");
-            }
-            case 28 -> {
-                pages.stamps(mc, 9);
-                RoutePages.click(mc, "chapter.10");
-            }
-            case 29 -> {
-                pages.stamps(mc, 10);
-                RoutePages.click(mc, "chapter.11");
-            }
-            case 30 -> {
-                pages.stamps(mc, 11);
-                RoutePages.click(mc, "chapter.12");
-            }
-            case 31 -> {
-                pages.stamps(mc, 12);
-                RoutePages.click(mc, "chapter.13");
-            }
-            case 32 -> {
-                pages.stamps(mc, 13);
-                RoutePages.click(mc, "chapter.14");
-            }
-            case 33 -> {
-                pages.stamps(mc, 14);
-                RoutePages.click(mc, "chapter.15");
-            }
-            case 34 -> {
-                pages.stamps(mc, 15);
-                RoutePages.click(mc, "chapter.16");
-            }
-            case 35 -> {
-                pages.stamps(mc, 16);
-                RoutePages.click(mc, "chapter.17");
-            }
-            case 36 -> {
-                pages.stamps(mc, 17);
-                RoutePages.click(mc, "chapter.18");
-            }
-            case 37 -> {
-                pages.stamps(mc, 18);
-                RoutePages.click(mc, "chapter.19");
-            }
-            case 38 -> {
-                pages.stamps(mc, 19);
-                RoutePages.click(mc, "chapter.20");
-            }
-            case 39 -> {
-                pages.stamps(mc, 20);
-                RoutePages.click(mc, "chapter.21");
-            }
-            case 40 -> {
-                pages.stamps(mc, 21);
+            default -> readRoutes(mc, step - 23);
+        }
+        return true;
+    }
+
+    /** Give each stamp and its book extract a separate tick even as new journal tabs are added. */
+    private void readRoutes(Minecraft mc, int index) throws IOException {
+        int count = 2 + RoutePages.LAST.size() / 6;
+        if (index < count) {
+            int tab = index + 4;
+            pages.stamps(mc, tab);
+            if (index + 1 == count) mc.screen.onClose();
+            else RoutePages.click(mc, "chapter." + (tab + 1));
+            return;
+        }
+        index -= count;
+        if (index >= 2 && index < count + 2) {
+            int cursor = index - 2;
+            pages.page(mc, RoutePages.sample(cursor));
+            if (cursor + 1 == count) {
                 mc.screen.onClose();
+            } else {
+                int next = RoutePages.sample(cursor + 1);
+                check(((BookViewScreen) mc.screen).setPage(next - 1), "page " + next);
             }
-            case 41 -> runServer(mc, RouteRun::guide);
-            case 42 -> pages.book(mc);
-            case 43 -> {
-                pages.page(mc, 129);
-                check(((BookViewScreen) mc.screen).setPage(139), "page 140");
-            }
-            case 44 -> {
-                pages.page(mc, 140);
-                check(((BookViewScreen) mc.screen).setPage(145), "page 146");
-            }
-            case 45 -> {
-                pages.page(mc, 146);
-                check(((BookViewScreen) mc.screen).setPage(151), "page 152");
-            }
-            case 46 -> {
-                pages.page(mc, 152);
-                check(((BookViewScreen) mc.screen).setPage(157), "page 158");
-            }
-            case 47 -> {
-                pages.page(mc, 158);
-                check(((BookViewScreen) mc.screen).setPage(165), "page 166");
-            }
-            case 48 -> {
-                pages.page(mc, 166);
-                check(((BookViewScreen) mc.screen).setPage(171), "page 172");
-            }
-            case 49 -> {
-                pages.page(mc, 172);
-                check(((BookViewScreen) mc.screen).setPage(177), "page 178");
-            }
-            case 50 -> {
-                pages.page(mc, 178);
-                check(((BookViewScreen) mc.screen).setPage(183), "page 184");
-            }
-            case 51 -> {
-                pages.page(mc, 184);
-                check(((BookViewScreen) mc.screen).setPage(189), "page 190");
-            }
-            case 52 -> {
-                pages.page(mc, 190);
-                check(((BookViewScreen) mc.screen).setPage(195), "page 196");
-            }
-            case 53 -> {
-                pages.page(mc, 196);
-                check(((BookViewScreen) mc.screen).setPage(201), "page 202");
-            }
-            case 54 -> {
-                pages.page(mc, 202);
-                check(((BookViewScreen) mc.screen).setPage(207), "page 208");
-            }
-            case 55 -> {
-                pages.page(mc, 208);
-                check(((BookViewScreen) mc.screen).setPage(213), "page 214");
-            }
-            case 56 -> {
-                pages.page(mc, 214);
-                check(((BookViewScreen) mc.screen).setPage(219), "page 220");
-            }
-            case 57 -> {
-                pages.page(mc, 220);
-                check(((BookViewScreen) mc.screen).setPage(225), "page 226");
-            }
-            case 58 -> {
-                pages.page(mc, 226);
-                check(((BookViewScreen) mc.screen).setPage(231), "page 232");
-            }
-            case 59 -> {
-                pages.page(mc, 232);
-                check(((BookViewScreen) mc.screen).setPage(237), "page 238");
-            }
-            case 60 -> {
-                pages.page(mc, 238);
-                mc.screen.onClose();
-            }
-            case 61 -> pages.openQuests();
-            case 62 -> pages.selectChapter();
-            case 63 -> pages.details();
-            case 64 -> {
+            return;
+        }
+        switch (index < 2 ? index : index - count) {
+            case 0 -> runServer(mc, RouteRun::guide);
+            case 1 -> pages.book(mc);
+            case 2 -> pages.openQuests();
+            case 3 -> pages.selectChapter();
+            case 4 -> pages.details();
+            case 5 -> {
                 pages.record(mc);
                 mc.screen.onClose();
                 if (mc.screen != null) mc.setScreen(null);
             }
-            case 65 -> {
+            case 6 -> {
                 var path = mc.gameDirectory.toPath().resolve("route-balance.json");
                 runServer(mc, p -> {
                     checkpoint(p, path, reopen);
                     JourneyEventProbe.verify(p, reopen);
                 });
             }
-            case 66 -> {
+            case 7 -> {
                 done = true;
                 System.out.println("FIELD_PASS veinroute=" + (reopen ? "reopen" : "initial")
                         + " personal=12 ftb=12 forced=0 locale=" + mc.getLanguageManager().getSelected());
                 mc.stop();
             }
+            default -> throw new AssertionError("Invalid route step " + step);
         }
-        return true;
     }
 }

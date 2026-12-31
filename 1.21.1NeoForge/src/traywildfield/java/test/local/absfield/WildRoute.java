@@ -37,7 +37,7 @@ final class WildRoute {
         tray = pool.north().above();
     }
 
-    private void aim(BlockPos at, Vec3 point, boolean top) {
+    void aim(BlockPos at, Vec3 point, boolean top) {
         run.step("aim " + at, 5, mc -> {
             var delta = point.subtract(mc.player.getEyePosition());
             mc.player.setYRot((float)Math.toDegrees(Math.atan2(-delta.x, delta.z)));
@@ -127,7 +127,7 @@ final class WildRoute {
         run.until("back", 60, mc -> mc.screen == null && server(mc,p -> p.inventoryMenu == p.containerMenu));
     }
 
-    private void move(BlockPos feet) {
+    void move(BlockPos feet) {
         run.inspect("move", 4, p -> travel(p,feet));
         run.until("standing " + feet, 180, mc -> mc.player.blockPosition().equals(feet) && mc.player.onGround());
         run.step("settled", 12, mc -> check(mc.player.onGround(), "Still moving"));
@@ -154,6 +154,8 @@ final class WildRoute {
         run.until("arrive at cave", 280, mc -> mc.player.onGround() && mc.player.blockPosition().equals(standing)
                 && mc.level.getBlockState(cluster).is(Blocks.AMETHYST_CLUSTER));
         run.step("wait for terrain", 55, mc -> check(mc.screen == null, "Unexpected screen"));
+        var sounding = SOUNDING ? new SoundingTrial(run, this) : null;
+        if (sounding != null) sounding.cave();
         mine(cluster,true);
         run.until("collect four", 160, mc -> server(mc,p -> {
             if (++collect == 30 && p.getInventory().countItem(AMETHYST_SHARD) == 0) {
@@ -207,9 +209,10 @@ final class WildRoute {
         run.until("ripe", 1200, mc -> server(mc,p -> p.serverLevel().getGameTime() >= deadline+900));
         stage(3,3);
         run.capture("10-ripe");
+        if (sounding != null) sounding.chimes(tray);
         use(tray,5,.3125);
         run.verifyCue("harvest");
-        stage(0,7);
+        stage(0,sounding == null ? 7 : 9);
         run.capture("11-harvest");
     }
 }

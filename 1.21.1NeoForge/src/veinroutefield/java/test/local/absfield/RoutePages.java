@@ -22,7 +22,7 @@ import static test.local.absfield.RouteRun.*;
 import static test.local.absfield.RouteWorkshop.*;
 
 final class RoutePages {
-    private static final int FIRST_PAGE = 129, LAST_PAGE = 238;
+    private static final int FIRST_PAGE = 129, LAST_PAGE = 244;
     static final List<String> LAST = List.of("practice/draw", "practice/chain", "practice/step",
             "trek/opal", "trek/silver", "trek/tide",
             "review/clear", "review/again", "review/clean", "review/overworld", "review/nether", "review/end",
@@ -52,7 +52,9 @@ final class RoutePages {
             "homecoming/sample", "homecoming/victory", "homecoming/picnic",
             "homecoming/deep", "homecoming/wish", "homecoming/encore",
             "spring_tray/seed", "spring_tray/tint", "spring_tray/chime",
-            "spring_tray/harvest", "spring_tray/blossom", "spring_tray/harmony");
+            "spring_tray/harvest", "spring_tray/blossom", "spring_tray/harmony",
+            "sounding/signal", "sounding/closer", "sounding/chord",
+            "sounding/cradle", "sounding/cluster", "sounding/sow");
     private final JsonObject pages = new JsonObject();
     private final JsonObject quests = new JsonObject();
     private final String locale = System.getProperty("absmod.testLocale");
@@ -98,6 +100,12 @@ final class RoutePages {
     // Pages 159 and 160 explain tools. Neither grants a stamp.
     static int targetPage(int tail) {
         return tail < 18 ? 141 + tail : 161 + (tail - 18);
+    }
+
+    static int sample(int index) {
+        if (index == 0) return FIRST_PAGE;
+        if (index == 1) return 140;
+        return targetPage((index - 2) * 6 + 5);
     }
 
     // Collecting drops in the three dimensions also earns three geology entries.

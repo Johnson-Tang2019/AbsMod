@@ -25,12 +25,14 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.ClientChatReceivedEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.RenderFrameEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
 /** Drive real workbench, placement, interaction, inventory and mining inputs in a private client. */
 @Mod(value = "absfield", dist = Dist.CLIENT)
 public final class WildField {
     private static final String PREFIX = "message.absmod.spring_tray.";
+    static final boolean SOUNDING = Boolean.getBoolean("absfield.sounding");
     private final String world = System.getProperty("absmod.wildWorld", "");
 
     private final String locale = System.getProperty("absmod.testLocale", "");
@@ -39,15 +41,19 @@ public final class WildField {
 
     private boolean opening, started, done;
     private int age, photos, loadingFrames;
-    private String cue = "-";
+    private long renderFrames, sampleStart, sampleFrames;
+    String cue = "-";
 
     public WildField() {
         check(world.matches("absmod-wild-[0-9]{13}"), "Unexpected world");
         NeoForge.EVENT_BUS.addListener(this::tick);
+        if (SOUNDING) NeoForge.EVENT_BUS.addListener((RenderFrameEvent.Post event) -> renderFrames++);
 
         NeoForge.EVENT_BUS.addListener((ClientChatReceivedEvent.System event) -> {
-            if (event.getMessage().getContents() instanceof TranslatableContents t && t.getKey().startsWith(PREFIX)) {
-                String suffix = t.getKey().substring(PREFIX.length());
+            if (!(event.getMessage().getContents() instanceof TranslatableContents t)) return;
+            boolean sounding = SOUNDING && t.getKey().startsWith("sounding.absmod.");
+            if (sounding || t.getKey().startsWith(PREFIX)) {
+                String suffix = t.getKey().substring(sounding ? "sounding.absmod.".length() : PREFIX.length());
                 System.out.println("WILD_NOTICE key=" + suffix + " overlay=" + event.isOverlay());
                 var mc = Minecraft.getInstance();
                 String display = event.getMessage().getString();
@@ -66,7 +72,8 @@ public final class WildField {
     private void open(Minecraft mc) throws Exception {
         var root = mc.gameDirectory.toPath().toRealPath();
         var save = root.resolve("saves").resolve(world);
-        check(root.endsWith("tray-qa/natural/records/" + world.substring(world.length() - 13))
+        String path = SOUNDING ? "season51/sounding/" : "tray-qa/natural/records/";
+        check(root.endsWith(path + world.substring(world.length() - 13))
                 && locale.equals(mc.getLanguageManager().getSelected()), "Unexpected launcher");
         opening = true;
         mc.options.pauseOnLostFocus = false;
@@ -98,7 +105,22 @@ public final class WildField {
     }
 
     void capture(String name) {
-        step(name, 5, mc -> {
+        step(name, SOUNDING && name.startsWith("b") ? 8 : 5, mc -> {
+            if (SOUNDING) {
+                TrayRendererProbe.capture("SOUND_RENDER", name);
+                if (name.endsWith("-center") || name.endsWith("-pip")) {
+                    var eye = mc.gameRenderer.getMainCamera().getPosition();
+                    System.out.println("SOUND_CAMERA name=" + name + " x=" + eye.x + " y=" + eye.y + " z=" + eye.z);
+                }
+                if (name.equals("08-seed") || name.equals("b00-center")) {
+                    sampleStart = System.nanoTime();
+                    sampleFrames = renderFrames;
+                } else if (name.equals("10-ripe") || name.equals("b32-bare")) {
+                    System.out.println("SOUND_FPS end=" + name + " frames=" + (renderFrames - sampleFrames)
+                            + " nanos=" + (System.nanoTime() - sampleStart)
+                            + " limit=" + mc.options.framerateLimit().get());
+                }
+            }
             Screenshot.grab(mc.gameDirectory, name + ".png", mc.getMainRenderTarget(), ignored -> {});
             System.out.println("WILD_FRAME name=" + name);
             photos++;

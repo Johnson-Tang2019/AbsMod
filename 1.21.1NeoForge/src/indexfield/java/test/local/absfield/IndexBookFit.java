@@ -38,6 +38,8 @@ final class IndexBookFit {
                 String raw = value.getString();
                 var errors = new ArrayList<String>();
                 if (lines.isEmpty() || lines.size() > ROWS) errors.add("rows");
+                int extract = handbook && number >= 129 ? mc.font.split(book.getPage(page), 254).size() : 0;
+                if (extract > 9) errors.add("journal-rows");
                 if (widest < 1 || widest > WIDTH) errors.add("width");
                 if (indicator < 1 || indicator > 148 - BookViewScreen.PAGE_TEXT_X_OFFSET) errors.add("indicator");
                 if (handbook && (!(value.getContents() instanceof TranslatableContents entry)
@@ -52,6 +54,7 @@ final class IndexBookFit {
                 row.addProperty("book", name);
                 row.addProperty("page", number);
                 row.addProperty("lines", lines.size());
+                if (extract > 0) row.addProperty("journalRows", extract);
                 row.addProperty("width", widest);
                 row.addProperty("indicator", indicator);
                 row.addProperty("errors", String.join(",", errors));

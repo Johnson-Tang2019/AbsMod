@@ -40,7 +40,7 @@ import org.lwjgl.glfw.GLFW;
 /** Click the synchronized books, including their original component links, in a fresh profile only. */
 @Mod(value = "absfield", dist = Dist.CLIENT)
 public final class IndexField {
-    private static final int LAST = 238;
+    private static final int LAST = 244;
     private static final int GUARDIANS = Integer.getInteger("absfield.guardianPages", 47);
     private static final boolean CONTROLS = Boolean.getBoolean("absfield.controls");
     private final String world = System.getProperty("absmod.indexField", "");
@@ -376,6 +376,13 @@ public final class IndexField {
                 mc.screen.keyPressed(GLFW.GLFW_KEY_ENTER, 0, 0);
                 check(page(mc) == 238, "operation search");
                 System.out.println("INDEX_SHORTCUT_PASS chords=FRJK external=4 conflict=1 action=238");
+            }
+            case 89 -> {
+                press(mc, "open");
+                press(mc, "clear");
+                type(mc, Component.translatable("journey.absmod.sounding.sow.action").getString());
+                click(mc, result(mc, LAST));
+                check(page(mc) == LAST, "sounding action search");
             }
             case 90 -> {
                 capture(mc, "14-last");

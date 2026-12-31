@@ -57,8 +57,9 @@ def geology(data, pos):
             ("amethyst_cluster","budding_amethyst","amethyst_block","calcite","smooth_basalt")}
 
 
-def verify(home, archive=False):
-    cfg, world, lines = read_session(home, "wild")
+def verify(home, archive=False, *, sounding=None):
+    cfg, world, lines = read_session(home, "wild", candidate=sounding)
+    final_count = 9 if sounding else 7
 
     def one(k):
         row, = records(lines,"WILD_"+k)
@@ -120,7 +121,7 @@ def verify(home, archive=False):
     harvests = records(lines,"WILD_CROP")
     check([int(r["age"]) for r in clocks] == [0,1,2,3,0]
           and [int(r["age"]) for r in harvests] == [1,2,3,0]
-          and [int(r["gems"]) for r in harvests] == [3,3,3,7], "Unexpected crop sequence")
+          and [int(r["gems"]) for r in harvests] == [3,3,3,final_count], "Unexpected crop sequence")
     due = int(harvests[0]["first"])
     seed = due-900
     check(seed <= int(clocks[1]["tick"]) <= seed+1 and int(clocks[1]["tick"])+int(clocks[1]["remaining"])==due
@@ -130,16 +131,21 @@ def verify(home, archive=False):
     check(all(int(r["first"])==due for r in harvests) and int(harvests[0]["tick"])<due
           and int(harvests[1]["tick"])+int(harvests[1]["remaining"]) == due+900,
           "Timer evidence not matched")
-    check(records(lines,"WILD_NOTICE") == [dict(key=k,overlay="true") for k in ("seed","harvest")],
+    actions = ("signal", "closer", "part", "part", "part", "night", "bed", "ripe", "seed",
+               "wrong", "note", "note", "chime", "harvest") if sounding else ("seed", "harvest")
+    check(records(lines,"WILD_NOTICE") == [dict(key=k,overlay="true") for k in actions],
           "Wrong feedback")
     check(int(placements[-1]["tick"]) < seed < int(harvests[0]["tick"])
           and int(harvests[-1]["tick"]) < data["Time"] and all(
               int(r["elapsed"]) == int(r["tick"])-int(first["tick"]) for r in harvests),
           "Wrong field time")
-    uid, bag = check_player(data, primary, ftb, progress, passed["owner"], {"seed", "harvest"})
-    check({row["id"]:row["count"] for row in bag} ==
-          {GEM:7,"minecraft:bucket":1,"minecraft:iron_pickaxe":1,"minecraft:dirt":1}
-          and len(bag)==4 and next(s for s in bag if s["id"]=="minecraft:iron_pickaxe")
+    stamps = {"seed", "harvest", "chime"} if sounding else {"seed", "harvest"}
+    uid, bag = check_player(data, primary, ftb, progress, passed["owner"], stamps)
+    expected = {GEM:final_count, "minecraft:bucket":1, "minecraft:iron_pickaxe":1, "minecraft:dirt":1}
+    if sounding:
+        expected.update({"minecraft:stick":1, "minecraft:copper_ingot":1, "minecraft:brush":1})
+    check({row["id"]:row["count"] for row in bag} == expected
+          and len(bag)==len(expected) and next(s for s in bag if s["id"]=="minecraft:iron_pickaxe")
           ["components"]["minecraft:damage"]==1, "Unexpected leftovers, tool or materials")
     inventory_stats = read_table(stats)["stats"]
     check(inventory_stats["minecraft:used"].get("minecraft:iron_pickaxe")==1
@@ -150,13 +156,17 @@ def verify(home, archive=False):
     check(inventory_stats["minecraft:mined"]=={"minecraft:amethyst_cluster":1,"minecraft:grass_block":1}
           and inventory_stats["minecraft:picked_up"][GEM]==4
           and all(inventory_stats["minecraft:crafted"].get(k)==1 for k in recipes), "Missing live mining or crafting")
-    images = screenshots(home, [s["name"] for s in records(lines, "WILD_FRAME")])
-    check(len(images) == int(passed["frames"]) == 11, "Screen evidence incomplete")
+    sequence = [s["name"] for s in records(lines, "WILD_FRAME")]
+    images = screenshots(home, sorted(sequence) if sounding else sequence)
+    check(len(images) == int(passed["frames"]) == (29 if sounding else 11), "Screen evidence incomplete")
     files = [home/n for n in ("input.json","profile.json","qa.log","launch.args","geode.nbt")]
     files.extend([level,primary,ftb,progress,stats,mine_file,camp_file,*images])
     report = dict(cfg, owner=str(uid), geometry=rock, first=first, site=raw, pickup=pickup, crafts=crafts,
                   moves=records(lines,"WILD_MOVE"), drop=drop, pool=one("CAMP"), blocks=records(lines,"WILD_PLACE"),
                   attacks=[attack,soil], natural=clocks, crops=harvests, seed_tick=seed, time=data["Time"], bag=bag)
-    seal(home, "wild-result.json", report, files, archive)
+    if sounding:
+        from sounding_check import inspect
+        report["sounding"] = inspect(home, cfg, lines, sequence, ftb, progress, bag, tray, data["Player"])
+    seal(home, "sounding-result.json" if sounding else "wild-result.json", report, files, archive)
     print("WILD_VERIFIED",home.name,"from",at,"to",tray,"seed",seed,"first",due,"ripe",due+900)
     return report

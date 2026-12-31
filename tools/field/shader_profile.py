@@ -44,7 +44,7 @@ def configure(folder, mode):
     """Install only into the fresh development client prepared by the caller."""
     current = folder.resolve()
     tests = run.ROOT / "build"
-    tray = (current.parent == tests / "season50/spring-tray"
+    tray = (current.parent in (tests / "season50/spring-tray", tests / "season51/sounding")
             and re.fullmatch(r"[0-9]{13}", current.name)
             and current == folder and (current / "profile.json").is_file()
             and not (current / "launch.args").exists() and not (current / "saves").exists())

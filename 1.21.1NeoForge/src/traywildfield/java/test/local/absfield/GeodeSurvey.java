@@ -126,6 +126,11 @@ final class GeodeSurvey {
         bag.setItem(12, new ItemStack(Items.CHERRY_LOG, 3));
         bag.setItem(13, new ItemStack(Items.STICK, 3));
         bag.setItem(14, new ItemStack(Items.COAL));
+        if (WildField.SOUNDING) {
+            bag.setItem(5, new ItemStack(Items.COPPER_INGOT));
+            bag.setItem(15, new ItemStack(Items.BRUSH));
+            bag.setItem(40, new ItemStack(Items.STICK));
+        }
         player.inventoryMenu.broadcastChanges();
         travel(player, standing);
     }

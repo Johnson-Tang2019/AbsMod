@@ -1,5 +1,6 @@
 package com.abyssredemption.absmod.neoforge;
 
+import com.abyssredemption.absmod.commission.JourneyLog;
 import com.abyssredemption.absmod.garden.GardenTimer;
 import com.abyssredemption.absmod.garden.SpringCrystalTray;
 import java.util.List;
@@ -48,10 +49,25 @@ public final class RoseStandaloneTest {
         com.mojang.logging.LogUtils.getLogger().info("SPRING_TRAY_STANDALONE_PASS recipe, timer, six advancements");
     }
 
+    private static void sounding(MinecraftServer server) {
+        var tab = JourneyLog.PAGES.get(22);
+        var paths = List.of("signal", "closer", "chord", "cradle", "cluster", "sow");
+        if (tab.size() != paths.size()) throw new IllegalStateException("Incomplete geode journal");
+        for (int i = 0; i < paths.size(); i++) {
+            var id = ResourceLocation.fromNamespaceAndPath("absmod", "progression/sounding/" + paths.get(i));
+            var entry = tab.get(i);
+            if (server.getAdvancements().get(id) == null || !entry.advancement().equals(id) || entry.page() != 239 + i) {
+                throw new IllegalStateException("Unmatched geode entry " + id);
+            }
+        }
+        com.mojang.logging.LogUtils.getLogger().info("SOUNDING_STANDALONE_PASS six advancements and journal pages");
+    }
+
     private void started(ServerStartedEvent event) {
         var server = event.getServer();
         TemperingPathsTest.run(server);
         springTray(server);
+        sounding(server);
         if (ModList.get().isLoaded("curios") || ModList.get().isLoaded("farmersdelight")) throw new IllegalStateException("Expected standalone environment");
         for (String path : java.util.List.of("cherry_blossom_lantern", "blossom_bow_stage_9", "blossom_staff_stage_9",
                 "dark_blossom_bow_stage_8", "dark_blossom_staff_stage_8")) {

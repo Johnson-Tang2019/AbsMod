@@ -19,7 +19,7 @@ TIER_TWO = dict(role="blade", route="normal", stage=1, target=2, convert=0)
 TIER_THREE = dict(role="blade", route="normal", stage=2, target=3, convert=0)
 
 
-def verify(base, publish):
+def verify(base, publish, *, review_jar=None):
     import second_stage
     world = second_stage.check_root(base)
     source = read_table(base / "source.json")
@@ -39,7 +39,14 @@ def verify(base, publish):
         check(old["chapter"] == PHASES[PHASES.index(phase) - 1], "Checkpoint skip")
         check(old["saved"] == source["files"], "Predecessor has changed")
     jar, = (base / "mods").glob("absmod-neoforge-*.jar")
-    check(profile(base, None) == SHA[: 12] and run.digest(jar) == SHA, "Different build")
+    resume = review_jar is not None
+    expected_sha = run.digest(review_jar) if resume else SHA
+    check(profile(base, None) == expected_sha[:12] and run.digest(jar) == expected_sha, "Different build")
+    if resume:
+        check(phase == "replace" and jar.name == review_jar.name
+              and base.parent == run.ROOT / "build/season51/review-transfer"
+              and "-Dabsfield.resumeBill=true" in run.read(base / "launch.args").splitlines(),
+              "Wrong 0.51 transfer checkpoint")
     log = run.read(base / "qa.log")
     lines = log.splitlines()
     end, = records(lines, "TRAY_PASS")
@@ -118,9 +125,9 @@ def verify(base, publish):
             check(frame.size == (960, 720), "Image size " + name)
         files.append(img)
     trays = region(world / "region/r.0.0.mca", True)
-    audit(phase, lines, old, world, previous, bag, day, record, stats, trays, photos)
+    audit(phase, lines, old, world, previous, bag, day, record, stats, trays, photos, resume=resume)
     report = dict(
-        session=base.name, source=last.name, owner=str(owner), sha256=SHA, chapter=phase, soul=str(soul),
+        session=base.name, source=last.name, owner=str(owner), sha256=expected_sha, chapter=phase, soul=str(soul),
         revision=record["revision"], stage=stage, bond=expected_bond, ticks=data["Time"], plan=plan,
         wear=blade["components"].get("minecraft:damage", 0), trays=trays, credits=credits, images=photos,
         saved=snapshot(world), files={p.relative_to(base).as_posix(): run.digest(p) for p in files},
@@ -135,7 +142,7 @@ def verify(base, publish):
     return report
 
 
-def audit(phase, lines, old, world, previous, bag, day, record, stats, trays, photos):
+def audit(phase, lines, old, world, previous, bag, day, record, stats, trays, photos, *, resume=False):
     expected = {
         "shore": ["01-reopened", "02-only-copper", "03-ripe", "04-six", "05-four",
                   "06-materials-ready", "07-talk", "08-gift", "09-bath", "10-return"],
@@ -147,6 +154,8 @@ def audit(phase, lines, old, world, previous, bag, day, record, stats, trays, ph
         "clear": ["29-reopened", "30-cleared"],
         "empty": ["31-empty"],
     }
+    if resume:
+        expected["replace"] = ["24-paid-hud", "25-old-list", "25-resume", "26-replace", "27-saved", "28-stage-three"]
     check(photos == expected[phase], "Missing or out-of-order frames")
     original = {v["Slot"]: v for v in read_player(closed_files(previous)[1])["Inventory"]}
     for slot, key in ((2, "resonance_heart"), (5, "field_guide"), (8, None), (-106, None)):
@@ -204,7 +213,7 @@ def audit(phase, lines, old, world, previous, bag, day, record, stats, trays, ph
         check(len(identity) == 2 and all(row["form"] == "sword" and row["tier"] == "2"
               and int(row["revision"]) == old["revision"] == record["revision"] for row in identity),
               "Plan changed the blade")
-        checklist(phase, lines, world, previous)
+        checklist(phase, lines, world, previous, resume=resume)
     else:
         workshop(phase, lines, old, bag, day, record)
 
@@ -242,7 +251,7 @@ def workshop(phase, lines, old, bag, day, record):
     check(bag[3]["components"]["minecraft:damage"] == wear, "Wrong archived wear")
 
 
-def checklist(phase, lines, world, previous):
+def checklist(phase, lines, world, previous, *, resume=False):
     before, after = closed_files(previous), closed_files(world)
     check(read_table(before[2]) == read_table(after[2]) and read_table(before[3]) == read_table(after[3]),
           "Checklist changed FTB or personal advancement data")
@@ -251,7 +260,8 @@ def checklist(phase, lines, world, previous):
               "Checklist changed soul or daily growth")
     check(not records(lines, "STAGE_SWAP") and not records(lines, "STAGE_HIT"), "Unexpected combat or settlement")
     check([r["key"] for r in records(lines, "STAGE_BUTTON")] == {
-        "replace": ["mastery.absmod.tab.2", "mastery.absmod.plan.open", "supply.absmod.replace"],
+        "replace": ["mastery.absmod.tab.2", "supply.absmod.next" if resume else "mastery.absmod.plan.open",
+                    "supply.absmod.replace"],
         "clear": ["supply.absmod.clear"], "empty": [],
     }[phase], "Wrong planner or guide clicks")
     buttons = records(lines, "STAGE_PLAN")
