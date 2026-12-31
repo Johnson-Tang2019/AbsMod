@@ -104,7 +104,7 @@ def collect(jar):
         advancements = {"absmod:" + path[len(prefix):-5]: json.loads(archive.read(path))
                         for path in archive.namelist() if path.startswith(prefix) and path.endswith(".json")}
     pages = []
-    for page in range(1, 245):
+    for page in range(1, 251):
         titles, paragraphs = [], []
         for lang in languages:
             title, *body = lang[f"guide.absmod.page.{page}"].splitlines()
@@ -152,11 +152,11 @@ def collect(jar):
         for dep in record["deps"]:
             records[dep]["following"].append(record["id"])
     graph = {uid: row["deps"] for uid, row in records.items()}
-    check(len(list(TopologicalSorter(graph).static_order())) == len(records) == 384, "Unexpected quest count")
+    check(len(list(TopologicalSorter(graph).static_order())) == len(records) == 390, "Unexpected quest count")
     check(sum(len(links) for links in graph.values()) == 218, "Unexpected dependency count")
-    check(sum(len(page["links"]) for page in pages) == len(assignments) == 138, "Missing personal stamp")
+    check(sum(len(page["links"]) for page in pages) == len(assignments) == 144, "Missing personal stamp")
     check(sum(row["chapter"] == 0 for row in records.values()) == release["main_quests"], "Wrong main chapter")
-    check(sum(len(row["targets"]) for row in records.values()) == 388, "Missing objectives")
+    check(sum(len(row["targets"]) for row in records.values()) == 394, "Missing objectives")
     return dict(version=release["version"], hash=release["sha256"], chapters=chapters, pages=pages,
                 stops=["p" + str(n) for n in STOPS], quests=list(records.values())), emblem
 
@@ -187,7 +187,7 @@ def main():
         with target.open("xb") as stream:
             stream.write(expected)
     check(expected == target.read_bytes(), "Offline guide is out of date")
-    print("SOLO_GUIDE_OK", target, "languages=2 pages=244 quests=384 targets=388 edges=218 links=138",
+    print("SOLO_GUIDE_OK", target, "languages=2 pages=250 quests=390 targets=394 edges=218 links=144",
           sha256(expected).hexdigest())
 
 

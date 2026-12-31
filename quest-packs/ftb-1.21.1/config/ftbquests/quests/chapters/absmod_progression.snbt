@@ -7032,6 +7032,144 @@
       ],
       "rewards": [],
       "optional": true
+    },
+    {
+      "id": "56D0715C110000EB",
+      "x": -18,
+      "y": 54,
+      "icon": {
+        "id": "minecraft:fishing_rod",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000EB",
+          "type": "advancement",
+          "advancement": "absmod:progression/spring_fishing/cast",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:fishing_rod",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000EC",
+      "x": -16,
+      "y": 54,
+      "icon": {
+        "id": "minecraft:cod",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000EC",
+          "type": "advancement",
+          "advancement": "absmod:progression/spring_fishing/catch",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:cod",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000ED",
+      "x": -14,
+      "y": 54,
+      "icon": {
+        "id": "absmod:cherry_blossom_lantern",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000ED",
+          "type": "advancement",
+          "advancement": "absmod:progression/spring_fishing/lantern",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:cherry_blossom_lantern",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000EE",
+      "x": -12,
+      "y": 54,
+      "icon": {
+        "id": "minecraft:salmon",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000EE",
+          "type": "advancement",
+          "advancement": "absmod:progression/spring_fishing/pair",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:salmon",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000EF",
+      "x": -10,
+      "y": 54,
+      "icon": {
+        "id": "minecraft:cooked_cod",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000EF",
+          "type": "advancement",
+          "advancement": "absmod:progression/spring_fishing/steam",
+          "criterion": "",
+          "icon": {
+            "id": "minecraft:cooked_cod",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
+    },
+    {
+      "id": "56D0715C110000F0",
+      "x": -8,
+      "y": 54,
+      "icon": {
+        "id": "absmod:meow_blade",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "56D0715C220000F0",
+          "type": "advancement",
+          "advancement": "absmod:progression/spring_fishing/gift",
+          "criterion": "",
+          "icon": {
+            "id": "absmod:meow_blade",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [],
+      "optional": true
     }
   ]
 }
