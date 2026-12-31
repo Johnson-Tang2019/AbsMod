@@ -122,6 +122,7 @@ final class PinState {
         task(player, 0x6A, false);
         task(player, 0x75, false);
         for (int suffix = 0xC9; suffix <= 0xCE; ++suffix) task(player, suffix, false);
+        for (int suffix = 0xDF; suffix <= 0xE4; ++suffix) task(player, suffix, false);
         var source = player.server.overworld().getBlockState(ORE);
         check(source.is(BuiltInRegistries.BLOCK.getOptional(id("dawn_opal_ore")).orElseThrow()), "Unexpected harvest");
         System.out.println("PIN_STATE " + name + " owner=" + player.getUUID() + " dimension="

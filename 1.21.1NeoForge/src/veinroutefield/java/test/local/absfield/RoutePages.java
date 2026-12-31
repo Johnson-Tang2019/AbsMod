@@ -22,7 +22,7 @@ import static test.local.absfield.RouteRun.*;
 import static test.local.absfield.RouteWorkshop.*;
 
 final class RoutePages {
-    private static final int FIRST_PAGE = 129, LAST_PAGE = 232;
+    private static final int FIRST_PAGE = 129, LAST_PAGE = 238;
     static final List<String> LAST = List.of("practice/draw", "practice/chain", "practice/step",
             "trek/opal", "trek/silver", "trek/tide",
             "review/clear", "review/again", "review/clean", "review/overworld", "review/nether", "review/end",
@@ -50,7 +50,9 @@ final class RoutePages {
             "ore_charms/bind", "ore_charms/trace", "ore_charms/gather",
             "ore_charms/silk", "ore_charms/duet", "ore_charms/bloom",
             "homecoming/sample", "homecoming/victory", "homecoming/picnic",
-            "homecoming/deep", "homecoming/wish", "homecoming/encore");
+            "homecoming/deep", "homecoming/wish", "homecoming/encore",
+            "spring_tray/seed", "spring_tray/tint", "spring_tray/chime",
+            "spring_tray/harvest", "spring_tray/blossom", "spring_tray/harmony");
     private final JsonObject pages = new JsonObject();
     private final JsonObject quests = new JsonObject();
     private final String locale = System.getProperty("absmod.testLocale");
@@ -98,21 +100,27 @@ final class RoutePages {
         return tail < 18 ? 141 + tail : 161 + (tail - 18);
     }
 
+    // Collecting drops in the three dimensions also earns three geology entries.
+    static final List<String> GEOLOGY = List.of("geology/first", "geology/echo", "geology/worlds");
+
     void stamps(Minecraft mc, int tab) {
         check(mc.screen instanceof CommissionScreen && mc.player.containerMenu instanceof CommissionMenu, "board closed");
         var menu = (CommissionMenu) mc.player.containerMenu;
+        int earned = 0;
         for (int i = 0; i < 6; i++) {
             int index = (tab - 4) * 6 + i;
             var row = JourneyLog.PAGES.get(tab).get(i);
             String path = tab >= 6 ? LAST.get(index - MARKS.size()) : "survey/" + MARKS.get(index);
-            var status = tab >= 6 ? JourneyLog.Status.OPEN : JourneyLog.Status.EARNED;
+            boolean done = tab < 6 || GEOLOGY.contains(path);
+            if (done) ++earned;
+            var status = done ? JourneyLog.Status.EARNED : JourneyLog.Status.OPEN;
             check(row.advancement().equals(key("progression/" + path))
                     && row.page() == (tab < 6 ? 129 + index : targetPage(index - MARKS.size())) && menu.stamp(tab, i) == status, "personal row " + row);
             find(mc, label(row.key() + ".name") + " " + label(row.key() + ".action")
-                    + " " + label(tab >= 6 ? "pending" : "done"));
+                    + " " + label(done ? "done" : "pending"));
         }
         photo(mc, "marks-" + (tab + 1));
-        System.out.println("ROUTE_STAMPS group=" + (tab + 1) + " earned=" + (tab >= 6 ? 0 : 6));
+        System.out.println("ROUTE_STAMPS group=" + (tab + 1) + " earned=" + earned);
     }
 
     void book(Minecraft mc) {

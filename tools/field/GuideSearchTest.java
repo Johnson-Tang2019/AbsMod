@@ -70,6 +70,16 @@ public final class GuideSearchTest {
         check(alias.equals(GuideSearch.select(pages, "#215", p -> true)), "real page heading and excerpt");
         var switched = GuideSearch.titles(chapters, Entry::page, Entry::key, k -> "Remapped");
         check(hits(pages, switched, "初镶").isEmpty(), "old language absent");
+        var tray = List.of(List.of(new Entry("spring_tray.harmony", 238)));
+        var full = Collections.nCopies(238, "Guide\nOutside the task wording");
+        String action = "journey.absmod.spring_tray.harmony.action";
+        for (String command : List.of("染樱并刷满，收双晶", "Tint, chime, take two")) {
+            var local = GuideSearch.titles(tray, Entry::page, Entry::key, k -> k.equals(action) ? command : k);
+            check(hits(full, local, command).equals(List.of(238)), "localized operation");
+            check(hits(full.subList(0, 232), local, command).isEmpty(), "operation past last page");
+            check(hits(full, local, action).isEmpty(), "raw operation key");
+            check(GuideSearch.select(full, command, p -> p != 238, local).isEmpty(), "filtered operation");
+        }
         System.out.println("GUIDE_SEARCH_OK");
     }
 }

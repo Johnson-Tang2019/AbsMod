@@ -299,94 +299,102 @@ public final class VeinRouteField {
             }
             case 39 -> {
                 pages.stamps(mc, 20);
+                RoutePages.click(mc, "chapter.21");
+            }
+            case 40 -> {
+                pages.stamps(mc, 21);
                 mc.screen.onClose();
             }
-            case 40 -> runServer(mc, RouteRun::guide);
-            case 41 -> pages.book(mc);
-            case 42 -> {
+            case 41 -> runServer(mc, RouteRun::guide);
+            case 42 -> pages.book(mc);
+            case 43 -> {
                 pages.page(mc, 129);
                 check(((BookViewScreen) mc.screen).setPage(139), "page 140");
             }
-            case 43 -> {
+            case 44 -> {
                 pages.page(mc, 140);
                 check(((BookViewScreen) mc.screen).setPage(145), "page 146");
             }
-            case 44 -> {
+            case 45 -> {
                 pages.page(mc, 146);
                 check(((BookViewScreen) mc.screen).setPage(151), "page 152");
             }
-            case 45 -> {
+            case 46 -> {
                 pages.page(mc, 152);
                 check(((BookViewScreen) mc.screen).setPage(157), "page 158");
             }
-            case 46 -> {
+            case 47 -> {
                 pages.page(mc, 158);
                 check(((BookViewScreen) mc.screen).setPage(165), "page 166");
             }
-            case 47 -> {
+            case 48 -> {
                 pages.page(mc, 166);
                 check(((BookViewScreen) mc.screen).setPage(171), "page 172");
             }
-            case 48 -> {
+            case 49 -> {
                 pages.page(mc, 172);
                 check(((BookViewScreen) mc.screen).setPage(177), "page 178");
             }
-            case 49 -> {
+            case 50 -> {
                 pages.page(mc, 178);
                 check(((BookViewScreen) mc.screen).setPage(183), "page 184");
             }
-            case 50 -> {
+            case 51 -> {
                 pages.page(mc, 184);
                 check(((BookViewScreen) mc.screen).setPage(189), "page 190");
             }
-            case 51 -> {
+            case 52 -> {
                 pages.page(mc, 190);
                 check(((BookViewScreen) mc.screen).setPage(195), "page 196");
             }
-            case 52 -> {
+            case 53 -> {
                 pages.page(mc, 196);
                 check(((BookViewScreen) mc.screen).setPage(201), "page 202");
             }
-            case 53 -> {
+            case 54 -> {
                 pages.page(mc, 202);
                 check(((BookViewScreen) mc.screen).setPage(207), "page 208");
             }
-            case 54 -> {
+            case 55 -> {
                 pages.page(mc, 208);
                 check(((BookViewScreen) mc.screen).setPage(213), "page 214");
             }
-            case 55 -> {
+            case 56 -> {
                 pages.page(mc, 214);
                 check(((BookViewScreen) mc.screen).setPage(219), "page 220");
             }
-            case 56 -> {
+            case 57 -> {
                 pages.page(mc, 220);
                 check(((BookViewScreen) mc.screen).setPage(225), "page 226");
             }
-            case 57 -> {
+            case 58 -> {
                 pages.page(mc, 226);
                 check(((BookViewScreen) mc.screen).setPage(231), "page 232");
             }
-            case 58 -> {
+            case 59 -> {
                 pages.page(mc, 232);
+                check(((BookViewScreen) mc.screen).setPage(237), "page 238");
+            }
+            case 60 -> {
+                pages.page(mc, 238);
                 mc.screen.onClose();
             }
-            case 59 -> pages.openQuests();
-            case 60 -> pages.selectChapter();
-            case 61 -> pages.details();
-            case 62 -> {
+            case 61 -> pages.openQuests();
+            case 62 -> pages.selectChapter();
+            case 63 -> pages.details();
+            case 64 -> {
                 pages.record(mc);
                 mc.screen.onClose();
                 if (mc.screen != null) mc.setScreen(null);
             }
-            case 63 -> {
+            case 65 -> {
                 var path = mc.gameDirectory.toPath().resolve("route-balance.json");
                 runServer(mc, p -> {
                     checkpoint(p, path, reopen);
                     JourneyEventProbe.verify(p, reopen);
                 });
             }
-            case 64 -> {
+            case 66 -> {
                 done = true;
                 System.out.println("FIELD_PASS veinroute=" + (reopen ? "reopen" : "initial")
                         + " personal=12 ftb=12 forced=0 locale=" + mc.getLanguageManager().getSelected());

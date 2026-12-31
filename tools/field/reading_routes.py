@@ -63,6 +63,8 @@ def check_profile(base, jar, *, archived=False):
     previous = archived and packaged.name.startswith("absmod-neoforge-0.30.")
     steps = archived and packaged.name.startswith("absmod-neoforge-0.31.")
     expected = (166, 10) if earlier else (172, 11) if previous else (178, 12) if steps else (LAST_PAGE, TAB_COUNT)
+    if archived and any(packaged.name.startswith(f"absmod-neoforge-0.{minor}.") for minor in range(45, 50)):
+        expected = (232, 21)
     if archived and packaged.name.startswith(("absmod-neoforge-0.42.", "absmod-neoforge-0.43.", "absmod-neoforge-0.44.")):
         expected = (226, 20)
     if archived and packaged.name.startswith(("absmod-neoforge-0.40.", "absmod-neoforge-0.41.")):
@@ -133,12 +135,16 @@ def execute(group, source, audit, description):
     stamp = args.verify if args.verify is not None else str(time.time_ns() // 1_000_000)
     check(re.fullmatch(r"[0-9]{13}", stamp), "Expected a numeric test ID")
     base = run.TESTS / stamp
+    if args.verify and group == "companion" and not base.exists():
+        archived = run.ROOT / "build/season50/guide-dev/build/forge18/companion" / stamp
+        if archived.is_dir():
+            base = archived
     check(base.resolve() == base, "Linked test directory")
     if args.verify:
         verify(base, args, group, audit)
         return
     java_tools()
-    libs, classes, cfg = run.prepare(source, base, args.jar)
+    libs, classes, cfg = run.prepare(source, base, args.jar, private_window=True)
     if args.compile_only:
         return
     check_profile(base, args.jar)

@@ -5,13 +5,14 @@ import json
 from pathlib import Path
 import re
 import time
+from zipfile import ZipFile
 
 import run as field
 from journey_layout import GUARDIAN_PAGES, ROLE_PAGE_END, guardian_argument, guardian_pages, layout, viewport
 from verify import check, read_table
 
 
-def verify(base, supplied, *, archived=False, compact=False, controls=False, minimal=False):
+def verify(base, supplied, *, archived=False, compact=False, controls=False, minimal=False, locale=None):
     jar, = (base / "mods").glob("absmod-neoforge-*.jar")
     profile = read_table(base / "profile.json")
     check({path.name: field.digest(path) for path in (base / "mods").glob("*.jar")} == profile, "Profile changed")
@@ -33,6 +34,12 @@ def verify(base, supplied, *, archived=False, compact=False, controls=False, min
     if not archived or not re.match(r"absmod-neoforge-0\.(?:[0-9]|[12][0-9]|3[0-8])\.", jar.name):
         check(("INDEX_TITLES_PASS 203 209" + (" 220" if last >= 220 else "")) in log, "Missing title search")
         check((base / "screenshots/19-alias.png").is_file(), "Missing alias search")
+        expected_pictures += 1
+    with ZipFile(jar) as package:
+        shortcuts = "com/abyssredemption/absmod/client/GuideShortcut.class" in package.namelist()
+    if shortcuts:
+        check(log.count("INDEX_SHORTCUT_PASS chords=FRJK external=4 conflict=1 action=238") == 1
+              and (base / "screenshots/23-operation.png").is_file(), "Missing Ctrl+F/R/J/K or localized action check")
         expected_pictures += 1
     if guardians >= ROLE_PAGE_END:
         check((base / "screenshots/20-role-end.png").is_file(), "Missing last guardian role report")
@@ -58,8 +65,10 @@ def verify(base, supplied, *, archived=False, compact=False, controls=False, min
           "Missing handbook photographs")
     if last >= 146:
         check((base / "screenshots/14-last.png").is_file(), "Missing last page")
+    if last < 152 and locale:
+        check(f"lang:{locale}" in field.read(base / "options.txt").splitlines(), "Unexpected index language")
     if last >= 152:
-        viewport(log, compact=compact)
+        viewport(log, locale=locale, compact=compact)
         for name, count in (("landmarks", 15), ("trips", 22), ("guardians", guardians)):
             details = re.findall(rf"(?m)^INDEX_BOOK {name} page=(\d+) lines=(\d+)$", log)
             check([int(page) for page, _ in details] == list(range(1, count + 1))
@@ -81,7 +90,8 @@ def verify(base, supplied, *, archived=False, compact=False, controls=False, min
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--jar", type=Path)
-    parser.add_argument("--lang", choices=["zh_cn", "en_us"], default="zh_cn")
+    parser.add_argument("--lang", choices=["zh_cn", "en_us"],
+                        help="Expected language (default: zh_cn for a new run, recorded language for --verify)")
     parser.add_argument("--compact", action="store_true", help="Use a 320 by 240 viewport at GUI scale 3")
     parser.add_argument("--compile-only", action="store_true")
     parser.add_argument("--controls", action="store_true", help="Exercise live bindings and the vanilla key editor")
@@ -93,21 +103,25 @@ def main():
         parser.error("--minimal requires --controls")
     field.TESTS = field.ROOT / "build/season19"
     if options.verify:
+        if options.compile_only:
+            parser.error("--verify cannot be combined with --compile-only")
         check(re.fullmatch(r"[0-9]{13}", options.verify), "Expected a numeric index session")
         verify(field.TESTS / "index" / options.verify, options.jar, archived=True, compact=options.compact,
-               controls=options.controls, minimal=options.minimal)
+               controls=options.controls, minimal=options.minimal, locale=options.lang)
         return
+    options.lang = options.lang or "zh_cn"
     base = launch(options.jar, options.lang, options.compact, options.timeout, compile_only=options.compile_only,
                   controls=options.controls, minimal=options.minimal)
     if not options.compile_only:
-        verify(base, options.jar, compact=options.compact, controls=options.controls, minimal=options.minimal)
+        verify(base, options.jar, compact=options.compact, controls=options.controls, minimal=options.minimal,
+               locale=options.lang)
 
 
 def launch(jar, locale, compact, timeout, *, compile_only=False, controls=False, minimal=False):
     """Create a new profile for one client. The fit audit reuses this exact run."""
     field.TESTS = field.ROOT / "build/season19"
     base = field.TESTS / "index" / str(time.time_ns() // 1_000_000)
-    libs, classes, resources = field.prepare("index", base, jar, private_window=controls)
+    libs, classes, resources = field.prepare("index", base, jar, private_window=True)
     if compile_only:
         return base
     package, = (base / "mods").glob("absmod-neoforge-*.jar")

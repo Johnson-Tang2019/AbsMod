@@ -45,9 +45,10 @@ VISIBLE = {"07-hud", "09-shown", "10-nether", "11-saved", "12-restored", "13-rea
 
 def validate_data(base, jar, *, archived=False):
     manifest = read_table(base / "profile.json")
-    check(manifest == {p.name: run.digest(p) for p in (base / "mods").glob("*.jar")}
-          and (not jar or manifest.get(jar.name) == run.digest(jar)), "Different test profile")
     packaged, = (base / "mods").glob("absmod-neoforge-*.jar")
+    check(manifest == {p.name: run.digest(p) for p in (base / "mods").glob("*.jar")}
+          and (not jar or jar.name == packaged.name and manifest[packaged.name] == run.digest(jar)),
+          "Different test profile")
     last, tabs = layout(packaged, archived=archived)
     count, fields = pack_size(tabs, packaged)
     quests = base / "config/ftbquests/quests"
@@ -106,10 +107,13 @@ def audit(phase, lines, last=LAST_PAGE, tabs=TAB_COUNT):
           "Expected every independent chapter")
     check(events("PREVIEW") == (["selected=false receipt=-1", "selected=true receipt=-1",
                                 "selected=false receipt=-1"] if first else []), "Commission preview or receipt changed")
-    check(events("CLICK") == ([f"152 {SIGNAL}", f"153 {OPAL}", f"164 {DRAW}", f"292 {DRAW}",
+    extra = first and tabs >= 22
+    tint, chime, harmony = (PREFIX + "spring_tray/" + goal for goal in ("tint", "chime", "harmony"))
+    clicks = [f"255 {tint}", f"384 {chime}", f"385 {chime}", f"390 {harmony}", f"391 {harmony}"] if extra else []
+    check(events("CLICK") == (clicks + [f"152 {SIGNAL}", f"153 {OPAL}", f"164 {DRAW}", f"292 {DRAW}",
                               f"164 {DRAW}", f"152 {SIGNAL}"] if first else []), "Wrong selection or cancellation")
     check(events("DISABLED") == ([PREFIX + "commissions/open"] if first else [SIGNAL])
-          and events("REPLAY") == (["128", "152", "280"] if first else ["152"]), "Missing replay checks")
+          and events("REPLAY") == ((["383"] if extra else []) + ["128", "152", "280"] if first else ["152"]), "Missing replay checks")
     check(events("DETAIL") == ([f"{SIGNAL} page=129", f"{DRAW} page=141"] if first else [f"{SIGNAL} page=129"]),
           "Wrong handbook links")
     check(events("F1") == (["hidden=true", "hidden=false"] if first else []), "Wrong visibility transitions")
@@ -118,6 +122,14 @@ def audit(phase, lines, last=LAST_PAGE, tabs=TAB_COUNT):
     owner, = {match[1] for s in events("STATE") if (match := re.search(r" owner=([a-f0-9-]{36}) ", s))}
     expected, hints = [], []
     for label, key in STATES[phase].items():
+        if extra and label == "completed":
+            for name, pin in (("tint", tint), ("chime", chime), ("extended-stale", chime),
+                              ("extended-clear", "-"), ("harmony", harmony), ("last-clear", "-")):
+                expected.append(f"{name} owner={owner} dimension=overworld key={pin} menu=true "
+                                "board=true signal=false ftb=false paid=0")
+                if pin != "-":
+                    page = {tint: 234, chime: 235, harmony: 238}[pin]
+                    hints.append(f"{name} page={page} key=spring_tray.{pin.split('/')[-1]}")
         dim = "the_nether" if label == "nether" else "overworld"
         done = flag(label in FINISHED)
         expected.append(f"{label} owner={owner} dimension={dim} key={key} menu={flag(label in IN_BOARD)} "
@@ -133,7 +145,7 @@ def audit(phase, lines, last=LAST_PAGE, tabs=TAB_COUNT):
     return owner
 
 
-def frames(base, phase, lines):
+def frames(base, phase, lines, *, compact=False):
     views = [s for s in lines if s.startswith("PIN_VIEW ")]
     check(len(views) == len(FRAMES[phase]), "Missing unmodified frames")
     for name, row in zip(FRAMES[phase], views, strict=True):
@@ -144,6 +156,11 @@ def frames(base, phase, lines):
               f"Unexpected card pixels in {name}")
         pic = base / "screenshots" / f"{name}.png"
         check(pic.stat().st_size > 5000 and run.digest(pic) == match[6], f"Changed image {name}")
+        if compact:
+            with pic.open("rb") as file:
+                header = file.read(24)
+            check((int.from_bytes(header[16:20], "big"), int.from_bytes(header[20:24], "big")) == (960, 720),
+                  "Expected a compact 960x720 capture in " + name)
 
 def saved(folder, owner, first):
     """Check both compressed single-player saves, the personal advancement file and the FTB team."""
@@ -167,27 +184,34 @@ def saved(folder, owner, first):
     return team["completed"]["56D0715C11000058"]
 
 
-def verify(session, jar):
+def verify(session, jar, *, locale=None, compact=False):
     check(re.fullmatch(r"\d{13}", session), "Expected a numeric pin session")
     base = BASE / session
     check(base.resolve() == base, "Linked test directory")
+    if locale:
+        check(f"lang:{locale}" in run.read(base / "options.txt").splitlines()
+              and f"-Dabsmod.pinLanguage={locale}" in run.read(base / "launch.args").splitlines(),
+              "Unexpected pin language")
+    if compact:
+        check("-Dabsfield.compact=true" in run.read(base / "launch.args").splitlines(), "Expected a compact run")
     last, tabs = validate_data(base, jar, archived=True)
     owners = set()
     for phase in STATES:
         lines = records(base / f"{phase}.log")
         owners.add(audit(phase, lines, last, tabs))
-        frames(base, phase, lines)
+        frames(base, phase, lines, compact=compact)
     owner, = owners
     before = saved(base / "first-save", owner, True)
     after = saved(base / "saves" / f"absmod-pin-{session}", owner, False)
     check(before == after, "The board achievement was issued again")
-    print("PIN_CHECKED", session, f"one player, two launches, {tabs * 6} rows, 16 frames, 26 checks, one signal, no payments")
+    print("PIN_CHECKED", session, f"one player, two launches, {tabs * 6} rows, 16 frames, {32 if tabs >= 22 else 26} checks, one signal, no payments")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--jar", type=Path)
-    parser.add_argument("--lang", choices=["zh_cn", "en_us"], default="zh_cn")
+    parser.add_argument("--lang", choices=["zh_cn", "en_us"],
+                        help="Expected language (default: zh_cn for a new run, recorded language for --verify)")
     parser.add_argument("--compact", action="store_true", help="Run at 960 by 720 with 3x menus")
     parser.add_argument("--timeout", type=int, default=600, help="Seconds per client process")
     action = parser.add_mutually_exclusive_group()
@@ -195,13 +219,14 @@ def main():
     action.add_argument("--verify", metavar="SESSION")
     args = parser.parse_args()
     if args.verify:
-        verify(args.verify, args.jar)
+        verify(args.verify, args.jar, locale=args.lang, compact=args.compact)
         return
+    args.lang = args.lang or "zh_cn"
     java_tools()
     run.TESTS = BASE
     base = BASE / str(time.time_ns() // 1_000_000)
     check(base.resolve() == base, "Linked test directory")
-    libs, classes, cfg = run.prepare("pin", base, args.jar)
+    libs, classes, cfg = run.prepare("pin", base, args.jar, private_window=True)
     if args.compile_only:
         return
     validate_data(base, args.jar)
@@ -229,7 +254,7 @@ def main():
             shutil.copy2(save / "level.dat", checkpoint / "level.dat")
             for folder in ("advancements", "playerdata", "ftbquests"):
                 shutil.copytree(save / folder, checkpoint / folder)
-    verify(base.name, args.jar)
+    verify(base.name, args.jar, locale=args.lang, compact=args.compact)
 
 
 if __name__ == "__main__":

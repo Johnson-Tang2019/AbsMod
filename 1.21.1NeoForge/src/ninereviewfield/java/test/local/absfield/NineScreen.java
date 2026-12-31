@@ -101,8 +101,8 @@ final class NineScreen {
         if (frames == 0 && !unobstructed(mc)) return false;
         if (++frames == 4) {
             var pages = ((GuideBookAccessor)book).absmod$getBook().pages();
-            check(pages.size() == 232, "wrong handbook size " + pages.size());
-            for (int i = 147; i <= 232; i++) {
+            check(pages.size() == 238, "wrong handbook size " + pages.size());
+            for (int i = 147; i <= 238; i++) {
                 var text = pages.get(i - 1);
                 int lines = mc.font.split(text, 114).size();
                 check(!text.getString().contains("guide.absmod.") && lines > 0 && lines <= 14, "handbook " + i);

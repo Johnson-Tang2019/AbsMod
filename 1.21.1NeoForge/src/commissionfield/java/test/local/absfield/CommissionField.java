@@ -81,7 +81,9 @@ public final class CommissionField {
             "ore_charms/bind", "ore_charms/trace", "ore_charms/gather",
             "ore_charms/silk", "ore_charms/duet", "ore_charms/bloom",
             "homecoming/sample", "homecoming/victory", "homecoming/picnic",
-            "homecoming/deep", "homecoming/wish", "homecoming/encore");
+            "homecoming/deep", "homecoming/wish", "homecoming/encore",
+            "spring_tray/seed", "spring_tray/tint", "spring_tray/chime",
+            "spring_tray/harvest", "spring_tray/blossom", "spring_tray/harmony");
     private final String world = System.getProperty("absmod.commissionField", "");
     private final boolean compact = Boolean.getBoolean("absfield.compact");
     private boolean launched, done, hovering;
@@ -347,7 +349,8 @@ public final class CommissionField {
         var menu = (CommissionMenu) p.containerMenu;
         check(menu.check(Route.KITCHEN) == Result.MISSING && menu.available(menu.offer(Route.KITCHEN).supplies().getFirst()) == 2,
                 "named supplies were accepted");
-        for (int action : new int[] {-1, 0, 11, 15, 17 + 4, 32, 47, 48, 255, Integer.MAX_VALUE})
+        // 255 selects the 128th stamp. The first unused pair follows the 132nd stamp.
+        for (int action : new int[] {-1, 0, 11, 15, 17 + 4, 32, 47, 48, 127, 392, 393, Integer.MAX_VALUE})
             check(!menu.clickMenuButton(p, action), "invalid delivery " + action);
         check(p.getInventory().getItem(1).has(DataComponents.CUSTOM_NAME)
                         && p.getInventory().getItem(2).getCount() == 4 && p.getInventory().getItem(35).getCount() == 2,
@@ -426,7 +429,7 @@ public final class CommissionField {
     private void run(Minecraft mc, int tick) {
         switch (tick) {
             case 1 -> {
-                for (int i = 1; i <= 232; ++i) {
+                for (int i = 1; i <= 238; ++i) {
                     if (i != 1 && i <= 112) continue;
                     var value = Component.translatable("guide.absmod.page." + i);
                     int count = mc.font.split(value, 114).size();
@@ -554,9 +557,9 @@ public final class CommissionField {
                 if (compact) check(mc.screen.width == 320 && mc.screen.height == 240, "wrong compact board");
                 System.out.println("FIELD_LAYOUT " + mc.getLanguageManager().getSelected() + " " + mc.screen.width
                         + "x" + mc.screen.height + " compact=" + compact);
-                check(JourneyLog.PAGES.size() == 21 && JourneyLog.PAGES.stream().allMatch(p -> p.size() == 6)
+                check(JourneyLog.PAGES.size() == 22 && JourneyLog.PAGES.stream().allMatch(p -> p.size() == 6)
                         && JourneyLog.PAGES.stream().flatMap(List::stream).map(JourneyLog.Entry::advancement)
-                                .distinct().count() == 126, "wrong personal stamp layout");
+                                .distinct().count() == 132, "wrong personal stamp layout");
                 chapter(mc, 0);
                 int completed = 0;
                 for (int page = 0; page < JourneyLog.PAGES.size(); ++page) {
@@ -578,7 +581,7 @@ public final class CommissionField {
                     }
                 }
                 check(completed == 6, "wrong stamp count " + completed);
-                System.out.println("BOARD_STAMPS earned=6 entries=126 last=232");
+                System.out.println("BOARD_STAMPS earned=6 entries=132 last=238");
                 capture(mc, "13-personal");
                 chapter(mc, 1);
             }
@@ -820,22 +823,36 @@ public final class CommissionField {
             }
             case 727 -> {
                 capture(mc, "66-encore");
+                mc.screen.keyPressed(GLFW.GLFW_KEY_ESCAPE, 0, 0);
+                chapter(mc, 21);
+            }
+            case 734 -> {
+                capture(mc, "67-tray");
+                click(mc, 110, 63);
+            }
+            case 741 -> {
+                capture(mc, "68-seed");
+                mc.screen.keyPressed(GLFW.GLFW_KEY_ESCAPE, 0, 0);
+                click(mc, 110, 178);
+            }
+            case 748 -> {
+                capture(mc, "69-harmony");
                 checkKeys(mc);
                 click(mc, 230, 12);
             }
-            case 738 -> {
+            case 759 -> {
                 capture(mc, "19-back");
                 check(menu(mc).completed(Route.HUNT) == 6, "reading the journal had side effects");
                 mc.screen.onClose();
             }
-            case 753 -> quests = ClientQuestFile.openGui();
-            case 761 -> quests.selectChapter(ClientQuestFile.getInstance().getChapter(0x1C4E810187B7DDC2L));
-            case 768 -> quests.addZoom((16 - quests.getZoom()) / 4.0);
-            case 774 -> quests.questPanel.scrollTo(-13, 1);
-            case 789 -> capture(mc, "11-quests");
-            case 796 -> quests.viewQuest(ClientQuestFile.getInstance().getQuest(OPEN + 3));
-            case 814 -> capture(mc, "12-hunt-quest");
-            case 827 -> {
+            case 774 -> quests = ClientQuestFile.openGui();
+            case 782 -> quests.selectChapter(ClientQuestFile.getInstance().getChapter(0x1C4E810187B7DDC2L));
+            case 789 -> quests.addZoom((16 - quests.getZoom()) / 4.0);
+            case 795 -> quests.questPanel.scrollTo(-13, 1);
+            case 810 -> capture(mc, "11-quests");
+            case 817 -> quests.viewQuest(ClientQuestFile.getInstance().getQuest(OPEN + 3));
+            case 835 -> capture(mc, "12-hunt-quest");
+            case 848 -> {
                 done = true;
                 System.out.println("FIELD_PASS commission first=3 simulated=15 payments=18 ftb=6 tabs=3");
                 mc.stop();

@@ -45,7 +45,7 @@ public final class NetherEchoField {
     private final String name = System.getProperty("absmod.netherEchoField", "");
     private final EchoTrial trial = new EchoTrial();
     private Phase phase = Phase.PREPARE;
-    private boolean started, stopped, photo, portrait;
+    private boolean started, stopped, photo, portrait, confirmed;
     private int round, age, reload, cast;
     private long draw;
 
@@ -62,15 +62,19 @@ public final class NetherEchoField {
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, this::tick);
     }
 
-    private void start(Minecraft mc) {
-        var directory = mc.gameDirectory.toPath().toAbsolutePath().normalize();
+    private void start(Minecraft mc) throws java.io.IOException {
+        var directory = mc.gameDirectory.toPath().toRealPath();
         check(directory.endsWith("build/season49/nether-echo/" + name.substring(name.length() - 13))
-                && Files.notExists(directory.resolve("saves").resolve(name)), "Expected a fresh field folder");
+                && (REPLAY || Files.notExists(directory.resolve("saves").resolve(name))), "Expected a fresh field folder");
         started = true;
         mc.options.pauseOnLostFocus = false;
         mc.options.fov().set(85);
         mc.options.tutorialStep = net.minecraft.client.tutorial.TutorialSteps.NONE;
         mc.getWindow().setWindowed(960, 720);
+        if (REPLAY) {
+            EchoReplay.open(mc, directory, name);
+            return;
+        }
         var rules = new GameRules();
         rules.getRule(GameRules.RULE_DOMOBSPAWNING).set(false, null);
         rules.getRule(GameRules.RULE_DAYLIGHT).set(false, null);
@@ -89,11 +93,16 @@ public final class NetherEchoField {
             check(glfwGetWindowAttrib(window, GLFW_VISIBLE) == GLFW_FALSE
                     && glfwGetWindowAttrib(window, GLFW_FOCUSED) == GLFW_FALSE, "Expected a hidden unfocused window");
             if (!started && mc.screen instanceof TitleScreen) start(mc);
+            if (started && REPLAY && !confirmed && EchoReplay.confirm(mc)) {
+                confirmed = true;
+                return;
+            }
             if (!started || mc.player == null || mc.level == null || mc.getSingleplayerServer() == null
                     || mc.getOverlay() != null || round == 0 && (mc.player.tickCount < 45 || mc.screen != null)) return;
             if ((phase == Phase.AIM || phase == Phase.FINISH) && mc.screen != null) return;
             var server = mc.getSingleplayerServer();
-            check(!server.isPublished() && server.getPlayerCount() == 1 && name.equals(server.getWorldData().getLevelName())
+            check(!server.isPublished() && server.getPlayerCount() == 1
+                    && (REPLAY ? EchoReplay.SOURCE : name).equals(server.getWorldData().getLevelName())
                     && mc.screen == null && mc.getLanguageManager().getSelected().equals("zh_cn"), "Unexpected game state");
             if (!mc.isWindowActive()) mc.setWindowActive(true);
             check(++age < (phase == Phase.FIGHT ? 5900 : 600), "Timeout");
@@ -188,6 +197,17 @@ public final class NetherEchoField {
             }
             case FINISH -> {
                 if (age < 60 || mc.level.dimension() != Level.OVERWORLD || !player.onGround()) return;
+                if (REPLAY) {
+                    if (player.getInventory().selected != 5) {
+                        KeyMapping.click(keys.keyHotbarSlots[5].getKey());
+                        return;
+                    }
+                    // Allow the vanilla hotbar selection packet to reach the server after the dimension change.
+                    var server = mc.getSingleplayerServer();
+                    var owner = player.getUUID();
+                    if (!server.submit(() -> server.getPlayerList().getPlayer(owner).getInventory().selected == 5)
+                            .join()) return;
+                }
                 server(mc, EchoSeals::seal);
                 capture(mc, "home");
                 stopped = true;

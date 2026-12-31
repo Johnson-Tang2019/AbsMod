@@ -66,6 +66,10 @@ def expected_entries():
             entries.append((group + "/" + key, page, f"{suffix:02X}"))
             page += 1
             suffix += 1
+    # The FTB map follows the two harvest branches. The book groups setup and brush controls first.
+    for number, (name, suffix) in enumerate((("seed", "DF"), ("tint", "E2"), ("chime", "E0"),
+                                             ("harvest", "E1"), ("blossom", "E3"), ("harmony", "E4")), 233):
+        entries.append(("spring_tray/" + name, number, suffix))
     return entries
 
 
@@ -125,7 +129,9 @@ def audit(jar, quests, javap):
     require("JourneyLog.LAST_GUIDE_PAGE:I" in code, "Field guide no longer uses the last journal page")
     require("int FIELD_TRIAL_PAGE = 167;" in code, "Field trial shortcut no longer points to 167")
     require(steps == labels(ROUTES), f"Route step targets changed: {steps}")
-    require(not has_cards or hands == labels(SHORTCUTS), f"Check offhand links (lantern must explain the guide): {hands}")
+    supplies = PACKAGE.replace(".", "/") + "client/MaterialGuideScreen.class" in names
+    shortcuts = SHORTCUTS + (" cherries:72 rose_gold:109" if supplies else "")
+    require(not has_cards or hands == labels(shortcuts), f"Check offhand links (lantern must explain the guide): {hands}")
     indexed = "GuideSearch.titles:" in code and "GuideSearch$Titles.add:" in code
     require(not has_cards or indexed, "Post-companion guide is missing the localized name or route index")
     expected = expected_entries()

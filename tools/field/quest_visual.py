@@ -29,10 +29,12 @@ HOMECOMING = ["00"] + REVIEW + "C9 CA CB CC CD CE D01 D02 D03".split()
 CONTROLS = HOMECOMING[:2] + ["03", "16", "20", "1A0", "1A1", "1A2"] + HOMECOMING[3:]
 DUELS = CONTROLS[:-3] + "CF D0 D1 D2".split() + CONTROLS[-3:]
 ORCHARD = DUELS[:-3] + "D3 D4 D5 D6 D7 D8".split() + DUELS[-3:]
-IDS = ORCHARD[:-3] + "D9 DA DB DC DD DE".split() + ORCHARD[-3:]
+NETHER = ORCHARD[:-3] + "D9 DA DB DC DD DE".split() + ORCHARD[-3:]
+TRAY = NETHER[:-3] + "4C DF E0 E1 E2 E3 E4".split() + NETHER[-3:]
+IDS = TRAY[:-3] + ["1A3"] + TRAY[-3:]
 SPECIAL = {
     "00": "5093C5A19DFEFCB0", "01": "2EE6DAB584A476BC", "1A0": "2C65ACFCEBE608D6",
-    "1A1": "79667ABB4706871A", "1A2": "71E0E638CC9A9003",
+    "1A1": "79667ABB4706871A", "1A2": "71E0E638CC9A9003", "1A3": "0D575533E7E4BE32",
     "D01": "3CA0000000000000", "D02": "1600000000000001", "D03": "3E60000000000000",
 }
 BASE = run.ROOT / "build/field/quest-visual"
@@ -130,7 +132,7 @@ def verify_progress(root):
         check(data.get(key) == {}, "Unexpected FTB progress " + key)
 
 
-def verify(root, jar, original, *, reviewing):
+def verify(root, jar, original, *, reviewing, expected_locale=None, wide=False):
     files = read_table(root / "profile.json")
     check({f.name: run.digest(f) for f in (root / "mods").glob("*.jar")} == files, "Changed profile")
     installed, = (root / "mods").glob("absmod-neoforge-*.jar")
@@ -169,11 +171,21 @@ def verify(root, jar, original, *, reviewing):
         ids = DUELS
     if reviewing and installed.name.startswith("absmod-neoforge-0.48."):
         ids = ORCHARD
+    if reviewing and installed.name.startswith("absmod-neoforge-0.49."):
+        ids = NETHER
     locale, = re.findall(r"(?m)^lang:(en_us|zh_cn)$", run.read(root / "options.txt"))
+    check(expected_locale is None or locale == expected_locale,
+          f"Expected language {expected_locale}, found {locale} in {root.name}")
     lang, sha = verify_pack(root, original, locale)
     log = run.read(root / "qa.log")
+    # The first 0.50 capture had 103 panels, before the First Paw Imprint text revision.
+    if reviewing and installed.name.startswith("absmod-neoforge-0.50.") and sha in {
+        "668bdec0767dd1e5de04595ba0c446ac64f67b708f29f6af31e8f2329a1c5a47",
+        "12d0c2dfc13f07874bf78c504591849c39cf4387e21b32f28102a1310e4016c0",
+    }:
+        ids = TRAY
     verify_text(log, lang, locale, ids)
-    if ids in (HOMECOMING, CONTROLS, DUELS, ORCHARD, IDS):
+    if ids in (HOMECOMING, CONTROLS, DUELS, ORCHARD, NETHER, TRAY, IDS):
         verify_targets(log, original, ids)
     verify_progress(root)
     photos = sorted((root / "screenshots").glob("*.png"))
@@ -182,6 +194,9 @@ def verify(root, jar, original, *, reviewing):
     check([p.stem for p in photos] == expected, "Missing or unexpected FTB screenshots")
     for p in photos:
         raw = p.read_bytes()
+        if wide:
+            check((int.from_bytes(raw[16:20], "big"), int.from_bytes(raw[20:24], "big")) == (1650, 1050),
+                  "Expected a wide 1650x1050 screenshot in " + p.name)
         check(raw.startswith(b"\x89PNG\r\n\x1a\n") and raw.endswith(b"IEND\xae\x42\x60\x82")
               and len(raw) > 5000, "Incomplete image " + p.name)
     catalog = {p.name: run.digest(p) for p in photos}
@@ -202,7 +217,8 @@ def main():
     parser.add_argument("--quests", type=Path, help="Exported FTB quests directory to use or compare")
     parser.add_argument("--workspace", type=Path, default=BASE.parent,
                         help="Parent of the quest-visual directory under build/")
-    parser.add_argument("--lang", choices=("zh_cn", "en_us"), default="zh_cn")
+    parser.add_argument("--lang", choices=("zh_cn", "en_us"),
+                        help="Expected language (default: zh_cn for a new run, recorded language for --verify)")
     parser.add_argument("--wide", action="store_true", help="Use 1650x1050 instead of 1320x816 at GUI scale 3")
     parser.add_argument("--timeout", type=int, default=340)
     mode = parser.add_mutually_exclusive_group()
@@ -217,9 +233,10 @@ def main():
         source = args.quests or root / "original-quests"
         if args.quests is None and not source.is_dir() and root.parent != workspace:
             source = root.parents[1] / "original-quests"
-        verify(root, args.jar, source, reviewing=True)
+        verify(root, args.jar, source, reviewing=True, expected_locale=args.lang, wide=args.wide)
         return
 
+    args.lang = args.lang or "zh_cn"
     source = (args.quests or QUESTS).resolve()
     check((source / "lang/zh_cn.snbt").is_file() and (source / "chapters/absmod_progression.snbt").is_file(),
           "Missing FTB export")
@@ -247,7 +264,7 @@ def main():
             print(line, flush=True)
     if code:
         raise SystemExit(f"Game failed, inspect {base / 'qa.log'}")
-    verify(base, args.jar, original, reviewing=False)
+    verify(base, args.jar, original, reviewing=False, expected_locale=args.lang, wide=args.wide)
 
 
 if __name__ == "__main__":

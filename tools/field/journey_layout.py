@@ -7,10 +7,10 @@ from zipfile import ZipFile
 from verify import build_release, check, home_pack
 
 
-LAST_PAGE, TAB_COUNT = 232, 21
+LAST_PAGE, TAB_COUNT = 238, 22
 CHAPTERS = {
-    "zh_cn": "委托 六境 武艺 纪念 寻矿 归途 行记 独战 巡夜 复试 校刀 步法 听锋 野餐 藏卷 弓杖 枪手 矿记 备技 附魔 归营".split(),
-    "en_us": "Jobs Echo Trials Album Ores Tides Field Solo Watch Runs Wild Steps Guard Picnic Hunt Range Gun Rock Spare Books Home".split(),
+    "zh_cn": "委托 六境 武艺 纪念 寻矿 归途 行记 独战 巡夜 复试 校刀 步法 听锋 野餐 藏卷 弓杖 枪手 矿记 备技 附魔 归营 晶盘".split(),
+    "en_us": "Jobs Echo Trials Album Ores Tides Field Solo Watch Runs Wild Steps Guard Picnic Hunt Range Gun Rock Spare Books Home Tray".split(),
 }
 REVIEWS = "clear again clean overworld nether end".split()
 PATROLS = "overworld nether end focus relay complete".split()
@@ -19,7 +19,7 @@ PATROLS = "overworld nether end focus relay complete".split()
 def pack_size(tabs, package):
     """Current and archived releases with full catalogue measurements."""
     check(tabs in range(8, TAB_COUNT + 1), "No measured journey layout for this chapter")
-    if tabs == 21:
+    if tabs >= 21:
         return home_pack(package)
     return {8: (247, 595), 9: (253, 607), 10: (259, 619), 11: (265, 631), 12: (271, 643), 13: (277, 655),
             14: (283, 667),
@@ -124,6 +124,8 @@ def layout(jar, *, archived=False):
         pages, tabs = 220, 19
     elif archived and jar.name.startswith(("absmod-neoforge-0.42.", "absmod-neoforge-0.43.", "absmod-neoforge-0.44.")):
         pages, tabs = 226, 20
+    elif archived and (0, 45) <= build_release(jar) < (0, 50):
+        pages, tabs = 232, 21
     with ZipFile(jar) as archive:
         for locale in ("zh_cn", "en_us"):
             text = json.loads(archive.read(f"assets/absmod/lang/{locale}.json"))
@@ -168,6 +170,8 @@ def layout(jar, *, archived=False):
                     routes["ore_charms"] = "bind trace gather silk duet bloom".split()
                 if tabs >= 21:
                     routes["homecoming"] = "sample victory picnic deep wish encore".split()
+                if tabs >= 22:
+                    routes["spring_tray"] = "seed tint chime harvest blossom harmony".split()
                 for group, goals in routes.items():
                     for goal in goals:
                         for label in ("name", "action"):

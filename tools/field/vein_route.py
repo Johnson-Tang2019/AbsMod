@@ -66,6 +66,12 @@ def snapshot(base):
         check(entry["done"] and entry["criteria"]["complete"], f"Personal progress missing {path}")
         check(team["task_progress"][tid] == 1, f"Wrong FTB count {tid}")
         result["records"][path] = [entry["criteria"]["complete"], team["completed"][qid], team["completed"][tid]]
+    # Keep archives from before the illustrated geology chapter readable.
+    if any(k.startswith("absmod:progression/geology/") for k in advances):
+        geology = {k.rsplit("/", 1)[-1]: v["criteria"]["complete"] for k, v in advances.items()
+                   if k.startswith("absmod:progression/geology/") and v["done"]}
+        check(set(geology) == {"first", "echo", "worlds"}, f"Unexpected geology milestones {geology}")
+        result["geology"] = geology
     return result
 
 
@@ -78,7 +84,7 @@ def review(base, supplied=None, *, compact=False):
     last, tabs = layout(jar, archived=True)
     check((last, tabs) in ((140, 6), (146, 7), (152, 8), (158, 9), (159, 9), (160, 9), (166, 10),
                            (172, 11), (178, 12), (184, 13), (190, 14), (196, 15), (202, 16), (208, 17),
-                           (214, 18), (220, 19), (226, 20), (LAST_PAGE, TAB_COUNT)), "Unknown route layout")
+                           (214, 18), (220, 19), (226, 20), (232, 21), (LAST_PAGE, TAB_COUNT)), "Unknown route layout")
     shots = SHOTS + (["marks-7", "guide-146"] if tabs >= 7 else [])
     if tabs >= 8:
         shots += ["marks-8", "guide-152"]
@@ -108,9 +114,14 @@ def review(base, supplied=None, *, compact=False):
         shots += ["marks-20", "guide-226"]
     if tabs >= 21:
         shots += ["marks-21", "guide-232"]
+    if tabs >= 22:
+        shots += ["marks-22", "guide-238"]
     expected = read_table(base / "route-expected.json")
     check(expected == language(base, jar, last), "Quest pack changed after reload")
-    check(snapshot(base) == read_table(base / "route-before.json"), "Original completion time, player or team changed")
+    current = snapshot(base)
+    if tabs >= 18:
+        check("geology" in current, "Missing all geology milestones")
+    check(current == read_table(base / "route-before.json"), "Original completion time, player or team changed")
     logs = [field.read(base / (phase + ".log")) for phase in ("initial", "reopen")]
     for locale, phase, log, count in zip(("zh_cn", "en_us"), ("initial", "reopen"), logs, (12, 0)):
         check(f"FIELD_PASS veinroute={phase} personal=12 ftb=12 forced=0 locale={locale}" in log and "FIELD_FAIL" not in log,
@@ -118,7 +129,7 @@ def review(base, supplied=None, *, compact=False):
         check(f"ROUTE_JOURNEY_EVENTS emitted={count} native={count} entries={tabs * 6} reopen={str(count == 0).lower()}" in log,
               f"Unexpected milestone count in {phase}")
         check(re.findall(r"(?m)^ROUTE_STAMPS group=(\d+) earned=(\d+)$", log)
-              == [("5", "6"), ("6", "6")] + [(str(i), "0") for i in range(7, tabs + 1)], "Wrong personal stamps")
+              == [("5", "6"), ("6", "6")] + [(str(i), "3" if i == 18 else "0") for i in range(7, tabs + 1)], "Wrong personal stamps")
         if tabs >= 8:
             viewport(log, locale=locale, compact=compact)
             pages = re.findall(r"(?m)^ROUTE_PAGE number=(\d+) lines=(\d+) extract=(\d+)$", log)
@@ -165,7 +176,7 @@ def main():
     stamp = str(time.time_ns() // 1_000_000)
     base = ROOT / stamp
     field.TESTS = ROOT
-    libs, classes, resources = field.prepare("veinroute", base, options.jar)
+    libs, classes, resources = field.prepare("veinroute", base, options.jar, private_window=True)
     if options.compile_only:
         return
     jar, = (base / "mods").glob("absmod-neoforge-*.jar")

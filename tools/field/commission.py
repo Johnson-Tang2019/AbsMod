@@ -11,26 +11,28 @@ from journey_layout import TAB_COUNT, layout, viewport
 from verify import check, read_table
 
 
-def verify(base: Path, jar: Path | None, *, archived=False, compact=False):
+def verify(base: Path, jar: Path | None, *, archived=False, compact=False, locale=None):
     manifest = read_table(base / "profile.json")
+    package, = (base / "mods").glob("absmod-neoforge-*.jar")
     if jar:
-        check(manifest.get(jar.name) == field.digest(jar), "Different packaged mod")
+        check(jar.name == package.name and manifest.get(package.name) == field.digest(jar), "Different packaged mod")
     check({f.name: field.digest(f) for f in (base / "mods").glob("*.jar")} == manifest,
           "Changed test profile")
     log = field.read(base / "qa.log")
     check("FIELD_PASS commission first=3 simulated=15 payments=18 ftb=6" in log
           and not re.search(r"(?m)^FIELD_FAIL\b", log), "Incomplete session")
-    package, = (base / "mods").glob("absmod-neoforge-*.jar")
     last, tabs = layout(package, archived=archived)
     screens = sorted((base / "screenshots").glob("*.png"))
-    count = {7: 25, 8: 29, 9: 31, 10: 33, 11: 36, 12: 39, 13: 42, 14: 45, 15: 48, 16: 51, 17: 54, 18: 57, 19: 60, 20: 63, TAB_COUNT: 66}.get(tabs, 20)
+    count = {7: 25, 8: 29, 9: 31, 10: 33, 11: 36, 12: 39, 13: 42, 14: 45, 15: 48, 16: 51, 17: 54, 18: 57, 19: 60, 20: 63, 21: 66, TAB_COUNT: 69}.get(tabs, 20)
     check(len(screens) == count and all(p.stat().st_size > 5000 for p in screens),
           "Missing board photographs")
     if tabs == 7:
         check(re.findall(r"(?m)^BOARD_CHAPTER index=(\d+) x=(\d+) width=36$", log)
               == [(str(i), str(10 + 40 * i)) for i in range(7)], "Missing or misplaced chapter tabs")
+    if tabs < 8 and locale:
+        check(f"lang:{locale}" in field.read(base / "options.txt").splitlines(), "Unexpected commission language")
     if tabs >= 8:
-        locale = viewport(log, compact=compact)
+        locale = viewport(log, locale=locale, compact=compact)
         left, width, step = {8: (10, 31, 35), 9: (10, 29, 31), 10: (9, 27, 28), 11: (5, 25, 26)}.get(tabs, (29, 38, 40))
         inner = 36 if tabs >= 12 else 23 if tabs == 11 else 25
         widths = re.findall(rf"(?m)^BOARD_CHAPTER index=(\d+) x=(\d+) width={width} text=(\d+) inner={inner} scale=([.\d]+)$", log)
@@ -43,6 +45,8 @@ def verify(base: Path, jar: Path | None, *, archived=False, compact=False):
         print("BOARD_WIDTHS", locale, [int(v[2]) for v in widths], flush=True)
         check({s.stem for s in screens} >= {"26-solo", "27-solo-clear", "28-solo-clean", "29-solo-end"},
               "Missing solo review screens")
+    if tabs >= 22:
+        check({s.stem for s in screens} >= {"67-tray", "68-seed", "69-harmony"}, "Missing spring tray screens")
     if tabs >= 21:
         check({s.stem for s in screens} >= {"64-home", "65-sample", "66-encore"}, "Missing homecoming screens")
     if tabs >= 20:
@@ -98,7 +102,8 @@ def verify(base: Path, jar: Path | None, *, archived=False, compact=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--jar", type=Path)
-    parser.add_argument("--lang", choices=["zh_cn", "en_us"], default="zh_cn")
+    parser.add_argument("--lang", choices=["zh_cn", "en_us"],
+                        help="Expected language (default: zh_cn for a new run, recorded language for --verify)")
     parser.add_argument("--compact", action="store_true", help="Use a 320 by 240 viewport at GUI scale 3")
     parser.add_argument("--compile-only", action="store_true")
     parser.add_argument("--verify", help="Read a closed field session")
@@ -107,12 +112,16 @@ def main():
     stamp = str(time.time_ns() // 1_000_000)
     field.TESTS = field.ROOT / "build/season19"
     if options.verify:
+        if options.compile_only:
+            parser.error("--verify cannot be combined with --compile-only")
         if not re.fullmatch("[0-9]{13}", options.verify):
             parser.error("Expected a local numeric session")
-        verify(field.TESTS / "commission" / options.verify, options.jar, archived=True, compact=options.compact)
+        verify(field.TESTS / "commission" / options.verify, options.jar, archived=True, compact=options.compact,
+               locale=options.lang)
         return
+    options.lang = options.lang or "zh_cn"
     base = field.TESTS / "commission" / stamp
-    libs, classes, resources = field.prepare("commission", base, options.jar)
+    libs, classes, resources = field.prepare("commission", base, options.jar, private_window=True)
     if options.compile_only:
         return
     settings = field.read(base / "options.txt").replace("lang:zh_cn", "lang:" + options.lang)
@@ -126,7 +135,7 @@ def main():
             print(line, flush=True)
     if code:
         raise SystemExit(f"Commission checks failed. Inspect {base / 'qa.log'}")
-    verify(base, options.jar, compact=options.compact)
+    verify(base, options.jar, compact=options.compact, locale=options.lang)
 
 
 if __name__ == "__main__":

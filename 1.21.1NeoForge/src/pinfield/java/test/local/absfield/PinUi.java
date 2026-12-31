@@ -23,13 +23,13 @@ final class PinUi {
     private final Set<Integer> actions = new HashSet<>();
 
     static void checkLayout() {
-        check(JourneyLog.PAGES.size() == 21 && JourneyLog.PAGES.stream().allMatch(tab -> tab.size() == 6)
+        check(JourneyLog.PAGES.size() == 22 && JourneyLog.PAGES.stream().allMatch(tab -> tab.size() == 6)
                 && entry(SIGNAL).page() == 129 && entry(DRAW).page() == 141
                 && pin(SIGNAL).equals("absmod:progression/survey/signal")
                 && pin(OPAL).equals("absmod:progression/survey/opal")
                 && pin(DRAW).equals("absmod:progression/practice/draw"), "Missing journal targets");
-        for (int i = 1; i <= 232; ++i) label("guide.absmod.page." + i);
-        System.out.println("PIN_LAYOUT pages=232 stamps=126");
+        for (int i = 1; i <= 238; ++i) label("guide.absmod.page." + i);
+        System.out.println("PIN_LAYOUT pages=238 stamps=132");
     }
 
     private static Object field(Object object, String name) {
@@ -54,6 +54,9 @@ final class PinUi {
             var page = (Component) field(JourneyPinHud.class, "reference");
             var hint = payload.hint().getString();
             String key = switch (expected) {
+                case 127 -> "spring_tray.tint";
+                case 128 -> "spring_tray.chime";
+                case 131 -> "spring_tray.harmony";
                 case SIGNAL -> mc.player.getInventory().selected == 1 ? "lens.use" : "lens.hold";
                 case OPAL -> "ore.iron";
                 case DRAW -> mc.level.dimension() == Level.NETHER ? "travel.overworld" : "practice.blade";
@@ -70,7 +73,7 @@ final class PinUi {
         }
         if (mc.screen instanceof CommissionScreen screen) {
             var menu = screen.getMenu();
-            for (int i = 0; i < 126; ++i)
+            for (int i = 0; i < 132; ++i)
                 check(menu.pinned(i / 6, i % 6) == (i == expected), "Wrong client pin " + i);
         }
     }

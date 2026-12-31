@@ -31,14 +31,16 @@ import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.client.ClientHooks;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.settings.KeyModifier;
 import net.neoforged.neoforge.common.NeoForge;
 import org.lwjgl.glfw.GLFW;
 
 /** Click the synchronized books, including their original component links, in a fresh profile only. */
 @Mod(value = "absfield", dist = Dist.CLIENT)
 public final class IndexField {
-    private static final int LAST = 232;
+    private static final int LAST = 238;
     private static final int GUARDIANS = Integer.getInteger("absfield.guardianPages", 47);
     private static final boolean CONTROLS = Boolean.getBoolean("absfield.controls");
     private final String world = System.getProperty("absmod.indexField", "");
@@ -211,6 +213,57 @@ public final class IndexField {
         }
     }
 
+    private static void shortcutChecks(Minecraft mc, BookViewScreen book) {
+        int ctrl = GLFW.GLFW_MOD_CONTROL;
+        var keys = List.of(GLFW.GLFW_KEY_F, GLFW.GLFW_KEY_R, GLFW.GLFW_KEY_J, GLFW.GLFW_KEY_K);
+        for (int key : keys) {
+            for (int mods : List.of(0, ctrl | GLFW.GLFW_MOD_SHIFT, ctrl | GLFW.GLFW_MOD_ALT)) {
+                check(!ClientHooks.onScreenKeyPressedPre(book, key, 0, mods), "unwanted chord " + key);
+            }
+            var foreign = new EditBox(mc.font, 0, 0, 80, 12, Component.literal("external"));
+            var before = book.getFocused();
+            book.setFocused(foreign);
+            try {
+                check(!ClientHooks.onScreenKeyPressedPre(book, key, 0, ctrl), "external search " + key);
+            } finally {
+                book.setFocused(before);
+            }
+        }
+        // Restore the isolated test binding before opening another screen or closing the client.
+        var swap = mc.options.keySwapOffhand;
+        var previous = swap.getKeyModifier();
+        var code = swap.getKey();
+        try {
+            swap.setKeyModifierAndCode(KeyModifier.CONTROL, code);
+            check(!ClientHooks.onScreenKeyPressedPre(book, GLFW.GLFW_KEY_F, 0, ctrl), "bound Ctrl+F");
+        } finally {
+            swap.setKeyModifierAndCode(previous, code);
+        }
+        for (var mapped : mc.options.keyMappings) {
+            if (keys.stream().anyMatch(key -> mapped.matches(key, 0))) {
+                System.out.println("INDEX_BINDING " + mapped.getName() + " " + mapped.getKey().getName() + " "
+                        + mapped.getKeyModifier() + " context=" + mapped.getKeyConflictContext());
+            }
+        }
+        for (int key : List.of(GLFW.GLFW_KEY_J, GLFW.GLFW_KEY_K)) {
+            String expected = key == GLFW.GLFW_KEY_J ? "GuideJournalScreen" : "GuideControlsScreen";
+            check(ClientHooks.onScreenKeyPressedPre(book, key, 0, ctrl), "book shortcut to " + expected);
+            check(mc.screen.getClass().getSimpleName().equals(expected), "wrong screen for " + expected);
+            mc.screen.onClose();
+            check(mc.screen == book, "failed return from " + expected);
+        }
+        check(ClientHooks.onScreenKeyPressedPre(book, GLFW.GLFW_KEY_R, 0, ctrl), "book Ctrl+R");
+        check(mc.screen.getClass().getSimpleName().equals("GuideRouteScreen"), "no routes");
+        check(mc.screen.keyPressed(GLFW.GLFW_KEY_F, 0, ctrl), "routes Ctrl+F");
+        check(query(mc).isFocused(), "index focus");
+        check(mc.screen.keyPressed(GLFW.GLFW_KEY_R, 0, ctrl), "index Ctrl+R");
+        check(mc.screen.getClass().getSimpleName().equals("GuideRouteScreen"), "no routes from index");
+        check(mc.screen.keyPressed(GLFW.GLFW_KEY_R, 0, ctrl), "routes Ctrl+R");
+        check(query(mc).isFocused(), "lost index");
+        mc.screen.onClose();
+        check(mc.screen == book, "shortcut changed books");
+    }
+
     private void run(Minecraft mc, int tick) {
         if (CONTROLS && tick >= 19) {
             if (tick < 83) {
@@ -235,6 +288,7 @@ public final class IndexField {
                         + book.height + " compact=" + compact);
                 fit.inspect(mc, "handbook", LAST);
                 capture(mc, "01-handbook");
+                shortcutChecks(mc, book);
                 press(mc, "open");
             }
             case 30 -> {
@@ -310,6 +364,18 @@ public final class IndexField {
                 type(mc, "#" + LAST);
                 click(mc, result(mc, LAST));
                 check(page(mc) == LAST, "last page");
+                check(ClientHooks.onScreenKeyPressedPre(mc.screen, GLFW.GLFW_KEY_F, 0, GLFW.GLFW_MOD_CONTROL), "book Ctrl+F");
+                press(mc, "clear");
+                type(mc, Component.translatable("journey.absmod.spring_tray.harmony.action").getString());
+                result(mc, 238);
+                check(mc.screen.keyPressed(GLFW.GLFW_KEY_F, 0, GLFW.GLFW_MOD_CONTROL), "index Ctrl+F");
+                check(query(mc).getHighlighted().equals(query(mc).getValue()), "no selection");
+            }
+            case 88 -> {
+                capture(mc, "23-operation");
+                mc.screen.keyPressed(GLFW.GLFW_KEY_ENTER, 0, 0);
+                check(page(mc) == 238, "operation search");
+                System.out.println("INDEX_SHORTCUT_PASS chords=FRJK external=4 conflict=1 action=238");
             }
             case 90 -> {
                 capture(mc, "14-last");

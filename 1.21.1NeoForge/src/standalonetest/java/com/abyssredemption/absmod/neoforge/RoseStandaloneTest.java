@@ -1,10 +1,18 @@
 package com.abyssredemption.absmod.neoforge;
 
+import com.abyssredemption.absmod.garden.GardenTimer;
+import com.abyssredemption.absmod.garden.SpringCrystalTray;
+import java.util.List;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
@@ -15,9 +23,35 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 @Mod("absmod")
 public final class RoseStandaloneTest {
     public RoseStandaloneTest() { NeoForge.EVENT_BUS.addListener(this::started); }
+
+    private static void springTray(MinecraftServer server) {
+        var id = ResourceLocation.fromNamespaceAndPath("absmod", "spring_crystal_tray");
+        var grid = CraftingInput.of(3, 2, List.of(
+                new ItemStack(Items.COPPER_INGOT), new ItemStack(Items.CALCITE), new ItemStack(Items.COPPER_INGOT),
+                new ItemStack(Items.CHERRY_PLANKS), new ItemStack(Items.CHERRY_PLANKS), new ItemStack(Items.CHERRY_PLANKS)));
+        var result = server.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, grid, server.overworld()).orElseThrow();
+        if (!result.id().equals(id) || !(BuiltInRegistries.BLOCK.get(id) instanceof SpringCrystalTray tray)
+                || !result.value().assemble(grid, server.registryAccess()).is(tray.asItem())) {
+            throw new IllegalStateException("Missing standalone Spring Tray or recipe");
+        }
+        var state = tray.defaultBlockState();
+        var timer = tray.newBlockEntity(BlockPos.ZERO, state);
+        if (!(timer instanceof GardenTimer) || !timer.getType().isValid(state)) {
+            throw new IllegalStateException("Invalid Spring Tray timer");
+        }
+        for (String path : List.of("seed", "tint", "chime", "harvest", "blossom", "harmony")) {
+            var advancement = ResourceLocation.fromNamespaceAndPath("absmod", "progression/spring_tray/" + path);
+            if (server.getAdvancements().get(advancement) == null) {
+                throw new IllegalStateException("Missing advancement " + path);
+            }
+        }
+        com.mojang.logging.LogUtils.getLogger().info("SPRING_TRAY_STANDALONE_PASS recipe, timer, six advancements");
+    }
+
     private void started(ServerStartedEvent event) {
         var server = event.getServer();
         TemperingPathsTest.run(server);
+        springTray(server);
         if (ModList.get().isLoaded("curios") || ModList.get().isLoaded("farmersdelight")) throw new IllegalStateException("Expected standalone environment");
         for (String path : java.util.List.of("cherry_blossom_lantern", "blossom_bow_stage_9", "blossom_staff_stage_9",
                 "dark_blossom_bow_stage_8", "dark_blossom_staff_stage_8")) {

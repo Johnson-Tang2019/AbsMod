@@ -57,6 +57,9 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 final class EchoTrial {
     enum Role { BLADE, BOW, STAFF, GUN }
     static final boolean RIFLES = Boolean.getBoolean("absmod.echoRifles");
+    static final boolean REPLAY = !EchoReplay.SOURCE.isEmpty();
+    static final int STARTING_CRYSTALS = REPLAY ? 6 : 9;
+    static final int EXPECTED_WINS = REPLAY ? 2 : 1;
     static final int ROUNDS = 3;
     private static final GuardianKind[] GUARDIANS = {
             GuardianKind.CINDER_LION, GuardianKind.MAGMA_SCORPION, GuardianKind.EMBER_PHOENIX
@@ -133,7 +136,8 @@ final class EchoTrial {
         var pack = p.getInventory();
         check(level != null && p.isAlive() && level.getDifficulty() == Difficulty.NORMAL, "Missing Nether");
         EchoSeals.checkpoint(p, round - 1, "before");
-        if (round == 1) {
+        if (round == 1 && REPLAY) EchoReplay.prepare(p);
+        if (round == 1 && !REPLAY) {
             pack.clearContent();
             for (int x = -34; x <= 34; x++) for (int z = -34; z <= 34; z++) {
                 var floor = x % 5 == 0 && z % 5 == 0 ? Blocks.SEA_LANTERN : Blocks.POLISHED_BLACKSTONE_BRICKS;
@@ -154,18 +158,22 @@ final class EchoTrial {
         p.getFoodData().setFoodLevel(20);
         p.getFoodData().setSaturation(5);
         p.getFoodData().setExhaustion(0);
-        p.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.NETHERITE_HELMET));
-        p.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.NETHERITE_CHESTPLATE));
-        p.setItemSlot(EquipmentSlot.LEGS, new ItemStack(Items.NETHERITE_LEGGINGS));
-        p.setItemSlot(EquipmentSlot.FEET, new ItemStack(Items.NETHERITE_BOOTS));
+        if (!REPLAY) {
+            p.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.NETHERITE_HELMET));
+            p.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.NETHERITE_CHESTPLATE));
+            p.setItemSlot(EquipmentSlot.LEGS, new ItemStack(Items.NETHERITE_LEGGINGS));
+            p.setItemSlot(EquipmentSlot.FEET, new ItemStack(Items.NETHERITE_BOOTS));
+        }
         var stack = weapon();
         if (role == Role.BLADE)
             BladeSoulService.initialize(BladeSoulStore.forInitialization(p.server), stack, p.getUUID());
         check(WeaponMastery.imprint(stack, 0, 0), "Unsupported weapon");
         original = stack.get(WeaponMastery.COMPONENT).id();
         if (!pack.getItem(round).isEmpty()) {
-            check(pack.getItem(18 + round).isEmpty(), "Occupied trophy slot");
-            pack.setItem(18 + round, pack.removeItemNoUpdate(round));
+            int destination = (REPLAY ? 30 : 18) + round;
+            check(round > 1 && pack.getItem(round).is(item(GUARDIANS[round - 2].trophy()))
+                    && pack.getItem(destination).isEmpty(), "Occupied trophy slot");
+            pack.setItem(destination, pack.removeItemNoUpdate(round));
         }
         check(p.getOffhandItem().isEmpty(), "Occupied offhand");
         pack.setItem(round, stack);
@@ -309,9 +317,9 @@ final class EchoTrial {
         var mastery = WeaponMastery.read(stack);
         EchoSeals.checkpoint(p, round, "after");
         check(p == player && won && gestures == round && p.getOffhandItem().isEmpty()
-                && p.getInventory().countItem(item("cherry_crystal")) == 9 - round
-                && p.getInventory().countItem(item(kind.trophy())) == 1 && GuardianRewards.pending(p, kind) == 0
-                && stats.wins() == 1 && stats.hits() == hits && stats.losses() == losses && stats.last() == elapsed
+                && p.getInventory().countItem(item("cherry_crystal")) == STARTING_CRYSTALS - round
+                && p.getInventory().countItem(item(kind.trophy())) == EXPECTED_WINS && GuardianRewards.pending(p, kind) == 0
+                && stats.wins() == EXPECTED_WINS && stats.hits() == hits && stats.losses() == losses && stats.last() == elapsed
                 && damage != null && damage.total() == kind.health()
                 && damage.amount(GuardianDamage.Source.valueOf(role.name())) == kind.health()
                 && original.equals(stack.get(WeaponMastery.COMPONENT).id()) && mastery.kills() == 1 && mastery.points() == 5

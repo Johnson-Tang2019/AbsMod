@@ -26,14 +26,14 @@ final class EchoSeals {
 
     static void mask(ServerPlayer player, int expected) {
         var table = player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG).get(TABLE);
-        if (expected == 0) {
+        if (expected == 0 && !REPLAY) {
             check(table == null, "New player unexpectedly has an echo table " + table);
             return;
         }
         check(table instanceof CompoundTag data && data.getAllKeys().equals(Set.of("schema", "mask", "rounds"))
                 && data.contains("schema", Tag.TAG_INT) && data.getInt("schema") == 1
                 && data.contains("mask", Tag.TAG_INT) && data.getInt("mask") == expected
-                && data.contains("rounds", Tag.TAG_INT) && data.getInt("rounds") == 0,
+                && data.contains("rounds", Tag.TAG_INT) && data.getInt("rounds") == EXPECTED_WINS - 1,
                 "Unexpected echo progress " + table + " wanted " + expected);
     }
 
@@ -49,11 +49,11 @@ final class EchoSeals {
             if (player.getAdvancements().getOrStartProgress(goal).isDone()) personal |= 1 << i;
             if (team.getCompletedTime(0x56D0715C110000D9L + i).isPresent()) tasks |= 1 << i;
         }
-        check(player.isAlive() && player.getInventory().countItem(Items.ECHO_SHARD) == 0
-                && personal == (seals == 7 ? 15 : seals) && tasks == personal,
+        check(player.isAlive() && player.getInventory().countItem(Items.ECHO_SHARD) == EXPECTED_WINS - 1
+                && personal == (REPLAY ? 31 : seals == 7 ? 15 : seals) && tasks == personal,
                 "Wrong step " + phase + " seals=" + seals + " personal=" + personal + " tasks=" + tasks);
         System.out.println("ECHO_STATE phase=" + phase + " wins=" + victories + " mask=" + seals
-                + " rounds=0 personal=" + personal + " tasks=" + tasks + " dimension="
+                + " rounds=" + (EXPECTED_WINS - 1) + " personal=" + personal + " tasks=" + tasks + " dimension="
                 + player.level().dimension().location() + " owner=" + player.getUUID());
     }
 
@@ -69,6 +69,10 @@ final class EchoSeals {
         p.teleportTo(overworld, HOME.x, HOME.y + .125, HOME.z, Set.of(), 180, 0);
         p.setDeltaMovement(Vec3.ZERO);
         p.fallDistance = 0;
+        if (REPLAY) {
+            EchoReplay.restore(p);
+            return;
+        }
         var pack = p.getInventory();
         for (int slot = 4; slot <= 8; ++slot) {
             if (pack.getItem(slot).isEmpty()) continue;
@@ -83,8 +87,12 @@ final class EchoSeals {
 
     static void seal(ServerPlayer p) {
         check(p.level().dimension() == Level.OVERWORLD && p.position().distanceToSqr(HOME) < .1
-                && p.onGround() && !p.isChangingDimension() && p.getOffhandItem().isEmpty(), "Unsettled player");
+                && p.onGround() && !p.isChangingDimension() && p.getOffhandItem().isEmpty() != REPLAY, "Unsettled player");
         checkpoint(p, 3, "home");
+        if (REPLAY) {
+            EchoReplay.seal(p);
+            return;
+        }
         var pack = p.getInventory();
         check(pack.selected == 0 && pack.getItem(4).isEmpty() && pack.getItem(8).isEmpty()
                 && pack.getItem(5).is(item("field_guide")) && pack.getItem(5).getCount() == 1

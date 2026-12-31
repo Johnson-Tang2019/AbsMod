@@ -20,7 +20,7 @@ CASES = (
 OFFHANDS = (
     ("empty", 1), ("paper", 113), ("amethyst", 159), ("feather", 161), ("compass", 101),
     ("spyglass", 191), ("crystal", 147), ("map", 104), ("flint", 209), ("lantern", 158),
-    ("lens", 167), ("file", 173), ("geode", 160),
+    ("lens", 167), ("file", 173), ("geode", 160), ("opal", 227), ("cherries", 72), ("rose_gold", 109),
 )
 
 
@@ -30,7 +30,13 @@ def audit(base, log, save, owner):
 
     check(records("ROWS") == [f"{tag} {pages} learned={str(learned).lower()}" for tag, pages, learned in CASES],
           "Missing or stale suggestions on reopening")
-    check(records("HAND") == [f"{name} {page}" for name, page in OFFHANDS], "An offhand link opened the wrong page")
+    package, = (base / "mods").glob("absmod-neoforge-*.jar")
+    release = re.fullmatch(r"absmod-neoforge-0\.(\d+)\.\d+\+1\.21\.1\.jar", package.name)
+    check(release is not None, "Unknown companion package")
+    minor = int(release[1])
+    required = 13 if minor < 45 else 14 if minor < 50 else len(OFFHANDS)
+    check(records("HAND") == [f"{name} {page}" for name, page in OFFHANDS[:required]],
+          "An offhand link opened the wrong page")
     check(records("LINK") == ["2", "141", "159", "129"], "Suggestion links did not return to the original book")
     check(records("CARD") == ["absmod:resonance_heart missing=1", "absmod:resonance_heart missing=0"],
           "Pattern did not use current synchronized stock")
@@ -51,10 +57,10 @@ def audit(base, log, save, owner):
     for tag, _, _ in CASES:
         frames.append("rows-" + tag)
         if tag == "fresh":
-            frames.extend(("hands-1", "hands-2", "hands-3"))
+            frames.extend(f"hands-{page + 1}" for page in range((required + 4) // 5))
         if tag in ("mixed", "stocked"):
             frames.append("recipe-1" if tag == "mixed" else "recipe-0")
-    return "snapshots=8 offhands=13 recipes=2 workbench=1", frames
+    return f"snapshots=8 offhands={required} recipes=2 workbench=1", frames
 
 
 if __name__ == "__main__":

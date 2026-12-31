@@ -83,6 +83,20 @@ public final class PinField {
             int page = i;
             act("chapter " + i, 2, mc -> ui.recordActions(mc, page));
         }
+        // Exercise both sides of the extended action boundary through the real menu.
+        tab(21);
+        select(127, false);
+        verify("tint", 127, true, false);
+        select(128, false);
+        verify("chime", 128, true, false);
+        replay(383);
+        verify("extended-stale", 128, true, false);
+        select(128, true);
+        verify("extended-clear", NONE, true, false);
+        select(131, false);
+        verify("harmony", 131, true, false);
+        select(131, true);
+        verify("last-clear", NONE, true, false);
         tab(0);
         closed(0);
         verify("completed", NONE, true, false);

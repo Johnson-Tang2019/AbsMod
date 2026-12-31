@@ -46,6 +46,7 @@ public final class PlannerField {
     private final String world = System.getProperty("absmod.plannerField", "");
     private final boolean compact = Boolean.getBoolean("absfield.compact");
     private final EchoHints echo = Boolean.getBoolean("absfield.echoHints") ? new EchoHints() : null;
+    private final MaterialProbe materials = Boolean.getBoolean("absfield.materialGuide") ? new MaterialProbe() : null;
     private boolean launched, done, hovering;
     private int age, stale;
     private List<ItemStack> original;
@@ -86,7 +87,8 @@ public final class PlannerField {
             check(!game.isPublished() && game.getWorldData().getLevelName().equals(world)
                     && game.getPlayerCount() == 1, "wrong world");
             mc.getToasts().clear();
-            if (echo == null) run(mc, ++age);
+            if (materials != null) done = materials.step(mc, ++age, compact);
+            else if (echo == null) run(mc, ++age);
             else runEcho(mc, ++age);
         } catch (Throwable error) {
             done = true;
@@ -104,13 +106,13 @@ public final class PlannerField {
                 event.getPartialTick());
     }
 
-    private static void server(Minecraft mc, Consumer<ServerPlayer> job) {
+    static void server(Minecraft mc, Consumer<ServerPlayer> job) {
         var game = mc.getSingleplayerServer();
         var id = mc.player.getUUID();
         game.submit(() -> job.accept(game.getPlayerList().getPlayer(id))).join();
     }
 
-    private static ItemStack item(String id) {
+    static ItemStack item(String id) {
         return new ItemStack(BuiltInRegistries.ITEM.getOptional(Petalweaver.id(id)).orElseThrow());
     }
 
@@ -196,7 +198,7 @@ public final class PlannerField {
                 "not clickable " + x + "," + y);
     }
 
-    private static void capture(Minecraft mc, String name) {
+    static void capture(Minecraft mc, String name) {
         Screenshot.grab(mc.gameDirectory, name + ".png", mc.getMainRenderTarget(), ignored -> {});
     }
 

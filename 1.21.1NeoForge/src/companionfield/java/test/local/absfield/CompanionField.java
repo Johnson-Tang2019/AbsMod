@@ -18,9 +18,10 @@ import org.lwjgl.glfw.GLFW;
 @Mod(value = "absfield", dist = Dist.CLIENT)
 public final class CompanionField extends RouteProbe {
     private static final String PREFIX = "guide.absmod.companion.";
-    private static final List<Integer> SHORTCUTS = List.of(1, 113, 159, 161, 101, 191, 147, 104, 209, 158, 167, 173, 160);
+    private static final List<Integer> SHORTCUTS = List.of(1, 113, 159, 161, 101, 191, 147, 104, 209, 158, 167, 173,
+            160, 227, 72, 109);
     private static final String[] HAND = {"empty", "paper", "amethyst", "feather", "compass", "spyglass",
-            "crystal", "map", "flint", "lantern", "lens", "file", "geode"};
+            "crystal", "map", "flint", "lantern", "lens", "file", "geode", "opal", "cherries", "rose_gold"};
     private static final List<Integer> START = List.of(2, 13, 113);
     private static final List<Integer> CRAFT = List.of(2, 13, 113, 117);
     private final CompanionInventory inventory = new CompanionInventory();
@@ -54,7 +55,7 @@ public final class CompanionField extends RouteProbe {
         read(0, 129);
         closeBook();
         act("no extra costs", 1, mc -> server(mc, inventory::finish));
-        finish("snapshots=8 offhands=13 recipes=2 workbench=1");
+        finish("snapshots=8 offhands=" + SHORTCUTS.size() + " recipes=2 workbench=1");
     }
 
     private static Component words(String part, Object... args) {
@@ -182,12 +183,19 @@ public final class CompanionField extends RouteProbe {
             group(mc, 1);
         });
         photo("hands-2");
-        act("last mouse", 1, mc -> {
+        act("third mouse", 1, mc -> {
             panel(mc, 178, 205);
             group(mc, 2);
         });
         photo("hands-3");
+        act("last offhand", 1, mc -> {
+            key(mc, GLFW.GLFW_KEY_END);
+            group(mc, 3);
+        });
+        photo("hands-4");
         act("return and escape", 1, mc -> {
+            key(mc, GLFW.GLFW_KEY_PAGE_UP);
+            group(mc, 2);
             key(mc, GLFW.GLFW_KEY_PAGE_UP);
             group(mc, 1);
             panel(mc, 102, 205);

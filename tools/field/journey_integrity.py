@@ -1,4 +1,4 @@
-"""Check the 0.31–0.45 FTB additions against the guide, personal journal and pin dispatch.
+"""Check the 0.31–0.50 field journal entries against the guide, personal journal and pin dispatch.
 
 Run at the repository root. Add --jar PATH to check packaged resources and JourneyLog
 bytecode with the JDK's javap. All negative controls modify in-memory copies only.
@@ -16,9 +16,12 @@ import subprocess
 from zipfile import ZipFile
 
 
-# FTB_1211.md assigns 93-CE to pages 173-232, six rows per tab starting at tab 12.
+# FTB_1211.md assigns 93-CE and DF-E4 to pages 173-238, six rows per tab starting at tab 12.
 # Reviewed headings are independent of the Java page numbers. A swapped translation
 # still uses a valid key and a valid page, so key existence alone cannot catch it.
+# CF-DE are independent paths. The last six quests split into two crops,
+# while the journal shows tinting immediately after planting.
+QUEST_IDS = (*range(0x93, 0xCF), 0xDF, 0xE2, 0xE0, 0xE1, 0xE3, 0xE4)
 TOPICS = [
     ("StepHints", "矿辉步法 · 选式|矿辉步法 · 晨辉冲步|矿辉步法 · 焰银回步|矿辉步法 · 星潮轻跃|三境留痕|一步回锋",
      "Mineral Steps|Dawn Dash|Ember Sidestep|Tide Leap|Across Three Realms|Step and Strike"),
@@ -40,6 +43,8 @@ TOPICS = [
      "Ore charms|Vein Echo|Glimmer Gathering|Intact ore|Two signs|Rose glow"),
     ("HomecomingHints", "归营纪行|原件独胜|花下归营|深岩启程|心愿归营|再度归营",
      "Homecoming|Solo Win|Tea at Home|Deep Start|Best Picnic|Return Trip"),
+    ("SpringTrayHints", "泉边下种|一朵染樱|三声清响|收一盘紫晶|收一盘樱晶|满盘春响",
+     "Warm Start|Petal Tint|Three Chimes|Amethyst Crop|Cherry Crop|Full Bloom"),
 ]
 
 # Some quests point to prerequisites. Lists and ranges are deliberately distinct.
@@ -49,7 +54,7 @@ LINKS = {
     203: "90,203", 204: "91,204", 206: "95,206", 207: "206,207", 208: "207,208",
     210: "129,210", 215: "109,215", 216: "215,216", 221: "129,221", 222: "221,222",
     223: "221,223", 224: "223,46,224", 225: "221,225", 226: "38,226",
-    227: "2,63,64,89-90,107-109,227", 228: "69,77,228", 229: "185,229", 231: "69-72,231",
+    227: "2,63,64,89-90,107-109,227", 228: "69,77,228", 229: "185,229", 231: "69-72,231", 233: "73,233",
 }
 EN_LINKS = {**LINKS, 183: "173,183", 185: "55-56,71-72,185", 188: "131,185,188",
             207: "206-207", 208: "208", 210: "210", 216: "216", 224: "223,46-47,224",
@@ -78,10 +83,10 @@ def documented_rows(root):
     text = (root / "docs/FTB_1211.md").read_text(encoding="utf8")
     rows = {}
     for suffix, page, objective in re.findall(r"^\|\s*([A-F0-9]{2})\s*\|\s*(\d+)\s*\|\s*([^|\n]+)\|", text, re.M):
-        if 0x93 <= int(suffix, 16) <= 0xCE:
+        if int(suffix, 16) in QUEST_IDS:
             check(suffix in rows, False, "duplicate documented quest " + suffix)
             rows[suffix] = (int(page), objective.strip())
-    check(len(rows), 60, "FTB_1211.md quest rows 93-CE")
+    check(len(rows), len(QUEST_IDS), "FTB_1211.md quest rows 93-CE and DF-E4")
     return rows
 
 
@@ -90,7 +95,7 @@ def java_rows(base):
     source = re.sub(r"//[^\n]*|/\*.*?\*/", "", source, flags=re.S)
     tabs = re.findall(r"List\.of\(\s*(row\(.*?\))\s*\)", source, re.S)
     rows = [re.findall(r'row\("([^"]+)",\s*"([^"]+)",\s*(\d+)\)', tab) for tab in tabs]
-    check([len(tab) for tab in rows[:21]], [6] * 21, "JourneyLog tab sizes")
+    check([len(tab) for tab in rows], [6] * 22, "JourneyLog tab sizes")
     hints = (base / "JourneyHints.java").read_text(encoding="utf8")
     hints = re.sub(r"//[^\n]*|/\*.*?\*/", "", hints, flags=re.S)
     routes = {}
@@ -114,7 +119,7 @@ def validate(record):
     page, locale = record["page"], record["locale"]
     group, row = divmod(page - 173, 6)
     handler, zh, en = TOPICS[group]
-    uid = f"56D0715C110000{page - 173 + 0x93:02X}"
+    uid = f"56D0715C110000{QUEST_IDS[page - 173]:02X}"
     pos = f"{locale} {uid} p.{page}"
     path, icon, number = record["entry"]
     key = path.replace("/", ".")
@@ -159,7 +164,7 @@ def verify(root, jar):
     if jar:
         packaged = packaged_rows(jar)
         check(len(packaged), len(rows), "packaged JourneyLog row count")
-        for index, row in enumerate(rows[66:126], 66):
+        for index, row in enumerate(rows[66:], 66):
             check(packaged[index], row, f"packaged JourneyLog row {index}")
     totals = Counter()
     rejected = 0
@@ -172,8 +177,8 @@ def verify(root, jar):
                 for key, value in lang.items():
                     if key.startswith(("guide.absmod.page.", "journey.absmod.", "advancement.absmod.")):
                         check(released[key], value, locale + " packaged " + key)
-            for offset in range(60):
-                uid = f"56D0715C110000{0x93 + offset:02X}"
+            for offset, suffix in enumerate(QUEST_IDS):
+                uid = f"56D0715C110000{suffix:02X}"
                 matches = [q for q in chapter if q["id"] == uid]
                 check(len(matches), 1, uid + " chapter occurrences")
                 quest = matches[0]
@@ -193,41 +198,43 @@ def verify(root, jar):
                 advancement = json.loads((port / "resources" / filename).read_bytes())
                 if archive:
                     check(json.loads(archive.read(filename)), advancement, uid + " packaged advancement")
-                record = dict(page=page, locale=locale, entry=entry, ftb=ftb, lang=lang,
+                record = dict(uid=uid, page=page, locale=locale, entry=entry, ftb=ftb, lang=lang,
                               routes=routes.get(entry[0].replace("/", ".")), icon=quest["icon"]["id"],
                               display=advancement["display"], advancement=task["advancement"])
                 totals[validate(record)] += 1
-                if uid.endswith("C4"):
+                if uid.endswith(("C4", "E2")):
                     rejected += negative_controls(record)
-    check(rejected, 8, "negative controls")
-    check(totals["direct"], 120, "Expected every new description to include its target page")
-    print(f"JOURNEY_INTEGRITY_PASS quests=60 documented={len(documented)} locales=2 journal=173-232 pin_routes=60 "
+    check(rejected, 16, "negative controls")
+    check(totals["direct"], 132, "Expected every new description to include its target page")
+    print(f"JOURNEY_INTEGRITY_PASS quests={len(QUEST_IDS)} documented={len(documented)} locales=2 journal=173-238 pin_routes={len(QUEST_IDS)} "
           f"direct={totals['direct']} prerequisite={totals['prerequisite']} "
           f"unlinked={totals['unlinked']} rejected={rejected} jar={bool(jar)}")
 
 
 def negative_controls(original):
-    # C4 and C5 are valid neighboring entries with different ore enchantments.
+    # Change a valid reference to a different, valid objective. Test both ID orders.
+    page, uid = original["page"], original["uid"]
+    other = "ore_charms/gather" if page == 222 else "spring_tray/chime"
     rejected = 0
     for kind in ("FTB links", "personal ID", "heading", "pin dispatch"):
         record = deepcopy(original)
         if kind == "FTB links":
-            lines = record["ftb"]["quest.56D0715C110000C4.quest_desc"]
-            lines[-1] = lines[-1].replace("222", "223")
+            lines = record["ftb"][f"quest.{uid}.quest_desc"]
+            lines[:] = [line.replace(str(page), str(page + 1)) for line in lines]
         elif kind == "personal ID":
-            record["advancement"] = "absmod:progression/ore_charms/gather"
+            record["advancement"] = "absmod:progression/" + other
         elif kind == "heading":
-            record["lang"]["guide.absmod.page.222"] = record["lang"]["guide.absmod.page.223"]
+            record["lang"][f"guide.absmod.page.{page}"] = record["lang"][f"guide.absmod.page.{page + 1}"]
         else:
             record["routes"] = ["ReserveHints"]
         try:
             validate(record)
         except ValueError as error:
-            if "p.222 " + kind + ":" not in str(error):
+            if f"p.{page} " + kind + ":" not in str(error):
                 raise
             rejected += 1
         else:
-            raise ValueError(f"{record['locale']} C4 accepted wrong {kind}")
+            raise ValueError(f"{record['locale']} {uid} accepted wrong {kind}")
     return rejected
 
 
