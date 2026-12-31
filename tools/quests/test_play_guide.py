@@ -4,7 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from tools.quests.play_guide import harvest, package, tour
+from tools.quests.play_guide import BOND, BOND_TEMPLATE, HARVEST, HOME, TEMPLATE, bond, harvest, package, tour
 
 
 class PlayGuideTests(unittest.TestCase):
@@ -53,6 +53,40 @@ class PlayGuideTests(unittest.TestCase):
         for bad in ("#p234", ""):
             with self.subTest(anchor=bad), self.assertRaises(ValueError):
                 harvest(calculator.replace("#p233", bad), data, "guide.html")
+
+    def test_bond_round_trip(self):
+        data = {**self.data, "pages": [{"id": f"p{p}"} for p in (10, 11, 60, 73)],
+                "quests": [{"id": "q6B3C47D1AA6174D9"}]}
+        source = BOND_TEMPLATE.read_text(encoding="utf-8")
+        page = bond(source, data, "guide.html")
+        self.assertNotIn("@@", page)
+        for href in (HOME, "guide.html#p11", "guide.html#q6B3C47D1AA6174D9"):
+            self.assertIn(f'href="{href}"', page)
+        for old, bad in (("Start-Here.html", BOND), ("#p11", "#p10"), ("#p73", "#p74"),
+                         ("#q6B3C47D1AA6174D9", "#p10")):
+            with self.subTest(before=old, after=bad), self.assertRaises(ValueError):
+                bond(source.replace(old, bad), data, "guide.html")
+        with self.assertRaises(ValueError):
+            bond(source + '<img src="media/0.45/photo.png">', data, "guide.html")
+        for target in (BOND, HARVEST, "guide.html#p2"):
+            with self.subTest(target=target), self.assertRaises(ValueError):
+                tour(self.page + f'<img src="{target}">', self.data, "guide.html")
+
+    def test_both_planners_preserve_the_existing_tour(self):
+        page = TEMPLATE.read_text(encoding="utf-8")
+        for name in (BOND, HARVEST):
+            self.assertIn(f'href="{name}"', page.split("</header>", 1)[0])
+            tour(self.page + f'<a href="{name}">Plan</a>', self.data, "guide.html")
+        total = page.count('<article data-tag="')
+        self.assertGreaterEqual(total, 86)
+        self.assertIn(f"全部 · {total} 张路线卡", page)
+        self.assertEqual(page.count('<article data-tag="原刀升三阶">'), 8)
+        for name in ("plan", "zh-advice", "paid"):
+            self.assertIn(f'src="media/0.54/third/{name}.png"', page)
+        self.assertGreaterEqual(page.count("<video "), 2)
+        self.assertIn('href="@@SOLO@@"', page)
+        for capture in ("media/0.41/blade-motion.mp4", "media/0.43/blade-duo.mp4"):
+            self.assertIn(capture, page)
 
     def test_all_media_and_navigation_targets_are_local(self):
         for tag in ("<img src='//remote.invalid/a.png'>", "<img src=../sample.png>",

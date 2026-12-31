@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>喵刀好感试算 · Ab's Mod</title>
+<style>
+:root{--ink:#352332;--wine:#81244c;--soft:#745966;--line:#e9d8dd;--paper:#fffdfb;--pink:#fbe7ed;--mint:#1e6259;--pale:#e4f4eb;--error:#9f382b}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#fbf5f4;color:var(--ink);font:16px/1.55 "Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1120px,93%);margin:auto;padding:22px 0 32px}
+header,.flex,.buttons,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:15px}
+header strong{letter-spacing:.04em}
+header small{margin-right:auto}
+a{color:var(--wine);text-underline-offset:4px;font-weight:bold}
+header a{font-size:14px}
+.links{display:flex;gap:8px 20px;flex-wrap:wrap;margin-bottom:11px}
+p,h1,h2,h3,ol,ul,dl,dd,fieldset,legend{margin:0;padding:0}
+input,select,button{font:inherit;color:inherit;background:white;border:1px solid #dbc2cb;border-radius:10px;padding:8px 11px;min-height:42px;max-width:100%}
+input[type=number],select{width:100%;min-width:0}
+input[type=checkbox]{min-height:0;margin:0;width:18px;height:18px;accent-color:var(--wine);flex:none}
+button,select,input[type=checkbox],summary{cursor:pointer}
+input:disabled,select:disabled,button:disabled{color:#846f7b;background:#f4eeee;cursor:default}
+button{border-radius:28px;color:var(--wine);font-weight:bold;font-size:14px;min-height:38px;padding:6px 14px}
+button:hover:enabled{background:var(--pink)}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+[aria-invalid=true]{background:#fff2ec;border:2px solid var(--error)}
+small,.note,.help,footer,dt{font-size:14px;color:var(--soft)}
+.heading{margin:22px 0 19px}
+h1{font-size:clamp(26px,3.5vw,36px);color:#682040;line-height:1.25}
+.heading p{margin-top:6px}
+.buttons{justify-content:flex-start;gap:7px}
+.board{display:grid;grid-template-columns:minmax(0,.96fr) minmax(0,1.18fr);gap:18px;align-items:start}
+.panel{background:white;border:1px solid var(--line);border-radius:19px;padding:21px 23px;min-width:0}
+.inputs,.report{display:grid;gap:16px;align-content:start;min-width:0}
+fieldset{border:none;min-width:0}
+fieldset+fieldset{border-top:1px solid var(--line);padding-top:14px}
+fieldset+fieldset legend{float:left;width:100%;margin-bottom:12px}
+fieldset+fieldset legend+*{clear:both}
+legend,h2{font-size:18px;font-weight:bold;color:#682040}
+legend{margin-bottom:12px}
+legend b{display:inline-block;color:var(--wine);font-size:14px;margin-right:8px;letter-spacing:.06em}
+.cells{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cells .span{grid-column:1/-1}
+label{display:grid;gap:4px;align-content:start;min-width:0;font-size:15px}
+label.check{display:flex;align-items:center;gap:8px;padding:7px 11px;background:#f8f3f4;border:1px solid transparent;border-radius:10px;cursor:pointer}
+label.check:has(:checked){background:var(--pink);border-color:#e4c3d1;color:var(--wine)}
+.checks{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.pair label{align-content:space-between}
+.checks label{flex:1 0 auto}
+.help{margin-top:9px}
+.hero{padding:20px 23px;background:#fff8f8;border:1px solid #e8c6d3;border-radius:19px}
+.hero>div:first-child{color:var(--wine);font-size:15px;font-weight:bold}
+.amount{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin:6px 0 7px}
+.amount strong{font-size:clamp(26px,3vw,35px);line-height:1.3;letter-spacing:.01em;color:#69203e}
+.amount span{font-size:18px;font-weight:bold}
+progress{width:100%;height:10px;border:none;border-radius:20px;background:#efdee4;overflow:hidden;display:block;appearance:none;accent-color:#b44770}
+progress::-webkit-progress-bar{background:#efdee4}
+progress::-webkit-progress-value{background:#b44770;border-radius:20px}
+progress::-moz-progress-bar{background:#b44770}
+.advice{display:flex;align-items:flex-start;gap:12px;border-top:1px solid #ecd8df;padding-top:14px;margin-top:17px}
+.advice b{border-radius:16px;background:var(--pale);color:var(--mint);font-size:14px;padding:3px 10px;flex:none}
+#advice{font-weight:bold;color:#433441}
+.cost{font-size:15px;margin-top:10px}
+.warning{margin:10px 0 0;color:var(--error);font-weight:bold}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);margin:14px 0 8px;gap:8px}
+.metrics div{background:#fbf5f5;border-radius:11px;padding:10px 12px}
+.metrics div:last-child{background:#ecf6f1}
+dd{color:var(--wine);font-weight:bold;font-size:23px;line-height:1.25;margin-top:3px}
+.metrics div:last-child dd{color:var(--mint)}
+.fact{font-size:15px;padding:9px 0;border-top:1px solid var(--line)}
+.fact strong{color:var(--wine)}
+.fact:first-of-type{margin-top:13px}
+details{margin-top:13px}
+summary{color:var(--wine);font-weight:bold}
+.schedule{list-style:none;margin-top:7px}
+.schedule li{display:grid;grid-template-columns:75px minmax(0,1fr) auto;gap:9px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.schedule li:last-child{border-bottom:none}
+.schedule b{color:var(--mint)}
+.schedule strong{color:var(--wine)}
+.schedule span{overflow-wrap:anywhere}
+.schedule small{display:block}
+#more{margin-top:10px}
+.fineprint{border-top:1px solid var(--line);margin-top:11px;padding-top:10px}
+#invalid{border:1px solid #d4b4ac;background:#fff6ee;color:var(--error);padding:18px;border-radius:12px}
+footer{padding-top:16px;margin-top:17px;border-top:1px solid var(--line)}
+@media(max-width:960px){.panel,.hero{padding:18px}.board{gap:12px}.metrics{gap:5px}.metrics div{padding:9px}.advice{flex-wrap:wrap;gap:7px}}
+@media(max-width:820px){.board{grid-template-columns:1fr}.report{position:static}.inputs{order:1}.heading{margin-top:16px}.metrics{gap:8px}.metrics div{padding:10px}.hero{order:-1}.board,.report,.inputs{display:contents}main{display:grid;grid-template-columns:1fr;gap:13px}header{order:-4}.heading{order:-3;margin:0}.report>.hero,#invalid{order:-2}.inputs{display:grid;order:0}.report>.panel{order:1}footer{order:2}.heading p{font-size:14px}}
+@media(max-width:440px){main{width:94%;padding:14px 0 24px}.panel,.hero{padding:15px}header small{display:none}.cells{gap:10px}.checks,.metrics{gap:5px}.metrics div{padding:8px}.metrics dd{font-size:20px}.metrics dt{font-size:13px}.schedule li{grid-template-columns:56px 1fr auto;gap:7px}.schedule span{font-size:14px}.buttons button{padding:6px 11px}.advice b{font-size:13px}.amount strong{font-size:25px}input,select{padding:8px}.checks label{flex:auto}label{font-size:14px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <strong>Ab's Mod</strong><small data-en="Meow Blade · @@VERSION@@ · 1.21.1 NeoForge">喵刀成长　·　@@VERSION@@　·　1.21.1 NeoForge</small>
+ <a href="Start-Here.html" data-en="Play guide">游玩指南</a>
+ <button type="button" id="language" lang="en">English</button>
+</header>
+<div class="flex heading">
+ <div><h1 data-en="Affection for the next stage">下一阶还差多少好感</h1>
+ <p class="note" data-en="Enter your own blade's record. This offline tool never opens a save.">手填本人原刀的记录。全程离线，不读取或修改存档。</p></div>
+ <div class="buttons"><button id="example" data-en="Stage II example">二阶示例</button><button id="reset" data-en="Start fresh">从头填写</button></div>
+</div>
+<div class="board">
+ <div class="panel inputs" id="inputs">
+  <fieldset>
+   <legend><b>01</b><span data-en="Your original blade">主手原刀</span></legend>
+   <div class="cells pair">
+    <label><span data-en="Route">路线</span><select id="route"><option value="normal" data-en="Normal">普通喵刀</option><option value="dark" data-en="Dark">暗黑喵刀</option></select></label>
+    <label><span data-en="Current stage">当前阶位</span><select id="stage"></select></label>
+    <label><span data-en="Affection now">本人好感</span><input type="number" id="bond" min="0" max="300" step="0.1" inputmode="decimal"></label>
+    <label><span data-en="Blade record">原刀归属</span><select id="owner"><option value="own" data-en="Mine">我的原刀</option><option value="new" data-en="Unbound">从未显现</option><option value="unknown" data-en="Unknown">无法核对</option></select></label>
+    <label class="check span" id="mirrorRow" hidden><input type="checkbox" id="mirror"><span data-en="This blade cleared the Heart Mirror">这把原刀已通过心镜</span></label>
+   </div>
+   <p class="help" data-en="Stand and use a Resonance Heart. Insert this blade and hover over its affection. Enter a new record when switching blades.">站立使用共鸣之心，放入原刀，悬停好感栏查看提示。换另一把刀时，请重新填写它的记录。</p>
+  </fieldset>
+  <fieldset>
+   <legend><b>02</b><span data-en="Already credited today">今天已经记入</span></legend>
+   <div class="checks">
+    <label class="check"><input type="checkbox" id="talk"><span data-en="Talk or tea">交流或茶会</span></label>
+    <label class="check"><input type="checkbox" id="gift"><span data-en="Cod gift">赠鱼</span></label>
+    <label class="check"><input type="checkbox" id="bath"><span data-en="Bath">同浴</span></label>
+   </div>
+   <div class="cells pair">
+    <label><span data-en="Walk points earned">同行已得点数</span><input type="number" id="follow" min="0" max="4" step="1" inputmode="numeric"></label>
+    <label><span data-en="Seconds to next point">下一点还差几秒</span><input type="number" id="walkLeft" min="1" max="300" step="1" inputmode="numeric"></label>
+    <label><span data-en="Combat points earned">战斗已得点数</span><input type="number" id="combat" min="0" max="4" step="1" inputmode="numeric"></label>
+    <label><span data-en="New targets still needed">下一点还差几只</span><input type="number" id="hitLeft" min="1" max="10" step="1" inputmode="numeric"></label>
+   </div>
+   <p class="help" data-en="If partial progress is unknown, leave 300 seconds and 10 targets. Walking and combat each grant up to 4 points a day.">不清楚零头时按整段填 300 秒、10 只。同行和战斗每天各最多 4 点。</p>
+  </fieldset>
+  <fieldset>
+   <legend><b>03</b><span data-en="Time and supplies">时间和手边物资</span></legend>
+   <div class="cells pair">
+    <label><span data-en="Overworld clock">主世界日历</span><select id="clock"><option value="cycle" data-en="Running">正常流逝</option><option value="paused" data-en="Frozen">昼夜已停</option><option value="rewound" data-en="Rolled back">时间回退</option></select></label>
+    <label><span data-en="Seconds to reset">距换日秒数</span><input type="number" id="left" min="0" max="1200" step="1" inputmode="numeric"></label>
+    <label><span data-en="Raw cod in reserve">可赠生鳕鱼总数</span><input type="number" id="fish" min="0" max="999" step="1" inputmode="numeric"></label>
+    <label><span data-en="Walk points per day">每日同行目标</span><select id="pace"><option value="0" data-en="Skip walking">暂不安排</option><option value="1" data-en="1 · ~5 min">1 点 · 约 5 分</option><option value="2" data-en="2 · ~10 min">2 点 · 约 10 分</option><option value="3" data-en="3 · ~15 min">3 点 · 约 15 分</option><option value="4" data-en="Up to 4">最多 4 点</option></select></label>
+    <label class="check"><input type="checkbox" id="peaceful"><span data-en="Peaceful">和平难度</span></label>
+    <label class="check"><input type="checkbox" id="pool"><span data-en="Spring ready">已有双人樱泉</span></label>
+   </div>
+   <p class="help" data-en="The walking goal includes points already earned. Update the clock after sleeping or changing days. Rejoining does not reset rewards.">每日目标包含今天已得的同行点。睡觉或换日后请更新记录。重登不会刷新奖励。</p>
+  </fieldset>
+  <div class="buttons"><button id="tomorrow" data-en="Preview a fresh day">试算新的一天</button>
+   <small data-en="Keeps affection and cod unchanged.">保留当前好感和鱼数。</small></div>
+ </div>
+ <div class="report" aria-live="polite" aria-atomic="false">
+  <div id="invalid" role="alert" hidden></div>
+  <section class="hero" id="hero">
+   <div class="flex"><span id="target"></span><span id="sample"></span></div>
+   <div class="amount"><strong id="shortage"></strong><span id="ratio"></span></div>
+   <progress id="progress" aria-label="好感" max="300" value="0"></progress>
+   <p class="cost" id="cost"></p><p class="warning" id="trial"></p>
+   <div class="advice"><b data-en="Next">接下来</b><p id="advice"></p></div>
+   <details><summary data-en="Manifest, interact and recall">显现、互动与召回</summary>
+    <p class="help" data-en="Sneak and use your main-hand blade in the air. Stand and use your empty main hand on the spirit to chat. Serving tea shares that credit. Offer one raw cod separately for 2 points.">主手拿原刀，潜行右键空气显现。站立时空主手右键自己的剑灵交流，与茶会共享 1 点。再用主手赠一条生鳕鱼可另得 2 点。</p>
+    <p class="help" data-en="Share connected source water heated by one spring stone for 5 continuous seconds. To recall, sneak and use your spirit with the matching spectral blade or an empty slot. Use the real blade for combat.">同浴时站在同一泉石加热的相连静水中，连续 5 秒。选中对应虚化剑或空槽，潜行右键剑灵召回。战斗用原刀。</p>
+   </details>
+  </section>
+  <section class="panel" id="daily">
+   <div class="flex"><h2 data-en="Today's options">今天还能做什么</h2><small id="clockText"></small></div>
+   <dl class="metrics">
+    <div><dt data-en="Credits left">剩余名额</dt><dd id="quota"></dd></div>
+    <div><dt data-en="Walk limit">可排同行</dt><dd id="walkFits"></dd></div>
+    <div><dt data-en="Plan today">示例增量</dt><dd id="todayGain"></dd></div>
+   </dl>
+   <p class="note" id="limit"></p>
+   <p class="fact" id="activities"></p><p class="fact" id="walkDetail"></p><p class="fact" id="combatDetail"></p>
+   <p class="warning" id="timeWarning"></p>
+  </section>
+  <section class="panel" id="days">
+   <div class="flex"><h2 data-en="A plan without combat">不打怪的一种安排</h2><small id="fishUse"></small></div>
+   <ol class="schedule" id="plan"></ol>
+   <button id="more" aria-expanded="false" aria-controls="plan" hidden></button>
+   <p class="note" id="outcome"></p>
+   <details class="fineprint"><summary data-en="Timing and daily resets">时间如何估算</summary>
+    <p class="help" data-en="At 20 ticks per second, an Overworld day lasts 1,200 seconds. The estimate rounds time down, allows 10 seconds to get ready, 5 each to chat and give cod, and 15 to enter and share a bath. Walking starts with a half-second position sample. These allowances are planning choices.">按每秒 20 刻估算，主世界一天 1,200 秒。示例为显示时间取整留出 1 秒，准备留 10 秒，交流、赠鱼各留 5 秒，入池同浴留 15 秒。重新显现后先用半秒定位。预留时间仅用于试算。</p>
+    <p class="help" data-en="At a new Overworld day, partial walks and targets reset. This plan assumes the same blade, one stocked spring if selected, no new cod, and no time skips. Travel, interruptions and server lag can change the result.">主世界换日会清空未满一段的同行和命中。示例沿用同一把刀、已勾选的樱泉与手头鱼数，按不跳夜安排。赶路、中断和服务器卡顿都会影响结果。</p>
+   </details>
+  </section>
+ </div>
+</div>
+<footer>
+ <div class="links">
+  <a href="@@SOLO@@#p10" data-en="Recall the blade">召回原刀</a>
+  <a href="@@SOLO@@#p11" data-en="Affection">好感说明</a>
+  <a href="@@SOLO@@#p73" data-en="Build a spring">搭建樱泉</a>
+  <a href="@@SOLO@@#p60" data-en="Heart Mirror">同魂心镜</a>
+  <a href="@@SOLO@@#q6B3C47D1AA6174D9" data-en="FTB · Growing Together">FTB · 朝夕相伴</a>
+ </div>
+ <p data-en="1.21.1 NeoForge · Playtest values. The workshop checks the original blade, materials and any required trial. Upgrading keeps affection. Reloading this page restores the example.">1.21.1 NeoForge · 试玩值。工坊按原刀、材料和对应试炼资格结算。升阶保留好感。刷新页面会重新载入示例。</p>
+</footer>
+<noscript>启用 JavaScript 后可在本机试算。 Enable JavaScript to calculate locally.</noscript>
+</main>
+<script id="bond-math">
+"use strict";
+// Indexed by current blade stage minus one. Each entry describes the next upgrade.
+const routes = {
+ normal:[
+  [10, {amethyst_shard:8,copper_ingot:8}],
+  [25, {diamond:2,lapis_lazuli:16}],
+  [45, {amethyst_block:4,ender_pearl:4}],
+  [70, {diamond:4,blaze_rod:4}],
+  [100,{ghast_tear:2,phantom_membrane:4,amethyst_block:8}],
+  [140,{chorus_fruit:16,shulker_shell:2,diamond:4}],
+  [190,{nether_star:1,heart_of_the_sea:1}],
+  [250,{amethyst_block:16}]
+ ],
+ dark:[
+  [5,  {obsidian:8}],
+  [12, {gold_ingot:8,blaze_rod:2}],
+  [22, {crying_obsidian:8}],
+  [35, {ghast_tear:2}],
+  [50, {netherite_scrap:2}],
+  [70, {blaze_rod:8,ender_pearl:8}],
+  [100,{netherite_ingot:1}]
+ ]
+};
+const fresh = {route:"normal",stage:1,bond:0,owner:"own",mirror:false,talk:false,gift:false,bath:false,
+ follow:0,walkLeft:300,combat:0,hitLeft:10,clock:"cycle",left:1200,fish:0,pace:2,peaceful:true,pool:false};
+const example = {...fresh,stage:2,bond:10,talk:true,gift:true,follow:3,walkLeft:299,left:159,fish:2,pool:true};
+const nextDay = v => ({...v,talk:false,gift:false,bath:false,follow:0,combat:0,walkLeft:300,hitLeft:10,left:1200});
+
+function problem(v) {
+ if (!Object.hasOwn(routes,v.route)) return "route";
+ if (!["own","new","unknown"].includes(v.owner)) return "owner";
+ if (!["cycle","paused","rewound"].includes(v.clock)) return "clock";
+ for (const k of ["talk","gift","bath","mirror","peaceful","pool"]) if (typeof v[k]!=="boolean") return k;
+ for (const [name,min,max,scale=1] of [["stage",1,routes[v.route].length+1],["bond",0,300,10],["follow",0,4],
+   ["walkLeft",1,300],["combat",0,4],["hitLeft",1,10],["left",0,1200],["fish",0,999],["pace",0,4]]) {
+  const x=v[name];
+  if (!Number.isFinite(x) || x<min || x>max || !Number.isInteger(x*scale)) return name;
+ }
+ return "";
+}
+
+function planDay(v,need) {
+ // Effective movement is sampled in ticks. Allow a full second for the rounded reset display.
+ const ticks=v.clock==="cycle"?Math.max(0,(v.left-1)*20):Infinity;
+ const first=v.walkLeft*20+10;
+ const possible=t=>Math.min(4-v.follow, t<first ? 0 : 1+Math.floor((t-first)/6000));
+ const walkLimit=possible(ticks);
+ const fightLimit=v.peaceful?0:4-v.combat;
+ const raw=Number(!v.talk)+2*Number(!v.gift)+Number(!v.bath)+(4-v.follow)+fightLimit;
+ const room=Math.max(0,3000-Math.round(v.bond*10));
+ const quota=Math.min(raw*10,room)/10;
+ const steps=[];
+ let left=ticks-200, gain=0, cod=0;
+ function take(kind,points,spent) {
+  if (gain*10>=need || left<spent) return;
+  steps.push({kind,points,seconds:spent/20});
+  gain+=points;
+  left-=spent;
+  if (kind==="gift") cod=1;
+ }
+ if (!v.talk) take("talk",1,100);
+ // When one point will do, spend no fish if a bath fits.
+ if (need-gain*10<=10 && v.pool && !v.bath) take("bath",1,300);
+ if (!v.gift && v.fish>0) take("gift",2,100);
+ if (!v.bath && v.pool) take("bath",1,300);
+ const walks=Math.min(possible(left),Math.max(0,v.pace-v.follow),Math.max(0,Math.ceil(need/10)-gain));
+ if (walks) take("walk",walks,first+(walks-1)*6000);
+ const credited=Math.min(gain*10,room);
+ return {steps,gain:credited/10,end:(Math.round(v.bond*10)+credited)/10,cod,quota,raw,walkLimit,fightLimit,
+  shortBath:!v.bath && ticks<100,shortWalk:v.follow<4 && !walkLimit,walks,
+  targets:fightLimit>0?v.hitLeft+10*(fightLimit-1):0};
+}
+
+function calculate(v) {
+ const error=problem(v);
+ if (error) return {error};
+ const row=routes[v.route][v.stage-1];
+ if (!row) return {status:"max"};
+ const [threshold,cost]=row;
+ const mirror=v.route==="normal" && v.stage===8 && !v.mirror;
+ const goal={threshold,cost,mirror};
+ if (v.owner!=="own") return {...goal,status:v.owner};
+ const gap=Math.max(0,threshold*10-Math.round(v.bond*10));
+ if (!gap) return {...goal,status:"met",gap:0};
+ const days=[];
+ let input={...v},spent=0;
+ while (input.bond<threshold) {
+  const next=planDay(input,threshold*10-Math.round(input.bond*10));
+  days.push(next);
+  spent+=next.cod;
+  if (v.clock!=="cycle" || (days.length>1 && !next.gain)) break;
+  input=nextDay({...input,fish:input.fish-next.cod,bond:next.end});
+ }
+ const last=days.at(-1);
+ return {...goal,status:"plan",gap:gap/10,days,spent,remaining:Math.max(0,threshold*10-Math.round(last.end*10))/10};
+}
+</script>
+<script id="bond-ui">
+"use strict";
+const byId=id=>document.getElementById(id);
+const set=(id,text)=>{byId(id).textContent=text};
+const choice=(id,visible)=>{byId(id).hidden=!visible};
+const materials={
+ amethyst_shard:["紫水晶碎片","Amethyst shard"],copper_ingot:["铜锭","Copper ingot"],
+ diamond:["钻石","Diamond"],lapis_lazuli:["青金石","Lapis lazuli"],amethyst_block:["紫水晶块","Amethyst block"],
+ ender_pearl:["末影珍珠","Ender pearl"],blaze_rod:["烈焰棒","Blaze rod"],ghast_tear:["恶魂之泪","Ghast tear"],
+ phantom_membrane:["幻翼膜","Phantom membrane"],chorus_fruit:["紫颂果","Chorus fruit"],
+ shulker_shell:["潜影壳","Shulker shell"],nether_star:["下界之星","Nether star"],
+ heart_of_the_sea:["海洋之心","Heart of the Sea"],obsidian:["黑曜石","Obsidian"],gold_ingot:["金锭","Gold ingot"],
+ crying_obsidian:["哭泣的黑曜石","Crying obsidian"],netherite_scrap:["下界合金碎片","Netherite scrap"],netherite_ingot:["下界合金锭","Netherite ingot"]
+};
+const roman=["","I","II","III","IV","V","VI","VII","VIII","IX"];
+const localized=[...document.querySelectorAll("[data-en]")].map(el=>[el,el.textContent,el.dataset.en]);
+let english=false, expanded=false, mode="example";
+const tr=(cn,en)=>english?en:cn;
+const duration=n=>[n>=60?Math.floor(n/60)+tr(" 分"," min"):"",n%60||!n?n%60+tr(" 秒"," s"):""].filter(Boolean).join(" ");
+const quantity=(n,singular,plural)=>n+" "+(n===1?singular:plural);
+function stages(wanted){
+ const count=routes[byId("route").value].length+1;
+ byId("stage").replaceChildren(...Array.from({length:count},(_,i)=>new Option(roman[i+1],String(i+1))));
+ byId("stage").value=String(Math.min(count,wanted));
+}
+function read(){
+ const v={};
+ for (const [name,def] of Object.entries(fresh)) {
+  const input=byId(name);
+  v[name]=typeof def==="boolean"?input.checked:typeof def==="number"?
+   (input.disabled?def:input.value===""?NaN:Number(input.value)):input.value;
+ }
+ return v;
+}
+function apply(data,name){
+ byId("route").value=data.route;
+ stages(data.stage);
+ for (const [key,value] of Object.entries(data)) {
+  if (typeof value==="boolean") byId(key).checked=value;
+  else byId(key).value=String(value);
+ }
+ mode=name;expanded=false;render();
+}
+function advice(v,result){
+ const {status,mirror}=result;
+ if (status==="max") return tr("这条路线已到顶，可以继续使用原刀。","This blade is already at the last stage on this route.");
+ if (status==="new") return tr("主手持原刀，潜行右键空气显现剑灵。确认绑定后，再用自己的记录试算。","Sneak and use the original blade in the air to manifest its spirit. Confirm ownership before entering a record.");
+ if (status==="unknown") return tr("先在工坊核对这把刀的主人和记录。看不到好感时请先取回原刀。","Check ownership at the workshop. If affection is unavailable, take the original blade back first.");
+ if (status==="met") return mirror?tr("用同一把普通八阶原刀通过心镜，再回工坊。","Clear the Heart Mirror with this Stage VIII blade before returning."):
+  tr("召回原刀，站立使用共鸣之心。左栏放原刀，右栏放本阶材料，核对后确认共鸣。","Recall this blade. Use the Resonance Heart while standing, put the blade on the left and materials on the right, then confirm.");
+ const today=result.days[0];
+ switch(today.steps[0]?.kind){
+  case "talk":return tr("显现后，松开潜行，空主手右键自己的剑灵，交流得 1 点。","Manifest the spirit. Stand and use your empty main hand on her to earn 1 point.");
+  case "gift":return tr("主手拿一条生鳕鱼，站立右键自己的剑灵赠鱼，得 2 点。","Stand and offer your spirit one raw cod in your main hand for 2 points.");
+  case "bath":return tr("和剑灵一起站入同一樱泉的相连静水，连续同浴 5 秒得 1 点。","Stand together in connected source water heated by the same spring stone for 5 continuous seconds to earn 1 point.");
+  case "walk":return tr("让剑灵在 16 格内跟随，继续有效移动约 "+duration(v.walkLeft)+"，可得下一点。","Keep moving with the spirit within 16 blocks. The next point needs about "+duration(v.walkLeft)+" of active walking.");
+ }
+ if (v.clock==="cycle" && v.left<16) return tr("临近换日，先备好生鳕鱼，换日后核对记录。","Reset is close. Prepare raw cod and check the new record after dawn.");
+ if (!v.gift && !v.fish) return tr("赠鱼名额还在。带回一条生鳕鱼后，站立右键自己的剑灵。","One gift is still available. Bring a raw cod and use it on your spirit while standing.");
+ if (!v.bath && !v.pool && !today.shortBath) return tr("给樱泉补一格相连的静水，和自己的剑灵连续同浴 5 秒。","Add an adjacent source block to the spring and bathe together for 5 seconds.");
+ if (today.walkLimit && v.pace<=v.follow) return tr("还有可用同行名额。愿意多走一段时，调高每天的同行目标。","There is room for more walking. Increase the daily walking goal to include it.");
+ if (today.fightLimit) return tr("可以召回原刀，尝试主命中 "+v.hitLeft+" 只今天没计过的敌对怪物。","Recall the blade and try primary hits on "+quantity(v.hitLeft,"eligible monster","eligible monsters")+" not counted today.");
+ return v.clock==="cycle"?tr("先收集下一阶的材料，换日后再与剑灵见面。","Gather materials and meet your spirit after the next reset."):
+  tr("今天的安排已用完。先核对主世界时间和工坊记录。","The current plan has no more steps. Check the Overworld clock and the workshop record.");
+}
+function daily(v,result){
+ const r=result.days[0];
+ set("clockText",v.clock==="cycle"?tr("距换日 ","Reset in ")+duration(v.left):tr("换日时间未知","Reset time unknown"));
+ set("quota","+"+r.quota);set("walkFits","+"+r.walkLimit);set("todayGain","+"+r.gain);
+ set("limit",tr("每天合计上限 "+(v.peaceful?8:12)+" 点，名额未扣时间和物资。可排同行按单独走路算。","Daily ceiling "+(v.peaceful?8:12)+". Credits ignore time and supplies. The walk limit assumes only walking."));
+ const options=[];
+ if (!v.talk) options.push(tr("交流或茶会 +1","Talk or tea +1"));
+ if (!v.gift) options.push(tr("赠鱼 +2","Cod +2")+(v.fish?"":tr("（缺生鳕鱼）"," (need raw cod)")));
+ if (!v.bath) options.push(tr("同浴 +1","Bath +1")+(v.pool?"":tr("（需双人樱泉）"," (need a spring for two)")));
+ set("activities",options.join("  ·  ")||tr("交流、赠鱼和同浴均已记入。","Talk, gift and bath are already credited."));
+ set("walkDetail",v.follow===4?tr("今日同行已得 4 点。","All 4 walking points earned."):
+  tr("同行还可得 "+(4-v.follow)+" 点。下一点需有效移动 "+duration(v.walkLeft)+"，之后每 5 分钟再加 1 点。挂机不计。",
+    quantity(4-v.follow,"walk credit","walk credits")+" left. The next needs "+duration(v.walkLeft)+" of movement, then 5 minutes each. Standing still does not count."));
+ set("combatDetail",v.peaceful?tr("和平难度按不打怪安排，不计战斗收益。","Peaceful excludes combat gains from this plan."):
+  r.fightLimit?tr("战斗另有 "+r.fightLimit+" 点名额。下一点还要主命中 "+v.hitLeft+" 只新敌怪，拿满共需 "+r.targets+" 只。每只每天只计一次。",
+  quantity(r.fightLimit,"combat credit","combat credits")+" left. Land primary hits on "+quantity(v.hitLeft,"new monster","new monsters")+" for the next point, "+r.targets+" to fill all credits. Each target counts once per day."):
+  tr("今日战斗已得 4 点。","All 4 combat points earned."));
+ const warnings=[];
+ if(v.clock==="paused") warnings.push(tr("昼夜已停，按当前名额安排，不预测下一天。","The clock is frozen. No new day is assumed."));
+ if(v.clock==="rewound") warnings.push(tr("时间回退会沿用已有记录。主世界超过原记录日后再核对。","Rolling time back preserves the old ledger. Check again once the Overworld passes the recorded day."));
+ if (r.shortWalk) warnings.push(tr("按显示时间保守估算，换日前走不完下一段。","Allowing for clock rounding, the next walk may cross the reset."));
+ if (r.shortBath) warnings.push(tr("换日前可能来不及连续同浴 5 秒。","There may not be 5 seconds for a full bath."));
+ set("timeWarning",warnings.join(" "));choice("timeWarning",warnings.length>0);
+}
+function stepsText(step){
+ const label={talk:tr("交流","Talk"),gift:tr("赠鱼","Give cod"),bath:tr("同浴","Bathe"),
+  walk:tr("同行 ","Walk ")+duration(step.seconds-.5)};
+ return label[step.kind]+" +"+step.points;
+}
+function itinerary(result){
+ const list=byId("plan");
+ list.replaceChildren();
+ const n=result.days.length;
+ set("fishUse",tr("共用生鳕鱼 "+result.spent+" 条","Raw cod needed · "+result.spent));
+ result.days.forEach((day,i)=>{
+  if (!expanded && n>5 && i>=3 && i<n-1) return;
+  const item=document.createElement("li"), heading=document.createElement("strong"), acts=document.createElement("span"), end=document.createElement("b");
+  heading.textContent=i===0?tr("今天","Today"):tr("第 "+(i+1)+" 天","Day "+(i+1));
+  acts.textContent=day.steps.map(stepsText).join(" · ")||tr("收集材料，保留现有好感","Gather supplies and keep current affection");
+  end.textContent=String(day.end);
+  end.title=tr("当天结束时的好感","Affection at the end of this day");
+  item.append(heading,acts,end);list.append(item);
+  if (!expanded && n>5 && i===2) {
+   const gap=document.createElement("li"), text=document.createElement("small");
+   text.style.gridColumn="1 / -1";text.textContent=tr("中间 "+(n-4)+" 天已折叠",(n-4)+" days hidden");
+   gap.append(text);list.append(gap);
+  }
+ });
+ choice("more",n>5);
+ byId("more").setAttribute("aria-expanded",String(expanded));
+ set("more",expanded?tr("收起中间几天","Collapse days"):tr("展开全部 "+n+" 天","Show all "+n+" days"));
+ set("outcome",result.remaining?tr("这份安排后仍差 "+result.remaining+" 点，待日历恢复后再试算。","Still "+result.remaining+" short. Recalculate when the calendar resumes."):
+  tr("右侧是预计累计好感。只演示一条可选路线，实际以工坊为准。","The right column shows cumulative affection in one example. Check actual progress in Resonance."));
+}
+function render(){
+ byId("left").disabled=byId("clock").value!=="cycle";
+ byId("walkLeft").disabled=byId("follow").value==="4";
+ byId("hitLeft").disabled=byId("combat").value==="4"||byId("peaceful").checked;
+ const v=read(),r=calculate(v);
+ choice("mirrorRow",v.stage===8&&v.route==="normal");
+ choice("invalid",!!r.error);choice("hero",!r.error);
+ choice("daily",r.status==="plan");choice("days",r.status==="plan");
+ byId("tomorrow").disabled=!!r.error || v.clock!=="cycle" || r.status!=="plan";
+ for (const node of byId("inputs").querySelectorAll("input,select")) node.removeAttribute("aria-invalid");
+ if (r.error) {
+  const input=byId(r.error);input.setAttribute("aria-invalid","true");
+  const label=input.closest("label").querySelector("span").textContent;
+  const range=input.min+"–"+input.max;
+  set("invalid",label+tr("请填写 "+range+(r.error==="bond"?"，最多一位小数。":" 的整数。")," needs "+range+(r.error==="bond"?" with at most one decimal place.":" as a whole number.")));
+  return;
+ }
+ const atMax=r.status==="max", active=r.status==="plan"||r.status==="met";
+ const path=v.route==="normal"?tr("普通喵刀","Meow Blade"):tr("暗黑喵刀","Dark Meow Blade");
+ set("target",path+"  "+roman[v.stage]+(atMax?"":"  →  "+roman[v.stage+1]));
+ set("sample",mode==="example"?tr("二阶示例","Example"):mode==="next"?tr("换日预览","Fresh-day preview"):tr("手动试算","Manual estimate"));
+ set("shortage",atMax?tr("已达最高阶","Final stage"):!active?tr("先核对原刀","Check ownership"):
+  r.gap?tr("还差 "+r.gap+" 点好感",quantity(r.gap,"point","points")+" to go"):tr("好感已达标","Affection met"));
+ set("ratio",active?v.bond+" / "+r.threshold:atMax?"":tr("门槛 ","Target ")+r.threshold);
+ choice("progress",active);
+ if (active) {byId("progress").max=r.threshold;byId("progress").value=Math.min(v.bond,r.threshold);}
+ choice("cost",!atMax);
+ if (!atMax) set("cost",tr("本阶材料　","Cost · ")+Object.entries(r.cost).map(([key,n])=>tr(...materials[key])+" ×"+n).join("  ·  "));
+ choice("trial",!!r.mirror);
+ if (r.mirror) set("trial",tr("普通八升九还需这把原刀通过心镜。","Stage IX also requires this very blade to clear the Heart Mirror."));
+ set("advice",advice(v,r));
+ if (r.status==="plan") {daily(v,r);itinerary(r)}
+}
+byId("language").addEventListener("click",()=>{
+ english=!english;
+ document.documentElement.lang=tr("zh-CN","en");
+ document.title=tr("喵刀好感试算","Meow Blade affection")+" · Ab's Mod";
+ set("language",tr("English","简体中文"));byId("language").lang=tr("en","zh-CN");
+ byId("progress").setAttribute("aria-label",tr("好感","Affection"));
+ for (const [node,cn,en] of localized) node.textContent=tr(cn,en);
+ render();
+});
+byId("inputs").addEventListener("input",event=>{
+ if(event.target.id==="route") stages(Number(byId("stage").value));
+ if(["route","stage","owner"].includes(event.target.id)) byId("mirror").checked=false;
+ mode="manual";expanded=false;render();
+});
+byId("example").addEventListener("click",()=>apply(example,"example"));
+byId("reset").addEventListener("click",()=>apply(fresh,"manual"));
+byId("tomorrow").addEventListener("click",()=>apply(nextDay(read()),"next"));
+byId("more").addEventListener("click",()=>{expanded=!expanded;render()});
+apply(example,"example");
+</script>
+</body>
+</html>

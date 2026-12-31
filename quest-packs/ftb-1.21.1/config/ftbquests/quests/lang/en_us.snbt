@@ -715,9 +715,9 @@
   "chapter.1C4E810187B7DDC2.title": "Meow Blades and Cat Care",
   "quest.6B3C47D1AA6174D9.title": "Growing Together",
   "quest.6B3C47D1AA6174D9.quest_desc": [
-    "Gain affection by talking, giving raw cod, traveling actively together or fighting. Daily caps apply.",
-    "See Ab's Field Guide (book + raw cod) for controls and recipes.",
-    "Manifest your spirit, right-click the air with the Bond Bell and select your spirit to see affection, the next stage's requirement and today's activity. Right-click the spirit with an empty hand to talk or with raw cod to give a gift. Reopen the details or click Refresh to see the result."
+    "Gain affection on this blade. Sneak-use it in air, then stand and right-click your spirit empty-handed. Chat, brushing and tea share 1 point per Overworld day. A raw cod adds 2 and bathing adds 1.",
+    "Walk 5 active minutes within 16 blocks for 1 point. Once recalled, land a primary hit with this blade on 10 distinct monsters for 1 point. Each caps at 4. Partial progress resets at dawn.",
+    "Use the bell in air, select the spirit and refresh after an interaction. After recall use the Heart while standing. Put the blade on the left. Hover Bond if short. Guide pages 3, 11 and 74."
   ],
   "quest.4F30DF8D1CCF70D3.title": "Hear the Bell",
   "quest.4F30DF8D1CCF70D3.quest_desc": [
@@ -908,9 +908,10 @@
   ],
   "quest.3AAF35B040478285.title": "Normal Resonance · Stage 3",
   "quest.3AAF35B040478285.quest_desc": [
-    "Recall your original blade first. The upgrade requires 25 affection. Bring 2 diamonds and 16 lapis lazuli.",
-    "See Ab's Field Guide (book + raw cod) for controls and recipes.",
-    "Use the Resonance Heart to open the pink panel. Place the original blade on the left and the materials on the right. Once you meet the affection requirement, click Resonate and take back your upgraded blade."
+    "Use your original normal Stage II blade. You need 25 affection in total, including the 10 you kept. Bring 2 diamonds and 16 lapis lazuli.",
+    "Stand and use a Resonance Heart. Blade left, supplies right. Hover Bond for a suggestion. Take back the blade if you need more time.",
+    "Sneak-use the blade in air. Chat empty-handed, give raw cod or share a bath. See page 11 for more ways to bond.",
+    "Sneak-use your spirit to recall the blade. Reopen the workshop, click Resonate and take the Stage III blade. You keep your affection. A supply list only checks materials."
   ],
   "quest.12780AC709DDADD0.title": "Normal Resonance · Stage 4",
   "quest.12780AC709DDADD0.quest_desc": [
@@ -945,13 +946,12 @@
   ],
   "quest.14107493DB5542A5.title": "Resonance Heart",
   "quest.14107493DB5542A5.quest_desc": [
-    "Craft in any arrangement with 4 amethyst shards, a gold ingot and pink dye. Right-click to open Resonance.",
-    "Tempering is a separate path. Sneak-use the Heart or click Tempering in an empty workshop. Use Tier guide to check upgrade costs for all four weapons.",
-    "See Ab's Field Guide (book + raw cod) for controls and recipes.",
-    "Right-click with the Resonance Heart in your main hand. Place your recalled original blade in the upper-left slot of the pink panel and add the materials on the right.",
-    "Hover over each required material to see how many you still need. Check the affection gap, click Resonate, then retrieve your blade. Each session upgrades one stage. Reopen the panel for the next upgrade.",
-    "If a session is interrupted, log back in. Unconfirmed blades and materials are returned. A saved upgrade finishes exactly once. If your inventory is full, make room and reopen the workshop with the Resonance Heart to collect your items.",
-    "Find an amethyst shard to discover the heart recipe. In the guide, press Ctrl+R and use the Recipe button next to Plan tier costs in First steps. The count ignores your offhand, cursor and containers."
+    "Craft with 4 amethyst shards in separate slots, 1 gold ingot and 1 pink dye. Any layout works.",
+    "Stand and use the Heart. Place your recalled blade on the left and materials on the right.",
+    "Hover costs for deficits or Bond for daily advice. Click Resonate. Take the blade. Reopen to upgrade again.",
+    "Interrupted? Rejoin. Unconfirmed items return. Saved upgrades finish once. If full, make room and reopen.",
+    "Sneak-use the Heart for Tempering and Tier guide. Your bill skips offhand, cursor and containers.",
+    "Pick up a shard to unlock the recipe. Craft the guide with a book and raw cod. Press Ctrl+R and find Recipe by Plan tier costs."
   ],
   "quest.5093C5A19DFEFCB0.title": "A Blade and a Bond",
   "quest.5093C5A19DFEFCB0.quest_desc": [
@@ -1168,9 +1168,9 @@
   ],
   "quest.4565BF284D5262AF.title": "A Shared Soak",
   "quest.4565BF284D5262AF.quest_desc": [
-    "Bathe with your own Blade Spirit for 5 uninterrupted seconds.",
-    "A Shared Soak\n\nEnter the still water above the stone for Regeneration I and Resistance I. Manifest your Blade Spirit and lead her into the same pool. Spend 5 continuous seconds together in the water for +1 affection. Each soul can earn this once per Overworld day, separately from conversation and tea.",
-    "To manifest your spirit, hold a physical Meow Blade in your main hand and sneak-right-click the air. Lead her into the shallow pool and stay near the same Blossom Spring Stone."
+    "Soak with your own spirit for 5 uninterrupted seconds. Earn 1 affection per soul per Overworld day. Gifts and chat are separate. You also get Regeneration I and Resistance I.",
+    "Set a Blossom Spring Stone in the floor. Put a water source over it and another directly east. Leave space above both. Guide page 73 shows the recipe.",
+    "Stand in the water over the stone. Sneak-use your blade in air. Check your spirit is in source water on the same spring. Stay 5 seconds. If needed, recall, check the water and headroom, then try again."
   ],
   "quest.71E0E638CC9A8001.title": "Open the Blossom Gate",
   "quest.71E0E638CC9A8001.quest_desc": [
