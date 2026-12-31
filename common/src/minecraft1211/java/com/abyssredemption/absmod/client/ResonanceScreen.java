@@ -1,7 +1,12 @@
 package com.abyssredemption.absmod.client;
 
 import com.abyssredemption.absmod.item.MeowBladeItem;
+import com.abyssredemption.absmod.spirit.BondAdvice;
+import com.abyssredemption.absmod.spirit.BladeAffection;
 import com.abyssredemption.absmod.spirit.ResonanceMenu;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -87,7 +92,44 @@ public final class ResonanceScreen extends AbstractContainerScreen<ResonanceMenu
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
         super.render(graphics, mouseX, mouseY, delta);
-        renderTooltip(graphics, mouseX, mouseY);
+        var advice = menu.advice();
+        if (advice.step() != BondAdvice.Step.HIDDEN && menu.getCarried().isEmpty()
+                && (isHovering(121, 76, 85, 29, mouseX, mouseY) || isHovering(126, 32, 80, 12, mouseX, mouseY))) {
+            graphics.renderComponentTooltip(font, adviceLines(advice), mouseX, mouseY);
+        } else {
+            renderTooltip(graphics, mouseX, mouseY);
+        }
+    }
+
+    private static String adviceKey(BondAdvice advice) {
+        return "advice." + advice.step().name().toLowerCase(Locale.ROOT);
+    }
+
+    private static List<Component> adviceLines(BondAdvice advice) {
+        List<Component> lines = new ArrayList<>();
+        String key = adviceKey(advice);
+        lines.add(label(key).copy().withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE));
+        var step = advice.step();
+        if (step == BondAdvice.Step.BATH) lines.add(label(key + ".how"));
+        if (step == BondAdvice.Step.TALK || step == BondAdvice.Step.GIFT || step == BondAdvice.Step.BATH
+                || step == BondAdvice.Step.WALK) lines.add(label("advice.manifest.how"));
+        lines.add(switch (step) {
+            case BATH -> label("advice.pool");
+            case WALK -> label(key + ".how", advice.walkingSeconds());
+            case HUNT -> label(key + ".how", advice.uniqueTargets());
+            default -> label(key + ".how");
+        });
+        if (!advice.available()) return lines;
+        lines.add(label("advice.claims", advice.talked() ? 1 : 0, advice.gifted() ? 1 : 0, advice.bathed() ? 1 : 0));
+        lines.add(label("advice.counts", advice.follow(), BladeAffection.DAILY_FOLLOW_LIMIT,
+                advice.combat(), BladeAffection.DAILY_COMBAT_LIMIT));
+        if (advice.shortWalk()) lines.add(label("advice.short", advice.walkingSeconds()));
+        if (advice.shortBath()) lines.add(label("advice.short_bath"));
+        if (advice.locked()) lines.add(label("advice.locked"));
+        if (advice.rewound()) lines.add(label("advice.rewound"));
+        if (!advice.locked() && !advice.rewound()) lines.add(label("advice.clock", advice.secondsLeft()));
+        lines.add(label("advice.reset"));
+        return lines;
     }
 
     private void drawPanel(GuiGraphics graphics) {
@@ -117,7 +159,13 @@ public final class ResonanceScreen extends AbstractContainerScreen<ResonanceMenu
         graphics.drawString(font, label("materials"), 53, 34, INK, false);
         graphics.drawString(font, label("preview"), 16, 77, INK, false);
         graphics.drawString(font, label("required"), 53, 77, INK, false);
-        graphics.drawString(font, label("bond"), 121, 77, INK, false);
+        var advice = menu.advice();
+        if (advice.step() == BondAdvice.Step.HIDDEN) {
+            graphics.drawString(font, label("bond"), 121, 77, INK, false);
+        } else {
+            TemperingScreen.fit(graphics, font, label(adviceKey(advice)), 126, 34, 80, INK, false);
+            TemperingScreen.fit(graphics, font, label("advice.hover"), 121, 77, 85, INK, false);
+        }
         graphics.drawString(font, playerInventoryTitle, 28, 135, INK, false);
         if (menu.getSlot(0).getItem().getItem() instanceof MeowBladeItem blade) {
             var stage = blade.stage();

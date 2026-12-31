@@ -31,6 +31,7 @@ public final class ResonanceMenu extends AbstractContainerMenu {
     private final DataSlot mirror = DataSlot.standalone();
     public boolean mirrorCleared() { return mirror.get() != 0; }
     private final DataSlot completed = DataSlot.standalone();
+    private final SimpleContainerData guidance = new SimpleContainerData(4);
     private final SimpleContainer contents;
     private final ResonanceEscrow escrow;
     private final Player viewer;
@@ -76,6 +77,7 @@ public final class ResonanceMenu extends AbstractContainerMenu {
         addDataSlot(affectionTenths);
         addDataSlot(completed);
         addDataSlot(mirror);
+        addDataSlots(guidance);
         for (int i = 0; i < contents.getContainerSize(); i++) {
             final int position = i;
             boolean material = i > 0 && i < INPUT_SLOTS;
@@ -145,7 +147,30 @@ public final class ResonanceMenu extends AbstractContainerMenu {
         super.broadcastChanges();
     }
 
+    public BondAdvice advice() {
+        return new BondAdvice(guidance.get(0), guidance.get(1), guidance.get(2), guidance.get(3));
+    }
+
+    private void setAdvice(BondAdvice value) {
+        guidance.set(0, value.flags());
+        guidance.set(1, value.followTicks());
+        guidance.set(2, value.combatHits());
+        guidance.set(3, value.secondsLeft());
+    }
+
+    private static BondAdvice adviceFor(ServerPlayer player, BladeSoulRecord record) {
+        var day = BladeAffection.dailyStatus(player, record).orElse(null);
+        if (day == null) return BondAdvice.UNKNOWN;
+        var world = player.server.overworld();
+        boolean cycle = world.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DAYLIGHT);
+        boolean peaceful = world.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL;
+        boolean cod = !day.gifted() && player.getInventory().items.stream().anyMatch(s -> s.is(Items.COD));
+        return BondAdvice.daily(world.getDayTime(), day.day(), cycle, peaceful, cod,
+                day.talked(), day.gifted(), day.bathed(), day.follow(), day.walking(), day.combat(), day.hits());
+    }
+
     private void updatePreview(ServerPlayer player) {
+        setAdvice(BondAdvice.NONE);
         affectionTenths.set(0);
         mirror.set(0);
         contents.setItem(PREVIEW_SLOT, ItemStack.EMPTY);
@@ -156,12 +181,14 @@ public final class ResonanceMenu extends AbstractContainerMenu {
         if (!(sword.getItem() instanceof MeowBladeItem blade)) {
             return;
         }
+        BladeSoulRecord owned = null;
         if (sword.has(BladeSoulComponents.REFERENCE)) {
             try {
                 var store = BladeSoulStore.find(player.level().getServer());
-                var record = store.map(saved -> BladeSoulService.requireRecord(saved, sword));
-                mirror.set(record.filter(r -> r.ownerId().filter(player.getUUID()::equals).isPresent() && r.mirrorCleared()).isPresent() ? 1 : 0);
-                int value = record.map(saved -> (int) Math.floor(saved.affection().orElse(0D) * 10)).orElse(-1);
+                owned = store.map(saved -> BladeSoulService.requireRecord(saved, sword))
+                        .filter(r -> r.ownerId().filter(player.getUUID()::equals).isPresent()).orElse(null);
+                mirror.set(owned != null && owned.mirrorCleared() ? 1 : 0);
+                int value = owned == null ? -1 : (int) Math.floor(owned.affection().orElse(0D) * 10);
                 affectionTenths.set(Math.clamp(value, -1, Short.MAX_VALUE));
             } catch (IllegalStateException error) {
                 affectionTenths.set(-1);
@@ -172,6 +199,10 @@ public final class ResonanceMenu extends AbstractContainerMenu {
         if (!route.accepts(target)) {
             contents.setItem(PREVIEW_SLOT, label(Items.BARRIER, "resonance.absmod.max_stage"));
             return;
+        }
+        if (!escrow.locked() && BondAdvice.needed(isComplete(), target == 9 && !mirrorCleared(),
+                affectionTenths.get(), affection(route, target))) {
+            setAdvice(owned == null ? BondAdvice.FIRST : adviceFor(player, owned));
         }
         var stage = BladeStage.of(route, target);
         var next = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("absmod", stage.itemId()));
