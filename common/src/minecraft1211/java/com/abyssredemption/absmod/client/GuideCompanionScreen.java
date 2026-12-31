@@ -184,11 +184,11 @@ public final class GuideCompanionScreen extends Screen {
 
     @Override public boolean keyPressed(int key, int scan, int mods) {
         if (session.journalShortcut(book, key, scan, mods)) return true;
-        if (hasControlDown() && key == GLFW.GLFW_KEY_F) {
+        if (key == GLFW.GLFW_KEY_F && GuideShortcut.available(this, null, key, scan, mods)) {
             session.open(book);
             return true;
         }
-        if (hasControlDown() && key == GLFW.GLFW_KEY_R) {
+        if (key == GLFW.GLFW_KEY_R && GuideShortcut.available(this, null, key, scan, mods)) {
             back.run();
             return true;
         }

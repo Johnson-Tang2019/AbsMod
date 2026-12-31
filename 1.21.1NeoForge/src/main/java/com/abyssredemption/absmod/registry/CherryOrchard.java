@@ -2,6 +2,7 @@ package com.abyssredemption.absmod.registry;
 
 import com.abyssredemption.absmod.AbsMod;
 import com.abyssredemption.absmod.block.*;
+import com.abyssredemption.absmod.garden.SpringCrystalTray;
 import com.abyssredemption.absmod.item.BlossomDrinkItem;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerPlayer;
@@ -23,6 +24,12 @@ public final class CherryOrchard {
     private static final DeferredBlock<BlossomSpringBlock> SPRING = ModBlocks.BLOCKS.registerBlock("blossom_spring_stone",
             BlossomSpringBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.CALCITE).lightLevel(s -> 5));
 
+    public static final DeferredBlock<SpringCrystalTray> TRAY =
+            ModBlocks.BLOCKS.registerBlock("spring_crystal_tray", SpringCrystalTray::new,
+                    BlockBehaviour.Properties.of().strength(1.2F).sound(SoundType.AMETHYST).noOcclusion()
+                            .lightLevel(state -> state.getValue(SpringCrystalTray.AGE) * 3)
+                            .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK));
+
     private CherryOrchard() {}
     public static void register(IEventBus bus) {
         com.abyssredemption.absmod.neoforge.orchard.OrchardPollinationEvents.register();
@@ -30,6 +37,7 @@ public final class CherryOrchard {
             @Override public String getDescriptionId() { return getOrCreateDescriptionId(); }
         });
         ModItems.ITEMS.registerSimpleBlockItem(SPRING);
+        ModItems.ITEMS.registerSimpleBlockItem(TRAY);
         food("dew_cherries", 2, .3F);
         food("blossom_dumplings", 5, .6F);
         food("cherry_tart", 7, .6F);

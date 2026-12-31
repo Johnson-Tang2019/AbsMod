@@ -2,6 +2,7 @@ package com.abyssredemption.absmod.client;
 
 import com.abyssredemption.absmod.combat.BlossomRelay.Role;
 import com.abyssredemption.absmod.growth.ReserveArts;
+import com.abyssredemption.absmod.growth.SupplyPlan.Line;
 import com.abyssredemption.absmod.growth.TemperingMenu;
 import com.abyssredemption.absmod.growth.UpgradePlan;
 import com.abyssredemption.absmod.growth.WeaponMastery;
@@ -16,7 +17,6 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
@@ -25,7 +25,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 /** Server-authoritative inventory inspector. The real equipment stays in its original slot. */
-public final class TemperingScreen extends AbstractContainerScreen<TemperingMenu> {
+public final class TemperingScreen extends MaterialGuideScreen<TemperingMenu> {
     private static final int INK = 0xFF552039, PLUM = 0xFF873A62, ROSE = 0xFFBB527E;
     private static final int PAPER = 0xFFFFF6F8, RIM = 0xFFE5AEC4, TINT = 0xFFFFE3EB;
     private static final int OK = 0xFF20665B, NEED = 0xFFA32F46;
@@ -55,6 +55,7 @@ public final class TemperingScreen extends AbstractContainerScreen<TemperingMenu
 
     @Override protected void init() {
         super.init();
+        if (initMaterialGuide()) return;
         previous = add(10, 34, 17, 19, Component.literal("<"), b -> send(TemperingMenu.PREVIOUS));
         next = add(269, 34, 17, 19, Component.literal(">"), b -> send(TemperingMenu.NEXT));
         soft = add(192, 4, 94, 16, Component.empty(), b -> CombatVisuals.toggleSoft());
@@ -162,7 +163,7 @@ public final class TemperingScreen extends AbstractContainerScreen<TemperingMenu
 
     @Override protected void containerTick() {
         super.containerTick();
-        update();
+        if (!updateMaterialGuide()) update();
     }
 
     private void update() {
@@ -226,6 +227,7 @@ public final class TemperingScreen extends AbstractContainerScreen<TemperingMenu
     }
 
     @Override protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
+        if (materialBackground(graphics)) return;
         graphics.pose().pushPose();
         graphics.pose().translate(leftPos, topPos, 0);
         panel(graphics, 0, 0, imageWidth, imageHeight, PLUM, PAPER);
@@ -236,6 +238,10 @@ public final class TemperingScreen extends AbstractContainerScreen<TemperingMenu
     }
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        if (readingMaterial()) {
+            super.render(graphics, mouseX, mouseY, partialTick);
+            return;
+        }
         // Slot and revision packets may arrive between the container tick and this frame.
         if (lastVersion != menu.version()) update();
         hoveredStack = ItemStack.EMPTY;
@@ -253,6 +259,7 @@ public final class TemperingScreen extends AbstractContainerScreen<TemperingMenu
     }
 
     @Override protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
+        if (materialLabels(g)) return;
         int mx = mouseX - leftPos, my = mouseY - topPos;
         var stack = menu.weapon();
         var path = WeaponPaths.identify(stack);
@@ -384,6 +391,7 @@ public final class TemperingScreen extends AbstractContainerScreen<TemperingMenu
                 draw(g, need, x + 18, y + 2, width - 21, INK);
                 draw(g, shortfall, x + 18, y + 12, width - 21, color);
             }
+            materialCell(cost.item(), cost.count(), x, y, width - 2, 22);
             if (inside(mx, my, x, y, width - 2, 22))
                 hint = materialHint(cost.item(), have, cost.count(), List.of(cost.item().getDescription()));
         }
@@ -411,12 +419,33 @@ public final class TemperingScreen extends AbstractContainerScreen<TemperingMenu
             g.renderItem(stack, x + 3, y);
             draw(g, Component.literal(have + " / " + cost.count()), x + 24, y + 4, width - 32,
                     have >= cost.count() ? OK : NEED);
+            materialCell(cost.item(), cost.count(), x, y - 2, width - 4, 21);
             if (inside(mx, my, x, y - 2, width - 4, 21)) {
                 hoveredStack = stack;
                 if (stack.is(Items.ECHO_SHARD) && have < cost.count())
                     hint = materialHint(cost.item(), have, cost.count(), getTooltipFromItem(minecraft, stack));
             }
         }
+    }
+
+    @Override protected int materialVersion() {
+        return switch (menu.check(false, art)) {
+            case CHANGED, OWNER, EMPTY, BUSY, FINISHED -> -1;
+            default -> menu.version();
+        };
+    }
+
+    @Override protected List<Line> materialBill(List<Cost> displayed) {
+        return displayed.stream().map(c -> new Line(c.item(), c.count(), menu.available(c.item()))).toList();
+    }
+
+    @Override protected List<Integer> materialPages(Item item) {
+        var path = tab == 2 ? WeaponPaths.identify(menu.weapon()) : null;
+        if (path == null) return MaterialPages.forItem(item, null, false, 0);
+        int target = plan == null ? path.firstTarget(convert) : plan.target();
+        if (plan != null && !cumulative && plan.steps() > 1)
+            path = new WeaponPaths.Path(path.role(), plan.route(), target - 1);
+        return MaterialPages.forItem(item, path, convert, target);
     }
 
     /** Use the same sources in the workshop and the saved supply list. Keep item tooltips on direct costs. */

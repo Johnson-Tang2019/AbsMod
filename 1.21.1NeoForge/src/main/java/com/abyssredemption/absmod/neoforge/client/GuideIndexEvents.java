@@ -6,7 +6,6 @@ import java.lang.ref.WeakReference;
 import java.util.Map;
 import java.util.WeakHashMap;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.Connection;
@@ -82,10 +81,7 @@ public final class GuideIndexEvents {
                 if (session.journalShortcut(book, key, event.getScanCode(), event.getModifiers())) event.setCanceled(true);
                 return;
             }
-            if (!Screen.hasControlDown()) return;
-            event.setCanceled(true);
-            if (key == GLFW.GLFW_KEY_R) session.routes(book);
-            else session.open(book);
+            if (session.bookShortcut(book, key, event.getScanCode(), event.getModifiers())) event.setCanceled(true);
         }
     }
 

@@ -101,7 +101,8 @@ public final class AbsModNeoForge {
         BLOCK_ENTITIES.register("garden_timer", () -> net.minecraft.world.level.block.entity.BlockEntityType.Builder.of(
                 com.abyssredemption.absmod.garden.GardenTimer::new,
                 com.abyssredemption.absmod.registry.CherryGarden.SAPLING.get(),
-                com.abyssredemption.absmod.registry.CherryGarden.DIFFUSER.get()).build(null));
+                com.abyssredemption.absmod.registry.CherryGarden.DIFFUSER.get(),
+                com.abyssredemption.absmod.registry.CherryOrchard.TRAY.get()).build(null));
         BLOCK_ENTITIES.register(modEventBus);
         com.abyssredemption.absmod.registry.RoseEquipment.register(modEventBus);
         NeoForge.EVENT_BUS.addListener(com.abyssredemption.absmod.neoforge.RoseCharms::engrave);

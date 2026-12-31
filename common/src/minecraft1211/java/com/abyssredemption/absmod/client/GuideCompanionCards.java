@@ -90,7 +90,9 @@ public final class GuideCompanionCards {
                 shortcut("absmod:vein_lens", "lens", 167),
                 shortcut("absmod:ember_honing_file", "file", 173),
                 shortcut("absmod:aurora_geode", "geode", 160),
-                shortcut("absmod:dawn_opal", "opal", 227)
+                shortcut("absmod:dawn_opal", "opal", 227),
+                shortcut("absmod:dew_cherries", "cherries", 72),
+                shortcut("absmod:rose_gold_ingot", "rose_gold", 109)
         ).stream().filter(row -> row.page() <= pageCount).toList();
     }
 }

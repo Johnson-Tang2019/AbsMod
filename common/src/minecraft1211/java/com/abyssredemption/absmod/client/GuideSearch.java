@@ -52,6 +52,7 @@ final class GuideSearch {
             for (E entry : chapters.get(i)) {
                 String id = key.apply(entry);
                 index.add(page.applyAsInt(entry), translated(localize, "journey.absmod." + id + ".name"),
+                        translated(localize, "journey.absmod." + id + ".action"),
                         translated(localize, "advancement.absmod." + id + ".title"), topic, tab);
             }
         }

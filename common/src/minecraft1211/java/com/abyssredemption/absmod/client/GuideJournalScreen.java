@@ -178,11 +178,8 @@ public final class GuideJournalScreen extends Screen {
     }
 
     @Override public boolean keyPressed(int key, int scan, int modifiers) {
-        int shortcut = net.minecraft.client.Minecraft.ON_OSX ? GLFW.GLFW_MOD_SUPER : GLFW.GLFW_MOD_CONTROL;
-        if (key == GLFW.GLFW_KEY_F && ((modifiers & shortcut) != 0 || hasControlDown())
-                && (modifiers & (GLFW.GLFW_MOD_SHIFT | GLFW.GLFW_MOD_ALT)) == 0 && !hasShiftDown() && !hasAltDown()
-                && (getFocused() == null || getFocused() instanceof Button
-                        || (finder != null && getFocused() == finder.input))) {
+        if (key == GLFW.GLFW_KEY_F && GuideShortcut.available(this,
+                finder == null ? null : finder.input, key, scan, modifiers)) {
             search();
             return true;
         }

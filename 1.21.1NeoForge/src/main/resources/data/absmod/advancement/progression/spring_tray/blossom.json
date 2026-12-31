@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/root",
+  "display": {
+    "icon": {
+      "id": "absmod:cherry_crystal"
+    },
+    "title": {
+      "translate": "advancement.absmod.spring_tray.blossom.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.spring_tray.blossom.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -150,7 +150,13 @@ public final class JourneyLog {
                     row("homecoming/picnic", "absmod:cherry_tea_table", 229),
                     row("homecoming/deep", "absmod:deepslate_dawn_opal_ore", 230),
                     row("homecoming/wish", "absmod:dew_cherries", 231),
-                    row("homecoming/encore", "minecraft:clock", 232)));
+                    row("homecoming/encore", "minecraft:clock", 232)),
+            List.of(row("spring_tray/seed", "absmod:spring_crystal_tray", 233),
+                    row("spring_tray/tint", "absmod:fragrant_cherry_blossom", 234),
+                    row("spring_tray/chime", "minecraft:brush", 235),
+                    row("spring_tray/harvest", "minecraft:amethyst_shard", 236),
+                    row("spring_tray/blossom", "absmod:cherry_crystal", 237),
+                    row("spring_tray/harmony", "minecraft:amethyst_cluster", 238)));
 
     /** Personal entries occupy the back of the guide, including any newly appended chapter. */
     public static final int LAST_GUIDE_PAGE = PAGES.stream()

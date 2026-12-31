@@ -87,6 +87,8 @@ public final class JourneyHints {
                     "reserve.dawn", "reserve.ember", "reserve.tide" -> ReserveHints.hint(player, entry.key());
             case "ore_charms.bind", "ore_charms.trace", "ore_charms.gather",
                     "ore_charms.silk", "ore_charms.duet", "ore_charms.bloom" -> OreCharmHints.hint(player, entry.key());
+            case "spring_tray.seed", "spring_tray.tint", "spring_tray.chime",
+                    "spring_tray.harvest", "spring_tray.blossom", "spring_tray.harmony" -> SpringTrayHints.hint(player, entry.key());
             case "homecoming.sample", "homecoming.victory", "homecoming.picnic",
                     "homecoming.deep", "homecoming.wish", "homecoming.encore" -> HomecomingHints.hint(player, entry.key());
             case "listening_guard.ready", "listening_guard.deflect", "listening_guard.answer",

@@ -4,6 +4,7 @@ import com.abyssredemption.absmod.combat.BlossomRelay.Role;
 import com.abyssredemption.absmod.growth.SupplyPlan;
 import com.abyssredemption.absmod.growth.SupplyPlanMenu;
 import com.abyssredemption.absmod.item.BladeRoute;
+import com.abyssredemption.absmod.spirit.ResonanceMenu.Cost;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -11,7 +12,6 @@ import java.util.Locale;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.Item;
@@ -19,7 +19,7 @@ import net.minecraft.world.item.ItemStack;
 import org.lwjgl.glfw.GLFW;
 
 /** A read-only shopping list. Only its dedicated remove button sends a menu action. */
-public final class SupplyPlanScreen extends AbstractContainerScreen<SupplyPlanMenu> {
+public final class SupplyPlanScreen extends MaterialGuideScreen<SupplyPlanMenu> {
     private static final int ROWS = 6;
     private static final int INK = 0xFF552039, PLUM = 0xFF873A62, RIM = 0xFFE5AEC4;
     private static final int OK = 0xFF20665B, NEED = 0xFFA32F46;
@@ -47,6 +47,7 @@ public final class SupplyPlanScreen extends AbstractContainerScreen<SupplyPlanMe
 
     @Override protected void init() {
         super.init();
+        if (initMaterialGuide()) return;
         filter = add(195, 28, 91, 17, Component.empty(), b -> {
             missingOnly = !missingOnly;
             page = 0;
@@ -65,7 +66,9 @@ public final class SupplyPlanScreen extends AbstractContainerScreen<SupplyPlanMe
     }
 
     private void update() {
-        snapshot = menu.snapshot();
+        var latest = menu.snapshot();
+        if (!latest.equals(snapshot)) clearMaterialCells();
+        snapshot = latest;
         boolean listed = snapshot.status() == SupplyPlan.Status.ACTIVE || snapshot.status() == SupplyPlan.Status.READY;
         clear.active = menu.hasSupplyPlan();
         clearAction = clear.active ? menu.clearSupplyAction() : -1;
@@ -84,16 +87,17 @@ public final class SupplyPlanScreen extends AbstractContainerScreen<SupplyPlanMe
 
     @Override protected void containerTick() {
         super.containerTick();
-        update();
+        if (!updateMaterialGuide()) update();
     }
 
     private void move(int delta) {
+        clearMaterialCells();
         page = Math.clamp(page + delta, 0, pages - 1);
         update();
     }
 
     @Override public boolean keyPressed(int key, int scanCode, int modifiers) {
-        if (pages > 1 && (key == GLFW.GLFW_KEY_PAGE_UP || key == GLFW.GLFW_KEY_PAGE_DOWN)) {
+        if (!readingMaterial() && pages > 1 && (key == GLFW.GLFW_KEY_PAGE_UP || key == GLFW.GLFW_KEY_PAGE_DOWN)) {
             move(key == GLFW.GLFW_KEY_PAGE_UP ? -1 : 1);
             return true;
         }
@@ -101,7 +105,7 @@ public final class SupplyPlanScreen extends AbstractContainerScreen<SupplyPlanMe
     }
 
     @Override public boolean mouseScrolled(double x, double y, double horizontal, double vertical) {
-        if (pages > 1 && vertical != 0 && x >= leftPos && x < leftPos + imageWidth && y >= topPos && y < topPos + imageHeight) {
+        if (!readingMaterial() && pages > 1 && vertical != 0 && x >= leftPos && x < leftPos + imageWidth && y >= topPos && y < topPos + imageHeight) {
             move(vertical > 0 ? -1 : 1);
             return true;
         }
@@ -109,6 +113,7 @@ public final class SupplyPlanScreen extends AbstractContainerScreen<SupplyPlanMe
     }
 
     @Override protected void renderBg(GuiGraphics g, float partial, int mouseX, int mouseY) {
+        if (materialBackground(g)) return;
         TemperingScreen.panel(g, leftPos, topPos, imageWidth, imageHeight, PLUM, 0xFFFFF6F8);
         g.fill(leftPos + 2, topPos + 2, leftPos + 294, topPos + 23, 0xFFFFD5E3);
         g.fill(leftPos + 2, topPos + 23, leftPos + 294, topPos + 24, RIM);
@@ -141,6 +146,7 @@ public final class SupplyPlanScreen extends AbstractContainerScreen<SupplyPlanMe
     }
 
     @Override protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
+        if (materialLabels(g)) return;
         draw(g, title, 11, 8, 132, INK);
         boolean ready = snapshot.status() == SupplyPlan.Status.READY;
         String status = snapshot.status().name().toLowerCase(Locale.ROOT);
@@ -172,7 +178,22 @@ public final class SupplyPlanScreen extends AbstractContainerScreen<SupplyPlanMe
         center(g, Component.literal((page + 1) + " / " + pages), 124, 195, 50, PLUM);
     }
 
+    @Override protected int materialVersion() {
+        return menu.clearSupplyAction();
+    }
+
+    @Override protected List<SupplyPlan.Line> materialBill(List<Cost> displayed) {
+        return menu.snapshot().lines();
+    }
+
+    @Override protected List<Integer> materialPages(Item item) {
+        var selection = menu.snapshot().selection();
+        if (selection == null) return List.of();
+        return MaterialPages.forItem(item, selection.source(), selection.convert(), selection.target());
+    }
+
     private void line(GuiGraphics g, SupplyPlan.Line row, int y, int mx, int my) {
+        materialCell(row.item(), row.required(), 10, y, 276, 17);
         boolean hover = mx >= 10 && mx < 286 && my >= y && my < y + 17;
         int gap = row.missing();
         int color = gap == 0 ? OK : NEED;

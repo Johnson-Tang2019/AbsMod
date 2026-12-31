@@ -215,11 +215,11 @@ public final class GuideRouteScreen extends Screen {
 
     @Override public boolean keyPressed(int key, int scanCode, int modifiers) {
         if (session.journalShortcut(book, key, scanCode, modifiers)) return true;
-        if (key == GLFW.GLFW_KEY_F && hasControlDown()) {
+        if (key == GLFW.GLFW_KEY_F && GuideShortcut.available(this, null, key, scanCode, modifiers)) {
             session.open(book);
             return true;
         }
-        if (key == GLFW.GLFW_KEY_BACKSPACE || key == GLFW.GLFW_KEY_R && hasControlDown()) {
+        if (key == GLFW.GLFW_KEY_BACKSPACE || key == GLFW.GLFW_KEY_R && GuideShortcut.available(this, null, key, scanCode, modifiers)) {
             back();
             return true;
         }

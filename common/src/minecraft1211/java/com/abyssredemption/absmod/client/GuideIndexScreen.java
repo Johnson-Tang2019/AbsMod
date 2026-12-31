@@ -134,31 +134,23 @@ public final class GuideIndexScreen extends Screen {
         /** Do not intercept keys assigned to another active screen action. */
         public boolean controlsShortcut(BookViewScreen book, int key, int scan, int modifiers) {
             if (key != GLFW.GLFW_KEY_K || Minecraft.getInstance().screen != book
-                    || !availableChord(key, scan, modifiers)) return false;
+                    || !GuideShortcut.available(book, null, key, scan, modifiers)) return false;
             controls(book);
             return true;
         }
 
         /** Local to this ordinary book. Leave other GUI bindings and injected text widgets alone. */
         public boolean journalShortcut(BookViewScreen book, int key, int scan, int modifiers) {
-            return key == GLFW.GLFW_KEY_J && availableChord(key, scan, modifiers) && journal(book);
+            var screen = Minecraft.getInstance().screen;
+            return key == GLFW.GLFW_KEY_J && GuideShortcut.available(screen, screen instanceof GuideIndexScreen index
+                    ? index.search : null, key, scan, modifiers) && journal(book);
         }
 
-        private static boolean availableChord(int key, int scan, int modifiers) {
-            // A quick release can precede the render-thread callback. Keep the press-time modifiers.
-            int modifier = Minecraft.ON_OSX ? GLFW.GLFW_MOD_SUPER : GLFW.GLFW_MOD_CONTROL;
-            if (((modifiers & modifier) == 0 && !hasControlDown())
-                    || hasAltDown() || hasShiftDown()
-                    || (modifiers & (GLFW.GLFW_MOD_ALT | GLFW.GLFW_MOD_SHIFT)) != 0) return false;
-            var mc = Minecraft.getInstance();
-            var screen = mc.screen;
-            if (screen == null) return false;
-            var focus = screen.getFocused();
-            if (focus != null && !(focus instanceof Button)
-                    && !(screen instanceof GuideIndexScreen index && focus == index.search)) return false;
-            for (var mapping : mc.options.keyMappings) {
-                if (mapping.matches(key, scan) && mapping.isConflictContextAndModifierActive()) return false;
-            }
+        public boolean bookShortcut(BookViewScreen book, int key, int scan, int modifiers) {
+            if (key != GLFW.GLFW_KEY_F && key != GLFW.GLFW_KEY_R) return false;
+            if (!GuideShortcut.available(book, null, key, scan, modifiers)) return false;
+            if (key == GLFW.GLFW_KEY_F) open(book);
+            else routes(book);
             return true;
         }
 
@@ -291,11 +283,11 @@ public final class GuideIndexScreen extends Screen {
             move(key == GLFW.GLFW_KEY_PAGE_UP ? -1 : 1);
             return true;
         }
-        if (key == GLFW.GLFW_KEY_R && hasControlDown()) {
+        if (key == GLFW.GLFW_KEY_R && GuideShortcut.available(this, search, key, scanCode, modifiers)) {
             session.routes(book);
             return true;
         }
-        if (key == GLFW.GLFW_KEY_F && hasControlDown()) {
+        if (key == GLFW.GLFW_KEY_F && GuideShortcut.available(this, search, key, scanCode, modifiers)) {
             setFocused(search);
             search.moveCursorToEnd(false);
             search.setHighlightPos(0);
