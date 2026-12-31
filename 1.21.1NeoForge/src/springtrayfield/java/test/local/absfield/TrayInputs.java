@@ -50,15 +50,19 @@ final class TrayInputs {
                 && hit.getLocation().distanceTo(expected) < .025);
     }
 
-    private static void click(Minecraft mc, int index, int mouse) {
+    static void click(Minecraft mc, int index, int mouse) {
         mc.gameMode.handleInventoryMouseClick(mc.player.containerMenu.containerId, index, mouse, ClickType.PICKUP, mc.player);
+    }
+
+    void openTable() {
+        aim(TABLE, 1, "table");
+        run.step("open table", 4, mc -> KeyMapping.click(mc.options.keyUse.getKey()));
+        run.until("crafting screen", 90, mc -> mc.screen instanceof CraftingScreen);
     }
 
     void craft() {
         run.select(0);
-        aim(TABLE, 1, "table");
-        run.step("open table", 4, mc -> KeyMapping.click(mc.options.keyUse.getKey()));
-        run.until("crafting screen", 90, mc -> mc.screen instanceof CraftingScreen);
+        openTable();
         int[] source = {10, 11, 10, 12, 12, 12};
         for (int batch = 1; batch <= 2; batch++) {
             for (int index = 0; index < source.length; index++) {
@@ -144,13 +148,18 @@ final class TrayInputs {
     }
 
     void mine(BlockPos pos) {
+        mine(pos, false);
+    }
+
+    void mine(BlockPos pos, boolean cluster) {
         run.select(8);
-        aim(pos, .3125, "break");
+        aim(pos, cluster ? .4375 : .3125, "break");
+        if (cluster) run.capture("00-cluster");
         run.step("mine", 5, mc -> {
             mc.options.keyAttack.setDown(true);
             KeyMapping.click(mc.options.keyAttack.getKey());
         });
-        run.until("removed tray", 140, mc -> mc.level.isEmptyBlock(pos));
+        run.until("removed block", 140, mc -> mc.level.isEmptyBlock(pos));
         run.step("release attack", 1, mc -> mc.options.keyAttack.setDown(false));
     }
 

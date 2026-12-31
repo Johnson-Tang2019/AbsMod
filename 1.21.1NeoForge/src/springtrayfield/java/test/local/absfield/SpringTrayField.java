@@ -37,6 +37,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 public final class SpringTrayField {
     private static final String PREFIX = "message.absmod.spring_tray.";
     private final String world = System.getProperty("absmod.springTray", "");
+    private final String chapter = System.getProperty("absmod.continuation", "");
     private final String mode = System.getProperty("absmod.trayMode", "");
     private final String locale = System.getProperty("absmod.testLocale", "");
     private record Task(String name, int delay, int limit, Predicate<Minecraft> ready) {}
@@ -48,7 +49,7 @@ public final class SpringTrayField {
 
     public SpringTrayField() {
         check(world.matches("absmod-spring-tray-[0-9]{13}")
-                && List.of("grow", "resume", "edges", "replant", "unload").contains(mode),
+                && List.of("grow", "resume", "edges", "replant", "unload", "heart").contains(mode),
                 "Unexpected test mode or world");
         NeoForge.EVENT_BUS.addListener(this::tick);
         NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post event) -> shore.monitor(event.getServer()));
@@ -117,6 +118,7 @@ public final class SpringTrayField {
 
     void capture(String name) {
         step(name, 5, mc -> {
+            if (mode.equals("heart")) TrayRendererProbe.capture(name);
             Screenshot.grab(mc.gameDirectory, name + ".png", mc.getMainRenderTarget(), ignored -> {});
             System.out.println("TRAY_FRAME name=" + name);
             photos++;
@@ -163,7 +165,9 @@ public final class SpringTrayField {
             if (!started) {
                 if (mc.screen != null) return;
                 started = true;
-                new TrayRoute(this, shore).schedule(mode);
+                if (!chapter.isEmpty() && mode.equals("resume")) new SecondStage(this).schedule(chapter);
+                else if (mode.equals("heart")) new ClusterRoute(this, shore).schedule();
+                else new TrayRoute(this, shore).schedule(mode);
                 step("end", 35, current -> {
                     check(mc.screen == null && !current.options.keyUse.isDown() && !current.options.keyAttack.isDown(),
                             "Input still active");

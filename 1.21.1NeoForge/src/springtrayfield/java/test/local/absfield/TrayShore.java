@@ -123,6 +123,10 @@ final class TrayShore {
         p.teleportTo(8.5, 100, 10.5);
         p.fallDistance = 0;
         var bag = p.getInventory();
+        if (mode.equals("heart")) {
+            ClusterRoute.prepare(p);
+            return;
+        }
         bag.clearContent();
         bag.setItem(2, new ItemStack(Items.AMETHYST_SHARD, 12));
         bag.setItem(3, new ItemStack(item(FLOWER), 8));

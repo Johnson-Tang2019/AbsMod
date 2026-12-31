@@ -1,4 +1,4 @@
-"""Verified optional render profiles shared by the two isolated 1.21.1 client suites."""
+"""Verified optional render profiles shared by isolated 1.21.1 client suites."""
 
 import re
 import shutil
@@ -42,7 +42,13 @@ def checked_copy(source, dest, digest):
 
 def configure(folder, mode):
     """Install only into the fresh development client prepared by the caller."""
-    if (run.ROOT / "build/forge18").resolve() not in folder.resolve().parents:
+    current = folder.resolve()
+    tests = run.ROOT / "build"
+    tray = (current.parent == tests / "season50/spring-tray"
+            and re.fullmatch(r"[0-9]{13}", current.name)
+            and current == folder and (current / "profile.json").is_file()
+            and not (current / "launch.args").exists() and not (current / "saves").exists())
+    if (tests / "forge18").resolve() not in current.parents and not tray:
         raise ValueError("Refusing non-test game directory")
     source, pack, digest = PROFILES[mode]
     if pack != "none":
