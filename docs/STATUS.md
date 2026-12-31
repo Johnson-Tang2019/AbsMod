@@ -1,5 +1,13 @@
 # Ab's Mod 当前状态、TODO 与下一批任务
 
+## 2026-12-31 · 0.50.0 樱泉晶盘
+
+- **TRAY-50**　`SpringCrystalTray`、`GardenTimer` 和 `CherryOrchard` 接入岸边育晶、变色、三次刷边、收取与比较器。`JourneyLog`、`SpringTrayHints` 加入第 22 签，[手册 233～238 页](SPRING_TRAY.md)和 [FTB DF～E4](FTB_1211.md)配套。产量、耐久和用时是 **PROPOSED** 试玩值。使用原版资源标识和新几何，JAR 的 4,933 张 PNG 与 0.49 相同。
+- **GUIDE-50**　`MaterialGuideScreen`、`MaterialPages`、`SupplyPlanScreen`、`TemperingScreen` 支持从缺料行直接查 24 种材料，保留原页和筛选。`GuideSearch` 支持操作短语，`GuideShortcut` 处理普通手册与 FTB 默认快捷键冲突。副手速查共 16 项。[客户端记录](MATERIAL_GUIDE_FIELD.md)和[随行与委托](JOURNEY_PIN_FIELD.md)区分候选。暗刀刻印后补做普通一阶可自动勾选[爪印初刻](PAW_GATE_FIELD.md)，前置和掉落未改。
+- **FIELD-50**　[晶盘](SPRING_TRAY_FIELD.md) `1798711054579` 重开按第 3108 刻成熟，`1798711198152` 同址重种不提前，`1798711058109` 跨两期再进区块只推进一次，受阻盘延后。`1798710399691` 简中采矿、英文重开复核 12 个通知和三项地质足迹。[同队联机](ECHO_PARTY_FIELD.md) `1798711395635` 为本机独立服双客户端，每盘 14 次使用仅收取一次。最终双语 FTB 每语抽查 104 个面板。游戏内[画面和场次](../art/validation/0.50/README.md)均来自隔离场，未打开玩家世界。
+- **ECHO-50**　[0.49 织霞铳](NETHER_ECHO_FIELD.md)两轮独胜下界三守，[成交两轮后重启](ECHO_REPEAT_FIELD.md)，再以本次发行包[升级副本](ECHO_RELEASE_UPGRADE.md) `1798711025840`。两枚回响、100 点经验与任务时间保留，原档 74 份文件未变，六项新任务未提前完成。
+- **CHECK-50**　根项目和 1.21.1 模块构建、无可选模组的独立服务端、12 个附加模组的工坊客户端通过。移除验收类后 7,505 个 JAR 条目与 RC6 逐字节相同。67 个任务包测试与 9 个现场工具测试通过。另测 192 组追踪提示、280 份备料方案、1,835 个用料项、1,024 个组合键状态。手册和三图鉴两语共 644 页，RC5 窄窗，未用最终版重测所有历史画面。实战走位与材料有辅助。FTB 对暮色森林和灾变的部分实体图标缺少专属设置，另有外部字幕和标签错误，详见[交接日志](DEVELOPMENT_LOG.md)。未做真人远程联机、光影和最终平衡验收。
+
 ## 2026-12-30 · 0.49.0 下界淬响
 
 - **ECHO-49**　`GuardianReviews` 接入独胜，`NetherEchoes`、`NetherEchoRoute` 和 `NetherEchoJournal` 负责个人轮次、兑换和六页手册，`FieldGuideItem`、`TemperingScreen` 和 `SupplyPlanScreen` 加入入口或备料提示。六项[任务](FTB_1211.md)和[玩法](PLAYER_GUIDE.md)已同步，兑换成本仍为 **PROPOSED**。保留原有掉落与升级，4,933 张 PNG 未变。

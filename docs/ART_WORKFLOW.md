@@ -1,5 +1,11 @@
 # 贴图重绘工作台
 
+## 0.50 · 樱泉晶盘
+
+[生成器](../tools/art/spring_crystal_tray.py)是可编辑几何源。托盘用方解石、去皮樱木、樱花木板和铜镶边，角钉、亮边和晶簇按成熟、染粉与敲击状态组合。各面直接使用原版 `minecraft:block/` 材质名和随几何投影的面 UV。高亮面写 NeoForge 的方块光照属性，仅作读数提示。无新绘、重绘或打包的第三方贴图，无需图像模型。
+
+调整轮廓、材质引用或状态条件后，在根目录执行 `python tools/art/spring_crystal_tray.py`，再加 `--check` 对比十份 JSON。检查 `assets/absmod/blockstates/spring_crystal_tray.json`、方块模型和物品模型，在游戏里分别从四边试刷，核对金边方向、四角与比较器。重新构建后执行 `python tools/art/texture_inventory.py --check --jar <发行包>`。仍沿用原有 PNG 及其重绘清单。
+
 ## 0.48 · 授粉枝第三颗果实
 
 沿用[七张果园贴图](textures/orchard.md)，本次无新画或改色。资源根为 `1.21.1NeoForge/src/main/resources/assets/absmod/`。`blockstates/hanging_cherries.json` 用 multipart 在原有四份 `models/block/hanging_cherries_0…3.json` 上叠加对应的 [extra_cherry_0](../1.21.1NeoForge/src/main/resources/assets/absmod/models/block/orchard/extra_cherry_0.json) 至 [extra_cherry_3](../1.21.1NeoForge/src/main/resources/assets/absmod/models/block/orchard/extra_cherry_3.json)。只在 `pollinated=true` 出现。空枝和正常成熟的轮廓不变。

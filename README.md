@@ -2,7 +2,13 @@
 
 English | [简体中文](README.zh-CN.md)
 
-**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 232 pages plus six bound journals for guardians (47 pages), landmarks (15), expeditions (22), patrols (6), trial scores (8) and Nether Echoes (6). The optional FTB pack contains 341 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
+**Minecraft 1.21.1 NeoForge is the sole active development target.** The field guide has 238 pages plus six bound journals for guardians (47 pages), landmarks (15), expeditions (22), patrols (6), trial scores (8) and Nether Echoes (6). The optional FTB pack contains 347 Ab's Mod quests and 31 DaoMod quests. [Setup](docs/PORT_1211.md) · [Player route in Chinese](docs/PLAYER_GUIDE.md)
+
+## 0.50.0 · Spring Tray and material sources
+
+Plant one plain amethyst shard in a Spring Tray on a solid bank beside warm spring water. Keep the top clear. In Overworld Survival, the tray matures after two successful 45-second checks. Brush the moving gold rim three times to raise the yield from four shards to six. Tint a mature crop with a Fragrant Cherry Blossom for one Cherry Crystal, or two with all three chimes. Harvest with an empty main hand and space elsewhere in your inventory. A comparator reads 0, 4, 8, 12 and one more per chime. Timings and yields are provisional. [Field guide pages 233–238](docs/SPRING_TRAY.md) · [Game captures](art/validation/0.50/README.md)
+
+Left-click a material in a tempering menu, upgrade plan or saved list to see where to find it. Press up or down to find missing ingredients and left or right to turn pages. Esc returns to your plan. Reading a card costs nothing. The [guide](docs/GUIDE_INDEX.md) lists 16 offhand choices. Use an empty offhand for the book, Dew Cherries for the orchard or a Rose Gold Ingot for Nether Echoes. For a Resonance Heart, chime three times before harvesting six shards so you can replant one and spend four. [Controls and tests](docs/MATERIAL_GUIDE_FIELD.md)
 
 ## 0.49.0 · Nether Echoes
 
@@ -28,7 +34,7 @@ In Overworld Survival, put a Temper I or better weapon in your offhand and mine 
 
 Use the field guide with Dawn Opal in your offhand to check your weapon, next stop and best time. Remove the opal to read pages 227–232. [Play the route](docs/HOMECOMING.en.md) · [FTB objectives and upgrades](docs/FTB_1211.md)
 
-**Offline guide** · After building the release, run `python -B tools/quests/solo_guide.py` for the bilingual handbook or `python -B tools/quests/play_guide.py` for the full tour. Extract the ZIP in `build/` and open `Start-Here.html`. The Chinese tour links 44 illustrated stops to the bilingual index. Search 232 pages and 372 quests, filter 60 field objectives, the six Homecoming stops, four solo techniques, six orchard tasks or six Nether Echoes tasks and bookmark a route. No save access is required. [Screenshots](art/validation/0.49/README.md)
+**Offline guide** · After building the release, run `python -B tools/quests/solo_guide.py` for the bilingual handbook or `python -B tools/quests/play_guide.py` for the full tour. Extract the ZIP in `build/` and open `Start-Here.html`. The Chinese tour links 54 illustrated stops to the bilingual index. Search 238 pages and 378 quests, filter 66 field objectives, the six Homecoming stops, four solo techniques, six orchard tasks, six Nether Echoes tasks or six Spring Tray tasks and bookmark a route. No save access is required. [Screenshots](art/validation/0.50/README.md)
 
 ## 0.44.0 · Full inventory rewards
 
