@@ -4,7 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from tools.quests.play_guide import package, tour
+from tools.quests.play_guide import harvest, package, tour
 
 
 class PlayGuideTests(unittest.TestCase):
@@ -30,6 +30,28 @@ class PlayGuideTests(unittest.TestCase):
                      "media/0.45/archive.zip", "file:///sample.png"):
             with self.subTest(path=path), self.assertRaises(ValueError):
                 tour(self.page.replace("media/0.45/sample.png", path), self.data, "guide.html")
+
+    def test_calculator_round_trip(self):
+        data = {**self.data, "pages": [{"id": "p233"}]}
+        calculator = ("<a href='Start-Here.html'>Tour</a><a href='@@SOLO@@#p233'>Planting</a>"
+                      '<img src="media/0.50/heart.png"><img src="media/0.50/heart.png">')
+        rendered, images = harvest(calculator, data, "guide.html")
+        self.assertIn("guide.html#p233", rendered)
+        self.assertEqual(images, ["media/0.50/heart.png"])
+        tour(self.page + '<a href="Harvest.html">Plan</a>', self.data, "guide.html")
+        for bad in ("Other.html", "Harvest.html", "file:/Start-Here.html", "Start-Here.html#old"):
+            with self.subTest(target=bad), self.assertRaises(ValueError):
+                harvest(calculator.replace("Start-Here.html", bad), data, "guide.html")
+        for bad in ("#p234", ""):
+            with self.subTest(anchor=bad), self.assertRaises(ValueError):
+                harvest(calculator.replace("#p233", bad), data, "guide.html")
+
+    def test_all_media_and_navigation_targets_are_local(self):
+        for tag in ("<img src='//remote.invalid/a.png'>", "<img src=../sample.png>",
+                    "<img srcset='ignored.png 2x'>", "<source SRC='https://remote.invalid'>",
+                    "<a href='&sol;&sol;remote.invalid'>", "<a href>", "<form action='/'>"):
+            with self.subTest(tag=tag), self.assertRaises(ValueError):
+                tour(self.page + tag, self.data, "guide.html")
 
     def test_stale_archive_is_never_overwritten(self):
         with TemporaryDirectory() as directory:

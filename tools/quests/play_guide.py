@@ -2,6 +2,7 @@
 
 from argparse import ArgumentParser
 from hashlib import sha256
+from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
@@ -14,16 +15,39 @@ from tools.quests.solo_guide import RELEASE, ROOT, check, collect, render_collec
 
 ART = ROOT / "art/validation"
 TEMPLATE = Path(__file__).with_suffix(".html")
+HARVEST_TEMPLATE = TEMPLATE.with_name("harvest_guide.html")
+HOME = "Start-Here.html"
+HARVEST = "Harvest.html"
 
 
-def tour(page, data, guide):
-    """Validate every card and asset reference before reading any media."""
+class LocalLinks(HTMLParser):
+    """Read actual navigation and media attributes, including single-quoted values."""
+
+    def __init__(self):
+        super().__init__()
+        self.targets = []
+
+    def handle_starttag(self, tag, attrs):
+        for name, value in attrs:
+            if name in ("href", "src", "poster"):
+                check(value, f"Missing {name} on {tag}")
+                self.targets.append(value)
+            check(name not in ("srcset", "action", "formaction"), f"Unsupported local asset list or form on {tag}")
+
+
+def linked_page(page, data, guide, companion):
+    """Resolve local pages and check handbook destinations before reading any media."""
     version = data["version"].split("+")[0]
     page = page.replace("@@SOLO@@", guide).replace("@@VERSION@@", version)
     destinations = {row["id"] for row in data["pages"] + data["quests"]}
     files = set()
-    links = re.findall(r'(?:href|src|poster)="([^"]+)"', page)
+    parser = LocalLinks()
+    parser.feed(page)
+    parser.close()
+    links = parser.targets
     for link in links:
+        if link == companion:
+            continue
         document, _, anchor = link.partition("#")
         if document == guide:
             check(not anchor or anchor in destinations, "Missing guide entry " + link)
@@ -31,18 +55,31 @@ def tour(page, data, guide):
             check(re.fullmatch(r"media/[0-9]+\.[0-9]+/[\w.-]+\.(?:png|mp4)", link), "Unexpected media " + link)
             files.add(link)
     check(len(links) >= 2 and "@@" not in page, "Incomplete tour")
+    return page, sorted(files), links
+
+
+def tour(page, data, guide):
+    page, files, _ = linked_page(page, data, guide, HARVEST)
     sections = re.findall(r"<button[^>]*>([^<]+)</button>", page)
     categories = re.findall(r'<article data-tag="([^"]+)">', page)
     check(sections and set(sections[1:]) == set(categories) and categories, "Check the filter buttons")
-    return page, sorted(files)
+    return page, files
+
+
+def harvest(page, data, guide):
+    page, files, links = linked_page(page, data, guide, HOME)
+    check(HOME in links and guide + "#p233" in links, "Missing the tour or planting instructions")
+    return page, files
 
 
 def bundle(jar):
     data, emblem = collect(jar)
     guide = "AbsMod-" + data["version"].split("+")[0] + "-Solo.html"
     page, paths = tour(TEMPLATE.read_text(encoding="utf-8"), data, guide)
-    entries = {"Start-Here.html": page.encode("utf-8"), guide: render_collected(data, emblem)}
-    for name in paths:
+    check(f'href="{HARVEST}"' in page, "Missing the harvest planner")
+    planner, extra = harvest(HARVEST_TEMPLATE.read_text(encoding="utf-8"), data, guide)
+    entries = {HOME: page.encode("utf-8"), guide: render_collected(data, emblem), HARVEST: planner.encode("utf-8")}
+    for name in sorted(set(paths).union(extra)):
         path = (ART / name.removeprefix("media/")).resolve()
         check(path.is_relative_to(ART.resolve()) and path.is_file(), "Missing local capture " + name)
         blob = path.read_bytes()

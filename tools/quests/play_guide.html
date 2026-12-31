@@ -18,6 +18,10 @@ p{margin:8px 0;color:#644c56}
 header a,button{border-radius:30px;padding:6px 16px;font:inherit;cursor:pointer;border:1px solid #dbbdc9;color:#832f50;background:white}
 button:hover{background:#f9e6ec}
 header a,button[aria-pressed=true]{background:#8b2f55;color:white;border-color:#8b2f55}
+header .links{display:flex;flex-wrap:wrap;gap:10px}
+header .planner{color:#82254b;border-color:#daa8b9;background:#fff}
+header a:hover,.go:hover,.sub:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:560px){header .links{gap:6px}header a{font-size:14px;padding:6px 10px}}
 nav{margin:24px 0 14px}
 #list{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,302px),1fr))}
 article{background:white;border:1px solid #efd9dd;border-radius:18px;overflow:hidden}
@@ -63,10 +67,11 @@ article p{text-wrap:pretty}
 </style>
 </head>
 <body>
-<main><header><strong>Ab's Mod　/　@@VERSION@@　·　1.21.1 NeoForge</strong><a href="@@SOLO@@">查阅双语手册 ↗</a></header>
+<main><header><strong>Ab's Mod　/　@@VERSION@@　·　1.21.1 NeoForge</strong>
+<div class="links"><a class="planner" href="Harvest.html">晶盘收成计算器 ↗</a><a href="@@SOLO@@">查阅双语手册 ↗</a></div></header>
 <section class="feature"><div class="word"><small>本次更新　/　樱泉晶盘</small>
-<h1>第一盘留种，<br>第二盘染樱。</h1>
-<p>把晶盘放在樱泉岸边，种一片紫水晶。成熟后用刷子追着金边敲出三声，收六片。再种一盘，带上一朵香樱花，养出召唤九守用的樱晶。</p>
+<h1>先做一把喵刀，<br>再为九守养樱晶。</h1>
+<p>两盘都种紫晶。一盘敲三声收六片，另一盘直接收四片。各留一片复种，剩下八片刚好做共鸣之心和一阶喵刀。下次成熟时，用香樱花染粉，就能改收樱晶。</p>
 <a class="go" href="@@SOLO@@#p233">从岸边开始　↗</a><a class="sub" href="@@SOLO@@#q56D0715C1100004C">查缺什么材料　↗</a></div>
 <a class="still" href="media/0.50/rim.png"><img src="media/0.50/rim.png" alt="染粉的晶盘已敲出两声，金光移到左边"></a></section>
 <h2>挑选一段今天想走的路</h2>

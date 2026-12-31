@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>樱泉晶盘 · 一轮收成 | Ab's Mod</title>
+<style>
+:root{--ink:#352735;--muted:#755d6a;--wine:#8b2f55;--rule:#ebd9df;--pink:#ffe9ed;--teal:#22615e;--paper:#fffdfb}
+*{box-sizing:border-box}
+body{margin:0;background:#fcf6f5;color:var(--ink);font:16px/1.55 "Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1080px,92%);margin:auto;padding:22px 0 35px}
+a{text-decoration:none;color:var(--wine);font-weight:bold}
+a:hover{text-decoration:underline}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid #dbbdc9;background:white;color:var(--wine);border-radius:30px;padding:7px 16px}
+button:disabled{color:#b9a9ae;cursor:default}
+button:hover:not(:disabled){background:#f9e6ec}
+button[aria-pressed=true],button[aria-pressed=true]:hover:not(:disabled){background:var(--wine);border-color:var(--wine);color:white}
+:focus-visible{outline:3px solid #127267;outline-offset:3px}
+p,h1,h2,h3,dl,dd{margin:0}
+header,.heading,nav,.stock,.options,.ledger div,.foot{display:flex;align-items:center;gap:12px;justify-content:space-between}
+header{font-size:15px;padding-bottom:16px;border-bottom:1px solid var(--rule);white-space:nowrap}
+header span{color:var(--muted);margin-right:auto}
+header button{padding:4px 14px}
+.heading{margin:22px 0 18px;flex-wrap:wrap}
+h1{font-size:clamp(26px,3.3vw,36px);letter-spacing:.01em;line-height:1.3;color:#63213f}
+nav{gap:6px;font-size:15px}
+.board,.cards{display:grid;gap:16px}
+.board{grid-template-columns:1.1fr 1fr}
+.board>section,.cards article{background:white;border:1px solid var(--rule);border-radius:18px;min-width:0}
+.board>section{padding:22px 25px}
+small,.rule,.sub,.cost,footer{font-size:14px;color:var(--muted)}
+.stock label,.options strong,.label strong{font-weight:bold;font-size:17px}
+.stock small,.label small{display:block;margin-top:3px}
+.step{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:0;align-items:center;min-width:0;background:var(--paper);border:1px solid #dfccd3;border-radius:11px;overflow:hidden}
+.step button,.step input{border:0;background:none;border-radius:0;text-align:center;min-width:0;width:100%;padding:0;height:40px;font-weight:bold}
+.step button{font-size:21px;line-height:1.2}
+.step input{appearance:textfield;-moz-appearance:textfield;line-height:1}
+.step input::-webkit-outer-spin-button,.step input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.step :focus-visible{outline-offset:-3px}
+.step:has([aria-invalid=true]){border-color:#a13a25;background:#fff0eb}
+.stock .step{width:130px;flex:none}
+.trays{display:grid;grid-template-columns:minmax(90px,1fr) minmax(0,130px) minmax(0,130px);gap:13px 15px;align-items:center;border-top:1px solid var(--rule);margin-top:17px;padding-top:14px}
+.trays>span{font-size:14px;color:var(--muted);text-align:center}
+.trays>span:first-child{text-align:left}
+.label strong{color:#67418f}
+.label.pink strong{color:var(--wine)}
+.rule{margin-top:16px}
+.options{border-top:1px solid var(--rule);padding-top:16px;margin-top:15px;gap:8px;flex-wrap:wrap}
+.options strong{margin-right:auto}
+.options label{display:flex;gap:6px;align-items:center;padding:6px 9px;background:#fff4f6;border-radius:8px;cursor:pointer;font-size:15px;color:var(--wine)}
+input[type=checkbox]{width:17px;height:17px;margin:0;accent-color:var(--wine)}
+.cost{margin-top:10px}
+.board .result{background:#fff0f2;display:flex;flex-direction:column;border-color:#efcfd8}
+.result .sub{font-weight:bold;color:var(--wine);letter-spacing:.04em}
+h2{font-size:clamp(21px,2vw,26px);line-height:1.35}
+.result h2{color:#672343;margin-top:6px}
+.result[data-state=blocked] h2{color:#9d3d23}
+.totals{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0 10px}
+.totals>div{padding:9px 14px;background:#fffaf9;border-radius:12px}
+.totals dt{font-size:14px;color:#694d5d}
+.totals dd{font-size:31px;font-weight:bold;line-height:1.35;color:#67418f}
+.totals div+div dd{color:var(--wine)}
+.ledger{font-size:15px}
+.ledger div{padding:4px 0;align-items:baseline}
+.ledger dd{font-weight:bold;white-space:nowrap}
+.ledger div:last-child{margin-top:5px;border-top:1px solid #dfb9c8;padding:10px 0;font-size:17px;color:#692542;font-weight:bold}
+#hint{margin-top:auto;color:var(--teal);font-size:15px;font-weight:bold}
+.result[data-state=blocked] #hint{color:#813923}
+#need{display:block;color:#663b4f;font-size:14px;margin:3px 0 0}
+.repeat{margin-top:16px;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;background:#fff;border:1px solid var(--rule);border-radius:18px;padding:18px 24px}
+.repeat .kicker{font-size:14px;color:var(--wine);font-weight:bold}
+.repeat h2{font-size:21px;margin:3px 0 6px;color:var(--teal)}
+.repeat p{color:#654d5b;font-size:15px}
+.repeat .upgrade{padding-left:20px;border-left:1px solid var(--rule)}
+.repeat .upgrade p{margin-top:6px}
+details{margin:13px 3px 0;font-size:15px;color:#5e4959}
+summary{cursor:pointer;color:var(--wine);font-weight:bold}
+details p{margin-top:7px;max-width:68em}
+@media(max-width:795px){
+ .repeat{grid-template-columns:1fr;gap:12px;padding:15px 17px}
+ .repeat .upgrade{padding:11px 0 0;border-top:1px solid var(--rule);border-left:0}
+ .repeat p,details{font-size:14px}
+}
+
+.guide{margin-top:26px}
+.guide>h2{font-size:21px;margin-bottom:12px}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards article{overflow:hidden}
+.photo{display:grid;place-items:center;aspect-ratio:2.3/1;overflow:hidden;background:#f4dce2}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;min-height:0}
+.recipe img{transform:scale(2.64);transform-origin:50% 12%}
+.photo:focus-visible{outline-offset:-4px}
+.cards .words{padding:14px 17px}
+h3{font-size:17px;line-height:1.5}
+.words p{color:#654d5b;font-size:15px;margin:5px 0}
+.links{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;margin-top:8px}
+footer{margin-top:20px;border-top:1px solid var(--rule);padding-top:14px}
+.foot{flex-wrap:wrap;gap:8px 16px}
+#notice{margin-top:8px}
+[hidden]{display:none!important}
+@media(max-width:940px){
+ .board>section{padding:18px}
+ .trays{gap:10px;grid-template-columns:1fr minmax(0,110px) minmax(0,110px)}
+ .stock .step{width:110px}
+ .options strong{font-size:15px}
+ .options label{font-size:14px;padding:6px}
+ .cards{gap:12px}
+}
+@media(max-width:795px){
+ main{width:min(570px,94%);padding-top:14px}
+ header{gap:10px;font-size:14px;padding-bottom:11px}
+ .heading{display:block;margin:16px 0 12px}
+ nav{margin-top:13px;justify-content:start}
+ nav button{padding:7px 11px}
+ .board,.cards{grid-template-columns:1fr;gap:12px}
+ .trays{grid-template-columns:1fr minmax(0,30%) minmax(0,30%)}
+ .stock .step{width:30%}
+ .result h2{font-size:23px}
+ .guide{margin-top:20px}
+ .cards article{display:grid;grid-template-columns:34% 1fr;align-items:center}
+ .photo{aspect-ratio:4/3;border-radius:10px;margin-left:9px}
+ .recipe img{transform:scale(2.3);transform-origin:50% 33%}
+ .cards .words{padding:12px}
+ .words p{font-size:14px}
+}
+@media(max-width:480px){
+ header span{font-size:12px}
+ .stock label,.label strong{font-size:16px}
+ .stock small,.label small,.trays>span,.cost,.rule{font-size:13px}
+ .board>section{padding:15px}
+ .trays{grid-template-columns:1fr minmax(0,32%) minmax(0,32%);gap:9px 7px;padding-top:10px;margin-top:12px}
+ .stock .step{width:32%}
+ .rule{margin-top:12px}
+ .options{padding-top:10px;margin-top:10px}
+ nav{display:grid;grid-template-columns:repeat(3,1fr);align-items:stretch}
+ nav button{padding:7px 4px;font-size:14px}
+ .step button{height:38px}
+ .cost{margin-top:7px}
+ .result .sub{font-size:13px}
+}
+@media(max-width:365px){
+ main{width:95%}
+ header span{display:none}
+ header a:first-child{margin-right:auto}
+ header button{padding:4px 9px}
+ nav button{font-size:13px}
+ .board>section{padding:12px}
+ .label small{font-size:12px}
+ .trays{grid-template-columns:1fr minmax(0,33%) minmax(0,33%);gap:8px 5px}
+ .stock .step{width:33%}
+ .options{gap:5px}
+ .options label{font-size:13px}
+ .result h2{font-size:21px}
+ .cards .words{padding:11px}
+ .foot{justify-content:start}
+ .foot a{font-size:13px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <a href="Start-Here.html" data-en="← Tour">← 图文导览</a>
+ <span>Ab's Mod · @@VERSION@@</span>
+ <a href="@@SOLO@@#p233" data-en="Guide 233">手册 233</a>
+ <button type="button" id="language" lang="en">English</button>
+</header>
+<div class="heading">
+ <h1 data-en="Spring Crystal Tray planner">晶盘一轮收成</h1>
+ <nav id="presets" aria-label="一键试算">
+  <button type="button" data-example="pair" aria-pressed="true" data-en="Both items">两盘做两件</button>
+  <button type="button" data-example="single" aria-pressed="false" data-en="One tray">单盘做心</button>
+  <button type="button" data-example="mixed" aria-pressed="false" data-en="Mixed trays">一紫一粉</button>
+ </nav>
+</div>
+<noscript>请启用 JavaScript 试算收成。 Enable JavaScript to calculate this harvest.</noscript>
+<div class="board" hidden>
+ <section id="controls" aria-label="试算条件">
+  <div class="stock">
+   <div><label for="stock" data-en="Starting shards">下种前的主包紫晶</label>
+   <small data-en="Exclude your offhand. Mine 4, set aside 2, enter 2.">不计副手。采到 4 片，副手留 2 片，这里填 2。</small></div>
+   <div class="step"><input id="stock" type="number" inputmode="numeric" min="0" max="999" step="1" value="2" required></div>
+  </div>
+  <div class="trays">
+   <span data-en="Crop">收成</span><span data-en="Trays">摆几盘</span><span data-en="With 3 chimes">其中敲满三声</span>
+   <div class="label"><strong data-en="Purple">紫盘</strong><small data-en="4 or 6 shards">紫晶 4 或 6 片</small></div>
+   <div class="step"><input id="purple" type="number" inputmode="numeric" min="0" max="999" step="1" value="2" required></div>
+   <div class="step"><input id="purpleFull" type="number" inputmode="numeric" min="0" max="999" step="1" value="1" required></div>
+   <div class="label pink"><strong data-en="Pink">粉盘</strong><small data-en="1 or 2 crystals">樱晶 1 或 2 枚</small></div>
+   <div class="step"><input id="pink" type="number" inputmode="numeric" min="0" max="999" step="1" value="0" required></div>
+   <div class="step"><input id="pinkFull" type="number" inputmode="numeric" min="0" max="999" step="1" value="0" required></div>
+  </div>
+  <p class="rule" data-en="Each tray needs 1 plain amethyst shard to plant and 1 more to replant. Only the third correct tap boosts yield.">两色盘都用普通紫晶，开种和复种每盘各 1 片。敲满三声才增产，只敲一两声按直接收算。</p>
+  <div class="options">
+   <strong data-en="Craft">各做一件</strong>
+   <label><input id="heart" type="checkbox" checked><span data-en="Heart">共鸣之心</span></label>
+   <label><input id="blade" type="checkbox" checked><span data-en="Blade">一阶喵刀</span></label>
+  </div>
+  <p id="cost" class="cost"></p>
+ </section>
+ <section class="result" aria-live="polite" aria-atomic="true">
+  <p class="sub" id="effort"></p>
+  <h2 id="status"></h2>
+  <dl class="totals">
+   <div><dt data-en="Shards grown">收成 · 紫晶碎片</dt><dd id="shards"></dd></div>
+   <div><dt data-en="Cherry Crystals">收成 · 樱晶</dt><dd id="crystals"></dd></div>
+  </dl>
+  <dl class="ledger">
+   <div><dt id="plantLabel"></dt><dd id="opening"></dd></div>
+   <div><dt id="yieldLabel"></dt><dd id="crop"></dd></div>
+   <div><dt data-en="Set aside for all trays">两色盘留种</dt><dd id="reserve"></dd></div>
+   <div><dt data-en="Needed for crafting">合成所需紫晶</dt><dd id="spend"></dd></div>
+   <div><dt id="balanceLabel"></dt><dd id="balance"></dd></div>
+  </dl>
+  <p id="hint"></p>
+  <p id="need"></p>
+ </section>
+</div>
+<section class="repeat" hidden>
+ <div aria-live="polite" aria-atomic="true">
+  <p class="kicker" data-en="Repeat this layout · replant every time">照本轮摆法继续 · 每轮都复种</p>
+  <h2 id="cycles"></h2>
+  <p id="finish"></p>
+ </div>
+ <div class="upgrade">
+  <h3><a href="@@SOLO@@#p4" data-en="Normal Stage II ↗">普通喵刀升二阶 ↗</a></h3>
+  <p data-en="Set aside 8 more shards, 8 copper ingots and 10 affection on the same blade. Recall it before paying. Save a new list for Stage III.">给原刀另留 8 片紫晶、8 个铜锭，好感养到 10 后召回再升阶。准备三阶时，记得另存新清单。</p>
+  <div class="links"><a href="@@SOLO@@#p10" data-en="Recall">取回原刀</a><a href="@@SOLO@@#p11" data-en="Affection">培养好感</a><a href="@@SOLO@@#q3FA472D83CF0C5FF" data-en="FTB quest">查看 FTB 任务</a></div>
+ </div>
+</section>
+<details>
+ <summary data-en="Already planted, no brush, or down to your last shard?">已经下种、没刷子或只剩一片时怎么填</summary>
+ <p data-en="For planted trays, add one shard per tray to your main inventory when entering starting stock. With two planted trays and no loose shards, enter 2.">盘里已有种子时，输入主包余额加已种盘数。比如主包空、两盘刚复种，填 2。</p>
+ <p data-en="One shard and no brush? Plant a single purple tray. Harvest and replant each time. After three harvests you have 3, 6, then 9 spare shards. Spend 8 on both recipes and keep 1 to open the list.">只有一片，手边没刷子，就种一个紫盘。每次收四片都先复种，三轮累计余 3、6、9 片。做心和刀用 8 片，剩下 1 片可放副手查单。</p>
+ <p data-en="If you tinted your last shard by mistake, break the tray in Survival before harvest. Pick up the tray, seed and blossom to start over. Once harvested, a pink tray gives only Cherry Crystals.">最后一片误染成粉色，尚未收获时可在生存模式正常拆盘，捡回盘、种子和香樱花重新种。收完粉盘只得樱晶，复种要另找普通紫晶。</p>
+</details>
+
+<section class="guide">
+ <h2 data-en="From the bank to the crafting table">从岸边到工作台</h2>
+ <div class="cards">
+  <article>
+   <a class="photo" href="media/0.50/rim.png" target="_blank" rel="noopener"><img src="media/0.50/rim.png" alt="染粉晶盘上第二声的金边提示" data-alt="The lit rim after two chimes on a pink tray"></a>
+   <div class="words">
+    <h3><a href="@@SOLO@@#p235" data-en="Follow the lit rim ↗">用刷子追着金边点 ↗</a></h3>
+    <p data-en="At maturity, tap the lit edge, then follow the light. For pink, tap with 1 Fragrant Cherry Blossom. Stand and harvest with an empty main hand.">成熟后用刷子点亮边中段，跟着金光换边。要粉盘，再用香樱花点一下。站立空手右键收取。</p>
+    <div class="links"><a href="@@SOLO@@#p234" data-en="Tint">染樱</a><a href="@@SOLO@@#p236" data-en="Shards">收紫晶</a><a href="@@SOLO@@#p237" data-en="Crystals">收樱晶</a></div>
+   </div>
+  </article>
+  <article>
+   <a class="photo recipe" href="media/0.50/heart.png" target="_blank" rel="noopener"><img src="media/0.50/heart.png" alt="实机工作台上的共鸣之心配方" data-alt="The Resonance Heart recipe in game"></a>
+   <div class="words">
+    <h3><a href="@@SOLO@@#p3" data-en="Resonance Heart ↗">共鸣之心 ↗</a></h3>
+    <p data-en="Place 4 amethyst shards in separate slots, then add 1 gold ingot and 1 pink dye. Order does not matter.">4 片普通紫晶各占一格，再放 1 个金锭、1 份粉红色染料。工作台上无序合成。</p>
+   </div>
+  </article>
+  <article>
+   <a class="photo recipe" href="media/0.50/blade.png" target="_blank" rel="noopener"><img src="media/0.50/blade.png" alt="实机工作台上的普通一阶喵刀配方" data-alt="The standard Stage 1 Meow Blade recipe in game"></a>
+   <div class="words">
+    <h3><a href="@@SOLO@@#p2" data-en="Meow Blade · Stage 1 ↗">普通一阶喵刀 ↗</a></h3>
+    <p data-en="Use a diamond sword, 4 amethyst shards in separate slots, 1 raw cod and 1 pink dye.">钻石剑 1 把、普通紫晶 4 片、生鳕鱼 1 条、粉红色染料 1 份。碎片各放一格。</p>
+   </div>
+  </article>
+ </div>
+</section>
+<footer>
+ <div class="foot">
+  <a href="@@SOLO@@#p73" data-en="Build a spring · 73">自建樱泉 · 73</a>
+  <a href="@@SOLO@@#p233" data-en="Plant a tray · 233">晶盘下种 · 233</a>
+  <a href="@@SOLO@@#p159" data-en="Supply plan · 159">备料计划 · 159</a>
+ </div>
+ <p id="notice" data-en="To check a saved list, hold the Field Guide with amethyst in your offhand. If you need a guide, craft it with 1 book and 1 raw cod. These are playtest yields. Check actual costs in game.">查单时主手拿观察手册，副手留紫晶。若还没做手册，另用 1 本书和 1 条生鳕鱼。收成为试玩值，实际材料支出以游戏为准。</p>
+</footer>
+</main>
+<script id="harvest-math">
+"use strict";
+const examples={
+ pair:[2,2,1,0,0,true,true],
+ single:[1,1,1,0,0,true,false],
+ mixed:[2,1,1,1,1,true,false]
+};
+
+function count(text){
+ return /^[0-9]{1,3}$/.test(text) ? Number(text) : NaN;
+}
+
+function harvest(stock,purple,purpleFull,pink,pinkFull,heart,blade){
+ if(![stock,purple,purpleFull,pink,pinkFull].every(n=>Number.isInteger(n)&&n>=0&&n<=999))return {state:"invalid"};
+ if(purpleFull>purple||pinkFull>pink)return {state:"subset"};
+ const trays=purple+pink;
+ const cost=4*(Number(heart)+Number(blade));
+ const taps=3*(purpleFull+pinkFull);
+ if(!trays)return {state:"empty"};
+ if(stock<trays)return {state:"seed",trays,taps,cost,missing:trays-stock};
+ const opening=stock-trays;
+ const shards=4*purple+2*purpleFull;
+ const crystals=pink+pinkFull;
+ const available=opening+shards-trays;
+ const balance=available-cost;
+ // A full purple tray adds two shards. Pink chimes add no shards.
+ const minimum=Math.max(0,Math.ceil((trays+cost-opening-4*purple)/2));
+ const state=available<0?"reserve":balance<0?"craft":"ready";
+ return {state,trays,taps,cost,opening,shards,crystals,available,balance,minimum};
+}
+// Seed stock stays in each tray between harvests. Craft the chosen items only once.
+function repeatHarvest(r,extra){
+ if(!Number.isInteger(r.balance))return {rounds:null};
+ const gain=r.shards-r.trays;
+ const short=extra-r.balance;
+ if(short>0&&gain<=0)return {rounds:null};
+ const rounds=short<=0?1:1+Math.ceil(short/gain);
+ return {rounds,remaining:r.balance+(rounds-1)*gain-extra};
+}
+
+</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const set=(id,value)=>{$(id).textContent=value};
+const labels=[["下种前的主包紫晶","Shards in your main inventory before planting"],
+ ["紫盘总数","Purple trays"],["三声紫盘数","Purple trays with three chimes"],
+ ["粉盘总数","Pink trays"],["三声粉盘数","Pink trays with three chimes"]];
+const inputs=[...document.querySelectorAll(".step input")];
+const presets=[...$("presets").querySelectorAll("button")];
+const words=[...document.querySelectorAll("[data-en]")].map(el=>[el,el.textContent,el.dataset.en]);
+const images=[...document.querySelectorAll("[data-alt]")].map(el=>[el,el.alt,el.dataset.alt]);
+const result=document.querySelector(".result");
+let english=false;
+const t=(zh,en)=>english?en:zh;
+const units=(n,unit)=>n+" "+unit+(n===1?"":"s");
+const each=(n,size)=>n===1?String(size):n+" × "+size;
+function breakdown(full,plain){
+ return [full?each(full,6):"",plain?each(plain,4):""].filter(Boolean).join(" + ")||"0";
+}
+function showCycles(r,pink){
+ const craft=repeatHarvest(r,0);
+ const tier=repeatHarvest(r,8);
+ const area=document.querySelector(".repeat [aria-live]");
+ area.parentElement.hidden=!Number.isInteger(r.balance);
+ if(area.parentElement.hidden){
+  set("cycles","");
+  set("finish","");
+  return;
+ }
+ const times=n=>t("共 "+n+" 轮",units(n,"harvest"));
+ const goal=r.cost===8?t("心和刀","Both items"):r.cost?t("所选合成","Selected recipe"):t("留种","Replanting");
+ let title,detail;
+ if(tier.rounds!==null){
+  const n=tier.rounds;
+  title=goal+" "+times(craft.rounds)+t("，连同二阶共 "+n+" 轮"," · With Stage II, "+units(n,"harvest"));
+  detail=t("从本轮算起，合成各做一次，另付二阶 8 片后余 "+tier.remaining+" 片。累计敲 "+n*r.taps+" 声，染盘用香樱花 "+n*pink+" 朵。",
+    "Counting this harvest, craft each selection once and pay 8 more shards for Stage II. "+units(tier.remaining,"shard")+" left. Total for the trays, "+units(n*r.taps,"chime")+" and "+units(n*pink,"blossom")+".");
+ }else{
+  title=craft.rounds?t("本轮够用，二阶还缺紫晶","Enough this time, short for Stage II"):t("照此摆法攒不够紫晶","These trays cannot build up enough shards");
+  detail=t("每轮紫盘收成不超过留种量。多种紫盘、少染粉，或补充普通紫晶后重算。","Shards grown never exceed replanting costs. Keep more trays purple or add plain shards.");
+ }
+ set("cycles",title);
+ set("finish",detail);
+}
+
+function refresh(){
+ const raw=inputs.map(input=>count(input.value));
+ const [stock,purple,full,pink,pinkFull]=raw;
+ const heart=$("heart").checked,blade=$("blade").checked;
+ const args=[...raw,heart,blade];
+ const r=harvest(...args);
+ showCycles(r,pink);
+ const chosen=presets.find(b=>examples[b.dataset.example].every((n,i)=>n===args[i]));
+ for(const b of presets)b.setAttribute("aria-pressed",String(b===chosen));
+ inputs.forEach((input,i)=>{
+  const limit=i===2||i===4?raw[i-1]:999;
+  const n=raw[i];
+  input.setAttribute("aria-invalid",String(!Number.isInteger(n)||n>limit));
+  input.previousElementSibling.disabled=!(n>0);
+  input.nextElementSibling.disabled=!(n<limit);
+ });
+ const other=[];
+ if(heart)other.push(t("金锭 1 个","1 gold ingot"));
+ if(blade)other.push(t("钻石剑 1 把、生鳕鱼 1 条","1 diamond sword, 1 raw cod"));
+ if(heart||blade)other.push(t("粉红色染料 "+(Number(heart)+Number(blade))+" 份",(Number(heart)+Number(blade))+" pink dye"));
+ set("cost",other.length?t("另备","Also bring ")+other.join(t("、",", "))+t("。","."):t("本轮只收成和留种。","Harvest and replant only."));
+ if(heart&&blade&&!english)set("cost","另备金锭、钻石剑、生鳕鱼各 1，粉红色染料 2 份。");
+ result.dataset.state=r.state==="ready"?"ready":"blocked";
+ result.dataset.reason=r.state;
+ const blocked=["empty","invalid","subset","seed"].includes(r.state);
+ set("effort",r.trays?t(r.trays+" 盘   ·   敲 "+r.taps+" 声   ·   香樱花 "+pink+" 朵",
+     units(r.trays,"tray")+"  ·  "+units(r.taps,"chime")+"  ·  "+units(pink,"blossom")):t("本轮收成","This harvest"));
+ set("shards",blocked?"—":r.shards);
+ set("crystals",blocked?"—":r.crystals);
+ set("plantLabel",r.trays?t("开种后余量","After planting")+"  "+stock+" − "+r.trays:t("开种后余量","After planting"));
+ set("opening",blocked?"—":r.opening);
+ set("yieldLabel",blocked?t("紫盘收成","Shards grown"):t("紫盘收成","Purple crop")+"  "+breakdown(full,purple-full));
+ set("crop",blocked?"—":"+"+r.shards);
+ set("reserve",blocked?"—":"−"+r.trays);
+ set("spend",blocked?"—":r.cost?"−"+r.cost:"0");
+ set("balanceLabel",r.balance<0?t("总共还缺","Total shortfall"):t("主包剩余紫晶","Shards left"));
+ set("balance",blocked?"—":t(Math.abs(r.balance)+" 片",units(Math.abs(r.balance),"shard")));
+ let status,hint,need="";
+ if(r.state==="invalid"){
+  status=t("请检查数字","Check the numbers");
+  hint=t("每栏请填 0 到 999 的整数。","Enter a whole number from 0 to 999 in each field.");
+ }else if(r.state==="subset"){
+  status=t("三声盘超过了总盘数","Too many trays with chimes");
+  hint=t("三声盘算在同色总盘数内，不能比总数多。","Include each tray with three chimes in its color's total.");
+ }else if(r.state==="empty"){
+  status=t("至少摆一盘","Choose at least one tray");
+  hint=t("单做一件可选单盘。两件都做，试试两盘紫晶。","Start with one purple tray for one item, or try two for both.");
+ }else if(r.state==="seed"){
+  status=t("还差 "+r.missing+" 片才能开种","You need "+units(r.missing,"more shard")+" to start");
+  hint=t("开种就要 "+r.trays+" 片普通紫晶。请补齐或减少盘数。","You need "+units(r.trays,"plain shard")+" up front. Gather more or plant fewer trays.");
+  need=t("副手预留和未来收成都不算开种材料。","Offhand reserves and future crops cannot pay for planting.");
+ }else{
+  if(r.state==="reserve")status=t("复种还差 "+(-r.available)+" 片","Replanting needs "+units(-r.available,"more shard"));
+  else if(r.state==="craft")status=t("留种后，合成还差 "+(-r.balance)+" 片","Crafting needs "+units(-r.balance,"more shard"));
+  else if(heart&&blade)status=t("留好种，紫晶够做心和刀","Enough shards for both");
+  else if(heart)status=t("留好种，紫晶够做共鸣之心","Enough shards for the Heart");
+  else if(blade)status=t("留好种，紫晶够做一阶喵刀","Enough shards for the blade");
+  else status=t("已经留够下一轮的种","Ready to replant every tray");
+  if(!purple)hint=t("粉盘只出樱晶。复种和制作仍需普通紫晶。","Pink trays yield only Cherry Crystals. Replant and craft with plain shards.");
+  else if(r.minimum>purple){
+   const deficit=-(r.balance+2*(purple-full));
+   hint=t("紫盘全敲满仍需另补 "+deficit+" 片普通紫晶。",
+       "Even with every purple tray at three chimes, you need "+units(deficit,"more shard")+".");
+  }else if(!r.minimum)hint=t("紫盘直接收就够，不用敲满三声。","You can harvest every purple tray without chimes.");
+  else if(r.minimum===1)hint=t("凑齐紫晶，至少要给 1 个紫盘敲满三声。","For enough shards, give one purple tray 3 chimes.");
+  else hint=t("至少 "+r.minimum+" 个紫盘各敲三声，共 "+(3*r.minimum)+" 声。",
+       "Brush "+units(r.minimum,"purple tray")+" three times each for at least "+units(3*r.minimum,"chime")+".");
+  if(chosen?.dataset.example==="pair")need=t("实测收尾 · 主包 0 片，副手查单还留着 2 片。","Field run · 0 in the main inventory, 2 kept in the offhand.");
+  else if(pink)need=t("每个粉盘用 1 朵香樱花。敲满三声只多收 1 枚樱晶。","Spend 1 Fragrant Cherry Blossom per pink tray. Three chimes add 1 Cherry Crystal.");
+ }
+ if(!pink&&r.state==="craft"&&r.minimum>purple){
+  need=heart&&blade?t("只有 1 盘也能分轮攒。想一次做齐可种 2 个紫盘，只刷满其中 1 盘。","Repeat with one tray, or plant 2 purple trays and brush one for a single harvest."):
+    t("试试用 1 片种 1 个紫盘，敲满三声。","Try 1 shard for a purple tray and give it 3 chimes.");
+ }
+ set("status",status);
+ set("hint",hint);
+ set("need",need);
+ $("need").hidden=!need;
+}
+function translate(){
+ document.documentElement.lang=t("zh-CN","en");
+ document.title=t("樱泉晶盘 · 一轮收成","Spring Crystal Tray planner")+" | Ab's Mod";
+ $("language").lang=t("en","zh-CN");
+ set("language",t("English","简体中文"));
+ $("presets").setAttribute("aria-label",t("一键试算","Try an example"));
+ $("controls").setAttribute("aria-label",t("试算条件","Harvest settings"));
+ for(const [el,zh,en] of words)el.textContent=t(zh,en);
+ for(const [el,zh,en] of images)el.alt=t(zh,en);
+ inputs.forEach((input,i)=>{
+  const name=t(...labels[i]);
+  input.setAttribute("aria-label",name);
+  input.previousElementSibling.setAttribute("aria-label",t("减少","Decrease ")+name);
+  input.nextElementSibling.setAttribute("aria-label",t("增加","Increase ")+name);
+ });
+ refresh();
+}
+inputs.forEach((input,i)=>{
+ for(const change of [-1,1]){
+  const b=document.createElement("button");
+  b.type="button";
+  b.textContent=change<0?"−":"+";
+  b.onclick=()=>{
+   const n=count(input.value);
+   if(!Number.isInteger(n))return;
+   input.value=String(n+change);
+   if((i===1||i===3)&&count(inputs[i+1].value)>n+change)inputs[i+1].value=input.value;
+   refresh();
+  };
+  if(change<0)input.before(b);else input.after(b);
+ }
+});
+for(const b of presets)b.onclick=()=>{
+ const preset=examples[b.dataset.example];
+ inputs.forEach((input,i)=>{input.value=String(preset[i])});
+ $("heart").checked=preset[5];
+ $("blade").checked=preset[6];
+ refresh();
+};
+$("controls").oninput=refresh;
+$("language").onclick=()=>{english=!english;translate()};
+translate();
+document.querySelector(".board").hidden=false;
+</script>
+</body>
+</html>
