@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/root",
+  "display": {
+    "icon": {
+      "id": "absmod:dew_cherry_cordial"
+    },
+    "title": {
+      "translate": "advancement.absmod.spring_supper.cordial.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.spring_supper.cordial.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

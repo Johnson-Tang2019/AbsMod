@@ -1,6 +1,7 @@
 package com.abyssredemption.absmod.neoforge.orchard;
 
 import com.abyssredemption.absmod.garden.SpringFishing;
+import com.abyssredemption.absmod.garden.SpringSupper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -11,6 +12,7 @@ import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.common.util.TriState;
 import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.neoforge.event.entity.player.ItemFishedEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
@@ -26,22 +28,42 @@ public final class SpringFishingEvents {
         bus.addListener(EventPriority.LOWEST, SpringFishingEvents::reel);
         bus.addListener(EventPriority.LOWEST, SpringFishingEvents::cook);
         bus.addListener((PlayerTickEvent.Post event) -> {
-            if (event.getEntity() instanceof ServerPlayer player && !(player instanceof FakePlayer))
+            if (event.getEntity() instanceof ServerPlayer player && !(player instanceof FakePlayer)) {
                 SpringFishing.tick(player);
+                SpringSupper.tick(player);
+            }
+        });
+        bus.addListener(EventPriority.LOWEST, (LivingEntityUseItemEvent.Start event) -> {
+            if (event.getEntity() instanceof ServerPlayer player) SpringSupper.begin(player, event.getItem());
+        });
+        bus.addListener(EventPriority.LOWEST, (LivingEntityUseItemEvent.Stop event) -> {
+            if (event.getEntity() instanceof ServerPlayer player) SpringSupper.stop(player);
+        });
+        bus.addListener(EventPriority.LOWEST, (LivingEntityUseItemEvent.Finish event) -> {
+            if (event.getEntity() instanceof ServerPlayer player)
+                SpringSupper.finish(player, event.getItem(), event.getResultStack());
         });
         bus.addListener((PlayerEvent.PlayerLoggedOutEvent event) -> {
-            if (event.getEntity() instanceof ServerPlayer player) SpringFishing.forget(player);
+            if (event.getEntity() instanceof ServerPlayer player) forget(player);
         });
         bus.addListener((EntityLeaveLevelEvent event) -> {
-            if (event.getEntity() instanceof ServerPlayer player) SpringFishing.forget(player);
+            if (event.getEntity() instanceof ServerPlayer player) forget(player);
         });
         bus.addListener(EventPriority.LOWEST, (PlayerEvent.PlayerChangeGameModeEvent event) -> {
-            if (event.getEntity() instanceof ServerPlayer player) SpringFishing.forget(player);
+            if (event.getEntity() instanceof ServerPlayer player) forget(player);
         });
         bus.addListener(EventPriority.LOWEST, (LivingDeathEvent event) -> {
-            if (event.getEntity() instanceof ServerPlayer player) SpringFishing.forget(player);
+            if (event.getEntity() instanceof ServerPlayer player) forget(player);
         });
-        bus.addListener((ServerStoppedEvent event) -> SpringFishing.clear());
+        bus.addListener((ServerStoppedEvent event) -> {
+            SpringFishing.clear();
+            SpringSupper.clear();
+        });
+    }
+
+    private static void forget(ServerPlayer player) {
+        SpringFishing.forget(player);
+        SpringSupper.forget(player);
     }
 
     private static void reel(ItemFishedEvent event) {

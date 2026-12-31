@@ -82,7 +82,7 @@ public final class SpringFishing {
     public static void forget(ServerPlayer player) { SESSIONS.remove(player); }
     public static void clear() { SESSIONS.clear(); }
 
-    private static boolean survival(ServerPlayer player) {
+    static boolean survival(ServerPlayer player) {
         return player.server.isSameThread() && player.level().dimension() == Level.OVERWORLD
                 && player.gameMode.getGameModeForPlayer() == GameType.SURVIVAL && player.isAlive()
                 && !player.isRemoved() && !player.isChangingDimension() && !player.hasInfiniteMaterials()
@@ -96,7 +96,7 @@ public final class SpringFishing {
                 && level.getFluidState(water).isSource();
     }
 
-    private static boolean heated(ServerLevel level, BlockPos center) {
+    static boolean heated(ServerLevel level, BlockPos center) {
         return source(level, center) && level.getBlockState(center.below()).getBlock() instanceof BlossomSpringBlock;
     }
 
@@ -269,6 +269,7 @@ public final class SpringFishing {
         if (!session.creel.spend(fish.getItem(), now)) return;
         session.pot = null;
         player.setItemInHand(InteractionHand.OFF_HAND, meal.getDefaultInstance());
+        SpringSupper.simmered(player, water, meal, now);
         mark(player, "steam");
         say(player, "steam", meal.getDescription());
     }

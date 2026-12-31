@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:cooked_cod"
+    },
+    "title": {
+      "translate": "advancement.absmod.spring_supper.meal.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.spring_supper.meal.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

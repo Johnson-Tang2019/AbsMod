@@ -1,0 +1,44 @@
+{
+  "parent": "absmod:progression/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:bowl"
+    },
+    "title": {
+      "translate": "advancement.absmod.spring_supper.menu.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.spring_supper.menu.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "cod_tea": {
+      "trigger": "minecraft:impossible"
+    },
+    "cod_cordial": {
+      "trigger": "minecraft:impossible"
+    },
+    "salmon_tea": {
+      "trigger": "minecraft:impossible"
+    },
+    "salmon_cordial": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "cod_tea"
+    ],
+    [
+      "cod_cordial"
+    ],
+    [
+      "salmon_tea"
+    ],
+    [
+      "salmon_cordial"
+    ]
+  ]
+}

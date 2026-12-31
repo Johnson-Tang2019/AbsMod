@@ -90,6 +90,9 @@ public final class JourneyHints {
             case "spring_fishing.cast", "spring_fishing.catch", "spring_fishing.lantern",
                     "spring_fishing.pair", "spring_fishing.steam", "spring_fishing.gift" ->
                     FishingHints.hint(player, entry.key());
+            case "spring_supper.meal", "spring_supper.tea", "spring_supper.cordial",
+                    "spring_supper.lantern", "spring_supper.cat", "spring_supper.menu" ->
+                    SupperHints.hint(player, entry.key());
             case "sounding.signal", "sounding.closer", "sounding.chord",
                     "sounding.cradle", "sounding.cluster", "sounding.sow" -> SoundingHints.hint(player, entry.key());
             case "spring_tray.seed", "spring_tray.tint", "spring_tray.chime",

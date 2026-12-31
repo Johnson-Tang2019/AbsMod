@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/root",
+  "display": {
+    "icon": {
+      "id": "absmod:blossom_tea"
+    },
+    "title": {
+      "translate": "advancement.absmod.spring_supper.tea.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.spring_supper.tea.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

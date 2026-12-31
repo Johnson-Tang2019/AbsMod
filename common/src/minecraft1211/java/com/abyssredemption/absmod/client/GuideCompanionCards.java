@@ -92,7 +92,8 @@ public final class GuideCompanionCards {
                 shortcut("absmod:aurora_geode", "geode", 160),
                 shortcut("absmod:dawn_opal", "opal", 227),
                 shortcut("absmod:dew_cherries", "cherries", 72),
-                shortcut("absmod:rose_gold_ingot", "rose_gold", 109)
+                shortcut("absmod:rose_gold_ingot", "rose_gold", 109),
+                shortcut("minecraft:bowl", "bowl", 251)
         ).stream().filter(row -> row.page() <= pageCount).toList();
     }
 }

@@ -168,7 +168,13 @@ public final class JourneyLog {
                     row("spring_fishing/lantern", "absmod:cherry_blossom_lantern", 247),
                     row("spring_fishing/pair", "minecraft:salmon", 248),
                     row("spring_fishing/steam", "minecraft:cooked_cod", 249),
-                    row("spring_fishing/gift", "absmod:meow_blade", 250)));
+                    row("spring_fishing/gift", "absmod:meow_blade", 250)),
+            List.of(row("spring_supper/meal", "minecraft:cooked_cod", 251),
+                    row("spring_supper/tea", "absmod:blossom_tea", 252),
+                    row("spring_supper/cordial", "absmod:dew_cherry_cordial", 253),
+                    row("spring_supper/lantern", "absmod:cherry_blossom_lantern", 254),
+                    row("spring_supper/cat", "minecraft:cat_spawn_egg", 255),
+                    row("spring_supper/menu", "minecraft:bowl", 256)));
 
     /** Personal entries occupy the back of the guide, including any newly appended chapter. */
     public static final int LAST_GUIDE_PAGE = PAGES.stream()

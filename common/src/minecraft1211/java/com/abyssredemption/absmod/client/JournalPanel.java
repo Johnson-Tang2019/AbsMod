@@ -11,6 +11,8 @@ import net.minecraft.network.chat.Component;
 abstract class JournalPanel {
     @Nullable
     static JournalPanel create(Component data, List<Component> rows, List<Component> controls) {
+        var supper = SupperPanel.create(data, rows, controls);
+        if (supper != null) return supper;
         var picnic = PicnicJournalPanel.from(data, rows, controls);
         if (picnic != null) return picnic;
         var homecoming = HomecomingJournalPanel.create(data, rows, controls);
