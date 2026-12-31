@@ -3,6 +3,7 @@ package com.abyssredemption.absmod.client;
 import com.abyssredemption.absmod.combat.BlossomRelay.Role;
 import com.abyssredemption.absmod.growth.SupplyPlan;
 import com.abyssredemption.absmod.growth.SupplyPlanMenu;
+import com.abyssredemption.absmod.growth.SupplyReview;
 import com.abyssredemption.absmod.item.BladeRoute;
 import com.abyssredemption.absmod.spirit.ResonanceMenu.Cost;
 import java.util.HashMap;
@@ -24,8 +25,10 @@ public final class SupplyPlanScreen extends MaterialGuideScreen<SupplyPlanMenu> 
     private static final int INK = 0xFF552039, PLUM = 0xFF873A62, RIM = 0xFFE5AEC4;
     private static final int OK = 0xFF20665B, NEED = 0xFFA32F46;
     private final Map<Item, ItemStack> pictures = new HashMap<>();
+    private final Inventory inventory;
     private Button filter, previous, next, clear;
     private SupplyPlan.Snapshot snapshot;
+    private SupplyReview review;
     private List<SupplyPlan.Line> rows = List.of();
     private List<Component> hint;
     private int page, pages = 1, clearAction = -1;
@@ -33,6 +36,7 @@ public final class SupplyPlanScreen extends MaterialGuideScreen<SupplyPlanMenu> 
 
     public SupplyPlanScreen(SupplyPlanMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
+        this.inventory = inventory;
         imageWidth = 296;
         imageHeight = 220;
     }
@@ -69,6 +73,7 @@ public final class SupplyPlanScreen extends MaterialGuideScreen<SupplyPlanMenu> 
         var latest = menu.snapshot();
         if (!latest.equals(snapshot)) clearMaterialCells();
         snapshot = latest;
+        review = SupplyReview.inspect(snapshot, inventory);
         boolean listed = snapshot.status() == SupplyPlan.Status.ACTIVE || snapshot.status() == SupplyPlan.Status.READY;
         clear.active = menu.hasSupplyPlan();
         clearAction = clear.active ? menu.clearSupplyAction() : -1;
@@ -150,7 +155,9 @@ public final class SupplyPlanScreen extends MaterialGuideScreen<SupplyPlanMenu> 
         draw(g, title, 11, 8, 132, INK);
         boolean ready = snapshot.status() == SupplyPlan.Status.READY;
         String status = snapshot.status().name().toLowerCase(Locale.ROOT);
-        draw(g, text("state." + status, snapshot.missingKinds()), 149, 8, 136, ready ? OK : PLUM);
+        boolean old = review.needsReview();
+        draw(g, old ? review.hint() : text("state." + status, snapshot.missingKinds()),
+                149, 8, 136, old ? INK : ready ? OK : PLUM);
         var selection = snapshot.selection();
         if (!filter.visible || selection == null) {
             TemperingScreen.panel(g, 10, 36, 276, 138, RIM, 0xFFFFFCFD);
@@ -164,17 +171,22 @@ public final class SupplyPlanScreen extends MaterialGuideScreen<SupplyPlanMenu> 
         }
 
         draw(g, route(selection), 11, 33, 179, PLUM);
-        draw(g, text("material"), 13, 48, 127, INK);
+        draw(g, text(old ? "original" : "material"), 13, 48, 127, INK);
         center(g, text("have"), 141, 48, 47, PLUM);
         center(g, text("need"), 189, 48, 47, PLUM);
-        center(g, text("short"), 237, 48, 47, NEED);
+        center(g, text(old ? "old_gap" : "short"), 237, 48, 47, old ? PLUM : NEED);
         for (int i = 0; i < ROWS && page * ROWS + i < rows.size(); ++i)
             line(g, rows.get(page * ROWS + i), 58 + i * 18, mouseX - leftPos, mouseY - topPos);
         var role = selection.source().role();
         Component condition = role == Role.BLADE ? text(snapshot.needsMirror() ? "mirror" : "bond", snapshot.requiredBond())
                 : selection.convert() ? text("convert") : text(role == Role.GUN ? "gun" : "smith");
-        draw(g, condition, 12, 167, 272, selection.convert() ? NEED : INK);
-        draw(g, text("scope"), 12, 178, 272, PLUM);
+        if (old) {
+            draw(g, text("paid"), 12, 167, 272, OK);
+            draw(g, text(review.kind() == SupplyReview.Kind.FINAL ? "finished" : "resume_help"), 12, 178, 272, PLUM);
+        } else {
+            draw(g, condition, 12, 167, 272, selection.convert() ? NEED : INK);
+            draw(g, text("scope"), 12, 178, 272, PLUM);
+        }
         center(g, Component.literal((page + 1) + " / " + pages), 124, 195, 50, PLUM);
     }
 
@@ -202,7 +214,8 @@ public final class SupplyPlanScreen extends MaterialGuideScreen<SupplyPlanMenu> 
         draw(g, row.item().getDescription(), 32, y + 4, 106, INK);
         center(g, Component.literal(Integer.toString(row.available())), 141, y + 4, 47, INK);
         center(g, Component.literal(Integer.toString(row.required())), 189, y + 4, 47, INK);
-        center(g, gap == 0 ? text("enough") : Component.literal(Integer.toString(gap)), 237, y + 4, 47, color);
+        center(g, gap == 0 ? text("enough") : Component.literal(Integer.toString(gap)), 237, y + 4, 47,
+                review.needsReview() ? PLUM : color);
         if (hover) hint = TemperingScreen.materialHint(row.item(), row.available(), row.required(),
                 List.of(row.item().getDescription()));
     }

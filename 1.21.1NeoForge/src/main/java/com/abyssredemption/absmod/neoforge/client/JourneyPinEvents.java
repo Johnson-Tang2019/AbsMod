@@ -2,6 +2,7 @@ package com.abyssredemption.absmod.neoforge.client;
 
 import com.abyssredemption.absmod.client.FieldTemperHud;
 import com.abyssredemption.absmod.client.JourneyPinHud;
+import com.abyssredemption.absmod.client.SpringTrayHud;
 import net.minecraft.client.Minecraft;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -26,7 +27,7 @@ public final class JourneyPinEvents {
 
     @SubscribeEvent
     public static void boss(CustomizeGuiOverlayEvent.BossEventProgress event) {
-        if (!JourneyPinHud.active() && !FieldTemperHud.active()) return;
+        if (!JourneyPinHud.active() && !FieldTemperHud.active() && !SpringTrayHud.active(Minecraft.getInstance())) return;
         int center = event.getGuiGraphics().guiWidth() / 2;
         int width = Minecraft.getInstance().font.width(event.getBossEvent().getName());
         bossLeft = Math.min(bossLeft, Math.min(event.getX(), center - (width + 1) / 2));
@@ -35,6 +36,7 @@ public final class JourneyPinEvents {
 
     @SubscribeEvent
     public static void draw(RenderGuiEvent.Post event) {
+        SpringTrayHud.render(Minecraft.getInstance(), event.getGuiGraphics(), bossBottom);
         if (JourneyPinHud.active()) {
             JourneyPinHud.render(Minecraft.getInstance(), event.getGuiGraphics(), bossLeft, bossBottom);
         }

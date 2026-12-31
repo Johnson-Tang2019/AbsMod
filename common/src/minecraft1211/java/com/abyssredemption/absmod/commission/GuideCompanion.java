@@ -5,6 +5,7 @@ import com.abyssredemption.absmod.combat.BladePractice;
 import com.abyssredemption.absmod.combat.BlossomRelay.Role;
 import com.abyssredemption.absmod.expedition.Expedition;
 import com.abyssredemption.absmod.growth.SupplyPlan;
+import com.abyssredemption.absmod.growth.SupplyReview;
 import com.abyssredemption.absmod.growth.WeaponMastery;
 import com.abyssredemption.absmod.growth.WeaponPaths;
 import com.abyssredemption.absmod.item.FieldGuideItem;
@@ -72,7 +73,10 @@ public final class GuideCompanion {
                         JourneyHints.hint(player, entry)));
         }
         var plan = SupplyPlan.snapshot(player);
-        if (plan.status() == SupplyPlan.Status.ACTIVE) {
+        var review = SupplyReview.inspect(plan, player.getInventory());
+        if (review.needsReview()) {
+            add(row("supply", Items.AMETHYST_SHARD, 159, review.hint()));
+        } else if (plan.status() == SupplyPlan.Status.ACTIVE) {
             plan.lines().stream().filter(line -> line.missing() > 0).findFirst().ifPresent(line ->
                     add(row("supply", Items.AMETHYST_SHARD, 159, need(line.item(), line.missing()))));
         } else if (plan.status() == SupplyPlan.Status.READY) {

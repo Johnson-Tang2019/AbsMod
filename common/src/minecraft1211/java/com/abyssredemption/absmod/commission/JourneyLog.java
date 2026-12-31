@@ -156,7 +156,13 @@ public final class JourneyLog {
                     row("spring_tray/chime", "minecraft:brush", 235),
                     row("spring_tray/harvest", "minecraft:amethyst_shard", 236),
                     row("spring_tray/blossom", "absmod:cherry_crystal", 237),
-                    row("spring_tray/harmony", "minecraft:amethyst_cluster", 238)));
+                    row("spring_tray/harmony", "minecraft:amethyst_cluster", 238)),
+            List.of(row("sounding/signal", "minecraft:copper_ingot", 239),
+                    row("sounding/closer", "minecraft:deepslate", 240),
+                    row("sounding/chord", "minecraft:calcite", 241),
+                    row("sounding/cradle", "minecraft:budding_amethyst", 242),
+                    row("sounding/cluster", "minecraft:amethyst_cluster", 243),
+                    row("sounding/sow", "absmod:spring_crystal_tray", 244)));
 
     /** Personal entries occupy the back of the guide, including any newly appended chapter. */
     public static final int LAST_GUIDE_PAGE = PAGES.stream()

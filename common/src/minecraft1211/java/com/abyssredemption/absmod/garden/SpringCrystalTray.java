@@ -2,6 +2,7 @@ package com.abyssredemption.absmod.garden;
 
 import com.abyssredemption.absmod.block.BlossomSpringBlock;
 import com.abyssredemption.absmod.spirit.BladeAdvancements;
+import com.abyssredemption.absmod.survey.CrystalSounding;
 import com.mojang.serialization.MapCodec;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -185,6 +186,7 @@ public final class SpringCrystalTray extends Block implements EntityBlock {
                 if (!petal) waitForHeat(server, pos, timer);
                 String step = petal ? "tint" : "seed";
                 BladeAdvancements.award(player, "spring_tray/" + step);
+                if (!petal) CrystalSounding.onSeed(player);
                 tell(player, petal && state.getValue(NOTES) == 3 ? "tint_full" : step);
                 sound(server, pos, petal ? 1.4F : .65F);
                 server.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
@@ -201,7 +203,7 @@ public final class SpringCrystalTray extends Block implements EntityBlock {
         else tell(player, "bud", state.getValue(AGE), (timer.remaining(level) + 19) / 20);
     }
 
-    @Nullable static Direction side(double x, double z) {
+    @Nullable public static Direction side(double x, double z) {
         if (!Double.isFinite(x) || !Double.isFinite(z) || Math.max(Math.abs(x), Math.abs(z)) > .5
                 || Math.max(Math.abs(x), Math.abs(z)) < .125 || Math.abs(x) == Math.abs(z)) return null;
         if (Math.abs(x) > Math.abs(z)) return x < 0 ? Direction.WEST : Direction.EAST;
@@ -248,11 +250,18 @@ public final class SpringCrystalTray extends Block implements EntityBlock {
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
+    /** Use the same preview and payment schedule on both sides. */
+    public static int yieldCount(BlockState state) {
+        if (state.getValue(AGE) != 3) return 0;
+        boolean complete = state.getValue(NOTES) == 3;
+        return state.getValue(TINTED) ? (complete ? 2 : 1) : (complete ? 6 : 4);
+    }
+
     private void harvest(ServerLevel level, BlockPos pos, BlockState state, ServerPlayer player) {
         boolean pink = state.getValue(TINTED);
         boolean complete = state.getValue(NOTES) == 3;
         ItemStack crop = new ItemStack(pink ? BuiltInRegistries.ITEM.get(CRYSTAL) : Items.AMETHYST_SHARD,
-                pink ? (complete ? 2 : 1) : (complete ? 6 : 4));
+                yieldCount(state));
         Inventory inventory = player.getInventory();
         if (crop.isEmpty() || !fits(inventory, crop)) {
             tell(player, "full");

@@ -2,6 +2,7 @@ package com.abyssredemption.absmod.neoforge.journey;
 
 import com.abyssredemption.absmod.commission.JourneyPins;
 import com.abyssredemption.absmod.growth.SupplyPlan;
+import com.abyssredemption.absmod.growth.SupplyReview;
 import com.abyssredemption.absmod.network.ClientPayloadBridge;
 import com.abyssredemption.absmod.network.GuideCompanionPayload;
 import com.abyssredemption.absmod.network.JourneyPinPayload;
@@ -75,6 +76,8 @@ public final class JourneyPinBridge {
 
     private static JourneyPinPayload supplies(ServerPlayer player) {
         var plan = SupplyPlan.snapshot(player);
+        var review = SupplyReview.inspect(plan, player.getInventory());
+        if (review.needsReview()) return new JourneyPinPayload(-2, -1, review.hint());
         if (plan.status() == SupplyPlan.Status.READY)
             return new JourneyPinPayload(-2, -1, Component.translatable("supply.absmod.hud.ready"));
         if (plan.status() == SupplyPlan.Status.ACTIVE) {

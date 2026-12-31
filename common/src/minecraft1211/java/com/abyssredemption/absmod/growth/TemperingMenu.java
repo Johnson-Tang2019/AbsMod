@@ -1,5 +1,6 @@
 package com.abyssredemption.absmod.growth;
 
+import com.abyssredemption.absmod.growth.SupplyReview.Action;
 import com.abyssredemption.absmod.item.ResonanceHeartItem;
 import com.abyssredemption.absmod.spirit.BladeAdvancements;
 import com.abyssredemption.absmod.spirit.BladeSoulComponents;
@@ -44,6 +45,7 @@ public final class TemperingMenu extends AbstractContainerMenu {
     private final DataSlot completed = addDataSlot(DataSlot.standalone());
     private final DataSlot supply = addDataSlot(DataSlot.standalone());
     private final DataSlot supplyVersion = addDataSlot(DataSlot.standalone());
+    private final DataSlot review = addDataSlot(DataSlot.standalone());
     private ItemStack original = ItemStack.EMPTY;
     private ItemStack preview = ItemStack.EMPTY;
     private int planningRoute = -1;
@@ -109,6 +111,7 @@ public final class TemperingMenu extends AbstractContainerMenu {
 
     private void select(ServerPlayer player, int slot) {
         planningRoute = supplyRoute = -1;
+        review.set(0);
         nextSupplyVersion();
         selected.set(slot);
         revision.set(revision.get() + 1);
@@ -141,7 +144,10 @@ public final class TemperingMenu extends AbstractContainerMenu {
             bond.set(0);
             mirror.set(0);
         }
-        if (state != State.READY) planningRoute = supplyRoute = -1;
+        if (state != State.READY) {
+            planningRoute = supplyRoute = -1;
+            if (flag.get() == State.READY.ordinal() || review.get() != 0) endReview();
+        }
         flag.set(state.ordinal());
     }
 
@@ -214,6 +220,62 @@ public final class TemperingMenu extends AbstractContainerMenu {
         return hasSupplyPlan() ? CLEAR | (supplyVersion.get() << 12) | supply.get() : -1;
     }
 
+    /** The client can request this exact proposal, never choose its route, start or target. */
+    public SupplyPlan.Selection continuation() {
+        if (done() || !hasSupplyPlan() || !writableSupplyPlan() || flag.get() != State.READY.ordinal()
+                || review.get() == 0 && supplyVersion.get() >= Short.MAX_VALUE - 1) return null;
+        return SupplyReview.next(SupplyPlan.unpack(supply.get()), WeaponPaths.identify(weapon()));
+    }
+
+    public boolean goalReached() {
+        var saved = SupplyPlan.unpack(supply.get());
+        var path = WeaponPaths.identify(weapon());
+        return path != null && saved != null && path.stage() >= saved.target() && SupplyReview.advanced(saved, path);
+    }
+
+    public SupplyPlan.Selection reviewed() { return SupplyPlan.unpack(review.get()); }
+
+    public int reviewAction(Action action) {
+        return action.code(supplyVersion.get(), supply.get());
+    }
+
+    private void endReview() {
+        review.set(0);
+        nextSupplyVersion();
+    }
+
+    private boolean reviewSupply(ServerPlayer player, int button) {
+        readState(player);
+        int current = SupplyPlan.current(player);
+        if (current != supply.get()) {
+            supply.set(current);
+            endReview();
+            broadcastChanges();
+            return false;
+        }
+        if (review.get() != 0 && button == reviewAction(Action.BACK)) {
+            endReview();
+        } else {
+            var proposal = continuation();
+            if (proposal == null) return false;
+            if (review.get() == 0) {
+                if (button != reviewAction(Action.PREVIEW)) return false;
+                // Expire all pre-review controls before allowing a separate confirmation.
+                planningRoute = supplyRoute = -1;
+                revision.set(version() + 1);
+                nextSupplyVersion();
+                review.set(proposal.value());
+            } else {
+                if (button != reviewAction(Action.REPLACE) || !proposal.equals(reviewed())
+                        || !SupplyPlan.update(player, current, proposal)) return false;
+                supply.set(proposal.value());
+                nextSupplyVersion();
+            }
+        }
+        broadcastChanges();
+        return true;
+    }
+
     private boolean changeSupply(ServerPlayer player, int button) {
         if (!writableSupplyPlan()) return false;
         SupplyPlan.Selection next = null;
@@ -279,6 +341,8 @@ public final class TemperingMenu extends AbstractContainerMenu {
             broadcastChanges();
             return true;
         }
+        if (button >= Action.FIRST) return reviewSupply(player, button);
+        if (review.get() != 0) return false;
         if (button >= RESERVE) return installReserve(player, button);
         if (button >= TRACK) return changeSupply(player, button);
         if (button >= PLAN) return viewPlan(player, button);

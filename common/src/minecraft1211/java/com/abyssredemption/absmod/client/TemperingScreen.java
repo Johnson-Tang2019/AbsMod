@@ -3,15 +3,19 @@ package com.abyssredemption.absmod.client;
 import com.abyssredemption.absmod.combat.BlossomRelay.Role;
 import com.abyssredemption.absmod.growth.ReserveArts;
 import com.abyssredemption.absmod.growth.SupplyPlan.Line;
+import com.abyssredemption.absmod.growth.SupplyPlan.Selection;
+import com.abyssredemption.absmod.growth.SupplyReview.Action;
 import com.abyssredemption.absmod.growth.TemperingMenu;
 import com.abyssredemption.absmod.growth.UpgradePlan;
 import com.abyssredemption.absmod.growth.WeaponMastery;
 import com.abyssredemption.absmod.growth.WeaponPaths;
 import com.abyssredemption.absmod.item.BladeRoute;
 import com.abyssredemption.absmod.spirit.ResonanceMenu.Cost;
+import com.abyssredemption.absmod.survey.Homecoming;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Objects;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -33,7 +37,9 @@ public final class TemperingScreen extends MaterialGuideScreen<TemperingMenu> {
     private final Choice[] tabs = new Choice[3];
     private Choice confirm, previous, next, swap, soft, reserve;
     private int previousTab;
-    private Choice planner, lower, higher, last, step, sum, keep, remove;
+    private Choice planner, lower, higher, last, step, sum, keep, remove, resume;
+    private Selection review;
+    private int previewAction = -1, backAction = -1;
     private int keepAction = -1, removeAction = -1;
     private boolean supplyWritable;
     private UpgradePlan plan;
@@ -78,6 +84,10 @@ public final class TemperingScreen extends MaterialGuideScreen<TemperingMenu> {
             update();
         });
         planner = add(12, 189, 76, 20, Component.empty(), b -> {
+            if (review != null) {
+                sendReview(Action.BACK, backAction);
+                return;
+            }
             if (plan == null) {
                 var path = WeaponPaths.identify(menu.weapon());
                 if (path == null || !path.reaches(convert, path.firstTarget(convert))) return;
@@ -87,6 +97,8 @@ public final class TemperingScreen extends MaterialGuideScreen<TemperingMenu> {
             } else plan = null;
             update();
         });
+        resume = add(149, 89, 132, 17, Component.empty(), b -> sendReview(Action.PREVIEW, previewAction));
+        resume.setTooltip(Tooltip.create(SupplyPlanScreen.text("resume_tip")));
         lower = add(14, 89, 16, 17, Component.literal("<"), b -> target(plan.target() - 1));
         higher = add(98, 89, 16, 17, Component.literal(">"), b -> target(plan.target() + 1));
         last = add(118, 89, 51, 17, text("plan.last"), b -> target(plan.lastTier()));
@@ -129,12 +141,21 @@ public final class TemperingScreen extends MaterialGuideScreen<TemperingMenu> {
         if (plan == null || tab != 2 || menu.done() || lastVersion != menu.version()
                 || !menu.writableSupplyPlan() || minecraft.player == null || minecraft.player.containerMenu != menu)
             return;
-        if (clear) {
+        if (review != null) {
+            if (!clear && review.equals(menu.continuation())) sendReview(Action.REPLACE, keepAction);
+        } else if (clear) {
             if (removeAction >= 0 && menu.hasSupplyPlan() && removeAction == menu.clearSupplyAction()) send(removeAction);
         } else if (keepAction >= 0 && !menu.tracks(convert, plan.target())
                 && keepAction == menu.supplyAction(convert, plan.target())) {
             send(keepAction);
         }
+    }
+
+    private void sendReview(Action action, int request) {
+        if (request >= 0 && request == menu.reviewAction(action) && lastVersion == menu.version()
+                && Objects.equals(review, menu.reviewed()) && tab == 2 && !menu.done() && !readingMaterial()
+                && minecraft.screen == this && minecraft.player != null && minecraft.player.containerMenu == menu)
+            send(request);
     }
 
     private void target(int tier) {
@@ -172,10 +193,20 @@ public final class TemperingScreen extends MaterialGuideScreen<TemperingMenu> {
         if (lastVersion != menu.version()) {
             lastVersion = menu.version();
             plan = null;
+            review = null;
             convert = false;
             art = tab == 3 ? ReservePage.preferred(menu.weapon()) : Math.max(1, progress.art());
             if (tab == 1 && progress.rank() == 0) tab = 0;
             if (tab == 0 && progress.rank() == WeaponPaths.MAX_RANK) tab = 1;
+        }
+        var offered = menu.reviewed();
+        if (!Objects.equals(review, offered)) {
+            review = offered;
+            convert = false;
+            cumulative = review != null;
+            plan = review == null ? null : new UpgradePlan(review.source(), false, review.target());
+            if (review != null) tab = 2;
+            clearMaterialCells();
         }
         soft.setMessage(text(CombatVisuals.manualSoft() ? "soft" : CombatVisuals.conservative() ? "shader" : "auto"));
         next.active = previous.active = !menu.done() && (menu.weapons().size() > 1
@@ -192,7 +223,7 @@ public final class TemperingScreen extends MaterialGuideScreen<TemperingMenu> {
         }
         for (int i = 0; i < 3; i++) {
             tabs[i].selected = i == tab;
-            tabs[i].active = path != null && !menu.done() && (i != 1 || progress.rank() > 0);
+            tabs[i].active = review == null && path != null && !menu.done() && (i != 1 || progress.rank() > 0);
             arts[i].selected = i + 1 == art;
             arts[i].visible = tab != 2 && path != null && !menu.done();
         }
@@ -203,8 +234,15 @@ public final class TemperingScreen extends MaterialGuideScreen<TemperingMenu> {
         if (!stable) convert = false;
         planner.visible = tab == 2 && stable && !path.terminal() && !menu.done();
         planner.setMessage(text(plan == null ? "plan.open" : "plan.back"));
-        lower.visible = higher.visible = last.visible = step.visible = sum.visible = plan != null;
-        keep.visible = remove.visible = plan != null;
+        var proposal = planner.visible && plan == null && review == null ? menu.continuation() : null;
+        resume.visible = proposal != null;
+        previewAction = resume.visible ? menu.reviewAction(Action.PREVIEW) : -1;
+        backAction = review == null ? -1 : menu.reviewAction(Action.BACK);
+        if (proposal != null) resume.setMessage(SupplyPlanScreen.text(menu.goalReached() ? "next" : "resume",
+                proposal.target()));
+        lower.visible = higher.visible = last.visible = step.visible = sum.visible = plan != null && review == null;
+        keep.visible = plan != null;
+        remove.visible = plan != null && review == null;
         keepAction = removeAction = -1;
         if (plan != null) {
             boolean writable = menu.writableSupplyPlan();
@@ -214,8 +252,9 @@ public final class TemperingScreen extends MaterialGuideScreen<TemperingMenu> {
             keep.selected = saved;
             keep.active = writable && !saved;
             remove.active = writable && existing;
-            if (keep.active) keepAction = menu.supplyAction(convert, plan.target());
-            if (remove.active) removeAction = menu.clearSupplyAction();
+            if (keep.active) keepAction = review == null ? menu.supplyAction(convert, plan.target())
+                    : menu.reviewAction(Action.REPLACE);
+            if (remove.visible && remove.active) removeAction = menu.clearSupplyAction();
             keep.setMessage(SupplyPlanScreen.text(saved ? "kept" : existing ? "replace" : "keep"));
             lower.active = sum.active = plan.steps() > 1;
             higher.active = last.active = plan.hasNext();
@@ -243,7 +282,7 @@ public final class TemperingScreen extends MaterialGuideScreen<TemperingMenu> {
             return;
         }
         // Slot and revision packets may arrive between the container tick and this frame.
-        if (lastVersion != menu.version()) update();
+        if (lastVersion != menu.version() || !Objects.equals(review, menu.reviewed())) update();
         hoveredStack = ItemStack.EMPTY;
         hint = null;
         super.render(graphics, mouseX, mouseY, partialTick);
@@ -334,7 +373,7 @@ public final class TemperingScreen extends MaterialGuideScreen<TemperingMenu> {
         } else {
             boolean converting = convert && path.canConvert();
             var goal = converting ? text("convert_title") : text("step", path.stage(), path.stage() + 1);
-            draw(g, goal, 16, 95, 262, INK);
+            draw(g, goal, 16, 95, resume.visible ? 130 : 262, INK);
             var bill = path.next(converting);
             costs(g, bill, 111, mx, my);
             var role = path.role();
@@ -355,13 +394,20 @@ public final class TemperingScreen extends MaterialGuideScreen<TemperingMenu> {
             draw(g, text("plan.preview"), 94, 195, 88, PLUM);
         else if (menu.check(false, art) == TemperingMenu.State.OWNER)
             draw(g, text("state.owner"), 13, 195, 170, NEED);
+        else if (path.terminal() && menu.goalReached())
+            draw(g, SupplyPlanScreen.text("hud.final", path.stage()), 13, 195, 170, OK);
         else draw(g, text("external"), 13, 195, 170, PLUM);
     }
 
     // Two rows fit all thirteen distinct materials of the longest default blade route.
     private void shoppingList(GuiGraphics g, int mx, int my) {
-        fit(g, font, text(plan.route() == BladeRoute.DARK ? "dark" : "ordinary", plan.target()),
-                32, 93, 64, INK, true);
+        var goal = text(plan.route() == BladeRoute.DARK ? "dark" : "ordinary", plan.target());
+        if (review == null) fit(g, font, goal, 32, 93, 64, INK, true);
+        else {
+            var slot = menu.position() == Inventory.SLOT_OFFHAND
+                    ? Component.translatable("homecoming.absmod.ui.offhand") : Homecoming.inventoryLabel(menu.position());
+            centered(g, SupplyPlanScreen.text("preview", slot, plan.source().stage(), goal), 93, PLUM);
+        }
         boolean includesTurn = plan.startsWithConversion() && (cumulative || plan.target() == 1);
         var bill = plan.costs(cumulative);
         int missing = plan.missingKinds(cumulative, menu::available);
@@ -429,6 +475,7 @@ public final class TemperingScreen extends MaterialGuideScreen<TemperingMenu> {
     }
 
     @Override protected int materialVersion() {
+        if (!Objects.equals(review, menu.reviewed())) return -1;
         return switch (menu.check(false, art)) {
             case CHANGED, OWNER, EMPTY, BUSY, FINISHED -> -1;
             default -> menu.version();

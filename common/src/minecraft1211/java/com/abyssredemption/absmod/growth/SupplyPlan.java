@@ -78,7 +78,7 @@ public final class SupplyPlan {
     }
 
     @Nullable
-    private static Selection unpack(int value) {
+    static Selection unpack(int value) {
         if (value <= 0 || value > 4095) return null;
         Role role = switch (value >>> 10) {
             case 0 -> Role.BLADE;

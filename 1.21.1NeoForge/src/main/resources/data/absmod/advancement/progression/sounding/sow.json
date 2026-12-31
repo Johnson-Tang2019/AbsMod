@@ -1,0 +1,21 @@
+{
+  "parent": "absmod:progression/sounding/cluster",
+  "display": {
+    "icon": {
+      "id": "absmod:spring_crystal_tray"
+    },
+    "title": {
+      "translate": "advancement.absmod.sounding.sow.title"
+    },
+    "description": {
+      "translate": "advancement.absmod.sounding.sow.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
