@@ -64,7 +64,7 @@ class Journey {
                 .orElseThrow();
     }
 
-    Journey(ServerPlayer player) {
+    Journey(ServerPlayer player, java.util.function.Consumer<Journey> schedule) {
         p = player;
         level = p.serverLevel();
         hands = new SupplyGather(p, true);
@@ -101,21 +101,7 @@ class Journey {
             furnace = station(Blocks.FURNACE);
             check(!p.getInventory().isEmpty(), "Empty preexisting inventory");
         }
-        switch (part) {
-            case "gather" -> gather();
-            case "ore" -> ore();
-            case "blossom" -> blossom();
-            case "coast" -> coast();
-            case "feather" -> feather();
-            case "spring" -> spring();
-            case "seed" -> seed(false);
-            case "heart" -> produce();
-            case "blade" -> seed(true);
-            case "friends" -> friends();
-            case "company", "dawn", "walk1", "walk2", "walk3" -> new Company(this).schedule(part);
-            case "blocked", "upgrade", "reload" -> new JourneyWorkshop(this, part).schedule();
-            default -> throw new IllegalArgumentException(part);
-        }
+        schedule.accept(this);
         action(
                 () -> {
                     check(
@@ -156,6 +142,24 @@ class Journey {
                     mark("packed");
                 });
         photo("48-provisions");
+    }
+
+    void opening() {
+        switch (part) {
+            case "gather" -> gather();
+            case "ore" -> ore();
+            case "blossom" -> blossom();
+            case "coast" -> coast();
+            case "feather" -> feather();
+            case "spring" -> spring();
+            case "seed" -> seed(false);
+            case "heart" -> produce();
+            case "blade" -> seed(true);
+            case "friends" -> friends();
+            case "company", "dawn", "walk1", "walk2", "walk3" -> new Company(this).schedule(part);
+            case "blocked", "upgrade", "reload" -> new JourneyWorkshop(this, part).schedule();
+            default -> throw new IllegalArgumentException(part);
+        }
     }
 
     void gather() {

@@ -50,20 +50,25 @@ def main():
     args = parser.parse_args()
     inputs = [MODULE / "src/materialchecks/java" / PACKAGE / "MaterialGuideCheck.java",
               MODULE / "src/materialchecks/java" / PACKAGE.parent / "garden/SpringCreelCheck.java",
-              MODULE / "src/materialchecks/java" / PACKAGE.parent / "garden/SupperOrderCheck.java"]
+              MODULE / "src/materialchecks/java" / PACKAGE.parent / "garden/SupperOrderCheck.java",
+              MODULE / "src/materialchecks/java" / PACKAGE.parent / "spirit/BondAdviceCheck.java",
+              MODULE / "src/materialchecks/java" / PACKAGE.parent / "spirit/LedgerCheck.java"]
     if args.jar:
         with ZipFile(args.jar) as jar:
             for name in UI:
                 jar.getinfo((PACKAGE / (name + ".class")).as_posix())
             jar.getinfo((PACKAGE.parent / "garden/SpringCreel.class").as_posix())
             jar.getinfo((PACKAGE.parent / "garden/SupperOrder.class").as_posix())
-            if any(path.endswith(("MaterialGuideCheck.class", "SpringCreelCheck.class", "SupperOrderCheck.class")) for path in jar.namelist()):
+            jar.getinfo((PACKAGE.parent / "spirit/BondAdvice.class").as_posix())
+            fixtures = tuple(p.stem + ".class" for p in inputs)
+            if any(path.endswith(fixtures) for path in jar.namelist()):
                 raise ValueError("Test class in release")
             languages(jar)
     else:
         inputs += [ROOT / "common/src/minecraft1211/java" / PACKAGE / (name + ".java") for name in UI]
         inputs.append(ROOT / "common/src/minecraft1211/java" / PACKAGE.parent / "garden/SpringCreel.java")
         inputs.append(ROOT / "common/src/minecraft1211/java" / PACKAGE.parent / "garden/SupperOrder.java")
+        inputs.append(ROOT / "common/src/minecraft1211/java" / PACKAGE.parent / "spirit/BondAdvice.java")
 
     moddev = args.moddev.resolve()
     dependencies = (moddev / "clientLegacyClasspath.txt").read_text(encoding="utf-8-sig").splitlines()

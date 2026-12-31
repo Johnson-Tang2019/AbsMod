@@ -109,6 +109,8 @@ public final class MaterialGuideCheck {
         Bootstrap.bootStrap();
         com.abyssredemption.absmod.garden.SpringCreelCheck.run();
         com.abyssredemption.absmod.garden.SupperOrderCheck.run();
+        com.abyssredemption.absmod.spirit.BondAdviceCheck.run();
+        com.abyssredemption.absmod.spirit.LedgerCheck.run();
         int bills = plans(), skipped = skipReady();
         handbooks();
         System.out.println("MATERIAL_GUIDE_PASS plans=" + bills + " navigation=" + skipped + " books=" + (HANDBOOK_PAGES + 1) + " shortcuts=17");
