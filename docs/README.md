@@ -1,5 +1,11 @@
 # Ab's Mod 文档入口
 
+## 0.53.0 · 樱泉小席
+
+[从煨鱼到四味食单](SPRING_SUPPER.md) · [FTB 第 25 签](FTB_1211.md) · [存档连续升级](EMPTY_PACK_FIELD.md) · [中英文截图及测试条件](../art/validation/0.53/README.md) · [开发记录](DEVELOPMENT_LOG.md) · [当前状态](STATUS.md) · [接续任务](CURRENT_TASK.md)
+
+已有煨鱼经验时，先带一瓶蜜茶或果饮去池边。站立时主手拿观察手册、副手放碗，对空右键查本人的搭配与余时。
+
 ## 0.52.0 · 樱泉垂钓与空包开荒
 
 从[第一条鱼](SPRING_FISHING.md)开始，手册 245～250 页对应 [FTB EB～F0](FTB_1211.md)。[双盘开荒](TRAY_MATERIALS.md)给出从第一簇到二阶的收支。[连续存档实测](EMPTY_PACK_FIELD.md)记录同一把刀在 0.51 首付、重登与升到 0.52 后的状态。[实拍与客户端检查](../art/validation/0.52/README.md) · [状态](STATUS.md) · [接续任务](CURRENT_TASK.md) · [日志](DEVELOPMENT_LOG.md)
